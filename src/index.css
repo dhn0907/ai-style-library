@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0C0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* ==================== LIVE DEMO KEYFRAMES ==================== */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.11) translate(-1.5%, -1%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+
+@keyframes handheldBreath {
+  0%, 100% { transform: scale(1.04) translate(0px, 0px) rotate(0deg); }
+  25% { transform: scale(1.05) translate(2px, -2px) rotate(0.35deg); }
+  50% { transform: scale(1.04) translate(-2px, 1.5px) rotate(-0.3deg); }
+  75% { transform: scale(1.05) translate(1.5px, 2px) rotate(0.25deg); }
+}
+
+@keyframes stopMotionStep {
+  0% { transform: scale(1.03) rotate(-1.2deg); }
+  33% { transform: scale(1.07) rotate(1.2deg); }
+  66% { transform: scale(1.04) rotate(-0.6deg); }
+  100% { transform: scale(1.03) rotate(-1.2deg); }
+}
+
+@keyframes lightSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+@keyframes vhsFlicker {
+  0%, 100% { opacity: 0.92; filter: sepia(0.28) contrast(1.06); }
+  50% { opacity: 1; filter: sepia(0.36) contrast(1.12) brightness(1.03); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes highlightSweep {
+  0%, 15% { width: 0%; }
+  55%, 85% { width: 100%; }
+  100% { width: 0%; }
+}
+
+@keyframes pulseBorderA {
+  0%, 48% { border-color: #18181B; box-shadow: 4px 4px 0 #18181B; opacity: 1; }
+  52%, 100% { border-color: rgba(24,24,27,0.18); box-shadow: none; opacity: 0.72; }
+}
+
+@keyframes pulseBorderB {
+  0%, 48% { border-color: rgba(24,24,27,0.18); box-shadow: none; opacity: 0.72; }
+  52%, 100% { border-color: #18181B; box-shadow: 4px 4px 0 #18181B; opacity: 1; }
+}
+
+@keyframes cursorClickDemo {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  40% { transform: translate(54px, 24px) scale(1); }
+  50% { transform: translate(54px, 24px) scale(0.84); }
+  62% { transform: translate(54px, 24px) scale(1); }
+}
+
+@keyframes kineticSlam {
+  0%, 45% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+  58%, 100% { transform: scale(1); }
+}
+
+@keyframes drawStroke {
+  0% { stroke-dashoffset: 260; }
+  60%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 260; }
+}
+
+.anim-kenburns { animation: kenBurnsSlow 9s ease-in-out infinite; }
+.anim-handheld { animation: handheldBreath 4.2s ease-in-out infinite; }
+.anim-stopmotion { animation: stopMotionStep 1.8s steps(3, end) infinite; }
+.anim-lightsweep { animation: lightSweep 3.4s ease-in-out infinite; }
+.anim-vhs { animation: vhsFlicker 2.4s ease-in-out infinite; }
+.anim-orbit { animation: orbitSpin 8s linear infinite; }
+.anim-highlight { animation: highlightSweep 3.2s ease-in-out infinite; }
+.anim-card-a { animation: pulseBorderA 4s ease-in-out infinite; }
+.anim-card-b { animation: pulseBorderB 4s ease-in-out infinite; }
+.anim-cursor { animation: cursorClickDemo 3.6s ease-in-out infinite; }
+.anim-kinetic { animation: kineticSlam 1.6s ease-in-out infinite; }
+.anim-draw { stroke-dasharray: 260; animation: drawStroke 3.8s ease-in-out infinite; }
+.anim-paused, .anim-paused * { animation-play-state: paused !important; }

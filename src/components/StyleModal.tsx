@@ -1,0 +1,240 @@
+import { useState } from 'react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX } from 'lucide-react';
+import type { StyleItem } from '../data/styles';
+import { StylePreview } from './StylePreview';
+import { buildCombinedPrompt, buildStyleMd } from '../utils/styleMarkdown';
+
+interface Props {
+  style: StyleItem | null;
+  onClose: () => void;
+}
+
+export function StyleModal({ style, onClose }: Props) {
+  const [activeTab, setActiveTab] = useState<'builder' | 'prompt' | 'md'>('builder');
+  const [subject, setSubject] = useState('');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+
+  if (!style) return null;
+
+  const combinedPrompt = buildCombinedPrompt(style, subject);
+  const styleMd = buildStyleMd(style);
+  const hasPauseControl = Boolean(style.demoVideoUrl) || style.category === 'video' || Boolean(style.customDemo);
+
+  const handleCopy = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-3xl bg-[#12141A] border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Preview Stage */}
+        <div className="relative">
+          <StylePreview style={style} tall playing={playing} muted={muted} />
+          <button
+            onClick={onClose}
+            aria-label="Đóng"
+            className="absolute top-3 left-3 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          {hasPauseControl && (
+            <div className="absolute bottom-3 right-3 z-30 flex items-center gap-2">
+              {style.demoVideoUrl && (
+                <button
+                  onClick={() => setMuted((m) => !m)}
+                  className="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#F5C563]" />}
+                  {muted ? 'Bật tiếng' : 'Đang có tiếng'}
+                </button>
+              )}
+              <button
+                onClick={() => setPlaying((p) => !p)}
+                className="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
+              >
+                {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                {playing ? 'Tạm dừng' : 'Chạy Demo'}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="p-6 overflow-y-auto space-y-5">
+          {/* Header */}
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex-1 min-w-[240px]">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <button
+                  onClick={() => handleCopy(style.tag, 'tag')}
+                  className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#E5A93C]/15 text-[#F5C563] border border-[#E5A93C]/30 hover:bg-[#E5A93C]/25 transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>{style.tag}</span>
+                  {copiedKey === 'tag' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                </button>
+                <span className="text-xs text-zinc-400">{style.subCategory}</span>
+                <span className="text-xs font-mono text-zinc-500">· {style.aspectRatio}</span>
+              </div>
+              <h2 className="text-2xl font-bold text-white">{style.nameVi}</h2>
+              <p className="text-sm text-zinc-400 mt-1">{style.summaryVi}</p>
+            </div>
+
+            <a
+              href={style.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs text-zinc-300 flex items-center gap-1.5 transition"
+            >
+              <span>Nguồn gốc</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {/* Compatible Tools & Best For */}
+          <div className="grid sm:grid-cols-2 gap-3 text-xs">
+            <div className="bg-white/[0.03] border border-white/[0.07] rounded-xl p-3.5">
+              <div className="text-zinc-400 font-semibold mb-2">Hợp dùng cho</div>
+              <div className="flex flex-wrap gap-1.5">
+                {style.bestFor.map((b) => (
+                  <span key={b} className="px-2 py-1 rounded-md bg-white/[0.05] text-zinc-200">
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="bg-white/[0.03] border border-white/[0.07] rounded-xl p-3.5">
+              <div className="text-zinc-400 font-semibold mb-2">Công cụ AI tương thích</div>
+              <div className="flex flex-wrap gap-1.5">
+                {style.compatibleTools.map((t) => (
+                  <span key={t} className="px-2 py-1 rounded-md bg-[#E5A93C]/10 text-[#F5C563] border border-[#E5A93C]/20 font-medium">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Tabs */}
+          <div>
+            <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 pb-2.5 mb-3.5">
+              <button
+                onClick={() => setActiveTab('builder')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                  activeTab === 'builder' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Wand2 className="w-3.5 h-3.5" />
+                Ghép Prompt nhanh
+              </button>
+              <button
+                onClick={() => setActiveTab('prompt')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                  activeTab === 'prompt' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Prompt gốc & Từ khóa
+              </button>
+              <button
+                onClick={() => setActiveTab('md')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                  activeTab === 'md' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <FileCode2 className="w-3.5 h-3.5" />
+                STYLE.md (Cho Claude / Agent)
+              </button>
+            </div>
+
+            {activeTab === 'builder' && (
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1.5">
+                    Nhập sản phẩm hoặc chủ đề muốn tạo (để trống sẽ dùng ví dụ mẫu):
+                  </label>
+                  <input
+                    type="text"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    placeholder={style.exampleSubject}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E5A93C]"
+                  />
+                </div>
+                <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
+                  <pre className="text-xs font-mono text-zinc-200 whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto pr-24">
+                    {combinedPrompt}
+                  </pre>
+                  <button
+                    onClick={() => handleCopy(combinedPrompt, 'combined')}
+                    className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    {copiedKey === 'combined' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedKey === 'combined' ? 'Đã copy!' : 'Copy Prompt'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'prompt' && (
+              <div className="space-y-3">
+                <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
+                  <p className="text-xs font-mono text-zinc-200 leading-relaxed max-h-56 overflow-y-auto pr-24">
+                    {style.stylePrompt}
+                  </p>
+                  <button
+                    onClick={() => handleCopy(style.stylePrompt, 'raw')}
+                    className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    {copiedKey === 'raw' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedKey === 'raw' ? 'Đã copy!' : 'Copy'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {style.keywords.map((kw) => (
+                    <button
+                      key={kw}
+                      onClick={() => handleCopy(kw, kw)}
+                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/10 text-zinc-300 border border-white/10 transition cursor-pointer"
+                    >
+                      {copiedKey === kw ? '✓ Đã copy' : kw}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'md' && (
+              <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
+                <pre className="text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto pr-24">
+                  {styleMd}
+                </pre>
+                <button
+                  onClick={() => handleCopy(styleMd, 'md')}
+                  className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  {copiedKey === 'md' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedKey === 'md' ? 'Đã copy!' : 'Copy STYLE.md'}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
