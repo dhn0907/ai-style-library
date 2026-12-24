@@ -90,6 +90,64 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
     );
   }
 
+  if (style.customDemo === 'code-mascot') {
+    return (
+      <div className={`relative w-full ${ratioClass} overflow-hidden ${pauseClass}`}>
+        <div
+          className="w-full h-full flex flex-col justify-between p-4 relative overflow-hidden"
+          style={{ backgroundColor: '#F2EDE3' }}
+        >
+          {/* Top semantic pills + real-data card */}
+          <div className="w-full max-w-[240px] mx-auto bg-[#FFFDF9] border border-[#18181B]/12 rounded-xl p-2.5 shadow-sm">
+            <div className="flex items-center justify-between gap-1.5 mb-1.5">
+              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#CC6B49]/15 text-[#CC6B49]">01 · MẤT TIỀN</span>
+              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700">SỐ LIỆU THẬT</span>
+              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-emerald-600/10 text-emerald-700">ĐÃ KIỂM</span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[11px] font-extrabold text-[#18181B] leading-tight">Amazon $10,000</div>
+                <div className="text-[9px] text-zinc-500">≥70% ảnh thật · 4 màu nhãn</div>
+              </div>
+              <div className="text-[13px] font-black font-mono text-[#CC6B49]">-28%</div>
+            </div>
+          </div>
+
+          {/* Middle row: subtitle left + Owl Mascot interacting on right (above 18% bottom safe zone) */}
+          <div className="w-full max-w-[240px] mx-auto flex items-end justify-between gap-2 pb-1">
+            <div className="flex-1 bg-[#18181B] text-[#FAF9F6] rounded-lg px-2.5 py-1.5 text-[9.5px] font-semibold leading-snug shadow">
+              Cú tương tác thẻ, không lấn vùng đáy Reels!
+            </div>
+            <div className="w-12 h-12 rounded-full bg-[#FFFDF9] border-2 border-[#CC6B49]/60 shadow-sm flex items-center justify-center shrink-0 anim-card-a" aria-label="Owl Mascot">
+              <svg viewBox="0 0 64 64" className="w-9 h-9">
+                <ellipse cx="32" cy="38" rx="18" ry="20" fill="#8B5E3C" />
+                <ellipse cx="32" cy="43" rx="11" ry="12" fill="#F2EDE3" />
+                <path d="M16 22 L24 14 L26 24 Z" fill="#6B4423" />
+                <path d="M48 22 L40 14 L38 24 Z" fill="#6B4423" />
+                <circle cx="24" cy="29" r="7.5" fill="#FFFDF9" stroke="#18181B" strokeWidth="1.8" />
+                <circle cx="40" cy="29" r="7.5" fill="#FFFDF9" stroke="#18181B" strokeWidth="1.8" />
+                <circle cx="25" cy="29" r="3" fill="#18181B" />
+                <circle cx="39" cy="29" r="3" fill="#18181B" />
+                <polygon points="32,33 28.5,38 35.5,38" fill="#CC6B49" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Bottom 18% Reels safe zone indicator */}
+          <div className="w-full border-t border-dashed border-[#CC6B49]/40 pt-1 flex items-center justify-between text-[8px] font-mono text-[#CC6B49]/80">
+            <span>SAFE ZONE 18% ĐÁY</span>
+            <span>SẠCH 100%</span>
+          </div>
+        </div>
+        <div className="absolute top-3 left-3">
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
+            <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   if (style.customDemo === 'code-noir') {
     return (
       <div className={`relative w-full ${ratioClass} overflow-hidden ${pauseClass}`}>
