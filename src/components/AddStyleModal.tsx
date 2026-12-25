@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { X, Plus } from 'lucide-react';
+import { X, Plus, Send } from 'lucide-react';
 import type { StyleCategory, StyleItem } from '../data/styles';
+import { buildGitHubSubmitStyleUrl } from '../utils/community';
 
 interface Props {
   open: boolean;
@@ -15,14 +16,13 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
   const [previewUrl, setPreviewUrl] = useState('');
   const [demoVideoUrl, setDemoVideoUrl] = useState('');
   const [tools, setTools] = useState('Nano Banana, Google Flow, Claude Code');
+  const [contributor, setContributor] = useState('');
   const [summaryVi, setSummaryVi] = useState('');
   const [stylePrompt, setStylePrompt] = useState('');
 
   if (!open) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!nameVi.trim() || !stylePrompt.trim()) return;
+  const buildItem = (): { newItem: StyleItem; cleanSlug: string } => {
     const cleanSlug = (tag.trim() || nameVi.trim())
       .toLowerCase()
       .replace(/^@/, '')
@@ -36,7 +36,7 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
       nameEn: nameVi.trim(),
       category,
       subCategory: 'Phong cách tự thêm',
-      sourceRepo: 'Tự lưu bởi Team',
+      sourceRepo: contributor.trim() ? `Đóng góp bởi ${contributor.trim()}` : 'Tự lưu bởi Team',
       sourceUrl: '',
       previewUrl: previewUrl.trim(),
       demoVideoUrl: demoVideoUrl.trim() || undefined,
@@ -50,7 +50,10 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
       fullStyleMd: `# ${nameVi.trim()}\n\n- **Tag:** \`@${cleanSlug}\`\n\n## Style Prompt\n\`\`\`text\n${stylePrompt.trim()}\n\`\`\`\n`,
       exampleSubject: 'sản phẩm hoặc chủ đề của bạn',
     };
-    onAdd(newItem);
+    return { newItem, cleanSlug };
+  };
+
+  const resetAndClose = () => {
     setNameVi('');
     setTag('');
     setPreviewUrl('');
@@ -58,6 +61,33 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
     setSummaryVi('');
     setStylePrompt('');
     onClose();
+  };
+
+  const handleSubmitLocal = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nameVi.trim() || !stylePrompt.trim()) return;
+    const { newItem } = buildItem();
+    onAdd(newItem);
+    resetAndClose();
+  };
+
+  const handleSubmitShared = () => {
+    if (!nameVi.trim() || !stylePrompt.trim()) return;
+    const { newItem, cleanSlug } = buildItem();
+    const ghUrl = buildGitHubSubmitStyleUrl({
+      nameVi: nameVi.trim(),
+      nameEn: nameVi.trim(),
+      tag: `@${cleanSlug}`,
+      category,
+      subCategory: 'Đóng góp cộng đồng / Team',
+      previewUrl: previewUrl.trim(),
+      demoVideoUrl: demoVideoUrl.trim(),
+      stylePrompt: stylePrompt.trim(),
+      contributor: contributor.trim(),
+    });
+    window.open(ghUrl, '_blank', 'noopener,noreferrer');
+    onAdd(newItem);
+    resetAndClose();
   };
 
   return (
@@ -83,10 +113,10 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
         </div>
 
         <p className="mb-4 px-3 py-2.5 rounded-xl bg-[#E5A93C]/10 border border-[#E5A93C]/25 text-xs text-[#F5C563] leading-relaxed">
-          Mẫu bạn thêm chỉ lưu trên trình duyệt này. Người khác và máy khác không thấy; xóa dữ liệu trình duyệt là mất. Muốn giữ lại, bấm "Xuất JSON" ở đầu trang.
+          Chọn <strong>"Gửi lên Kho Chung"</strong> để đẩy phong cách vào hàng chờ duyệt cho cả team &amp; mọi người cùng dùng (hoặc chọn lưu tạm trên máy này để thử nhanh).
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5 text-sm">
+        <form onSubmit={handleSubmitLocal} className="space-y-3.5 text-sm">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs text-zinc-400 mb-1">Tên phong cách *</label>
@@ -156,14 +186,25 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs text-zinc-400 mb-1">Mô tả ngắn</label>
-            <input
-              value={summaryVi}
-              onChange={(e) => setSummaryVi(e.target.value)}
-              placeholder="Hợp dùng cho loại ảnh/video nào..."
-              className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
-            />
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs text-zinc-400 mb-1">Mô tả ngắn</label>
+              <input
+                value={summaryVi}
+                onChange={(e) => setSummaryVi(e.target.value)}
+                placeholder="Hợp dùng cho loại ảnh/video nào..."
+                className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs text-zinc-400 mb-1">Tên người đóng góp (tùy chọn)</label>
+              <input
+                value={contributor}
+                onChange={(e) => setContributor(e.target.value)}
+                placeholder="VD: Hoàng Nam / Team Video"
+                className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
+              />
+            </div>
           </div>
 
           <div>
@@ -178,19 +219,27 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex flex-wrap justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="w-4 h-4" /> Lưu vào thư viện
+              <Plus className="w-3.5 h-3.5" /> Lưu tạm trên máy này
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmitShared}
+              disabled={!nameVi.trim() || !stylePrompt.trim()}
+              className="px-4 py-2 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] disabled:opacity-40 text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" /> Gửi lên Kho Chung (đợi duyệt)
             </button>
           </div>
         </form>
