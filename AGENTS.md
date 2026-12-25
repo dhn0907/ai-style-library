@@ -1,13 +1,28 @@
-# AI Style Library — Agent Instructions
+# AI Style Library — Hướng Dẫn Dành Cho AI Agent (`AGENTS.md` / `CLAUDE.md`)
 
-This repository is a unified visual & motion style library covering:
-1. **AI Image Styles** (`image`) — for Nano Banana, Midjourney, Flux, Grok Imagine, ChatGPT Image.
-2. **AI Video Styles** (`video`) — for Google Flow / Gemini Omni 1.2, Kling, Veo, Muse Video 2, Grok Imagine Video.
-3. **Code / Motion Video Styles** (`code`) — for Claude Code, Antigravity, Remotion, Three.js, Canvas.
+Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel.app/`), tự động deploy qua Vercel mỗi khi nhánh `main` được cập nhật.
 
-## How AI Agents Use This Repo
-- When the user specifies a style tag (e.g., `@ugc-handheld-9x16`, `@notebook-cream-grid`, `@studio-minimal-product`), read `styles/<id>/STYLE.md` first and strictly follow its **Core Style Prompt**, **Color Palette**, **Visual & Technical Spec**, and **Avoid** rules.
-- To add a new style: add a new object to `src/data/styles.ts` and run `node scripts/export-style-mds.mjs` to keep `styles/` in sync.
-- Explainer, Art Motion and Stickman styles also need a Vietnamese entry in `src/data/tieng-viet.ts` (name, summary, keywords). Keep `styles.ts` prompts and `STYLE.md` in their original language.
-- Record real test results only, in `src/data/ket-qua-thu.ts`. Never invent results.
-- Run `npm run build && npm run check:data && npm run check:ui` before opening a PR.
+## 1. Cấu trúc kho
+- `src/data/styles.ts` — Danh sách toàn bộ phong cách (`STYLES: StyleItem[]`). Đây là nguồn dữ liệu duy nhất hiển thị trên web.
+- `styles/<id>/STYLE.md` — File đặc tả chi tiết cho từng phong cách (trùng `id` với `src/data/styles.ts`).
+- `src/components/StylePreview.tsx` — Khung xem trước (hỗ trợ video `.mp4` thật qua `demoVideoUrl`, Live Demo code qua `customDemo`, và ảnh/GIF/WebP qua `previewUrl`).
+- `src/App.tsx` — Giao diện chính (chuẩn Editorial Light Gallery mặc định + nút đổi Dark Mode, lọc nhánh con, phân trang 24 thẻ/lần, phím tắt `Ctrl+K`, Copy Toast).
+- `public/demos/` — Thư mục chứa clip demo 5 giây nén nhẹ (`< 500 KB`, dùng `scripts/cut-5s-demo.ps1`).
+
+## 2. Quy tắc bắt buộc khi thêm hoặc sửa phong cách
+1. **Không dùng ảnh giả / ảnh trùng / link chết:** Mọi `previewUrl` hoặc `demoVideoUrl` phải là ảnh/video thật do AI tạo hoặc demo thật của phong cách đó và trả về HTTP `200`.
+2. **Đủ bộ 2 nơi:** Khi thêm phong cách mới, cập nhật cả `src/data/styles.ts` **và** tạo file `styles/<id>/STYLE.md`.
+3. **Danh mục hợp lệ (`category`):** `'custom' | 'image' | 'video' | 'explainer' | 'artmotion' | 'stickman'`.
+4. **Video demo nhẹ:** Clip tự host trong `public/demos/` cắt đúng 5 giây, nén H.264/AAC dưới `500 KB` để web tải nhanh.
+5. **Giữ sạch giao diện (Apple HIG):** Không thêm nhiều nhãn rối mắt lên thẻ; giữ 3 tầng rõ ràng (Khung xem trước `16:10` → Nhóm + `@tag` + Tiêu đề & mô tả 2 dòng → Nguồn + nút Copy).
+
+## 3. Quy trình kiểm tra & đẩy code an toàn
+1. Chạy `npm run build` (Windows PowerShell dùng `npm.cmd run build`) và đảm bảo **0 lỗi TypeScript / Vite**.
+2. Kiểm tra trực quan bằng trình duyệt trước khi chốt thay đổi giao diện lớn.
+3. **Ưu tiên an toàn:** Khi sửa lớn, tạo nhánh mới và mở **Pull Request** để Vercel sinh link xem trước (Preview URL) cho chủ kho duyệt trước khi merge vào `main`. Chỉ đẩy thẳng vào `main` khi chủ kho yêu cầu rõ.
+
+## 4. Bổ sung: tiếng Việt, kết quả thử và script kiểm
+- `src/data/tieng-viet.ts`: tên, mô tả, từ khóa tiếng Việt (và hình riêng) cho `explainer`, `artmotion`, `stickman`. Thêm mẫu thuộc ba nhóm này thì thêm một dòng ở đây; prompt gốc và `STYLE.md` giữ nguyên.
+- `src/data/ket-qua-thu.ts`: chỉ ghi kết quả đã thử thật (công cụ, ngày, điểm).
+- Mẫu chưa có hình thật của chính nó thì để trống `previewUrl`; web tự hiện thẻ chữ "Chưa có hình mẫu".
+- Trước khi mở PR, sau `npm run build` chạy thêm `npm run check:data` (id/tag/hình trùng, thiếu tiếng Việt), `npm run check:links` (link hình và clip còn sống) và `npm run check:ui` (bấm thử bằng Chrome headless).
