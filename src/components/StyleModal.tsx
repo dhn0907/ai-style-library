@@ -5,6 +5,7 @@ import { StylePreview } from './StylePreview';
 import { moTaKetQua, noiDan } from '../utils/huongDan';
 import { copyChoAi } from '../utils/copyChoAi';
 import { TaiMau } from './TaiMau';
+import { LiveStudioPanel } from './LiveStudioPanel';
 import { buildStyleMd } from '../utils/styleMarkdown';
 import { AI_PLATFORMS, buildPlatformPrompt, type AiPlatformId } from '../utils/aiHandoff';
 import type { StyleProof, StyleStat } from '../utils/community';
@@ -46,7 +47,7 @@ export function StyleModal({
   isLiveDb,
   onAddProof,
 }: Props) {
-  const [activeTab, setActiveTab] = useState<'builder' | 'prompt' | 'md'>('builder');
+  const [activeTab, setActiveTab] = useState<'builder' | 'studio' | 'prompt' | 'md'>('builder');
   const [platform, setPlatform] = useState<AiPlatformId>('claude');
   const [subject, setSubject] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -273,6 +274,17 @@ export function StyleModal({
                 Ghép Prompt nhanh
               </button>
               <button
+                onClick={() => setActiveTab('studio')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                  activeTab === 'studio'
+                    ? 'bg-[#E5A93C] text-black'
+                    : 'bg-[#E5A93C]/15 text-[#F5C563] hover:bg-[#E5A93C]/25 border border-[#E5A93C]/30'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Tạo ảnh thật ngay
+              </button>
+              <button
                 onClick={() => setActiveTab('prompt')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'prompt' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
@@ -366,6 +378,14 @@ export function StyleModal({
                   )}
                 </div>
               </div>
+            )}
+
+            {activeTab === 'studio' && (
+              <LiveStudioPanel
+                style={style}
+                initialSubject={subject}
+                onRecordUse={onRecordUse}
+              />
             )}
 
             {activeTab === 'prompt' && (
