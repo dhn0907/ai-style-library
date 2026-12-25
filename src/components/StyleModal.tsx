@@ -85,20 +85,22 @@ export function StyleModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 backdrop-blur-xl p-2 sm:p-5 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl bg-[#12141A] border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-6xl bg-[#0C0D10] border border-white/12 rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] grid grid-cols-1 lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Preview Stage */}
-        <div className="relative shrink-0">
-          <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
+        {/* Left: Cinematic Preview Stage */}
+        <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[260px] lg:min-h-[560px]">
+          <div className="w-full">
+            <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
+          </div>
           <button
             onClick={onClose}
             aria-label="Đóng"
-            className="absolute top-2 left-1.5 sm:top-3 sm:left-3 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer"
+            className="absolute top-3 left-3 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -125,8 +127,8 @@ export function StyleModal({
           )}
         </div>
 
-        {/* Scrollable Body */}
-        <div ref={thanRef} className="p-4 sm:p-6 overflow-y-auto space-y-5">
+        {/* Right: Scrollable Studio Console */}
+        <div ref={thanRef} className="lg:col-span-6 p-4 sm:p-6 overflow-y-auto max-h-[60vh] lg:max-h-[92vh] space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 min-w-[240px]">

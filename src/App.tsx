@@ -51,6 +51,7 @@ import { AddStyleModal } from './components/AddStyleModal';
 import { ConnectAiModal } from './components/ConnectAiModal';
 import { BrandKitBar } from './components/BrandKitBar';
 import { VideoSubmitModal } from './components/VideoSubmitModal';
+import { CinematicHero } from './components/CinematicHero';
 import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
 import { NHOM_CON } from './data/nhom-con';
 import { mauMoi } from './utils/moiThem';
@@ -562,28 +563,21 @@ export default function App() {
         </div>
       </header>
 
-      {/* Editorial Museum Hero (Minimal, Cinematic, Breathable) */}
-      <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pt-8 pb-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className={`text-[11px] font-mono uppercase tracking-[0.22em] mb-2 ${isDark ? 'text-[#E5A93C]/85' : 'text-[#CC6B49]'}`}>
-              Curated Visual Archive · {allStyles.length} Styles
-            </div>
-            <h1 className="text-3xl sm:text-[44px] font-bold tracking-[-0.03em] leading-[1.08]">
-              Chọn đúng{' '}
-              <span className="font-editorial italic font-normal text-[1.14em] tracking-normal">
-                phong cách
-              </span>
-              , để AI tạo tác phẩm.
-            </h1>
-          </div>
-          <p className={`text-xs sm:text-[13px] max-w-md leading-relaxed ${mutedText}`}>
-            Thư viện thị giác cho Ảnh AI, Video AI, Explainer 3D &amp; Motion — bấm vào bất kỳ khung hình nào để copy lệnh chuẩn, tạo ảnh thật tại chỗ hoặc kết nối trực tiếp AI Agent.
-          </p>
-        </div>
+      {/* Full-Bleed Cinematic Showreel Hero + Infinite Marquee (hidden while searching or viewing shared kit) */}
+      {!query.trim() && !sharedKitIds && tab === 'all' && goalFilter === 'all' && (
+        <CinematicHero
+          allStyles={allStyles}
+          isDark={isDark}
+          onOpenStyle={openDetail}
+          onOpenVideoSubmit={() => setShowVideoSubmit(true)}
+          onOpenConnectAi={() => setShowConnectAi(true)}
+        />
+      )}
 
+      {/* Navigation & Filter Bar */}
+      <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pt-6 pb-5">
         {/* Single Whisper-Quiet Navigation Strip (Zero stacked dashboard clutter) */}
-        <div className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${isDark ? 'border-white/[0.07]' : 'border-black/[0.07]'}`}>
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {(
               [
@@ -749,11 +743,13 @@ export default function App() {
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-7">
-              {displayedStyles.map((item) => (
+              {displayedStyles.map((item, idx) => {
+                const isSpotlight = !query.trim() && idx > 0 && idx % 10 === 0;
+                return (
                 <article
                   key={item.id}
                   onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
-                  className="group gallery-card flex flex-col cursor-pointer"
+                  className={`group gallery-card flex flex-col cursor-pointer ${isSpotlight ? 'sm:col-span-2' : ''}`}
                 >
                   {/* Frameless Artwork Tile with Hover Glass Action Bar */}
                   <div
@@ -845,7 +841,8 @@ export default function App() {
                     </span>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             {/* Clean Load More Pagination */}
