@@ -34,6 +34,7 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 - `src/utils/search.ts`: gõ có dấu khớp đúng dấu trước; kết quả xếp theo tên, từ khóa, lời tả, rồi phần còn lại. Từ khóa tiếng Việt chỉ gắn khi demo thực sự hợp.
 - `src/data/ket-qua-thu.ts`: chỉ ghi kết quả đã thử thật (công cụ, ngày, điểm).
 - Mọi mẫu đang hiện phải khác nhau rõ về chất liệu, nét, ánh sáng hoặc bố cục; chỉ khác đề tài hay màu là trùng. Trước khi thêm mẫu, xếp cạnh cả kho để so. Mẫu trùng thì ghi vào `GIONG` trong `src/data/demo.ts` (id cất → id giữ): dữ liệu giữ nguyên, link và mục yêu thích cũ mở mẫu giữ lại, xóa dòng là hiện lại.
+- `public/style-embeddings.json`: vector hình của mọi mẫu, cửa "Gửi video" dùng để soi trùng. Thêm mẫu hay đổi bìa thì chạy `node scripts/build-clip-embeddings.mjs` (khoảng 1–2 phút, cần `ffmpeg`).
 - `src/data/demo.ts`: mẫu chưa có demo đúng thì đưa id vào `TAM_AN` (dữ liệu giữ nguyên, xóa dòng là hiện lại). File này cũng ghi demo cũ tự lưu, link mã demo cho AI đọc và file tải của mẫu dựng bằng code.
 - `src/utils/copyChoAi.ts`: nội dung nút "Copy cho AI". `src/utils/taiMau.ts`: nút "Tải mẫu"; hình nên tự lưu trong kho hoặc nằm ở máy chủ cho phép tải (CORS), kèm ghi công trong `NGUON.md`.
 - Hình trên thẻ (`src/components/HinhMau.tsx`): bìa tĩnh nhẹ hiện trước, clip chỉ tải khi thẻ vào gần màn hình và bị gỡ khi thẻ ra xa. Không dùng GIF hay WebP động làm `previewUrl`; đổi sang MP4 H.264 không tiếng kèm bìa.

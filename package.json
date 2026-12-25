@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check:data": "node scripts/check-data.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:ui": "node scripts/check-ui.mjs"
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:hinh": "node scripts/check-hinh.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

@@ -1,40 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import os from 'node:os';
 import { AutoProcessor, CLIPVisionModelWithProjection, RawImage } from '@huggingface/transformers';
+import { TAT_CA } from '../src/data/library.ts';
+import { TAM_AN } from '../src/data/demo.ts';
 
 const ROOT = process.cwd();
-const STYLES_TS = path.join(ROOT, 'src', 'data', 'styles.ts');
-const DEMO_TS = path.join(ROOT, 'src', 'data', 'demo.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const OUT_FILE = path.join(PUBLIC_DIR, 'style-embeddings.json');
-const TMP_FRAME = path.join(ROOT, 'scripts', '_tmp_clip_frame.jpg');
-const FFMPEG = 'D:\\AI Agent\\projects\\01_video-affiliate-amazon\\factory\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe';
+// Máy Windows dùng bản ffmpeg có sẵn này; máy khác lấy ffmpeg trong PATH hoặc biến FFMPEG
+const FFMPEG = [process.env.FFMPEG, 'D:\\AI Agent\\projects\\01_video-affiliate-amazon\\factory\\tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe'].find((p) => p && fs.existsSync(p)) ?? 'ffmpeg';
 
-// 1. Parse STYLES + DEMO overrides + TAM_AN
-const rawTs = fs.readFileSync(STYLES_TS, 'utf8');
-const m = rawTs.match(/export const STYLES: StyleItem\[\] = (\[[\s\S]*\]);\s*$/);
-if (!m) throw new Error('Could not parse STYLES');
-const allStyles = JSON.parse(m[1]);
-
-const hiddenIds = new Set();
-const previewOverrides = new Map();
-if (fs.existsSync(DEMO_TS)) {
-  const demoRaw = fs.readFileSync(DEMO_TS, 'utf8');
-  const tamAnMatch = demoRaw.match(/export const TAM_AN[\s\S]*?=\s*\{([\s\S]*?)\};/);
-  if (tamAnMatch) {
-    for (const hm of tamAnMatch[1].matchAll(/['"]([^'"]+)['"]\s*:/g)) hiddenIds.add(hm[1]);
-  }
-  // Extract local previewUrl / biaUrl overrides if present
-  for (const dm of demoRaw.matchAll(/['"]([a-z0-9-]+)['"]\s*:\s*\{([^}]+)\}/gi)) {
-    const id = dm[1];
-    const body = dm[2];
-    const pm = body.match(/(?:previewUrl|biaUrl)\s*:\s*['"]([^'"]+)['"]/);
-    if (pm) previewOverrides.set(id, pm[1]);
-  }
-}
-
-const activeStyles = allStyles.filter((s) => !hiddenIds.has(s.id));
+// 1. Mọi mẫu trong kho (styles.ts và các file dữ liệu riêng), trừ mẫu tạm ẩn
+const activeStyles = TAT_CA.filter((s) => !(s.id in TAM_AN));
 console.log(`Active styles to embed: ${activeStyles.length}`);
 
 // 2. Load CLIP Vision model (exact same model used in browser!)
@@ -56,7 +35,7 @@ function toInt8Base64(floatArr) {
 }
 
 async function loadStyleImage(s) {
-  const candidate = previewOverrides.get(s.id) || s.previewUrl || '';
+  const candidate = s.biaUrl || s.previewUrl || '';
   // Try image URL (local or remote)
   if (candidate && !candidate.endsWith('.mp4') && !candidate.endsWith('.webm')) {
     try {
@@ -69,7 +48,8 @@ async function loadStyleImage(s) {
   }
   // Try extracting 1 frame from demoVideoUrl via ffmpeg
   const vid = s.demoVideoUrl || '';
-  if (vid && fs.existsSync(FFMPEG)) {
+  if (vid) {
+    const TMP_FRAME = path.join(os.tmpdir(), `clip-${process.pid}-${s.id}.jpg`);
     try {
       const target = vid.startsWith('/') ? path.join(PUBLIC_DIR, vid.slice(1)) : vid;
       if (!vid.startsWith('/') || fs.existsSync(target)) {
@@ -78,7 +58,9 @@ async function loadStyleImage(s) {
           timeout: 15000,
         });
         if (fs.existsSync(TMP_FRAME)) {
-          return await RawImage.read(TMP_FRAME);
+          const img = await RawImage.read(TMP_FRAME);
+          fs.unlinkSync(TMP_FRAME);
+          return img;
         }
       }
     } catch {
@@ -92,12 +74,17 @@ const embeddings = {};
 let okCount = 0;
 let skipCount = 0;
 
+// Tải ảnh 8 mẫu một lượt; tính vector lần lượt
+const anh = [];
 for (let i = 0; i < activeStyles.length; i++) {
   const s = activeStyles[i];
+  if (i % 8 === 0) anh.push(...(await Promise.all(activeStyles.slice(i, i + 8).map((x) => loadStyleImage(x).catch(() => null)))));
   try {
-    const img = await loadStyleImage(s);
+    const img = anh[i];
+    anh[i] = null;
     if (!img) {
       skipCount++;
+      console.log(`  Không có hình: ${s.id}`);
       continue;
     }
     const inputs = await processor(img);
@@ -109,8 +96,6 @@ for (let i = 0; i < activeStyles.length; i++) {
     skipCount++;
   }
 }
-
-if (fs.existsSync(TMP_FRAME)) fs.unlinkSync(TMP_FRAME);
 
 const outObj = {
   model: MODEL_ID,
