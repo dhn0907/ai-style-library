@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { X, Upload, Link2, ShieldCheck, AlertTriangle, CheckCircle2, Film, ExternalLink } from 'lucide-react';
+import { X, Upload, Link2, ShieldCheck, AlertTriangle, CheckCircle2, Film, ExternalLink, Eye, Loader2 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from '../data/styles';
+import { extractFramesFromVideoFile, matchFramesVisually, type VisualMatchResult } from '../utils/visualMatch';
 
 interface Props {
   open: boolean;
@@ -11,23 +12,7 @@ interface Props {
 }
 
 const MAX_MB = 15;
-
-const STOP_WORDS = new Set([
-  'video', 'clip', 'anh', 'hinh', 'phong', 'cach', 'kieu', 'mau', 'moi', 'dep',
-  'hay', 'cua', 'cho', 'voi', 'mot', 'nhung', 'cac', 'nay', 'kia', 'doi', 'thuong',
-  'ngan', 'dai', 'ai', 'style', 'lam', 'tao', 'theo', 'dang', 'noi', 'dung',
-]);
-
-function normVi(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/[^a-z0-9\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+const DUP_THRESHOLD = 78; // >= 78% CLIP visual similarity triggers duplicate confirmation
 
 export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onToast }: Props) {
   const [mode, setMode] = useState<'link' | 'file'>('link');
@@ -38,61 +23,94 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
   const [category, setCategory] = useState<StyleCategory>('video');
   const [contributor, setContributor] = useState('');
   const [description, setDescription] = useState('');
+
+  // Visual CLIP state (0 tokens — runs in browser!)
+  const [scanning, setScanning] = useState(false);
+  const [scanStatus, setScanStatus] = useState<string | null>(null);
+  const [scanFrames, setScanFrames] = useState<string[]>([]);
+  const [visualMatches, setVisualMatches] = useState<VisualMatchResult[]>([]);
+  const [scanBlockedMsg, setScanBlockedMsg] = useState<string | null>(null);
+  const [hasScanned, setHasScanned] = useState(false);
   const [checkedDup, setCheckedDup] = useState(false);
+
   const [uploading, setUploading] = useState(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Cổng kiểm tra trùng lặp thông minh (0đ): chỉ so trong CÙNG nhóm + bỏ từ nối chung chung để tránh báo nhầm
-  const similarStyles = useMemo(() => {
-    const raw = `${title} ${description}`.trim();
-    if (raw.length < 3) return [];
-    const tokens = normVi(raw)
-      .split(' ')
-      .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
-    if (tokens.length === 0) return [];
+  const styleById = useMemo(() => new Map(allStyles.map((s) => [s.id, s])), [allStyles]);
 
-    // Chỉ đối chiếu với các mẫu cùng nhóm (cộng thêm custom nếu là video/explainer)
-    const pool = allStyles.filter(
-      (s) => s.category === category || (category === 'video' && s.category === 'custom'),
-    );
-
-    const scored = pool
-      .map((s) => {
-        const hay = normVi(
-          `${s.nameVi} ${s.nameEn} ${s.tag} ${s.subCategory} ${s.keywords.join(' ')} ${(s.tuKhoaVi || []).join(' ')}`,
-        );
-        const hayWords = new Set(hay.split(' '));
-        let hits = 0;
-        let specificHit = false;
-        for (const tok of tokens) {
-          if (hayWords.has(tok) || (tok.length >= 4 && hay.includes(tok))) {
-            hits += 1;
-            if (tok.length >= 4) specificHit = true;
-          }
-        }
-        // Chỉ coi là "gần giống" khi khớp >= 2 từ khóa có nghĩa, hoặc khớp nguyên cụm/từ khóa đặc trưng dài >= 4 ký tự
-        const strong = hits >= 2 || (tokens.length === 1 && specificHit);
-        return { style: s, hits, strong };
-      })
-      .filter((x) => x.strong)
-      .sort((a, b) => b.hits - a.hits);
-
-    return scored.slice(0, 3).map((x) => x.style);
-  }, [allStyles, title, description, category]);
+  const matchedCards = useMemo(
+    () =>
+      visualMatches
+        .map((m) => ({ match: m, style: styleById.get(m.id) }))
+        .filter((x): x is { match: VisualMatchResult; style: StyleItem } => Boolean(x.style)),
+    [visualMatches, styleById],
+  );
 
   if (!open) return null;
 
   const isValidLink = /^https?:\/\/.+/i.test(linkUrl.trim());
+  const hasHighDuplicate = matchedCards.length > 0 && matchedCards[0].match.scorePct >= DUP_THRESHOLD;
   const canSubmit =
     !uploading &&
+    !scanning &&
     title.trim().length > 0 &&
     (mode === 'link' ? isValidLink : Boolean(file)) &&
-    (similarStyles.length === 0 || checkedDup);
+    (!hasHighDuplicate || checkedDup);
 
-  const handleFileChange = (f: File | null) => {
+  const resetScan = () => {
+    setScanStatus(null);
+    setScanFrames([]);
+    setVisualMatches([]);
+    setScanBlockedMsg(null);
+    setHasScanned(false);
+    setCheckedDup(false);
+  };
+
+  const runVisualScanFromFrames = async (frames: string[]) => {
+    setScanFrames(frames);
+    const results = await matchFramesVisually(frames, (msg) => setScanStatus(msg));
+    setVisualMatches(results);
+    setHasScanned(true);
+    setScanStatus(null);
+  };
+
+  const handleScanLink = async () => {
+    if (!isValidLink) return;
+    resetScan();
+    setScanning(true);
+    setErrorMsg(null);
+    setScanStatus('Đang lấy khung hình từ link video...');
+    try {
+      const res = await fetch('/api/fetch-link-preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: linkUrl.trim() }),
+      });
+      const data = await res.json();
+      if (!data?.ok || !Array.isArray(data.frames) || data.frames.length === 0) {
+        setScanBlockedMsg(
+          data?.error ||
+            'Không lấy được ảnh xem trước từ link này (có thể bài viết bị khóa). Bạn vẫn có thể gửi link thẳng về kho duyệt!',
+        );
+        setHasScanned(true);
+        setScanStatus(null);
+        return;
+      }
+      await runVisualScanFromFrames(data.frames);
+    } catch {
+      setScanBlockedMsg('Không đọc được ảnh xem trước từ link này. Bạn vẫn có thể gửi link thẳng về kho duyệt!');
+      setHasScanned(true);
+      setScanStatus(null);
+    } finally {
+      setScanning(false);
+    }
+  };
+
+  const handleFileChange = async (f: File | null) => {
     setErrorMsg(null);
     setResultUrl(null);
+    resetScan();
     if (!f) {
       setFile(null);
       setPreviewUrl('');
@@ -103,11 +121,25 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
       return;
     }
     if (f.size > MAX_MB * 1024 * 1024) {
-      setErrorMsg(`Video nặng hơn ${MAX_MB} MB. Hãy cắt ngắn 5–15 giây hoặc chuyển sang tab "Dán link video".`);
+      setErrorMsg(`Video nặng hơn ${MAX_MB} MB. Hãy cắt ngắn 5–15 giây hoặc dùng tab "Dán link video".`);
       return;
     }
     setFile(f);
     setPreviewUrl(URL.createObjectURL(f));
+
+    // Tự động cắt 3 khung hình thật và chạy CLIP Vision ngay lập tức!
+    setScanning(true);
+    setScanStatus('Đang cắt 3 khung hình thật từ video...');
+    try {
+      const frames = await extractFramesFromVideoFile(f);
+      await runVisualScanFromFrames(frames);
+    } catch (err) {
+      setScanBlockedMsg(err instanceof Error ? err.message : 'Không cắt được khung hình, bạn vẫn có thể gửi file.');
+      setHasScanned(true);
+      setScanStatus(null);
+    } finally {
+      setScanning(false);
+    }
   };
 
   const handleSubmit = async () => {
@@ -151,6 +183,13 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
         fileSizeKb = Math.round(file.size / 1024);
       }
 
+      const dupSummary =
+        matchedCards.length > 0
+          ? `CLIP Vision: ${matchedCards.map((c) => `${c.style.tag} (${c.match.scorePct}%)`).join(', ')}`
+          : scanBlockedMsg
+            ? 'Link bị khóa xem trước, chưa quét hình'
+            : 'Chưa quét hình trước khi gửi';
+
       const saveRes = await fetch('/api/submit-video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -162,10 +201,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
           description: description.trim(),
           videoUrl: finalVideoUrl,
           fileSizeKb,
-          duplicateCheckNote:
-            similarStyles.length > 0
-              ? `Có ${similarStyles.length} mẫu gần giống: ${similarStyles.map((s) => s.tag).join(', ')} (người gửi xác nhận khác)`
-              : 'Không phát hiện trùng tên/mô tả trong kho',
+          duplicateCheckNote: dupSummary,
         }),
       });
       const saved = await saveRes.json();
@@ -174,7 +210,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
       }
 
       setResultUrl(finalVideoUrl);
-      onToast(mode === 'link' ? 'Đã gửi link video qua cổng trùng về kho duyệt!' : 'Đã gửi file video về kho duyệt!');
+      onToast(mode === 'link' ? 'Đã gửi link video về kho duyệt!' : 'Đã gửi file video về kho duyệt!');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Có lỗi khi gửi.');
     } finally {
@@ -188,7 +224,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
     setPreviewUrl('');
     setTitle('');
     setDescription('');
-    setCheckedDup(false);
+    resetScan();
     setResultUrl(null);
     setErrorMsg(null);
     onClose();
@@ -206,11 +242,11 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#E5A93C]/15 text-[#F5C563] border border-[#E5A93C]/30 flex items-center justify-center">
-              <Upload className="w-4 h-4" />
+              <Eye className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold">Gửi Video Phong Cách Mới</h2>
-              <p className="text-xs text-zinc-400">Dán link (TikTok, Reels, YouTube, X) hoặc tải file MP4 → tự kiểm trùng</p>
+              <h2 className="text-base font-bold">Gửi Video · AI Nhìn Hình Soi Trùng (0đ)</h2>
+              <p className="text-xs text-zinc-400">So bằng hình ảnh thật trong video (CLIP Vision), không quan tâm tên hay mô tả</p>
             </div>
           </div>
           <button
@@ -227,7 +263,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
             <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
             <div className="text-base font-bold text-white">Đã nhận video thành công!</div>
             <p className="text-xs text-zinc-300">
-              Video đã qua cổng lọc trùng và nằm gọn trong kho quản trị để duyệt đưa lên thư viện.
+              Video đã qua cổng soi hình CLIP và nằm gọn trong kho quản trị để duyệt đưa lên thư viện.
             </p>
             <div className="flex justify-center gap-2 pt-2">
               <a
@@ -248,26 +284,28 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
           </div>
         ) : (
           <div className="space-y-4 text-sm">
-            {/* Chuyển nhanh giữa Dán Link (mặc định, 2 giây) và Tải File MP4 */}
+            {/* Tab chọn nguồn video */}
             <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#0B0C0F] border border-white/10">
               <button
                 type="button"
                 onClick={() => {
                   setMode('link');
                   setErrorMsg(null);
+                  resetScan();
                 }}
                 className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   mode === 'link' ? 'bg-[#E5A93C] text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 <Link2 className="w-3.5 h-3.5" />
-                <span>Dán link video (Nhanh nhất)</span>
+                <span>Dán link video</span>
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setMode('file');
                   setErrorMsg(null);
+                  resetScan();
                 }}
                 className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                   mode === 'file' ? 'bg-[#E5A93C] text-black' : 'text-zinc-400 hover:text-white'
@@ -279,17 +317,31 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
             </div>
 
             {mode === 'link' ? (
-              <div>
-                <label className="block text-xs text-zinc-400 mb-1">
-                  Link video (TikTok, Facebook Reels, YouTube Shorts, X, Instagram, Drive...) *
+              <div className="space-y-2">
+                <label className="block text-xs text-zinc-400">
+                  Link video (YouTube Shorts, TikTok, Facebook Reels, X, Instagram...) *
                 </label>
-                <input
-                  type="url"
-                  value={linkUrl}
-                  onChange={(e) => setLinkUrl(e.target.value)}
-                  placeholder="https://www.tiktok.com/... hoặc https://x.com/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
-                />
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={linkUrl}
+                    onChange={(e) => {
+                      setLinkUrl(e.target.value);
+                      resetScan();
+                    }}
+                    placeholder="https://www.tiktok.com/... hoặc https://youtube.com/shorts/..."
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleScanLink}
+                    disabled={!isValidLink || scanning}
+                    className="px-3.5 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 disabled:opacity-40 text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    {scanning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>Soi trùng</span>
+                  </button>
+                </div>
               </div>
             ) : (
               <label className="block rounded-xl border-2 border-dashed border-white/15 hover:border-[#E5A93C]/60 bg-[#0B0C0F] p-4 text-center cursor-pointer transition">
@@ -297,11 +349,11 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
                   type="file"
                   accept="video/mp4,video/webm,video/quicktime"
                   className="hidden"
-                  onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
+                  onChange={(e) => void handleFileChange(e.target.files?.[0] || null)}
                 />
                 {previewUrl ? (
                   <div className="space-y-2">
-                    <video src={previewUrl} controls muted className="w-full max-h-44 rounded-lg bg-black mx-auto" />
+                    <video src={previewUrl} controls muted className="w-full max-h-40 rounded-lg bg-black mx-auto" />
                     <div className="text-xs text-zinc-400 font-mono">
                       {file?.name} · {file ? (file.size / 1024 / 1024).toFixed(2) : 0} MB (bấm để đổi file)
                     </div>
@@ -309,24 +361,123 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
                 ) : (
                   <div className="py-4 space-y-1.5">
                     <Film className="w-7 h-7 text-[#F5C563] mx-auto" />
-                    <div className="text-xs font-bold text-white">Bấm để chọn video mẫu (MP4 / MOV / WebM)</div>
+                    <div className="text-xs font-bold text-white">Chọn video mẫu (MP4 / MOV / WebM) — tự cắt 3 khung hình soi ngay</div>
                     <div className="text-[11px] text-zinc-400">Nên cắt gọn 5–15 giây · tối đa {MAX_MB} MB</div>
                   </div>
                 )}
               </label>
             )}
 
-            {/* Thông tin để Cổng Trùng đối chiếu */}
+            {/* KẾT QUẢ AI THỊ GIÁC CLIP (NHÌN HÌNH THẬT, BỎ QUA CHỮ!) */}
+            {scanning && (
+              <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center gap-2.5 text-xs text-zinc-200">
+                <Loader2 className="w-4 h-4 text-[#F5C563] animate-spin shrink-0" />
+                <span>{scanStatus || 'Đang phân tích hình ảnh video...'}</span>
+              </div>
+            )}
+
+            {!scanning && hasScanned && (
+              <div
+                className={`rounded-xl border p-3.5 space-y-3 ${
+                  hasHighDuplicate
+                    ? 'bg-amber-500/10 border-amber-500/30'
+                    : scanBlockedMsg
+                      ? 'bg-white/[0.04] border-white/15'
+                      : 'bg-emerald-500/10 border-emerald-500/30'
+                }`}
+              >
+                {scanFrames.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] text-zinc-400 shrink-0">Khung hình AI vừa nhìn:</span>
+                    <div className="flex gap-1.5 overflow-x-auto">
+                      {scanFrames.map((src, i) => (
+                        <img
+                          key={i}
+                          src={src}
+                          alt={`Frame ${i + 1}`}
+                          className="h-10 w-16 object-cover rounded border border-white/15 shrink-0"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {scanBlockedMsg ? (
+                  <div className="text-xs text-zinc-300">{scanBlockedMsg}</div>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2 text-xs font-bold">
+                      {hasHighDuplicate ? (
+                        <>
+                          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                          <span className="text-amber-300">
+                            AI thị giác phát hiện hình ảnh rất giống mẫu đã có ({matchedCards[0].match.scorePct}%):
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span className="text-emerald-300">
+                            Phong cách mới! Hình ảnh khác biệt rõ so với kho (mẫu gần nhất chỉ {matchedCards[0]?.match.scorePct ?? 0}%):
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    {matchedCards.length > 0 && (
+                      <div className="grid sm:grid-cols-3 gap-2">
+                        {matchedCards.map(({ style, match }) => (
+                          <button
+                            key={style.id}
+                            type="button"
+                            onClick={() => {
+                              onClose();
+                              onOpenExisting(style.id);
+                            }}
+                            className="text-left p-2.5 rounded-lg bg-black/45 hover:bg-black/75 border border-white/10 transition cursor-pointer flex flex-col gap-1"
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span
+                                className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                                  match.scorePct >= DUP_THRESHOLD
+                                    ? 'bg-amber-500/20 text-amber-300'
+                                    : 'bg-white/10 text-zinc-300'
+                                }`}
+                              >
+                                {match.scorePct}% giống
+                              </span>
+                            </div>
+                            <div className="text-xs font-bold text-white line-clamp-2">{style.nameVi}</div>
+                            <div className="text-[10px] font-mono text-[#F5C563] truncate">{style.tag}</div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {hasHighDuplicate && (
+                      <label className="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer pt-1">
+                        <input
+                          type="checkbox"
+                          checked={checkedDup}
+                          onChange={(e) => setCheckedDup(e.target.checked)}
+                          className="accent-[#E5A93C]"
+                        />
+                        <span>Tôi đã xem qua — video của tôi vẫn là phong cách khác, tiếp tục gửi về kho duyệt</span>
+                      </label>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* Thông tin phiếu gửi (không ảnh hưởng đến kết quả soi hình CLIP!) */}
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Tên / kiểu phong cách *</label>
+                <label className="block text-xs text-zinc-400 mb-1">Tên gọi bạn muốn đặt *</label>
                 <input
                   value={title}
-                  onChange={(e) => {
-                    setTitle(e.target.value);
-                    setCheckedDup(false);
-                  }}
-                  placeholder="VD: ASMR cắt xà phòng, Claymation..."
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="VD: Quay đời thường, ASMR..."
                   className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
@@ -349,14 +500,11 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
 
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Mô tả ngắn / từ khóa đặc trưng</label>
+                <label className="block text-xs text-zinc-400 mb-1">Ghi chú thêm (tùy chọn)</label>
                 <input
                   value={description}
-                  onChange={(e) => {
-                    setDescription(e.target.value);
-                    setCheckedDup(false);
-                  }}
-                  placeholder="VD: quay cầm tay UGC, ánh sáng tự nhiên..."
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Ghi chú nguồn hoặc công cụ tạo..."
                   className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
                 />
               </div>
@@ -370,65 +518,6 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
                 />
               </div>
             </div>
-
-            {/* CỔNG KIỂM TRA TRÙNG LẶP (0 ĐỒNG TOKEN) */}
-            {title.trim().length >= 2 && (
-              <div
-                className={`rounded-xl border p-3.5 space-y-2.5 ${
-                  similarStyles.length > 0
-                    ? 'bg-amber-500/10 border-amber-500/30'
-                    : 'bg-emerald-500/10 border-emerald-500/30'
-                }`}
-              >
-                <div className="flex items-center gap-2 text-xs font-bold">
-                  {similarStyles.length > 0 ? (
-                    <>
-                      <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-                      <span className="text-amber-300">
-                        Cổng kiểm trùng: Kho đã có {similarStyles.length} mẫu gần giống — xem thử có trùng không nhé:
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="text-emerald-300">
-                        Cổng kiểm trùng: Chưa thấy mẫu nào trùng trong {allStyles.length} phong cách — sẵn sàng gửi!
-                      </span>
-                    </>
-                  )}
-                </div>
-
-                {similarStyles.length > 0 && (
-                  <>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                      {similarStyles.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => {
-                            onClose();
-                            onOpenExisting(s.id);
-                          }}
-                          className="text-left p-2.5 rounded-lg bg-black/40 hover:bg-black/70 border border-white/10 transition cursor-pointer"
-                        >
-                          <div className="text-xs font-bold text-white truncate">{s.nameVi}</div>
-                          <div className="text-[11px] font-mono text-[#F5C563] truncate">{s.tag}</div>
-                        </button>
-                      ))}
-                    </div>
-                    <label className="flex items-center gap-2 text-xs text-zinc-200 cursor-pointer pt-1">
-                      <input
-                        type="checkbox"
-                        checked={checkedDup}
-                        onChange={(e) => setCheckedDup(e.target.checked)}
-                        className="accent-[#E5A93C]"
-                      />
-                      <span>Tôi đã xem qua — video của tôi là phong cách KHÁC, không trùng các mẫu trên</span>
-                    </label>
-                  </>
-                )}
-              </div>
-            )}
 
             {errorMsg && (
               <div className="rounded-xl bg-rose-500/15 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300">
