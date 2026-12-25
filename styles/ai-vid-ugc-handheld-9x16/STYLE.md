@@ -2,6 +2,7 @@
 
 - **Tag:** `@ai-vid-ugc-handheld-9x16`
 - **Source:** Curated AI Video (Omni / Veo / Kling)
+- **Clip mẫu:** Viral Hub cung cấp
 
 ## Core Prompt
 ```text

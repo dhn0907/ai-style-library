@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, LoaderCircle, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
+import { HinhMau } from './HinhMau';
 
 interface Props {
   style: StyleItem;
@@ -10,78 +10,12 @@ interface Props {
 }
 
 export function StylePreview({ style, tall = false, playing = true, muted = true }: Props) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  // Khung chi tiết co theo tỷ lệ thật của clip/ảnh để không cắt mất phần nào
-  const [ratio, setRatio] = useState<number | null>(null);
-  const [clip, setClip] = useState<'cho' | 'xong' | 'loi'>('cho');
-  // Chỉ ghi "5s" khi clip thật sự ngắn (từ 6 giây trở xuống)
-  const [ngan, setNgan] = useState(false);
-  const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : '') : 'aspect-[16/10]';
-  const khung = !tall || style.customDemo ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
-  const fitClass = tall ? 'object-contain' : 'object-cover';
+  // 1. CLIP HOẶC ẢNH THẬT
+  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} />;
+
+  const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : 'aspect-video max-h-[50vh]') : 'aspect-[16/10]';
   const badgePos = tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3';
   const pauseClass = playing ? '' : 'anim-paused';
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = muted;
-    if (playing) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
-    }
-  }, [playing, muted, style.demoVideoUrl]);
-
-  // 1. REAL 5-SECOND VIDEO DEMO (.mp4 / .webm)
-  if (style.demoVideoUrl) {
-    return (
-      <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-950`} style={khung}>
-        <video
-          ref={videoRef}
-          src={style.demoVideoUrl}
-          poster={style.previewUrl || undefined}
-          autoPlay
-          loop
-          muted={muted}
-          playsInline
-          onLoadedData={() => setClip('xong')}
-          onError={() => setClip('loi')}
-          onLoadedMetadata={(e) => {
-            setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight || null);
-            setNgan(e.currentTarget.duration <= 6);
-          }}
-          className={`w-full h-full ${fitClass}`}
-        />
-        {/* Có ảnh bìa thì ảnh bìa đã lấp chỗ trống; không có mới cần dòng chờ */}
-        {clip === 'cho' && !style.previewUrl && (
-          <div role="status" className="absolute inset-0 flex items-center justify-center gap-2 bg-neutral-900 text-xs font-medium text-white/80 pointer-events-none">
-            <LoaderCircle className="w-4 h-4 animate-spin" /> Đang tải clip
-          </div>
-        )}
-        {clip === 'loi' && (
-          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-neutral-900 text-xs text-white/85">
-            <span className="font-medium">Không tải được clip</span>
-            <a
-              href={style.sourceUrl || style.demoVideoUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold text-white"
-            >
-              Xem ở nguồn gốc <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        )}
-        <div className={`${badgePos} ${clip === 'xong' || (clip === 'cho' && style.previewUrl) ? '' : 'hidden'}`}>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
-            <span className={`w-1.5 h-1.5 rounded-full ${playing ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'}`} />
-            {ngan ? '5s Video' : 'Video'}
-          </span>
-        </div>
-      </div>
-    );
-  }
 
   // 2. CUSTOM LIVE MOTION DEMOS
   if (style.customDemo === 'code-notebook') {
@@ -216,56 +150,17 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
   }
 
   // 3. CHƯA CÓ HÌNH MẪU: thẻ chữ, kèm bảng màu nếu nguồn có
-  if (!style.previewUrl) {
-    return (
-      <div className={`relative w-full ${ratioClass} overflow-hidden flex flex-col bg-neutral-800`} style={{ ...khung, backgroundColor: style.bangMau?.[0] }}>
-        <div className="flex-1 flex flex-col justify-center px-6 sm:px-8 bg-black/45 text-white">
-          <div className="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">{style.nameVi}</div>
-          <div className="mt-2 text-xs font-medium text-white/85">Chưa có hình mẫu{style.bangMau && ' · bảng màu lấy từ nguồn'}</div>
-        </div>
-        {style.bangMau && (
-          <div className="flex h-1/4 shrink-0">
-            {style.bangMau.map((mau) => (
-              <span key={mau} className="flex-1" style={{ backgroundColor: mau }} title={mau} />
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // 4. REAL AI IMAGES / ANIMATED WEBP / ANIMATED GIF
-  const motionClass = tall
-    ? ''
-    : style.category === 'video'
-      ? style.motionType === 'handheld'
-        ? 'anim-handheld'
-        : style.motionType === 'stopmotion'
-          ? 'anim-stopmotion'
-          : 'anim-kenburns'
-      : 'transition-transform duration-700 ease-out group-hover:scale-[1.03]';
-
   return (
-    <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-900 ${pauseClass}`} style={khung}>
-      <img
-        src={style.previewUrl}
-        alt={style.nameVi}
-        loading="lazy"
-        onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null)}
-        className={`w-full h-full ${fitClass} ${motionClass}`}
-      />
-
-      {style.category === 'video' && style.motionType === 'lightsweep' && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent anim-lightsweep" />
-        </div>
-      )}
-
-      {style.isAnimatedDemo && (
-        <div className={badgePos}>
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
-            <Play className="w-2.5 h-2.5 fill-current" /> Demo
-          </span>
+    <div className={`relative w-full ${ratioClass} overflow-hidden flex flex-col bg-neutral-800`} style={{ backgroundColor: style.bangMau?.[0] }}>
+      <div className="flex-1 flex flex-col justify-center px-6 sm:px-8 bg-black/45 text-white">
+        <div className="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">{style.nameVi}</div>
+        <div className="mt-2 text-xs font-medium text-white/85">Chưa có hình mẫu{style.bangMau && ' · bảng màu lấy từ nguồn'}</div>
+      </div>
+      {style.bangMau && (
+        <div className="flex h-1/4 shrink-0">
+          {style.bangMau.map((mau) => (
+            <span key={mau} className="flex-1" style={{ backgroundColor: mau }} title={mau} />
+          ))}
         </div>
       )}
     </div>

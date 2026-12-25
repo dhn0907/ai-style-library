@@ -44,8 +44,14 @@ export interface StyleItem {
   demoTrangUrl?: string;
   /** Mã nguồn demo dạng chữ thuần để AI đọc thẳng. */
   demoMaUrl?: string;
-  /** File cho nút "Tải mẫu" khi mẫu không có previewUrl/demoVideoUrl. */
-  fileTai?: { clip: string; anh: string };
+  /** Ảnh bìa tĩnh nhẹ hiện trước trên thẻ. Bỏ trống thì dùng previewUrl. */
+  biaUrl?: string;
+  /** Clip đủ độ dài cho chi tiết, nút tải và "Copy cho AI", khi demoVideoUrl chỉ là đoạn ngắn cho thẻ. */
+  clipDayDu?: string;
+  /** Clip không có tiếng: ẩn nút bật tiếng. */
+  khongTieng?: boolean;
+  /** File cho nút "Tải mẫu", ưu tiên hơn previewUrl/demoVideoUrl. */
+  fileTai?: { clip?: string; anh?: string };
 }
 
 export const STYLES: StyleItem[] = [
@@ -1221,10 +1227,10 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Quay Tay Điện Thoại UGC 9:16 (Affiliate)",
     "nameEn": "Raw Handheld Smartphone UGC 9:16",
     "subCategory": "Affiliate & TikTok/Reels",
-    "previewUrl": "/demos/ai-vid-ugc-handheld-9x16.webp",
-    "demoVideoUrl": "/demos/ai-vid-ugc-handheld-9x16.mp4",
+    "previewUrl": "/demos/ugc-bung-tay-doi-do.webp",
+    "demoVideoUrl": "/demos/ugc-bung-tay-doi-do-the.mp4",
     "motionType": "handheld",
-    "summaryVi": "Chuẩn vàng Video Affiliate 13–15s: quay tay rung nhẹ tự nhiên, nét sâu rõ sản phẩm, da thật có lỗ chân lông và quán tính vật lý.",
+    "summaryVi": "Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.",
     "bestFor": [
       "Video Affiliate Amazon Mỹ",
       "TikTok / Facebook Reels 15s"
@@ -1245,8 +1251,8 @@ export const STYLES: StyleItem[] = [
     "stylePrompt": "9:16 vertical raw authentic 30fps handheld midrange-phone video with natural ungraded home-video grain, standard wide phone lens, deep focus keeping subject and background sharp, directional natural window light with real shadows, unretouched real skin with fine pores, realistic gravity and follow-through motion on hair and clothing, natural camera breathing and gentle deceleration, zero on-screen text.",
     "exampleSubject": "a surprised homeowner testing a cordless portable stain cleaner on a living room rug",
     "category": "video",
-    "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
-    "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
+    "sourceRepo": "Viral Hub cung cấp",
+    "sourceUrl": "",
     "isAnimatedDemo": true
   },
   {
@@ -1684,10 +1690,10 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Kể Chuyện Cảm Xúc Điện Ảnh 35mm",
     "nameEn": "35mm Emotional Storytelling Film",
     "subCategory": "Cảm xúc & Quà tặng",
-    "previewUrl": "",
-    "demoVideoUrl": "/demos/ai-vid-crystal-emotion-35mm.mp4",
+    "previewUrl": "/demos/cho-pug-qua-cau.webp",
+    "demoVideoUrl": "/demos/cho-pug-qua-cau-the.mp4",
     "motionType": "kenburns",
-    "summaryVi": "Ánh sáng ấm–lạnh tương phản giàu cảm xúc, chuyển động máy chậm rãi có nhịp nghỉ 0.5s trước cao trào.",
+    "summaryVi": "Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.",
     "bestFor": [
       "Video quà tặng gia đình",
       "Brand Storytelling"
@@ -1706,8 +1712,8 @@ export const STYLES: StyleItem[] = [
     "stylePrompt": "Authentic 35mm cinema cinematography with motivated directional light and realistic light falloff, warm golden focal glow balanced against cool dim ambient shadows, natural skin texture with honest micro-expressions, subtle handheld camera weight with smooth deceleration, gentle highlight roll-off and fine organic film grain.",
     "exampleSubject": "an elderly mother switching on a glowing crystal memory sphere in a quiet rainy living room",
     "category": "video",
-    "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
-    "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
+    "sourceRepo": "Viral Hub cung cấp",
+    "sourceUrl": "",
     "isAnimatedDemo": true
   },
   {

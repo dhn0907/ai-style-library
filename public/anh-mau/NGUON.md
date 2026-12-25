@@ -28,3 +28,5 @@ Thay đổi: đổi từ PNG sang JPG cho nhẹ, không sửa nội dung ảnh. 
 | `ai-img-case-97.jpg` | [Case 97](https://github.com/JimmyLv/awesome-nano-banana#cases-97) | [@ZHO_ZHO_ZHO](https://x.com/ZHO_ZHO_ZHO) |
 | `ai-img-case-98.jpg` | [Case 98](https://github.com/JimmyLv/awesome-nano-banana#cases-98) | [@umesh_ai](https://x.com/umesh_ai) |
 | `ai-img-case-99.jpg` | [Case 99](https://github.com/JimmyLv/awesome-nano-banana#cases-99) | [@ZHO_ZHO_ZHO](https://x.com/ZHO_ZHO_ZHO) |
+
+Bản nhẹ cho thẻ nằm ở `public/anh-nho/` (cùng ảnh, thu nhỏ và đổi sang WebP).

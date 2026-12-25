@@ -61,7 +61,7 @@ export function StyleModal({ style, onClose, isFav, onToggleFav, link, isUserSty
 
           {hasPauseControl && (
             <div className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-3 z-30 flex flex-col sm:flex-row items-center gap-2">
-              {style.demoVideoUrl && !style.demoTrangUrl && (
+              {style.demoVideoUrl && !style.khongTieng && (
                 <button
                   onClick={() => setMuted((m) => !m)}
                   className="w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"

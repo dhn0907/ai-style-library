@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES as GOC } from '../src/data/styles.ts';
 import { STYLES, TAT_CA } from '../src/data/library.ts';
-import { DEMO_CU, TAM_AN } from '../src/data/demo.ts';
+import { CLIP_NANG, DEMO_CU, TAM_AN } from '../src/data/demo.ts';
 import { copyChoAi } from '../src/utils/copyChoAi.ts';
 import { fileCuaMau } from '../src/utils/taiMau.ts';
 import { TIENG_VIET } from '../src/data/tieng-viet.ts';
@@ -34,7 +34,7 @@ for (const s of TAT_CA) {
   for (const f of ['bestFor', 'compatibleTools', 'keywords'])
     can(Array.isArray(s[f]) && s[f].length && s[f].every((x) => x.trim()), `${o} ${f} rỗng`);
   can(!/^_|^\d+_|^index$/i.test(s.nameVi), `${o} tên còn là mã thô: "${s.nameVi}"`);
-  for (const u of [s.previewUrl, s.demoVideoUrl, s.demoTrangUrl, s.fileTai?.clip, s.fileTai?.anh])
+  for (const u of [s.previewUrl, s.biaUrl, s.demoVideoUrl, s.clipDayDu, s.demoTrangUrl, s.fileTai?.clip, s.fileTai?.anh])
     if (u?.startsWith('/')) can(fs.existsSync(path.join(root, 'public', u)), `${o} thiếu file public${u}`);
   can(fs.existsSync(path.join(root, 'styles', s.id, 'STYLE.md')), `${o} thiếu styles/${s.id}/STYLE.md`);
   if (CAN_DICH.includes(s.category)) {
@@ -71,8 +71,24 @@ for (const s of STYLES) {
   const doan = copyChoAi(s, 'https://vi-du.vn', true);
   can(doan.includes('[CHỦ ĐỀ CỦA BẠN]') && doan.includes(s.nameVi) && doan.includes(`https://vi-du.vn/styles/${s.id}/STYLE.md`) && (doan.match(/: https:\/\//g) ?? []).length >= 2, `[${s.id}] đoạn "Copy cho AI" thiếu phần`);
 }
+// Thẻ hiện bìa nhẹ trước rồi mới tải clip: mẫu nào cũng phải có bìa tĩnh, file không được vượt cỡ
+const co = (u) => (u?.startsWith('/') && fs.existsSync(path.join(root, 'public', u)) ? fs.statSync(path.join(root, 'public', u)).size : 0);
+const webpDong = (u) => fs.readFileSync(path.join(root, 'public', u)).subarray(0, 40).includes('ANIM');
+for (const s of STYLES) {
+  const o = `[${s.id}]`;
+  const bia = s.biaUrl || s.previewUrl;
+  // 12 clip veo- ở GitHub không ghi giấy phép nên không trích bìa; mẫu customDemo vẽ bằng code
+  if (!s.id.startsWith('veo-') && !s.customDemo) can(bia, `${o} thiếu ảnh bìa tĩnh (previewUrl hoặc biaUrl)`);
+  can(!/\.gif(\?|$)/i.test(bia) && !(co(bia) && /\.webp$/.test(bia) && webpDong(bia)), `${o} ảnh bìa phải là ảnh tĩnh: ${bia}`);
+  const tran = bia.startsWith('/demos/') && !DEMO_CU[s.id] ? 40_000 : 80_000;
+  can(co(bia) <= tran, `${o} ảnh bìa ${co(bia)} byte, cần dưới ${tran}: ${bia}`);
+  can(co(s.demoVideoUrl) < (CLIP_NANG.has(s.id) ? 900_000 : 500_000), `${o} clip trên thẻ quá cỡ: ${co(s.demoVideoUrl)} byte`);
+  can(co(s.clipDayDu) <= 3_000_000, `${o} clip đủ dài quá 3 MB: ${co(s.clipDayDu)} byte`);
+}
+for (const id of CLIP_NANG) can(ids.has(id) && co(`/demos/${id}.mp4`) >= 500_000, `CLIP_NANG có id không còn cần: ${id}`);
+const coTen = new Set([...TAT_CA.flatMap((s) => [s.demoVideoUrl, s.clipDayDu, s.fileTai?.clip])]);
 for (const f of fs.readdirSync(path.join(root, 'public/demos')))
-  if (f.endsWith('.mp4')) can(fs.statSync(path.join(root, 'public/demos', f)).size < 500_000, `clip quá 500 KB: ${f}`);
+  if (f.endsWith('.mp4') && !coTen.has(`/demos/${f}`)) can(co(`/demos/${f}`) < 500_000, `clip quá 500 KB: ${f}`);
 for (const id of Object.keys(TIENG_VIET)) can(ids.has(id), `tieng-viet.ts có id không tồn tại: ${id}`);
 for (const [id, ds] of Object.entries(KET_QUA_THU)) {
   can(ids.has(id), `ket-qua-thu.ts có id không tồn tại: ${id}`);
@@ -91,6 +107,9 @@ const TIM = [
   ['ban hang', 'bán hàng', 'veo-koc-product-review', []],
   ['quang cao', 'quảng cáo', 'veo-apple-product-commercial', []],
   ['san pham', 'sản phẩm', 'cb-sunlit-coastal-product-blitz', []],
+  ['phoi do', 'phối đồ', 'ai-vid-ugc-handheld-9x16', []],
+  ['thu cung', 'thú cưng', 'ai-vid-crystal-emotion-35mm', []],
+  ['qua tang', 'quà tặng', 'ai-vid-crystal-emotion-35mm', []],
   ['thoi trang', 'thời trang', 'cb-y2k-streetwear-sticker-collage-style', []],
   ['my pham', 'mỹ phẩm', 'cb-sunlit-coastal-product-blitz', []],
   ['do an', 'đồ ăn', 'cb-tokyo-kawaii-travel-collage-poster-style', []],

@@ -28,5 +28,7 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 - `src/data/ket-qua-thu.ts`: chỉ ghi kết quả đã thử thật (công cụ, ngày, điểm).
 - `src/data/demo.ts`: mẫu chưa có demo đúng thì đưa id vào `TAM_AN` (dữ liệu giữ nguyên, xóa dòng là hiện lại). File này cũng ghi demo cũ tự lưu, link mã demo cho AI đọc và file tải của mẫu dựng bằng code.
 - `src/utils/copyChoAi.ts`: nội dung nút "Copy cho AI". `src/utils/taiMau.ts`: nút "Tải mẫu"; hình nên tự lưu trong kho hoặc nằm ở máy chủ cho phép tải (CORS), kèm ghi công trong `NGUON.md`.
+- Hình trên thẻ (`src/components/HinhMau.tsx`): bìa tĩnh nhẹ hiện trước, clip chỉ tải khi thẻ vào gần màn hình và bị gỡ khi thẻ ra xa. Không dùng GIF hay WebP động làm `previewUrl`; đổi sang MP4 H.264 không tiếng kèm bìa.
+- Cỡ file (`check:data` chặn): bìa mới trong `public/demos/` dưới 40 KB, bìa khác dưới 80 KB (ảnh lớn thì thêm bản nhẹ ở `public/anh-nho/` và ghi `biaUrl`), clip trên thẻ dưới 500 KB. Clip nén dưới 500 KB mà vỡ thì ghi vào `CLIP_NANG` (tối đa 900 KB). Clip đủ dài có tiếng để ở `clipDayDu`, tối đa 3 MB.
 - `styles/<id>/STYLE.md` được đưa lên web ở `/styles/<id>/STYLE.md` khi build.
-- Trước khi mở PR, sau `npm run build` chạy thêm `npm run check:data` (id/tag/hình trùng, thiếu tiếng Việt), `npm run check:links` (link hình và clip còn sống) và `npm run check:ui` (bấm thử bằng Chrome headless).
+- Trước khi mở PR, sau `npm run build` chạy thêm `npm run check:data` (id/tag/hình trùng, thiếu tiếng Việt), `npm run check:links` (link hình và clip còn sống) `npm run check:ui` (bấm thử bằng Chrome headless) và `npm run check:hinh` (cuộn từng nhóm trên mạng giả lập 10 Mbps, không thẻ nào được trống).

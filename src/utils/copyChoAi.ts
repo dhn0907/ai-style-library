@@ -8,8 +8,8 @@ export function linkChoAi(s: StyleItem, goc: string, coStyleMd: boolean): [strin
   const ds: [string, string][] = [];
   if (s.demoMaUrl) ds.push(['Mã demo (đọc kỹ file này)', s.demoMaUrl]);
   if (s.demoTrangUrl) ds.push(['Demo chạy trên trình duyệt', day(s.demoTrangUrl)]);
-  const clip = s.demoVideoUrl || s.fileTai?.clip;
-  const anh = s.previewUrl || s.fileTai?.anh;
+  const clip = s.clipDayDu || s.demoVideoUrl || s.fileTai?.clip;
+  const anh = s.fileTai?.anh || s.previewUrl;
   if (clip) ds.push(['Clip mẫu', day(clip)]);
   if (anh) ds.push([clip || laAnhTinh(anh) || !s.isAnimatedDemo ? 'Ảnh mẫu' : 'Ảnh động mẫu', day(anh)]);
   if (coStyleMd) ds.push(['STYLE.md (đặc tả phong cách)', day(`/styles/${s.id}/STYLE.md`)]);

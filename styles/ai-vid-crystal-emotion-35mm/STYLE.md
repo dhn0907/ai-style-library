@@ -2,6 +2,7 @@
 
 - **Tag:** `@ai-vid-crystal-emotion-35mm`
 - **Source:** Curated AI Video (Omni / Veo / Kling)
+- **Clip mẫu:** Viral Hub cung cấp
 
 ## Core Prompt
 ```text

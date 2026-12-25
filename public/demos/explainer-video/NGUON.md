@@ -14,3 +14,8 @@ Mỗi thư mục có `runtime/` lấy đúng từ commit của nó, chỉ gồm 
 - `42edc4a/runtime/repo-payload.js`: bỏ ký tự HTML trong dữ liệu nhận từ `?payload=`, để không ai chèn mã vào trang qua link.
 
 Clip `public/demos/ev-<id>.mp4` và ảnh `ev-<id>.webp` của 21 mẫu quay từ chính các demo này.
+
+## Clip và ảnh bìa của 111 mẫu còn lại
+Clip `public/demos/ev-<id>.mp4`, ảnh bìa `ev-<id>.webp` và ảnh `ev-<id>.jpg` của các mẫu `ev-` không nằm trong bảng trên làm từ WebP động ở `docs/cards/` của kho nguồn (bản tải ngày 25/12/2026), cùng giấy phép MIT.
+
+Thay đổi: đổi WebP động sang MP4 không tiếng cho nhẹ, giữ đủ độ dài và tốc độ; trích một khung làm ảnh bìa. Không sửa nội dung hình.

@@ -14,8 +14,8 @@ const laDong = (s: StyleItem) => s.isAnimatedDemo && /\.(gif|webp)(\?|$)/i.test(
 
 /** Clip và ảnh tĩnh có thể tải của một mẫu. */
 export function fileCuaMau(s: StyleItem): FileMau[] {
-  const clip = s.demoVideoUrl || s.fileTai?.clip || (laDong(s) ? s.previewUrl : '');
-  const anh = s.previewUrl || s.fileTai?.anh || s.demoVideoUrl;
+  const clip = s.clipDayDu || s.demoVideoUrl || s.fileTai?.clip || (laDong(s) ? s.previewUrl : '');
+  const anh = s.fileTai?.anh || s.previewUrl || s.demoVideoUrl;
   return [...(clip ? [{ loai: 'clip' as const, url: clip }] : []), ...(anh ? [{ loai: 'anh' as const, url: anh }] : [])];
 }
 

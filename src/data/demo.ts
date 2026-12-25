@@ -21,8 +21,6 @@ export const TAM_AN: Record<string, string> = {
   'iart-isometric-animation': 'chưa có demo',
   'iart-diagram-animation': 'chưa có demo',
   'iart-repo-launch-video': 'chưa có demo',
-  'ai-vid-ugc-handheld-9x16': 'clip là đôi bạn trẻ trong siêu thị, không rõ sản phẩm; giấy phép clip không rõ và kho nguồn không có clip thay thế được phép dùng',
-  'ai-vid-crystal-emotion-35mm': 'clip là cảnh siêu thị Giáng sinh, không khớp tên và lời tả; kho nguồn không có clip thay thế được phép dùng',
 };
 
 const KHO_EV = 'doorlessai/explainer-video';
@@ -56,20 +54,46 @@ export const DEMO_CU: Record<string, string> = {
   'ev-before-after-ux-slider': EV_42EDC4A,
 };
 
+/** 131 mẫu của hai kho MIT và mẫu cinematic-documentary-skia: clip MP4, bìa WebP và ảnh JPG đều tự lưu ở public/demos/<id>.*, kèm giấy phép. */
+const KHO_TU_LUU = [KHO_EV, 'doorlessai/stickman-video-director', 'Moh4696/cinematic-skill'];
+
+/** Clip nén dưới 500 KB thì vỡ hình nên được phép tới 900 KB. */
+export const CLIP_NANG = new Set(['ev-battle-map-tactics', 'ev-blackhole-glsl', 'ev-domain-knowledge-poster', 'ev-empire-territory-timelapse', 'ev-industrial-flow-cutaway', 'ev-heritage-architecture-walk', 'ev-motorsport-crash-replay', 'ev-siege-fortress-diagram', 'stickman-a5', 'stickman-a8', 'stickman-b6', 'stickman-b8', 'cinematic-documentary-skia']);
+
+/** Hai clip Viral Hub cung cấp: tên file chung trong public/demos. */
+const CLIP_VIRAL_HUB: Record<string, string> = {
+  'ai-vid-ugc-handheld-9x16': 'ugc-bung-tay-doi-do',
+  'ai-vid-crystal-emotion-35mm': 'cho-pug-qua-cau',
+};
+
+/** Ảnh lớn đã có bản nhẹ cho thẻ ở public/anh-nho; bản lớn dùng cho chi tiết và nút tải. */
+const ANH_NHO = new Set(['art-02-egypt', 'art-04-roman', 'art-05-gothic', 'art-08-impressionism', 'art-09-postimp', 'art-13-pop', 'art-18-klimt', 'art-21-kusama', 'art-27-kirby', 'art-28-monet', 'art-29-seurat']);
+
+/** Ảnh trong AI-Visual-Prompt-Cookbook không được phép chép, nên bìa nhẹ cũng dẫn thẳng ảnh thu nhỏ của kho đó. */
+const ANH_CB = /^(https:\/\/cdn\.jsdelivr\.net\/gh\/VigoZhao\/AI-Visual-Prompt-Cookbook@)[^/]+\/.*?([^/]+)\/[^/]+$/;
+const BAN_THU_NHO_CB = 'e315c95df45d56ade321ee8723629a8fe387f60c';
+
 /** Phần demo phủ lên một mẫu gốc. */
 export function phuDemo(s: StyleItem): Partial<StyleItem> {
   if (s.customDemo) return { fileTai: { clip: `/demos/${s.id}.mp4`, anh: `/demos/${s.id}.jpg` } };
-  if (s.sourceRepo !== KHO_EV) return {};
-  const ma = s.id.replace(/^ev-/, '');
+  const vh = CLIP_VIRAL_HUB[s.id];
+  if (vh) return { clipDayDu: `/demos/${vh}-day-du.mp4`, fileTai: { anh: `/demos/${vh}.jpg` } };
+  if (s.id.startsWith('ai-img-') || ANH_NHO.has(s.id)) return { biaUrl: `/anh-nho/${s.id}.webp` };
+  const cb = ANH_CB.exec(s.previewUrl);
+  if (cb) return { biaUrl: `${cb[1]}${BAN_THU_NHO_CB}/assets/thumbs/${cb[2]}-16x9.webp` };
+  if (!KHO_TU_LUU.includes(s.sourceRepo) || !s.previewUrl) return {};
+
+  const tuLuu: Partial<StyleItem> = { demoVideoUrl: `/demos/${s.id}.mp4`, previewUrl: `/demos/${s.id}.webp`, khongTieng: true };
   const cu = DEMO_CU[s.id];
+  if (!cu) tuLuu.fileTai = { anh: `/demos/${s.id}.jpg` };
+  if (s.sourceRepo !== KHO_EV) return tuLuu;
+  const ma = s.id.replace(/^ev-/, '');
   // jsDelivr trả mã dạng chữ thuần nên AI đọc được cả phần script; raw.githubusercontent hay trả 503 khi gọi nhiều
-  const demoMaUrl = `https://cdn.jsdelivr.net/gh/${KHO_EV}@${cu ?? EV_HIEN_TAI}/docs/demos/${ma}/index.html`;
-  if (!cu) return { demoMaUrl };
+  tuLuu.demoMaUrl = `https://cdn.jsdelivr.net/gh/${KHO_EV}@${cu ?? EV_HIEN_TAI}/docs/demos/${ma}/index.html`;
+  if (!cu) return tuLuu;
   return {
-    demoMaUrl,
+    ...tuLuu,
     demoTrangUrl: `/demos/explainer-video/${cu.slice(0, 7)}/demos/${ma}/index.html`,
-    demoVideoUrl: `/demos/${s.id}.mp4`,
-    previewUrl: `/demos/${s.id}.webp`,
     sourceUrl: `https://github.com/${KHO_EV}/blob/${cu}/styles/${ma}/STYLE.md`,
   };
 }

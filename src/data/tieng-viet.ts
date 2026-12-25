@@ -69,6 +69,8 @@ export const TIENG_VIET: Record<string, BanDich> = {
   "veo-yeti-selfie-vlog": { tuKhoa: ["vlog", "tự quay", "người tuyết", "hài hước", "rừng", "video ngắn", "nhân vật"] },
   "veo-lego-miniature-world": { tuKhoa: ["xếp hình", "gạch nhựa", "đồ chơi", "phiêu lưu", "núi lửa", "đáy biển", "vũ trụ"] },
   "veo-scifi-hologram-ui": { tuKhoa: ["công nghệ", "tương lai", "hologram", "giao diện", "nhà thông minh", "thành phố", "đêm", "khoa học viễn tưởng"] },
+  "ai-vid-ugc-handheld-9x16": { tuKhoa: ["thời trang", "quần áo", "phối đồ", "bán hàng", "thử đồ", "người dùng thật", "affiliate", "video ngắn"] },
+  "ai-vid-crystal-emotion-35mm": { tuKhoa: ["thú cưng", "quà tặng", "sản phẩm", "chó", "cảm xúc", "kể chuyện", "kỷ niệm"] },
   // ===== Explainer 3D =====
   "ev-3d-globe-network": { ten: "Mạng cáp biển và vệ tinh 3D", moTa: "Theo một tín hiệu băng qua Đại Tây Dương, chui vào trong sợi cáp quang bọc thép rồi đi qua quỹ đạo thấp quanh Trái Đất.", tuKhoa: ["bản đồ", "quả địa cầu", "internet", "cáp quang", "vệ tinh", "3D"] },
   "ev-agent-swarm-orch": { ten: "Sơ đồ nhiều AI cùng làm việc", moTa: "Một bộ điều phối ở giữa chia việc cho sáu khung làm việc đang chạy, có vòng kiểm tra chất lượng tự sửa lỗi.", tuKhoa: ["AI", "agent", "tự động hóa", "sơ đồ", "quy trình", "công nghệ"] },
