@@ -129,7 +129,6 @@ export default function App() {
   const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
-  const [showContributeMenu, setShowContributeMenu] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
   const [{ kitIds: sharedKitIds, initialMix }, setSharedKitState] = useState(docSharedKitTuUrl);
@@ -494,60 +493,25 @@ export default function App() {
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <div className="relative">
-              <button
-                onClick={() => setShowContributeMenu((v) => !v)}
-                aria-label="Đóng góp phong cách"
-                aria-expanded={showContributeMenu}
-                className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                  isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
-                }`}
-              >
-                <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                <span className="hidden sm:inline">Đóng góp</span>
-              </button>
-              {showContributeMenu && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setShowContributeMenu(false)} />
-                  <div
-                    className={`absolute right-0 mt-2 w-60 rounded-xl border p-1.5 shadow-xl z-50 ${
-                      isDark ? 'bg-[#16181F] border-white/12 text-white' : 'bg-white border-black/10 text-[#141413]'
-                    }`}
-                  >
-                    <button
-                      onClick={() => {
-                        setShowContributeMenu(false);
-                        setShowVideoSubmit(true);
-                      }}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs flex items-start gap-2.5 transition cursor-pointer ${
-                        isDark ? 'hover:bg-white/[0.07]' : 'hover:bg-black/[0.04]'
-                      }`}
-                    >
-                      <Upload className="w-4 h-4 text-[#CC6B49] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="font-bold">Gửi video phong cách mới</div>
-                        <div className={`text-[11px] ${mutedText}`}>Qua cổng kiểm trùng → về kho duyệt</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setShowContributeMenu(false);
-                        setShowAddModal(true);
-                      }}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs flex items-start gap-2.5 transition cursor-pointer ${
-                        isDark ? 'hover:bg-white/[0.07]' : 'hover:bg-black/[0.04]'
-                      }`}
-                    >
-                      <Plus className="w-4 h-4 text-[#CC6B49] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="font-bold">Thêm phong cách bằng prompt</div>
-                        <div className={`text-[11px] ${mutedText}`}>Nhập prompt hoặc gửi lên Kho Chung</div>
-                      </div>
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+            <button
+              onClick={() => setShowAddModal(true)}
+              aria-label="Thêm phong cách bằng prompt"
+              title="Thêm phong cách bằng prompt"
+              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setShowVideoSubmit(true)}
+              aria-label="Gửi video phong cách mới"
+              title="Up video phong cách mới (qua cổng kiểm trùng → gửi thẳng về kho duyệt)"
+              className={`h-11 sm:h-9 px-3 sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
+              }`}
+            >
+              <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
+              <span>Gửi video</span>
+            </button>
           </div>
         </div>
       </header>
