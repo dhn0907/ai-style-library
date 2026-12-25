@@ -5,6 +5,9 @@ import { MAU_LEMO } from './mau-lemo.ts';
 import { MAU_LUMREELS } from './mau-lumreels.ts';
 import { MAU_QUAY_THAT } from './mau-quay-that.ts';
 import { MAU_DO_HOA_NHO } from './mau-do-hoa-nho.ts';
+import { MAU_ANH_GPT } from './mau-anh-gpt.ts';
+import { MAU_DUNG_LAI } from './mau-dung-lai.ts';
+import { MAU_PHIM_CO } from './mau-phim-co.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
@@ -15,8 +18,11 @@ const dauExplainer = CHINH.findIndex((s) => s.category === 'explainer');
 /** Mọi mẫu gốc: styles.ts cộng các file dữ liệu riêng. Thêm file mới thì nối vào đây, mọi script kiểm đều đọc danh sách này. */
 export const GOC: StyleItem[] = [
   ...CHINH.slice(0, dauExplainer),
+  ...MAU_ANH_GPT,
+  ...MAU_PHIM_CO,
   ...MAU_QUAY_THAT,
   // Explainer mới đứng đầu nhóm Explainer để không nằm khuất ở trang cuối
+  ...MAU_DUNG_LAI,
   ...MAU_LUMREELS,
   ...MAU_DO_HOA_NHO,
   ...EXPLAINER_MOI,

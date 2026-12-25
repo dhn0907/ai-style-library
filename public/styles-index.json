@@ -1475,6 +1475,2294 @@
     "stylePrompt": "Authentic 35mm cinema cinematography with motivated directional light and realistic light falloff, warm golden focal glow balanced against cool dim ambient shadows, natural skin texture with honest micro-expressions, subtle handheld camera weight with smooth deceleration, gentle highlight roll-off and fine organic film grain."
   },
   {
+    "id": "gp-bang-bieu-cam",
+    "tag": "@bang-bieu-cam",
+    "nameVi": "Bảng Biểu Cảm Nhân Vật",
+    "nameEn": "Anime Expression Sheet",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "1:1",
+    "summaryVi": "Một nhân vật anime tóc bạc lặp lại trong 16 ô nền trắng, mỗi ô một nét mặt, tên cảm xúc ghi ngay bên dưới.",
+    "keywordsVi": [
+      "biểu cảm",
+      "nhân vật",
+      "nhãn dán chat",
+      "linh vật",
+      "cảm xúc"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ nhãn dán chat",
+      "Linh vật thương hiệu",
+      "Giữ một nhân vật cho video nhiều cảnh"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bang-bieu-cam.md",
+    "stylePrompt": "Character expression sheet: 4x4 grid on clean white, the same character head-and-shoulders in every cell with one distinct emotion each, crisp anime cel shading, small emotion label under each cell. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-truyen-sau-o",
+    "tag": "@truyen-sau-o",
+    "nameVi": "Truyện Vui Sáu Ô",
+    "nameEn": "Six-Panel Gag Comic",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "2:3",
+    "summaryVi": "Truyện sáu ô viền mực dày, tông vàng nghệ với một ô xanh đêm, nhân vật áo vàng làm trò trong từng ô.",
+    "keywordsVi": [
+      "truyện tranh",
+      "hài hước",
+      "sáu ô",
+      "kể chuyện",
+      "văn phòng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bài đăng hài",
+      "Kể tình huống khách hàng",
+      "Truyện nội bộ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-truyen-sau-o.md",
+    "stylePrompt": "Six-panel gag comic page: thick ink outlines, limited mustard-yellow palette with one night-blue panel, exaggerated poses, big title banner on top, short speech bubbles, clear setup-to-punchline order. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-so-do-nhan-vat",
+    "tag": "@so-do-nhan-vat",
+    "nameVi": "Sơ Đồ Quan Hệ Nhân Vật",
+    "nameEn": "Character Relationship Chart",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Chân dung mực đen trắng đặt trong khung, nối nhau bằng mũi tên ghi quan hệ, viền trang hoa văn cổ và cảnh phố xưa.",
+    "keywordsVi": [
+      "sơ đồ",
+      "quan hệ",
+      "nhân vật",
+      "đen trắng",
+      "tóm tắt truyện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tóm tắt phim, sách",
+      "Giới thiệu đội ngũ",
+      "Giải thích cốt truyện"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-so-do-nhan-vat.md",
+    "stylePrompt": "Character relationship chart: black-and-white ink portraits in framed cards connected by labelled arrows, ornate vintage engraved border, old city skyline drawn at the edges, serif title on top. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-be-tong-tho",
+    "tag": "@be-tong-tho",
+    "nameVi": "Kiến Trúc Bê Tông Thô",
+    "nameEn": "Brutalist Concrete Interior",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "16:9",
+    "summaryVi": "Sảnh lớn toàn bê tông xám lộ vân ván khuôn, khối nghiêng khổng lồ, ánh trời rọi từ mái, người đi bộ bé xíu.",
+    "keywordsVi": [
+      "bê tông",
+      "kiến trúc",
+      "không gian",
+      "tối giản",
+      "xám"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bất động sản",
+      "Bối cảnh sang, lạnh",
+      "Giới thiệu công trình"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-be-tong-tho.md",
+    "stylePrompt": "Brutalist architecture photograph: monumental raw board-formed concrete, sharp diagonal volumes, soft skylight from above, polished grey floor, tiny human figures for scale, cool neutral tones. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-noi-that-nhat",
+    "tag": "@noi-that-nhat",
+    "nameVi": "Nội Thất Nhật Tối Giản",
+    "nameEn": "Japanese Minimalist Interior",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Phòng khách gỗ sáng màu, cửa kéo giấy, ghế thấp, cây bonsai một góc, ánh sáng chiều dịu và nhiều khoảng trống.",
+    "keywordsVi": [
+      "nội thất",
+      "gỗ sáng",
+      "tối giản",
+      "phòng khách",
+      "yên tĩnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Cửa hàng nội thất",
+      "Homestay",
+      "Bài viết về nhà ở"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-noi-that-nhat.md",
+    "stylePrompt": "Japanese minimalist interior: light oak wood, paper sliding doors, low linen seating, one bonsai accent, warm indirect ceiling light, soft daylight from a garden window, generous empty space, wide-angle interior photography. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-my-pham-nang-som",
+    "tag": "@my-pham-nang-som",
+    "nameVi": "Góc Mỹ Phẩm Nắng Sớm",
+    "nameEn": "Morning Light Beauty Still Life",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "2:3",
+    "summaryVi": "Chai lọ trắng kem trên bệ đá cạnh cửa sổ, khăn gấp, hoa trắng, nắng sớm xiên nhẹ và bóng đổ mềm.",
+    "keywordsVi": [
+      "mỹ phẩm",
+      "nắng sớm",
+      "chăm da",
+      "tĩnh vật",
+      "kem dưỡng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ảnh bán mỹ phẩm",
+      "Bài đăng chăm da",
+      "Quà tặng spa"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-my-pham-nang-som.md",
+    "stylePrompt": "Beauty still life: cream-white bottles and jars on a stone windowsill, folded towel, single white flower, low morning sun raking across, soft long shadows, tone-on-tone ivory palette, shallow depth of field. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-chin-goc-chup",
+    "tag": "@chin-goc-chup",
+    "nameVi": "Một Sản Phẩm Chín Cách Chụp",
+    "nameEn": "Nine-Shot Product Board",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "1:1",
+    "summaryVi": "Cùng một lon nước chụp chín kiểu trong lưới 3×3: cận nhãn, trên đá, giữa đống quả, đứng một mình; chung hai màu.",
+    "keywordsVi": [
+      "sản phẩm",
+      "lưới chín ô",
+      "đồ uống",
+      "quảng cáo",
+      "bộ ảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ ảnh bán hàng",
+      "Trang giới thiệu sản phẩm",
+      "Chọn góc trước khi quay"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-chin-goc-chup.md",
+    "stylePrompt": "3x3 product campaign board: the same product shot nine ways (hero, macro label, top view, on ice, with ingredients, group shot, tiny in empty space), strict two-colour palette, hard studio light, crisp shadows. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bang-thuong-hieu",
+    "tag": "@bang-thuong-hieu",
+    "nameVi": "Bảng Nhận Diện Thương Hiệu",
+    "nameEn": "Brand Identity Board",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "1:1",
+    "summaryVi": "Một trang xếp kín ô: logo, màu, kiểu chữ, danh thiếp, bao bì, túi vải và mũ, tất cả cùng tông rêu, kem, nâu.",
+    "keywordsVi": [
+      "thương hiệu",
+      "logo",
+      "bảng màu",
+      "bộ nhận diện",
+      "bao bì"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trình bày thương hiệu mới",
+      "Đồng bộ hình ảnh cửa hàng",
+      "Hồ sơ năng lực"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bang-thuong-hieu.md",
+    "stylePrompt": "Brand identity board: dense tidy grid showing logo variations, colour swatches, type specimen, business cards, packaging, tote bag, cap and storefront, one consistent earthy palette, realistic mockups. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ban-thiet-ke-nhan-vat",
+    "tag": "@ban-thiet-ke-nhan-vat",
+    "nameVi": "Bản Thiết Kế Nhân Vật Ba Góc",
+    "nameEn": "Character Turnaround Sheet",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Nhân vật đứng trước, nghiêng, sau trên nền trắng, kèm sáu nét mặt, chi tiết phụ kiện, bảng màu và ghi chú nhỏ.",
+    "keywordsVi": [
+      "nhân vật",
+      "ba góc nhìn",
+      "thiết kế",
+      "phụ kiện",
+      "bảng màu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giữ nhân vật giống nhau khi làm video AI",
+      "Thiết kế linh vật",
+      "Hồ sơ game"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ban-thiet-ke-nhan-vat.md",
+    "stylePrompt": "Character reference sheet on white: full-body front, side and back views at the same scale, row of facial expressions, close-ups of outfit details and props, colour palette swatches, thin technical labels. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-phac-thao-nhan-vat-co",
+    "tag": "@phac-thao-nhan-vat-co",
+    "nameVi": "Trang Phác Thảo Nhân Vật Giấy Cũ",
+    "nameEn": "Aged Parchment Concept Sketch",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "2:3",
+    "summaryVi": "Giấy ngả nâu lem vết, nhân vật áo choàng vẽ bút chì ở giữa, quanh lề là phác thảo áo, cung tên, dáng đứng và chữ tay.",
+    "keywordsVi": [
+      "phác thảo",
+      "bút chì",
+      "giấy cũ",
+      "giả tưởng",
+      "ý tưởng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ý tưởng nhân vật",
+      "Hậu trường sáng tạo",
+      "Truyện giả tưởng"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-phac-thao-nhan-vat-co.md",
+    "stylePrompt": "Fantasy concept sketch page: graphite and sepia on stained parchment, one detailed full figure in the centre, margins filled with small studies of clothing, props and poses, handwritten notes, faint green wash accents. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bang-phan-canh",
+    "tag": "@bang-phan-canh",
+    "nameVi": "Bảng Phân Cảnh Phim",
+    "nameEn": "Film Storyboard Sheet",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Sáu khung vẽ than đen trắng cảnh rượt đuổi dưới mưa, dưới mỗi khung ghi góc máy, chuyển động và số giây.",
+    "keywordsVi": [
+      "phân cảnh",
+      "kịch bản",
+      "góc máy",
+      "làm phim",
+      "đen trắng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Lên kế hoạch quay",
+      "Trình ý tưởng video",
+      "Đưa AI dựng từng cảnh"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bang-phan-canh.md",
+    "stylePrompt": "Film storyboard sheet: six charcoal-and-ink frames in two rows, strong lighting and motion lines, a caption under each frame with shot number, camera angle, movement and duration, cream paper. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-suong-cam-tuong-lai",
+    "tag": "@suong-cam-tuong-lai",
+    "nameVi": "Sương Cam Thành Phố Hoang",
+    "nameEn": "Orange Haze Megacity",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "16:9",
+    "summaryVi": "Cả khung chìm trong bụi cam dày, bóng tháp đen mờ dần ra xa, tượng đầu người khổng lồ và một chiếc xe bay đèn xanh.",
+    "keywordsVi": [
+      "sương cam",
+      "tương lai",
+      "hoang tàn",
+      "khoa học viễn tưởng",
+      "bóng đen"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu phim",
+      "Bìa truyện viễn tưởng",
+      "Nhạc nền điện tử"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-suong-cam-tuong-lai.md",
+    "stylePrompt": "Epic sci-fi wide shot: thick orange dust haze over a ruined megacity, layered black silhouettes fading with distance, colossal broken statue, one tiny vehicle with cold blue lights, almost monochrome. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-suong-som-tinh-lang",
+    "tag": "@suong-som-tinh-lang",
+    "nameVi": "Sương Sớm Tĩnh Lặng",
+    "nameEn": "Misty Slow-Cinema Morning",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bàn gỗ cũ với ly nước giữa vườn mờ sương, màu xanh xám rất trầm, xa xa một ô cửa sáng đèn.",
+    "keywordsVi": [
+      "sương mù",
+      "tĩnh lặng",
+      "xanh xám",
+      "hoài niệm",
+      "điện ảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu kể chuyện",
+      "Thơ, tản văn",
+      "Video chậm"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-suong-som-tinh-lang.md",
+    "stylePrompt": "Slow-cinema still: misty garden at dawn, weathered wooden table with a single glass, one warm lit window far away in the fog, desaturated grey-green palette, deep quiet shadows, long lens, no people. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-vong-day-noi",
+    "tag": "@vong-day-noi",
+    "nameVi": "Vòng Dây Nối Hai Chiều",
+    "nameEn": "Chord Diagram",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "1:1",
+    "summaryVi": "Vòng tròn chia cung màu, bên trong là dải cong bán trong suốt nối từ cung này sang cung kia, dày mỏng theo số lượng.",
+    "keywordsVi": [
+      "dòng chảy",
+      "số liệu",
+      "vòng tròn",
+      "quan hệ",
+      "biểu đồ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trao đổi giữa các vùng",
+      "Luồng khách giữa kênh bán",
+      "Báo cáo năm"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-vong-day-noi.md",
+    "stylePrompt": "Chord diagram infographic: coloured arc segments around a circle, semi-transparent ribbons curving through the centre with width by volume, small line icons outside each arc, serif title, cream background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ban-do-dam-nhat",
+    "tag": "@ban-do-dam-nhat",
+    "nameVi": "Bản Đồ Tô Đậm Nhạt Theo Số",
+    "nameEn": "Choropleth Map",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bản đồ các vùng tô cùng một màu từ vàng nhạt tới xanh đậm theo số liệu, có thang màu, la bàn và nền núi vẽ mảnh.",
+    "keywordsVi": [
+      "bản đồ",
+      "số liệu",
+      "vùng miền",
+      "thang màu",
+      "so sánh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "So sánh tỉnh thành",
+      "Báo cáo bán hàng theo vùng",
+      "Bài báo số liệu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ban-do-dam-nhat.md",
+    "stylePrompt": "Choropleth map infographic: regions filled in one hue from pale to dark by value, name and number inside each region, colour-scale legend, compass and scale bar, faint engraved mountains on parchment-coloured background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-mang-nut-sang",
+    "tag": "@mang-nut-sang",
+    "nameVi": "Mạng Lưới Nút Sáng",
+    "nameEn": "Glowing Network Graph",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Nền xanh đen, nhiều nút tròn sáng to nhỏ nối nhau bằng đường mảnh, mỗi nút có biểu tượng và tên.",
+    "keywordsVi": [
+      "mạng lưới",
+      "kết nối",
+      "nút",
+      "nền tối",
+      "quan hệ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Hệ sinh thái đối tác",
+      "Bản đồ kiến thức",
+      "Giới thiệu nền tảng"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-mang-nut-sang.md",
+    "stylePrompt": "Network graph infographic on dark navy: large glowing hub nodes with line icons, smaller satellite nodes, thin luminous links, tiny labels, small statistics card in the corner. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-o-vuong-chia-phan",
+    "tag": "@o-vuong-chia-phan",
+    "nameVi": "Ô Vuông Chia Phần Ngân Sách",
+    "nameEn": "Treemap Infographic",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Hình chữ nhật lớn cắt thành ô màu to nhỏ theo tỷ lệ, số phần trăm rất to, biểu tượng trắng góc ô.",
+    "keywordsVi": [
+      "ngân sách",
+      "tỷ lệ",
+      "phần trăm",
+      "biểu đồ",
+      "chi phí"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chia ngân sách quảng cáo",
+      "Cơ cấu chi phí",
+      "Báo cáo công ty"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-o-vuong-chia-phan.md",
+    "stylePrompt": "Treemap infographic: one large rectangle split into flat coloured blocks sized by share, huge percentage numbers, white line icons, nested smaller blocks, summary card on the side, clean white margin. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ban-do-tham-quan",
+    "tag": "@ban-do-tham-quan",
+    "nameVi": "Bản Đồ Tham Quan Vẽ Tay",
+    "nameEn": "Illustrated Visitor Map",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Bản đồ công viên vẽ màu ấm nhìn chéo từ trên, đường đi chấm chấm, khu vực đánh số, con vật và chú thích quanh lề.",
+    "keywordsVi": [
+      "bản đồ",
+      "tham quan",
+      "du lịch",
+      "vẽ tay",
+      "chỉ đường"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khu du lịch",
+      "Sự kiện, hội chợ",
+      "Trường học"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ban-do-tham-quan.md",
+    "stylePrompt": "Illustrated visitor map: friendly hand-painted bird's-eye view of a park, winding dotted paths, numbered zones with small buildings and animals, legend with icons, decorative leaf border, warm cream background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-thoi-trang-dieu-khac",
+    "tag": "@thoi-trang-dieu-khac",
+    "nameVi": "Thời Trang Điêu Khắc Sàn Diễn Tối",
+    "nameEn": "Sculptural Couture Runway",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "9:16",
+    "summaryVi": "Người mẫu mặc váy bạc cứng cáp như tượng, đi giữa sảnh đá tối, một luồng sáng duy nhất rọi thẳng từ trên xuống.",
+    "keywordsVi": [
+      "thời trang",
+      "sàn diễn",
+      "váy",
+      "ánh sáng",
+      "sang trọng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ sưu tập thời trang",
+      "Ảnh bìa tạp chí",
+      "Trang sức"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-thoi-trang-dieu-khac.md",
+    "stylePrompt": "Haute couture runway photograph: rigid sculptural metallic gown with frozen folds, single hard spotlight from above, dark monumental stone hall, blurred audience in shadow, full-length low angle, desaturated tones. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-dong-que-quy-toc",
+    "tag": "@dong-que-quy-toc",
+    "nameVi": "Đồng Quê Quý Phái Chiều Vàng",
+    "nameEn": "Old Money Countryside Editorial",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Người mẫu áo khoác lạc đà ngồi bên tường đá, xe cổ xanh rêu và nhà phủ dây leo, nắng chiều vàng, màu nâu xanh trầm.",
+    "keywordsVi": [
+      "quý phái",
+      "thời trang",
+      "đồng quê",
+      "nắng chiều",
+      "cổ điển"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thời trang cao cấp",
+      "Đồng hồ, túi da",
+      "Ảnh thương hiệu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-dong-que-quy-toc.md",
+    "stylePrompt": "Quiet-luxury countryside editorial: tailored camel and tweed clothing, ivy-covered stone manor, vintage car, low golden-hour sun, rich brown and moss palette, relaxed seated pose, medium-format film look. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-duong-pho-mua-dem",
+    "tag": "@duong-pho-mua-dem",
+    "nameVi": "Đường Phố Mưa Đêm Biển Sáng",
+    "nameEn": "Rainy Night Streetwear",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "2:3",
+    "summaryVi": "Người mẫu áo khoác xanh đứng giữa ngã tư ướt mưa, biển quảng cáo hồng xanh nhòe thành đốm sáng phía sau.",
+    "keywordsVi": [
+      "đường phố",
+      "thời trang",
+      "mưa đêm",
+      "biển sáng",
+      "giới trẻ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quần áo trẻ",
+      "Giày, balo",
+      "Ảnh giới thiệu bộ đồ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-duong-pho-mua-dem.md",
+    "stylePrompt": "Streetwear lookbook photograph: full-body model in oversized technical jacket at a rain-soaked city crossing at night, glowing billboards blurred into bokeh, coloured reflections on wet asphalt, slight low angle, flash fill. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ho-boi-nang-gat",
+    "tag": "@ho-boi-nang-gat",
+    "nameVi": "Hồ Bơi Nắng Gắt Mảng Phẳng",
+    "nameEn": "Flat Poolside Pop Painting",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "3:2",
+    "summaryVi": "Hồ bơi, nhà kính và cây cọ tô bằng mảng phẳng rực màu, không bóng mờ; một vụt nước trắng bắn lên giữa tranh.",
+    "keywordsVi": [
+      "hồ bơi",
+      "mùa hè",
+      "mảng phẳng",
+      "màu rực",
+      "tranh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khu nghỉ dưỡng",
+      "Khuyến mãi mùa hè",
+      "Áp phích du lịch"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ho-boi-nang-gat.md",
+    "stylePrompt": "Flat acrylic painting: modernist poolside house with palm trees, large uniform colour planes in turquoise, orange and yellow, hard-edged shadows, no gradients, one stylised white splash in the pool. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-dai-chay-phan-nhanh",
+    "tag": "@dai-chay-phan-nhanh",
+    "nameVi": "Dải Chảy Phân Nhánh",
+    "nameEn": "Sankey Flow Diagram",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Ba cột khối nối nhau bằng dải màu mềm chảy từ trái sang phải, tách và nhập lại, dải càng dày số càng lớn.",
+    "keywordsVi": [
+      "dòng chảy",
+      "tiền",
+      "phân nhánh",
+      "số liệu",
+      "quy trình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tiền vào tiền ra",
+      "Khách đi qua các bước mua",
+      "Nguồn dữ liệu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-dai-chay-phan-nhanh.md",
+    "stylePrompt": "Sankey diagram: three columns of labelled blocks joined by soft translucent ribbons that split and merge left to right, ribbon thickness by amount, muted editorial palette, serif title, white background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bich-hoa-nha-may",
+    "tag": "@bich-hoa-nha-may",
+    "nameVi": "Bích Họa Công Nhân Nhà Máy",
+    "nameEn": "Industrial Workers Mural",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tranh tường cong khổ lớn: công nhân vạm vỡ quanh lò thép rực cam, bánh răng, ống khói và băng rôn, tông nâu đất.",
+    "keywordsVi": [
+      "bích họa",
+      "công nhân",
+      "nhà máy",
+      "tranh tường",
+      "lao động"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện nghề",
+      "Kỷ niệm công ty",
+      "Tranh tường quán"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bich-hoa-nha-may.md",
+    "stylePrompt": "Monumental social-realist fresco: muscular workers operating giant gears around a glowing furnace, crowded rhythmic composition, earthy browns with molten orange, curved wall, visible plaster texture. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-mang-mau-nhoe",
+    "tag": "@mang-mau-nhoe",
+    "nameVi": "Mảng Màu Nhòe Trừu Tượng",
+    "nameEn": "Color Field Abstraction",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "9:16",
+    "summaryVi": "Ba khối chữ nhật đỏ, cam, vàng đất chồng dọc trên nền sẫm, mép nhòe mềm, không có hình vật nào.",
+    "keywordsVi": [
+      "trừu tượng",
+      "mảng màu",
+      "tĩnh",
+      "tranh treo",
+      "nền"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nền cho chữ",
+      "Tranh trang trí",
+      "Hình cho nhạc, thơ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-mang-mau-nhoe.md",
+    "stylePrompt": "Color field abstract painting: three stacked soft-edged rectangles of saturated warm colour floating on a dark ground, thin layered washes, feathered borders, visible canvas, no objects, vertical format. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-man-hinh-game-nhap-vai",
+    "tag": "@man-hinh-game-nhap-vai",
+    "nameVi": "Màn Hình Game Nhập Vai Anime",
+    "nameEn": "Anime RPG Gameplay Screen",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Nhìn từ sau lưng cung thủ anime trong rừng có tia nắng, quanh khung là bản đồ tròn, thanh máu, nút kỹ năng.",
+    "keywordsVi": [
+      "game",
+      "anime",
+      "nhập vai",
+      "rừng",
+      "giao diện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quảng cáo kiểu game",
+      "Kể chuyện nhập vai",
+      "Ảnh bìa kênh game"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-man-hinh-game-nhap-vai.md",
+    "stylePrompt": "Anime open-world RPG gameplay screenshot: third-person view from behind the hero, lush forest with god rays, full game HUD with round minimap, quest text, health bar, skill buttons and party portraits. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-kho-do-nhan-vat",
+    "tag": "@kho-do-nhan-vat",
+    "nameVi": "Kho Đồ Nhân Vật Game",
+    "nameEn": "Game Inventory Screen",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Giao diện túi đồ game xanh trắng: lưới hai chục ô vật phẩm có tên và số lượng, nhân vật chibi bình luận bên góc.",
+    "keywordsVi": [
+      "túi đồ",
+      "game",
+      "vật phẩm",
+      "danh sách",
+      "giao diện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu nhiều món một lúc",
+      "Đồ nghề của một nghề",
+      "Combo sản phẩm"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-kho-do-nhan-vat.md",
+    "stylePrompt": "Game inventory screen: icy blue and white UI, grid of item cards each with a small rendered object, name, short joke description and quantity, character art banner on top, highlighted item detail panel below. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-tranh-tim-nguoi",
+    "tag": "@tranh-tim-nguoi",
+    "nameVi": "Tranh Tìm Người Siêu Đông",
+    "nameEn": "Hidden Object Crowd Scene",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Chợ đêm nhìn chéo từ trên cao, hàng trăm người và sạp nhỏ chen kín khung, đèn tím cam, phải dò mới thấy nhân vật.",
+    "keywordsVi": [
+      "tìm hình",
+      "đám đông",
+      "chợ đêm",
+      "chi tiết",
+      "trò chơi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trò chơi tương tác",
+      "Bài đăng giữ người xem lâu",
+      "Tranh khổ lớn"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-tranh-tim-nguoi.md",
+    "stylePrompt": "Hidden-object illustration: extremely dense isometric night market packed with hundreds of tiny people, stalls and signs, tiny jokes everywhere, crisp line art, violet and orange lights, one target character hidden in the crowd. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-the-day-nau-an",
+    "tag": "@the-day-nau-an",
+    "nameVi": "Thẻ Dạy Nấu Ăn Từng Bước",
+    "nameEn": "Step-by-Step Recipe Card",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Lưới ảnh thật hai cột tông nâu ấm, mỗi ô là một bước nấu chụp cận tay, chữ trắng ngắn dưới từng bước.",
+    "keywordsVi": [
+      "nấu ăn",
+      "công thức",
+      "từng bước",
+      "đồ ăn",
+      "hướng dẫn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Công thức nấu ăn",
+      "Hướng dẫn dùng sản phẩm",
+      "Bài đăng nhiều ảnh"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-the-day-nau-an.md",
+    "stylePrompt": "Step-by-step recipe card: two-column grid of warm close-up food photos showing hands at each cooking step, consistent wooden table and side light, one short white caption per step, dish name on top. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-trang-bach-khoa",
+    "tag": "@trang-bach-khoa",
+    "nameVi": "Trang Bách Khoa Động Vật",
+    "nameEn": "Encyclopedia Species Page",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Con vật vẽ chi tiết ở giữa trang kem, vòng tròn phóng to từng bộ phận, bảng điểm sao và các ô thông tin nhỏ.",
+    "keywordsVi": [
+      "bách khoa",
+      "động vật",
+      "tra cứu",
+      "thông tin",
+      "giáo dục"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giáo dục trẻ em",
+      "Giới thiệu loài, giống cây",
+      "Hồ sơ sản phẩm"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-trang-bach-khoa.md",
+    "stylePrompt": "Encyclopedia species page: detailed realistic illustration in the centre on cream paper, circular close-up insets with numbered notes, star-rating fact panel, row of small info boxes with icons, vintage serif headline. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bo-nao-nha-may",
+    "tag": "@bo-nao-nha-may",
+    "nameVi": "Bộ Não Cắt Ngang Thành Tòa Nhà",
+    "nameEn": "Brain Cutaway Building",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "2:3",
+    "summaryVi": "Bộ não cắt ngang thành nhiều tầng phòng làm việc tí hon, người chạy lăng xăng, ống dẫn và biển tên từng phòng.",
+    "keywordsVi": [
+      "bộ não",
+      "cắt ngang",
+      "nhiều tầng",
+      "hài hước",
+      "tâm lý"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích tâm lý",
+      "Quy trình công ty kiểu vui",
+      "Áp phích lớn"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bo-nao-nha-may.md",
+    "stylePrompt": "Humorous cutaway illustration: a giant brain opened like a multi-storey building, each room a department with tiny busy workers, pipes, stairs and hand-lettered signs, warm brown ink-and-colour cartoon, very dense detail. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-the-lich-trinh",
+    "tag": "@the-lich-trinh",
+    "nameVi": "Thẻ Lịch Trình Biểu Tượng Phẳng",
+    "nameEn": "Flat Icon Itinerary Card",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Thẻ dọc nền kem, tiêu đề chữ to xanh ngọc, gạch đầu dòng ngắn và vài biểu tượng cam nối bằng đường chấm.",
+    "keywordsVi": [
+      "lịch trình",
+      "du lịch",
+      "biểu tượng",
+      "tối giản",
+      "danh sách"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Lịch đi chơi",
+      "Danh sách mua sắm",
+      "Ghi chú chia sẻ mạng xã hội"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-the-lich-trinh.md",
+    "stylePrompt": "Simple travel itinerary card: cream background, very large bold teal headline, short bullet lists under peach label tags, a few flat orange icons linked by a dotted route line, lots of breathing room, vertical. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-mang-xa-hoi-thoi-xua",
+    "tag": "@mang-xa-hoi-thoi-xua",
+    "nameVi": "Mạng Xã Hội Thời Xưa",
+    "nameEn": "Ancient Social Media Feed",
+    "category": "image",
+    "subCategory": "Hoạt hình & truyện tranh",
+    "aspectRatio": "2:3",
+    "summaryVi": "Bài đăng điện thoại như thật nhưng người đăng là nhân vật cổ, ảnh là tranh lụa cũ, nền nâu đen, có lượt thích và bình luận.",
+    "keywordsVi": [
+      "mạng xã hội",
+      "lịch sử",
+      "hài hước",
+      "cổ trang",
+      "điện thoại"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể lịch sử kiểu vui",
+      "Bài đăng bắt trend",
+      "Giáo dục"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-mang-xa-hoi-thoi-xua.md",
+    "stylePrompt": "Anachronistic social media post: modern phone feed interface restyled in dark lacquer brown and aged silk, historical figure avatar, post photo painted like an antique scroll, likes and witty comments in period tone. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-nhan-dan-anh-kim",
+    "tag": "@nhan-dan-anh-kim",
+    "nameVi": "Bộ Nhãn Dán Ánh Kim",
+    "nameEn": "Holographic Sticker Set",
+    "category": "image",
+    "subCategory": "3D & thủ công",
+    "aspectRatio": "1:1",
+    "summaryVi": "Năm nhãn dán cắt viền trắng ánh tím xanh cầu vồng: tên lửa, hành tinh, phi hành gia, đặt trên nền sợi carbon đen.",
+    "keywordsVi": [
+      "nhãn dán",
+      "ánh kim",
+      "cầu vồng",
+      "huy hiệu",
+      "quà tặng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quà tặng kèm",
+      "Huy hiệu sự kiện",
+      "Bao bì cho giới trẻ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-nhan-dan-anh-kim.md",
+    "stylePrompt": "Set of die-cut holographic stickers: thick white cut border, iridescent violet-cyan foil shimmer, bold graphic icons, slight peel shadow, arranged on a dark carbon-fibre surface, top-down product photo. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-phong-canh-tam-giac",
+    "tag": "@phong-canh-tam-giac",
+    "nameVi": "Phong Cảnh Khối Tam Giác",
+    "nameEn": "Low-Poly Landscape",
+    "category": "image",
+    "subCategory": "3D & thủ công",
+    "aspectRatio": "3:2",
+    "summaryVi": "Núi, rừng và bầu trời hoàng hôn ghép từ mặt tam giác sắc cạnh, mỗi mặt một màu phẳng, chuyển từ tím sang cam.",
+    "keywordsVi": [
+      "tam giác",
+      "phong cảnh",
+      "núi",
+      "hoàng hôn",
+      "khối"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Hình nền",
+      "Ảnh bìa ứng dụng",
+      "Du lịch"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-phong-canh-tam-giac.md",
+    "stylePrompt": "Low-poly geometric landscape: mountains, pine forest and striped sunset sky built from sharp triangular facets, each facet one flat colour, purple-to-orange gradient across planes, wide format, clean edges. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-logo-minh-hoa",
+    "tag": "@logo-minh-hoa",
+    "nameVi": "Logo Minh Họa Hai Màu",
+    "nameEn": "Two-Color Illustrated Logo",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "1:1",
+    "summaryVi": "Biểu tượng tròn ghép bông lúa, đồng ruộng và ổ bánh bằng hai màu phẳng nâu, xanh ô liu; tên tiệm chữ có chân bên dưới.",
+    "keywordsVi": [
+      "logo",
+      "hai màu",
+      "tiệm bánh",
+      "biểu tượng",
+      "tối giản"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Logo cửa hàng",
+      "Con dấu bao bì",
+      "Bảng hiệu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-logo-minh-hoa.md",
+    "stylePrompt": "Illustrated emblem logo: simple merged shapes telling the brand story inside a circle, two flat earthy colours, clean curves readable at small size, elegant serif name below with small caps tagline, pure white background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-chan-dung-lam-nghe",
+    "tag": "@chan-dung-lam-nghe",
+    "nameVi": "Chân Dung Người Làm Nghề",
+    "nameEn": "Working Portrait in Natural Light",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "2:3",
+    "summaryVi": "Ông lão vá lưới trên thuyền cạnh chú chó, ánh trời dịu, da nhăn và sợi lưới rõ từng nét, không ai nhìn máy.",
+    "keywordsVi": [
+      "chân dung",
+      "nghề",
+      "đời thường",
+      "ánh sáng tự nhiên",
+      "người thật"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện người làm ra sản phẩm",
+      "Phóng sự",
+      "Thương hiệu địa phương"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-chan-dung-lam-nghe.md",
+    "stylePrompt": "Candid working portrait: weathered craftsperson absorbed in the job, eyes on the hands not the camera, soft overcast daylight, true-to-life skin texture, real worn clothes and tools, 50mm lens, gentle film colour. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-can-phong-trong-mon-an",
+    "tag": "@can-phong-trong-mon-an",
+    "nameVi": "Căn Phòng Tí Hon Trong Món Ăn",
+    "nameEn": "Miniature Room Inside Food",
+    "category": "image",
+    "subCategory": "3D & thủ công",
+    "aspectRatio": "3:4",
+    "summaryVi": "Ổ bánh mì cắt ngang, trong ruột bánh là phòng đọc sách tí hon có bàn, ghế, đèn xanh; vụn bánh rơi trên bàn gỗ.",
+    "keywordsVi": [
+      "tí hon",
+      "bánh mì",
+      "căn phòng",
+      "bất ngờ",
+      "mô hình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quảng cáo đồ ăn",
+      "Ảnh gây tò mò",
+      "Bìa sách"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-can-phong-trong-mon-an.md",
+    "stylePrompt": "Surreal miniature photograph: a real loaf cut open to reveal a tiny furnished room carved into the crumb, warm glowing lamp inside, realistic crust texture, crumbs on dark wood, macro lens, moody teal backdrop. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-cuon-anh-chup-hong",
+    "tag": "@cuon-anh-chup-hong",
+    "nameVi": "Cuộn Ảnh Chụp Hỏng",
+    "nameEn": "Failed Camera Roll",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "9:16",
+    "summaryVi": "Lưới chín ảnh điện thoại chụp hụt: nhòe, lệch khung, ngón tay che ống kính, mặt nửa khung, như thật và buồn cười.",
+    "keywordsVi": [
+      "chụp hỏng",
+      "hài hước",
+      "điện thoại",
+      "đời thường",
+      "chín ô"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bài đăng hài",
+      "Hậu trường",
+      "Nội dung gần gũi"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-cuon-anh-chup-hong.md",
+    "stylePrompt": "3x3 phone camera roll of failed shots: motion blur, cut-off faces, finger over the lens, extreme low angles, bad flash, tilted horizons, same person in every shot, authentic smartphone quality. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-soi-guong-dien-thoai",
+    "tag": "@soi-guong-dien-thoai",
+    "nameVi": "Tự Chụp Trước Gương",
+    "nameEn": "Mirror Phone Selfie",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "3:4",
+    "summaryVi": "Cô gái áo thun trắng tự chụp trước gương trong phòng ngủ, ánh sáng phòng bình thường, da và tóc tự nhiên.",
+    "keywordsVi": [
+      "tự chụp",
+      "gương",
+      "điện thoại",
+      "quần áo",
+      "đời thường"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khoe đồ mới mua",
+      "Người dùng thật",
+      "Bài đăng cá nhân"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-soi-guong-dien-thoai.md",
+    "stylePrompt": "Casual mirror selfie: person holding a phone in front of a bedroom mirror, plain everyday clothes, ordinary indoor light, natural skin and loose hair, slightly off-centre framing, clothes rack in the background, unretouched smartphone look. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-toan-canh-360",
+    "tag": "@toan-canh-360",
+    "nameVi": "Ảnh Toàn Cảnh 360 Độ",
+    "nameEn": "360 Equirectangular Panorama",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "16:9",
+    "summaryVi": "Rừng cổ đại có khủng long trải kín khung ngang, mép trên và dưới cong méo như ảnh 360 độ để xoay xem.",
+    "keywordsVi": [
+      "toàn cảnh",
+      "360 độ",
+      "rừng",
+      "thực tế ảo",
+      "cong"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tham quan ảo",
+      "Nền cho cảnh 3D",
+      "Trải nghiệm kính thực tế ảo"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-toan-canh-360.md",
+    "stylePrompt": "Seamless 360-degree equirectangular panorama: whole environment wrapped around the viewer, horizon at mid-height, natural stretching at top and bottom, left and right edges match, warm sun shafts, highly detailed. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-vet-nhoe-tau",
+    "tag": "@vet-nhoe-tau",
+    "nameVi": "Vệt Nhòe Tàu Chạy Qua",
+    "nameEn": "Motion Blur Street Photo",
+    "category": "image",
+    "subCategory": "Ảnh chụp & điện ảnh",
+    "aspectRatio": "3:2",
+    "summaryVi": "Đoàn tàu lướt qua nhòe thành vệt dài, hai người đứng chờ vẫn rõ nét, đèn hầm vàng xanh như ảnh phố thật.",
+    "keywordsVi": [
+      "chuyển động",
+      "tàu",
+      "nhòe",
+      "đường phố",
+      "thành phố"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nhịp sống thành phố",
+      "Bìa bài viết",
+      "Quảng cáo dịch vụ nhanh"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-vet-nhoe-tau.md",
+    "stylePrompt": "Street photograph with slow shutter: a train rushing past dissolves into streaks while waiting people stay sharp, mixed fluorescent and tungsten light, gritty platform textures, 35mm lens, unposed moment. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-vi-thuoc-trai-cay",
+    "tag": "@vi-thuoc-trai-cay",
+    "nameVi": "Trái Cây Đóng Vỉ Như Thuốc",
+    "nameEn": "Blister-Pack Concept Ad",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "3:4",
+    "summaryVi": "Vỉ nhôm sáng loáng như vỉ thuốc nhưng trong viên nhựa là lát cam và nước cam, nắng gắt, bóng xanh đậm.",
+    "keywordsVi": [
+      "ý tưởng",
+      "trái cây",
+      "vỉ thuốc",
+      "quảng cáo",
+      "vitamin"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thực phẩm bổ sung",
+      "Nước ép",
+      "Quảng cáo ý tưởng lạ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-vi-thuoc-trai-cay.md",
+    "stylePrompt": "Conceptual product photograph: a shiny foil blister pack whose clear capsules hold real fruit slices and juice instead of pills, hard sunlight, crisp deep-blue shadows, a few whole fruits at the edge, diagonal composition. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-mon-an-bung",
+    "tag": "@mon-an-bung",
+    "nameVi": "Món Ăn Bung Lơ Lửng",
+    "nameEn": "Exploding Levitation Food",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "2:3",
+    "summaryVi": "Rau, cà chua, ô liu và phô mai bay lơ lửng phía trên tô đen, đứng yên giữa không trung, nền kem ấm.",
+    "keywordsVi": [
+      "đồ ăn",
+      "lơ lửng",
+      "nguyên liệu",
+      "bung",
+      "quảng cáo"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thực đơn quán ăn",
+      "Giới thiệu nguyên liệu",
+      "Ảnh bìa giao đồ ăn"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-mon-an-bung.md",
+    "stylePrompt": "Levitating food photograph: every ingredient of the dish frozen in mid-air above the bowl in a rising column, tiny droplets, razor-sharp detail, warm cream backdrop, soft studio light, wooden stand. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bao-bi-toi-gian",
+    "tag": "@bao-bi-toi-gian",
+    "nameVi": "Bao Bì Hộp Tối Giản",
+    "nameEn": "Minimal Box Packaging",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "2:3",
+    "summaryVi": "Hộp giấy đứng một mình trên nền kem, mặt trước chỉ có tên và hình lá xanh chồng lớp, cạnh hộp là bảng thông tin.",
+    "keywordsVi": [
+      "bao bì",
+      "hộp giấy",
+      "tối giản",
+      "trà",
+      "thiết kế"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mẫu hộp sản phẩm",
+      "Trình khách duyệt bao bì",
+      "Ảnh sàn thương mại"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bao-bi-toi-gian.md",
+    "stylePrompt": "Minimal packaging mockup: single standing carton on a seamless cream background, large calm front with brand name and one translucent organic shape, detailed information panel on the side face, soft shadow, three-quarter view. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-anh-that-thanh-hinh-phang",
+    "tag": "@anh-that-thanh-hinh-phang",
+    "nameVi": "Ảnh Thật Hóa Hình Phẳng",
+    "nameEn": "Photo-to-Pictogram Split",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "2:3",
+    "summaryVi": "Nửa trên là ảnh cáp treo đỏ trước núi tuyết, nửa dưới là đúng cảnh ấy rút thành vài hình phẳng; dây cáp nối hai nửa.",
+    "keywordsVi": [
+      "so sánh",
+      "tối giản",
+      "biểu tượng",
+      "hai nửa",
+      "áp phích"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể quá trình thiết kế logo",
+      "Áp phích du lịch",
+      "Trước và sau"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-anh-that-thanh-hinh-phang.md",
+    "stylePrompt": "Two-part poster: top half a crisp real photograph, bottom half the exact same scene reduced to a few flat geometric shapes in matching colours, one line continues across both halves, cream lower background. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-hinh-bai-bao",
+    "tag": "@hinh-bai-bao",
+    "nameVi": "Hình Minh Họa Bài Báo Khoa Học",
+    "nameEn": "Academic Paper Figure",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "3:2",
+    "summaryVi": "Sơ đồ nền trắng nét mảnh như trong bài báo: khối lục giác, mũi tên đánh số, màu nhạt, dưới cùng là ví dụ từng bước.",
+    "keywordsVi": [
+      "khoa học",
+      "sơ đồ",
+      "bài báo",
+      "hệ thống",
+      "quy trình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Báo cáo kỹ thuật",
+      "Giải thích hệ thống",
+      "Luận văn"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-hinh-bai-bao.md",
+    "stylePrompt": "Publication-style system figure: white background, thin outlined boxes and hexagons in pale tints, numbered arrows between columns, small line icons, serif title, worked example strip along the bottom, no shadows. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-mat-cat-dia-chat",
+    "tag": "@mat-cat-dia-chat",
+    "nameVi": "Mặt Cắt Lòng Đất",
+    "nameEn": "Geological Cross-Section",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "16:9",
+    "summaryVi": "Phía trên là hẻm núi và dòng sông, phía dưới đất bị cắt đứng lộ từng lớp đá, hóa thạch, mạch nước, có thước đo sâu.",
+    "keywordsVi": [
+      "lòng đất",
+      "mặt cắt",
+      "địa chất",
+      "lớp",
+      "giáo dục"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giáo dục",
+      "Giải thích móng nhà, giếng",
+      "Khoáng sản"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-mat-cat-dia-chat.md",
+    "stylePrompt": "Geological cross-section illustration: realistic landscape on top, ground sliced vertically to reveal textured rock layers, fossils and water, depth scale at the left, label tags with thin leader lines, vintage textbook title. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ap-phich-giai-phau",
+    "tag": "@ap-phich-giai-phau",
+    "nameVi": "Áp Phích Giải Phẫu Cổ Điển",
+    "nameEn": "Vintage Anatomy Chart",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "9:16",
+    "summaryVi": "Hai hình cơ thể trước và sau lộ cơ đỏ vẽ tỉ mỉ trên giấy kem, đường chỉ tên mảnh, viền hoa văn như tranh treo phòng khám.",
+    "keywordsVi": [
+      "giải phẫu",
+      "cơ thể",
+      "y khoa",
+      "cổ điển",
+      "tranh treo"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Phòng khám, phòng tập",
+      "Dạy học",
+      "Giải thích sức khỏe"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ap-phich-giai-phau.md",
+    "stylePrompt": "Vintage anatomical wall chart: precise front and back figures showing muscles in red watercolour tones, fine leader lines with names, cream paper, slim ornamental border, serif title, small legend at the bottom. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bang-tuan-hoan",
+    "tag": "@bang-tuan-hoan",
+    "nameVi": "Bảng Ô Phát Sáng Nền Đen",
+    "nameEn": "Glowing Grid Table",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bảng tuần hoàn trên nền xanh đen, mỗi nhóm một màu dạ quang, ô viền sáng có ký hiệu to, chú thích xếp cột trái.",
+    "keywordsVi": [
+      "bảng",
+      "phân loại",
+      "phát sáng",
+      "khoa học",
+      "lưới ô"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bảng phân loại sản phẩm",
+      "Giáo dục",
+      "Áp phích tra cứu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bang-tuan-hoan.md",
+    "stylePrompt": "Glowing classification table on near-black navy: periodic-table layout of small bordered tiles, each family in its own neon hue, big symbol and tiny data in every tile, legend cards on the left with mini graphs. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-cay-pha-he",
+    "tag": "@cay-pha-he",
+    "nameVi": "Cây Phả Hệ Tỏa Tròn",
+    "nameEn": "Radial Family Tree Poster",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "16:9",
+    "summaryVi": "Từ một vòng tròn giữa trang, các nhánh cây vẽ mực tỏa ra bốn phía, mỗi nhánh một màu và mang sinh vật nhỏ ở ngọn.",
+    "keywordsVi": [
+      "phả hệ",
+      "cây",
+      "nguồn gốc",
+      "nhánh",
+      "sinh vật"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Gia phả",
+      "Lịch sử dòng sản phẩm",
+      "Giáo dục sinh học"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-cay-pha-he.md",
+    "stylePrompt": "Radial family-tree poster: one origin circle in the centre, organic ink branches spreading in all directions, each branch in its own muted colour with tiny detailed creatures at the tips, vintage natural-history style, cream paper. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-xam-cham-den",
+    "tag": "@xam-cham-den",
+    "nameVi": "Hình Xăm Chấm Đen Siêu Thực",
+    "nameEn": "Dark Dotwork Tattoo Design",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "2:3",
+    "summaryVi": "Bướm đêm đối xứng, thân là nhà thờ gothic, hoa hồng đen và mặt trăng; tô bóng bằng hàng nghìn chấm mực.",
+    "keywordsVi": [
+      "hình xăm",
+      "chấm mực",
+      "bướm đêm",
+      "đối xứng",
+      "huyền bí"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mẫu xăm",
+      "Bìa nhạc rock",
+      "In áo"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-xam-cham-den.md",
+    "stylePrompt": "Blackwork tattoo design: perfectly symmetrical moth merged with gothic cathedral, roses and moon phases, shading made only of fine ink dots, hairline sacred-geometry circles, muted violet accents, off-white paper. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-xam-lung-nhat",
+    "tag": "@xam-lung-nhat",
+    "nameVi": "Hình Xăm Kín Lưng Kiểu Nhật",
+    "nameEn": "Japanese Full-Back Tattoo",
+    "category": "image",
+    "subCategory": "Vẽ tay & hội họa",
+    "aspectRatio": "2:3",
+    "summaryVi": "Khuôn hình lưng người phủ kín rồng xanh, cá chép cam, lá phong đỏ và sóng cuộn, viền đen dày trên giấy nâu.",
+    "keywordsVi": [
+      "hình xăm",
+      "rồng",
+      "cá chép",
+      "Nhật",
+      "sóng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mẫu xăm",
+      "In áo khoác",
+      "Bao bì rượu, bia"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-xam-lung-nhat.md",
+    "stylePrompt": "Traditional Japanese full-back tattoo sheet: body-shaped layout filled edge to edge with dragon, koi, maple leaves and finger waves, bold black outlines, limited green, orange and indigo palette, tan paper. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-xe-trong-suot",
+    "tag": "@xe-trong-suot",
+    "nameVi": "Xe Trong Suốt Lộ Máy Bên Trong",
+    "nameEn": "Transparent Car Cutaway",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "3:2",
+    "summaryVi": "Xe thể thao nhìn ngang, vỏ xám trong mờ để lộ động cơ, pin và dây cam xanh, nền đen có số liệu và chú thích nhỏ.",
+    "keywordsVi": [
+      "ô tô",
+      "trong suốt",
+      "động cơ",
+      "kỹ thuật",
+      "thông số"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu xe, máy",
+      "Giải thích công nghệ bên trong",
+      "Trang thông số"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-xe-trong-suot.md",
+    "stylePrompt": "Technical product infographic: side view of a car with semi-transparent smoked body revealing engine, battery pack and colour-coded cables, near-black studio background, thin white labels, large headline specs on top, small icon notes below. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ap-phich-hanh-trinh",
+    "tag": "@ap-phich-hanh-trinh",
+    "nameVi": "Áp Phích Hành Trình Vận Động Viên",
+    "nameEn": "Athlete Journey Montage Poster",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "2:3",
+    "summaryVi": "Vận động viên quay lưng ở giữa, quanh là khoảnh khắc từ bé tới lúc nâng cúp, mốc năm chạy dọc, chữ to như phim.",
+    "keywordsVi": [
+      "thể thao",
+      "hành trình",
+      "ghép ảnh",
+      "cảm hứng",
+      "mốc thời gian"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Câu chuyện thành công",
+      "Kỷ niệm công ty",
+      "Giải đấu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ap-phich-hanh-trinh.md",
+    "stylePrompt": "Cinematic sports montage poster: athlete seen from behind in the centre, smaller scenes from childhood to victory blended around, vertical year timeline on the left, distressed bold typography, navy and gold grading, dust and light particles. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-thanh-pho-trong-dong-song",
+    "tag": "@thanh-pho-trong-dong-song",
+    "nameVi": "Thành Phố Uốn Trong Dòng Sông",
+    "nameEn": "City Inside a River Curve",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "2:3",
+    "summaryVi": "Nền kem trống, một dải uốn hình chữ S chứa cả thành phố, cầu và thuyền, cuối dải tan thành sông có người chèo.",
+    "keywordsVi": [
+      "thành phố",
+      "dòng sông",
+      "du lịch",
+      "áp phích",
+      "uốn lượn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Áp phích du lịch",
+      "Lễ hội thành phố",
+      "Bìa lịch"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-thanh-pho-trong-dong-song.md",
+    "stylePrompt": "Elegant travel poster: a single S-shaped ribbon on an empty cream page contains a detailed painted city, bridges and gardens, the ribbon dissolves into a river with a small rower at the bottom, tall condensed serif title. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-to-roi-chu-no",
+    "tag": "@to-roi-chu-no",
+    "nameVi": "Tờ Rơi Chữ Nổ Kín Trang",
+    "nameEn": "Maximal Explosive Flyer",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Chữ vàng đỏ dập nổi phóng to, tia lửa, đá quý và khung sản phẩm chen kín, không chừa khoảng trống nào.",
+    "keywordsVi": [
+      "tờ rơi",
+      "khuyến mãi",
+      "chữ nổi",
+      "rực rỡ",
+      "kín trang"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khai trương, xả hàng",
+      "Khuyến mãi lớn",
+      "Bài đăng gây chú ý"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-to-roi-chu-no.md",
+    "stylePrompt": "Maximalist Japanese-style promo flyer: huge embossed gold and red 3D lettering with sparks and gems, date in giant numerals, packed product panels, clashing saturated colours, zero empty space, glossy print. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-chu-nhu-cong-trinh",
+    "tag": "@chu-nhu-cong-trinh",
+    "nameVi": "Chữ Khổng Lồ Như Công Trình",
+    "nameEn": "Monumental Letter Architecture",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Một chữ đỏ dựng đứng to như tòa nhà giữa sân trống, bóng đổ dài, người mặc đồ đen bé xíu đi ngang.",
+    "keywordsVi": [
+      "chữ",
+      "khổng lồ",
+      "công trình",
+      "tối giản",
+      "bóng đổ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Áp phích sự kiện",
+      "Bìa sách",
+      "Tên thương hiệu"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-chu-nhu-cong-trinh.md",
+    "stylePrompt": "Minimal typographic poster: one single character built as a colossal red concrete monument standing on an empty pale plaza, low sun casting a long shadow, one tiny walking figure for scale, vast empty sky, small caption in the corner. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bia-truyen-vien-tuong",
+    "tag": "@bia-truyen-vien-tuong",
+    "nameVi": "Bìa Truyện Viễn Tưởng Thập Niên 50",
+    "nameEn": "Vintage Pulp Sci-Fi Cover",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Phi hành gia áo đỏ đứng trước quái vật xúc tu, tên lửa phụt lửa và hành tinh có vành, giấy sờn, chữ đỏ vàng dưới chân.",
+    "keywordsVi": [
+      "viễn tưởng",
+      "bìa cổ",
+      "quái vật",
+      "tên lửa",
+      "hoài cổ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bìa podcast",
+      "Sự kiện hóa trang",
+      "Quảng cáo hoài cổ"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bia-truyen-vien-tuong.md",
+    "stylePrompt": "1950s pulp science-fiction cover painting: dramatic gouache scene with astronaut, tentacled creature, rocket and ringed planet, purple sky, worn paper edges and creases, bold red and yellow sensational headlines. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ap-phich-cat-giay-goc-canh",
+    "tag": "@ap-phich-cat-giay-goc-canh",
+    "nameVi": "Áp Phích Hồi Hộp Cắt Giấy",
+    "nameEn": "Jagged Cut-Paper Thriller Poster",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Ba màu đen, đỏ, kem: bóng người đỏ chạy trên dốc xé răng cưa, một con mắt vàng nhìn xuống, chữ cắt lệch.",
+    "keywordsVi": [
+      "cắt giấy",
+      "phim hồi hộp",
+      "bóng người",
+      "ba màu",
+      "thập niên 50"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bìa truyện trinh thám",
+      "Mở đầu series",
+      "Áp phích kịch"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ap-phich-cat-giay-goc-canh.md",
+    "stylePrompt": "Mid-century thriller poster: jagged hand-cut paper shapes in only black, red and cream, falling silhouette with a long shadow, single staring eye, crooked hand-cut lettering, flat print with slight grain. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-ap-phich-phim-gia-tuong",
+    "tag": "@ap-phich-phim-gia-tuong",
+    "nameVi": "Áp Phích Phim Giả Tưởng Dưới Biển",
+    "nameEn": "Epic Fantasy Movie Poster",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Cô gái quay lưng trên bậc đá nhìn thành phố chìm dưới biển, tia sáng xanh ngọc rọi xuống, tên phim chữ vàng cổ.",
+    "keywordsVi": [
+      "áp phích phim",
+      "giả tưởng",
+      "đáy biển",
+      "hoành tráng",
+      "chữ vàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ra mắt phim, series",
+      "Quảng cáo kiểu trailer",
+      "Bìa truyện"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-ap-phich-phim-gia-tuong.md",
+    "stylePrompt": "Epic fantasy movie poster: lone figure from behind facing a vast glowing sunken city, teal volumetric light rays, tiny fish and particles, strong depth, ornate gold serif title in the lower third, small credit block. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-anh-trong-chu",
+    "tag": "@anh-trong-chu",
+    "nameVi": "Ảnh Thật Lồng Trong Chữ",
+    "nameEn": "Photo Inside Giant Type",
+    "category": "image",
+    "subCategory": "Áp phích & in ấn",
+    "aspectRatio": "3:4",
+    "summaryVi": "Bốn chữ cái cao kín trang làm cửa sổ nhìn ra ảnh biển xanh, người lướt sóng và bọt nước tràn ra ngoài nét chữ.",
+    "keywordsVi": [
+      "chữ lớn",
+      "lồng ảnh",
+      "biển",
+      "áp phích",
+      "mùa hè"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tên sự kiện",
+      "Áp phích du lịch",
+      "Ảnh bìa kênh"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-anh-trong-chu.md",
+    "stylePrompt": "Typographic poster: giant condensed sans-serif letters filling the page act as a window onto one real photograph, the main subject and splash break out over the letter edges, cream background, two-tone upper part. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-bo-thanh-phan-giao-dien",
+    "tag": "@bo-thanh-phan-giao-dien",
+    "nameVi": "Bộ Thành Phần Giao Diện",
+    "nameEn": "UI Component Sheet",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "1:1",
+    "summaryVi": "Trang trắng gọn xếp đủ nút bấm, ô nhập, thẻ giá, nhãn, công tắc và cỡ chữ của một ứng dụng, thêm hàng màu ở góc.",
+    "keywordsVi": [
+      "giao diện",
+      "nút bấm",
+      "ứng dụng",
+      "thiết kế",
+      "hệ thống"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trình thiết kế ứng dụng",
+      "Đồng bộ web",
+      "Đưa AI làm giao diện"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-bo-thanh-phan-giao-dien.md",
+    "stylePrompt": "Clean design system sheet on white: grouped UI components (buttons with states, inputs, toggles, tabs, pricing cards, alerts, avatars), type scale samples, small palette row, consistent rounded corners and spacing. No watermark, no real brand logo."
+  },
+  {
+    "id": "gp-man-hinh-ung-dung",
+    "tag": "@man-hinh-ung-dung",
+    "nameVi": "Màn Hình Ứng Dụng Trên Điện Thoại",
+    "nameEn": "Mobile App Screen Mockup",
+    "category": "image",
+    "subCategory": "Sơ đồ & đồ họa thông tin",
+    "aspectRatio": "2:3",
+    "summaryVi": "Điện thoại viền đen trên nền trắng, màn hình có số dư to, ba ô tóm tắt, biểu đồ cột và danh sách giao dịch.",
+    "keywordsVi": [
+      "ứng dụng",
+      "điện thoại",
+      "giao diện",
+      "tài chính",
+      "màn hình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu ứng dụng",
+      "Trình nhà đầu tư",
+      "Ảnh cửa hàng ứng dụng"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/gp-man-hinh-ung-dung.md",
+    "stylePrompt": "Mobile app screen mockup: front-facing phone on white, airy interface with one big number on top, three summary chips, simple bar chart with one highlighted bar, transaction list and bottom tab bar, navy and mint accents. No watermark, no real brand logo."
+  },
+  {
+    "id": "pf-painted-set-1902",
+    "tag": "@painted-set-1902",
+    "nameVi": "Phim ảo thuật phông vẽ 1902",
+    "nameEn": "1902 Painted-Set Trick Film",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "3:2",
+    "summaryVi": "Phim đen trắng quay như xem kịch: nhà, súng đại bác và trời đều là phông vẽ, diễn viên đẩy viên đạn khổng lồ vào nòng.",
+    "keywordsVi": [
+      "phim câm",
+      "phông vẽ",
+      "sân khấu",
+      "ảo thuật",
+      "đen trắng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện hài hước",
+      "Ra mắt kiểu hoài cổ",
+      "Bài về điện ảnh"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-painted-set-1902.md",
+    "stylePrompt": "1900s trick film: static theatre-like wide shot, hand-painted cardboard scenery with fake perspective, actors in costume performing big gestures around an oversized prop, black and white, flicker, scratches, slightly fast motion."
+  },
+  {
+    "id": "pf-hand-tinted-dance",
+    "tag": "@hand-tinted-dance",
+    "nameVi": "Múa lụa tô màu tay 1900",
+    "nameEn": "Hand-Tinted Serpentine Dance",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "3:2",
+    "summaryVi": "Vũ công vung tà lụa rộng trên nền đen, từng khung phim được tô tay nên vải đổi vàng, xanh ngọc loang lổ.",
+    "keywordsVi": [
+      "múa",
+      "lụa",
+      "tô màu tay",
+      "phim câm",
+      "nền đen"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thời trang, vải lụa",
+      "Video nhạc",
+      "Mở đầu nghệ thuật"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-hand-tinted-dance.md",
+    "stylePrompt": "1900 hand-tinted film: dancer spinning enormous silk sleeves against pure black, colours painted by hand frame by frame so yellow and teal bleed and flicker over the fabric, static camera, soft grain, dust specks."
+  },
+  {
+    "id": "pf-chalk-blackboard-1906",
+    "tag": "@chalk-blackboard-1906",
+    "nameVi": "Phấn tự cử động trên bảng 1906",
+    "nameEn": "1906 Chalk Animation",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Hai khuôn mặt vẽ phấn trắng trên bảng xám tự đổi nét mặt, ông râu nhả khói xì gà làm bà bên cạnh nhăn mặt.",
+    "keywordsVi": [
+      "phấn",
+      "bảng đen",
+      "hoạt hình đầu tiên",
+      "hài",
+      "nét trắng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Dạy học vui",
+      "Kể chuyện ngắn",
+      "Hài không lời"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-chalk-blackboard-1906.md",
+    "stylePrompt": "1906-style chalk animation: rough white chalk faces on a grey slate, expressions change by redrawing and smudging, smoke made from rubbed chalk dust, jerky hand-made timing, film flicker, no text."
+  },
+  {
+    "id": "pf-insect-stopmotion-1912",
+    "tag": "@insect-stopmotion-1912",
+    "nameVi": "Côn trùng đóng phim nhuộm cam 1912",
+    "nameEn": "1912 Insect Stop-Motion",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Bọ cánh cứng và châu chấu đi lại, diễn như người trong căn phòng mô hình, cả phim nhuộm một màu cam đất.",
+    "keywordsVi": [
+      "côn trùng",
+      "quay từng khung",
+      "mô hình",
+      "nhuộm màu",
+      "kỳ lạ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ngụ ngôn, châm biếm",
+      "Kể chuyện lạ",
+      "Phim ngắn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-insect-stopmotion-1912.md",
+    "stylePrompt": "1912 puppet stop-motion: real-looking insects acting like people inside a miniature furnished room, stiff jointed movements, single orange-amber film tint, soft focus edges, scratches and flicker, locked wide shot."
+  },
+  {
+    "id": "pf-ink-paper-1914",
+    "tag": "@ink-paper-1914",
+    "nameVi": "Nét mực rung trên giấy 1914",
+    "nameEn": "1914 Boiling Ink Line",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Khủng long vẽ nét mực mảnh trên giấy xám, cả nền đá núi cũng được vẽ lại từng tờ nên mọi đường nét rung nhẹ.",
+    "keywordsVi": [
+      "nét mực",
+      "rung",
+      "khủng long",
+      "giấy",
+      "hoạt hình cổ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện mộc mạc",
+      "Truyện thiếu nhi",
+      "Hoài cổ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-ink-paper-1914.md",
+    "stylePrompt": "1914-style hand-drawn animation: thin black ink lines on plain grey paper, the whole picture including background redrawn every frame so lines gently wobble, one big friendly animal swaying, no colour, no shading."
+  },
+  {
+    "id": "pf-fairytale-1937",
+    "tag": "@fairytale-1937",
+    "nameVi": "Hoạt hình cổ tích màu 1937",
+    "nameEn": "1937 Storybook Cartoon",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Hoàng tử và cô gái váy xanh khiêu vũ trong lâu đài nền màu nước, nhân vật tô mực rực rỡ, phim hơi ngả tím.",
+    "keywordsVi": [
+      "cổ tích",
+      "hoạt hình cổ",
+      "khiêu vũ",
+      "lâu đài",
+      "màu phim cũ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện tình, lời cầu hôn",
+      "Truyện thiếu nhi",
+      "Quảng cáo hoài cổ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-fairytale-1937.md",
+    "stylePrompt": "1930s fairy-tale cartoon: ink-and-paint cel characters with rounded features dancing over a delicate watercolour castle background, early colour-film palette slightly faded toward violet, smooth bouncy full animation, fine film grain."
+  },
+  {
+    "id": "pf-technicolor-stage-1950s",
+    "tag": "@technicolor-stage-1950s",
+    "nameVi": "Sân khấu phim màu thập niên 50",
+    "nameEn": "1950s Colour-Film Stage",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Cô gái váy trắng xoay người trên sân khấu cong kiểu tương lai, đèn rọi mạnh, nền xanh đen, màu phim đậm và mượt.",
+    "keywordsVi": [
+      "thập niên 50",
+      "sân khấu",
+      "váy trắng",
+      "nhạc kịch",
+      "màu phim"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thời trang, làm đẹp",
+      "Ra mắt kiểu nhạc kịch",
+      "Đồ gia dụng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-technicolor-stage-1950s.md",
+    "stylePrompt": "1950s musical colour film: woman in a flowing white gown twirling on a glossy stage with sculptural futuristic curves, hard theatrical spotlight, rich dye-transfer colours, deep blue shadows, wide static shot, soft halation."
+  },
+  {
+    "id": "pf-moon-16mm",
+    "tag": "@moon-16mm",
+    "nameVi": "Phim 16mm trên Mặt Trăng",
+    "nameEn": "16mm Lunar Surface Film",
+    "category": "video",
+    "subCategory": "Phim cổ & kỹ xảo xưa",
+    "aspectRatio": "4:3",
+    "summaryVi": "Hai phi hành gia đi lại trên nền xám dưới trời đen kịt, nắng gắt một hướng, bóng đổ rất dài, chuyển động nhẹ bẫng.",
+    "keywordsVi": [
+      "Mặt Trăng",
+      "phi hành gia",
+      "phim nhựa",
+      "bóng dài",
+      "tài liệu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện khoa học",
+      "Quảng cáo hài đặt trên Mặt Trăng",
+      "Phim tài liệu"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pf-moon-16mm.md",
+    "stylePrompt": "1970s 16mm film from the lunar surface: two suited astronauts on grey dust under a pitch-black sky, single harsh sun, extremely long black shadows, slow floating movement, blown highlights, heavy grain, fixed camera."
+  },
+  {
     "id": "wm-water-splash",
     "tag": "@water-splash",
     "nameVi": "Nước bắn quay siêu chậm",
@@ -2067,6 +4355,930 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-speedpaint.md",
     "stylePrompt": "Screen recording of a digital painting sped up many times. The canvas starts with a few rough blocks of colour; brush strokes flicker across it, shapes are corrected, layers of light, foliage and architecture build up until a detailed forest waterfall or any other landscape appears. The painting software frame with its tool strip and colour wheel stays visible around the edge, the view zooms and rotates in quick jumps. No hand in shot. Satisfying transformation from messy to finished, ending with a short hold on the full picture."
+  },
+  {
+    "id": "cv-temple-assembly",
+    "tag": "@temple-assembly",
+    "nameVi": "Ngôi đền trắng tự ráp từng khối",
+    "nameEn": "Self-Assembling White Temple",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Từng cột, bậc và mái đá trắng bay xuống khớp vào nhau thành ngôi đền mái vòm, máy quay lượn quanh dưới nắng dịu.",
+    "keywordsVi": [
+      "công trình",
+      "lắp ráp",
+      "đá trắng",
+      "kiến trúc",
+      "mô hình 3D"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích từng bước xây dựng",
+      "Mở đầu bài lịch sử",
+      "Giới thiệu dự án nhà"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-temple-assembly.md",
+    "stylePrompt": "White marble model of a building assembling itself piece by piece: columns, steps and roof parts drop and lock into place, slow orbiting camera, clean empty plaza, soft daylight, matte white 3D render."
+  },
+  {
+    "id": "cv-rocket-stages",
+    "tag": "@rocket-stages",
+    "nameVi": "Phóng tên lửa 3D theo từng chặng",
+    "nameEn": "3D Rocket Launch Sequence",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tên lửa rời bệ trong khói lửa rực, máy quay kéo theo lên trời xanh sẫm; viền khung có dòng chữ thông số nhỏ.",
+    "keywordsVi": [
+      "tên lửa",
+      "phóng",
+      "không gian",
+      "3D",
+      "cất cánh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ra mắt sản phẩm",
+      "Kể chuyện khoa học",
+      "Mở đầu sự kiện"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-rocket-stages.md",
+    "stylePrompt": "Cinematic 3D rocket launch: ignition with billowing glowing smoke, tower falling away, camera tracking up into a dark blue sky, anamorphic flare, thin telemetry text along the frame edges, stage names appear at each step."
+  },
+  {
+    "id": "cv-kamishibai",
+    "tag": "@kamishibai",
+    "nameVi": "Kịch tranh giấy trong khung gỗ",
+    "nameEn": "Kamishibai Paper Theatre",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tranh vẽ nét mực đặt trong khung sân khấu gỗ, từng tấm được thay như kịch tranh giấy Nhật, lời kể nằm ở dải giấy dưới.",
+    "keywordsVi": [
+      "kể chuyện",
+      "tranh giấy",
+      "khung gỗ",
+      "Nhật",
+      "ấm áp"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện thương hiệu",
+      "Truyện thiếu nhi",
+      "Chuyện khách hàng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-kamishibai.md",
+    "stylePrompt": "Kamishibai paper theatre: illustrated cards inside a carved wooden stage frame, soft ink outlines and muted watercolour fills, one card slides away to reveal the next, narration text on a paper strip below, tiny character movements."
+  },
+  {
+    "id": "cv-crt-candy-ad",
+    "tag": "@crt-candy-ad",
+    "nameVi": "Quảng cáo kẹo trong tivi lồi",
+    "nameEn": "Retro CRT Candy Commercial",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "4:3",
+    "summaryVi": "Thỏ bông nhảy tưng trước tia màu hồng, vàng, tím xoay tròn, chữ nổ to; tất cả nằm trong màn hình tivi lồi có sọc nhiễu.",
+    "keywordsVi": [
+      "tivi cũ",
+      "quảng cáo",
+      "bánh kẹo",
+      "vui nhộn",
+      "linh vật"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bánh kẹo, đồ ăn vặt",
+      "Quảng cáo hài",
+      "Sản phẩm trẻ em"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-crt-candy-ad.md",
+    "stylePrompt": "Loud 1990s TV snack commercial inside a curved CRT screen: bouncing plush mascot, spinning sunburst in clashing colours, big outlined pop lettering, scanlines, colour bleed and brief glitch between shots, 4:3."
+  },
+  {
+    "id": "cv-light-city-laptop",
+    "tag": "@light-city-laptop",
+    "nameVi": "Thành phố ánh sáng mọc từ laptop",
+    "nameEn": "City of Light from a Laptop",
+    "category": "explainer",
+    "subCategory": "SaaS & Tech 3D",
+    "aspectRatio": "16:9",
+    "summaryVi": "Vệt sáng trắng ấm phun ra từ màn hình laptop, dựng thành nhà cao tầng và thẻ thông tin lơ lửng trong phòng sách.",
+    "keywordsVi": [
+      "laptop",
+      "ánh sáng",
+      "thành phố",
+      "ý tưởng",
+      "công nghệ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu phần mềm",
+      "Quảng cáo khóa học",
+      "Mở đầu bài về AI"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-light-city-laptop.md",
+    "stylePrompt": "Warm cinematic 3D: glowing white light trails burst out of a laptop screen and build a translucent city of light above the desk, floating info cards, cozy bookshelf room in soft focus, rising camera."
+  },
+  {
+    "id": "cv-sketchbook-alive",
+    "tag": "@sketchbook-alive",
+    "nameVi": "Hình vẽ trong sổ sống dậy",
+    "nameEn": "Sketchbook Comes Alive",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Con mèo mực đen vẽ dở trong sổ lò xo bật dậy, nhảy qua gáy sổ và chạy khắp trang giấy như một thế giới.",
+    "keywordsVi": [
+      "sổ vẽ",
+      "mực đen",
+      "sống dậy",
+      "mèo",
+      "nét tay"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện sáng tạo",
+      "Giới thiệu dụng cụ vẽ",
+      "Mở đầu video"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-sketchbook-alive.md",
+    "stylePrompt": "A pencil finishes an ink drawing in a spiral sketchbook, then the character leaps off the page and runs across the paper world, page edges and binding rings become scenery, brushy black ink with motion smear, warm paper texture."
+  },
+  {
+    "id": "cv-side-scroll-coast",
+    "tag": "@side-scroll-coast",
+    "nameVi": "Bờ biển cuộn ngang phẳng",
+    "nameEn": "Flat Side-Scrolling Coast",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Biển, cát, hàng dừa, xe cộ vẽ phẳng trôi ngang từng lớp, đi tới đâu hiện bảng tên địa điểm tới đó, dưới có vạch hành trình.",
+    "keywordsVi": [
+      "cuộn ngang",
+      "bãi biển",
+      "hành trình",
+      "du lịch",
+      "vẽ phẳng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu tuyến du lịch",
+      "Kể hành trình",
+      "Dòng thời gian"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-side-scroll-coast.md",
+    "stylePrompt": "Flat vector side-scrolling journey: layered parallax of sky, sea, beach, palms and road moving sideways in one continuous shot, landmark name tags appear as each place passes, progress line with stops along the bottom, bright daylight colours."
+  },
+  {
+    "id": "cv-torn-paper-tale",
+    "tag": "@torn-paper-tale",
+    "nameVi": "Truyện đêm trong khung giấy xé",
+    "nameEn": "Torn-Paper Bedtime Tale",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Thuyền giấy phát sáng trôi giữa biển đêm soi bóng chòm sao, cả cảnh nằm trong khung giấy kem mép xé, lời kể chạy dưới.",
+    "keywordsVi": [
+      "truyện đêm",
+      "thuyền giấy",
+      "chòm sao",
+      "giấy xé",
+      "dịu dàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện ru ngủ",
+      "Lời chúc",
+      "Video nhạc nhẹ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-torn-paper-tale.md",
+    "stylePrompt": "Gentle storybook animation inside a torn cream-paper frame: small glowing paper boat drifting on a mirror-still night sea, thin-line constellations drawing themselves above and reflected below, grainy watercolour texture, slow movement."
+  },
+  {
+    "id": "cv-chocolate-ribbon",
+    "tag": "@chocolate-ribbon",
+    "nameVi": "Sô-cô-la lỏng cuộn thành dải",
+    "nameEn": "Swirling Liquid Chocolate",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Dải sô-cô-la và caramel lỏng uốn vòng trên đống viên kẹo, giọt bắn lơ lửng, nền tối ánh vàng cực thèm ăn.",
+    "keywordsVi": [
+      "sô-cô-la",
+      "chất lỏng",
+      "đồ ngọt",
+      "3D",
+      "thèm ăn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bánh kẹo, cà phê",
+      "Quảng cáo đồ ăn",
+      "Mở đầu sản phẩm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-chocolate-ribbon.md",
+    "stylePrompt": "Macro 3D food commercial: thick glossy ribbons of liquid chocolate and caramel swirl through the air above broken bars and truffles, suspended droplets, warm rim light, dark amber background, shallow focus, slow motion."
+  },
+  {
+    "id": "cv-perfume-milk-splash",
+    "tag": "@perfume-milk-splash",
+    "nameVi": "Chai nước hoa trồi lên từ sữa",
+    "nameEn": "Perfume Rising from Milk",
+    "category": "explainer",
+    "subCategory": "SaaS & Tech 3D",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chất lỏng trắng như sữa bung thành vương miện, chai nước hoa trồi lên ở giữa, dải lụa trắng quấn quanh trên nền đen.",
+    "keywordsVi": [
+      "nước hoa",
+      "sữa",
+      "sang trọng",
+      "mỹ phẩm",
+      "bung nước"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nước hoa, mỹ phẩm",
+      "Quảng cáo sang",
+      "Mở đầu ra mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-perfume-milk-splash.md",
+    "stylePrompt": "Luxury 3D perfume commercial: a crown of creamy milk splashes open and the glass bottle rises from its centre, satin-like liquid ribbon wraps around it, black background, warm golden key light, crisp glass refraction, slow motion."
+  },
+  {
+    "id": "cv-midnight-radio",
+    "tag": "@midnight-radio",
+    "nameVi": "Đài đêm có vầng trăng đập theo nhạc",
+    "nameEn": "Midnight Radio Visualizer",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Thành phố đêm mưa bên sông, quanh mặt trăng là vòng sóng nhịp theo tiếng, thuyền sáng đèn trôi chậm, lời thoại chạy dưới.",
+    "keywordsVi": [
+      "đài đêm",
+      "nhạc",
+      "trăng",
+      "thành phố",
+      "sóng âm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Podcast, đọc truyện đêm",
+      "Video nhạc",
+      "Kể chuyện chỉ có tiếng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-midnight-radio.md",
+    "stylePrompt": "Night radio visualizer: rainy river city skyline with tiny lit windows, a full moon ringed by a circular waveform pulsing with the voice, slow lit ferry, reflections on water, karaoke-style caption line at the bottom, deep blue palette."
+  },
+  {
+    "id": "vs-engraving-match-cut",
+    "tag": "@engraving-match-cut",
+    "nameVi": "Tranh khắc cổ biến hình theo chữ",
+    "nameEn": "Engraving Match Cut",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chữ đen to trên nền trắng đổi một chữ cái đỏ là thành từ mới, hình khắc cổ bên cạnh biến theo: tim, cành cây, quả đất.",
+    "keywordsVi": [
+      "tranh khắc",
+      "chữ",
+      "biến hình",
+      "đen trắng",
+      "ý nghĩa"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Câu nói hay",
+      "Giải thích từ ngữ",
+      "Mở đầu ngắn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vs-engraving-match-cut.md",
+    "stylePrompt": "Minimal vertical film on pure white: bold serif word in the centre, one letter turns red and changes the word, each word paired with a black vintage engraving that match-cuts into the next shape, small red dot guiding the eye."
+  },
+  {
+    "id": "vs-3d-mascot-story",
+    "tag": "@3d-mascot-story",
+    "nameVi": "Linh vật in 3D ra đời",
+    "nameEn": "3D-Printed Mascot Story",
+    "category": "explainer",
+    "subCategory": "SaaS & Tech 3D",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đầu in nhả từng lớp nhựa cam, phần trăm chạy từ 1 tới 100, chậu cây có mặt cười hiện ra rồi thành ảnh sản phẩm.",
+    "keywordsVi": [
+      "in 3D",
+      "linh vật",
+      "sản phẩm",
+      "quy trình",
+      "dễ thương"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể cách làm ra sản phẩm",
+      "Đồ chơi, quà tặng",
+      "Giới thiệu cửa hàng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vs-3d-mascot-story.md",
+    "stylePrompt": "Product story in polished 3D: macro of a nozzle laying glossy filament layer by layer, progress counter from 1 to 100 percent, a cute rounded mascot planter revealed on a deep green set, quick cut to photo-print shots of the finished product."
+  },
+  {
+    "id": "vs-particle-logo",
+    "tag": "@particle-logo",
+    "nameVi": "Hạt bụi tụ thành chữ rồi nổ tung",
+    "nameEn": "Particle Logo Morph",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "1:1",
+    "summaryVi": "Hàng nghìn hạt trắng xếp thành chữ trên nền đen, nổ tung quanh chấm cam rồi tụ lại thành biểu tượng sóng.",
+    "keywordsVi": [
+      "hạt",
+      "logo",
+      "biến hình",
+      "nền đen",
+      "mở đầu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu logo",
+      "Ra mắt thương hiệu",
+      "Chuyển cảnh"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vs-particle-logo.md",
+    "stylePrompt": "Thousands of tiny white particles on pure black assemble into a word, explode outward around one orange core, then regroup into a simple icon, crisp grain-like dots, minimal, square format, smooth easing."
+  },
+  {
+    "id": "vs-pixel-cutaway",
+    "tag": "@pixel-cutaway",
+    "nameVi": "Cơ cấu máy cắt lớp kiểu pixel",
+    "nameEn": "Pixel-Art Mechanism Cutaway",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chốt cửa bổ đôi vẽ bằng khối pixel, lò xo xanh nén lại rồi chốt trượt vào ổ, có mũi tên và nhãn nhỏ.",
+    "keywordsVi": [
+      "pixel",
+      "cơ cấu",
+      "cắt lớp",
+      "lò xo",
+      "cách hoạt động"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích đồ vật chạy thế nào",
+      "Dạy kỹ thuật",
+      "Video ngắn tò mò"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vs-pixel-cutaway.md",
+    "stylePrompt": "Pixel-art explainer: chunky cutaway of an everyday mechanism, spring compressing and bolt sliding step by step, limited palette of orange, cream and violet on dark background, small arrows and pixel labels, vertical, slow clear motion."
+  },
+  {
+    "id": "vt-toy-storybook-3d",
+    "tag": "@toy-storybook-3d",
+    "nameVi": "Đồ chơi 3D viền mực giữa đồng cỏ",
+    "nameEn": "Inked 3D Toy Storybook",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chó mèo tròn xoe bằng khối 3D có viền mực và mảng màu góc cạnh, đứng giữa đồi cỏ và cây kẹo, thoại hiện trong bóng nhỏ.",
+    "keywordsVi": [
+      "đồ chơi",
+      "chó mèo",
+      "3D",
+      "viền mực",
+      "thiếu nhi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện thiếu nhi",
+      "Dạy bé",
+      "Linh vật thương hiệu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-toy-storybook-3d.md",
+    "stylePrompt": "3D children's story with ink outlines: chunky rounded animal toys with flat faceted shading, pastel meadow with lollipop trees, bouncy simple movements, small rounded caption bubbles, cheerful daylight."
+  },
+  {
+    "id": "vt-price-drop-3d",
+    "tag": "@price-drop-3d",
+    "nameVi": "Giá rơi, món hàng 3D lơ lửng",
+    "nameEn": "Floating 3D Price Drop",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Loa 3D xoay lơ lửng trên nền vàng, giá cũ bị gạch, số giá mới lăn xuống to đỏ, nhãn giảm phần trăm bật ra.",
+    "keywordsVi": [
+      "giảm giá",
+      "khuyến mãi",
+      "sản phẩm",
+      "3D",
+      "giá"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Xả hàng, giờ vàng",
+      "Quảng cáo dọc",
+      "Sàn thương mại"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-price-drop-3d.md",
+    "stylePrompt": "Vertical 3D sale ad: single product floating and slowly rotating on a flat saturated yellow background, old price struck through, new price rolling down in huge red digits, round discount sticker popping in, small spheres drifting, countdown pill."
+  },
+  {
+    "id": "vt-neon-tunnel",
+    "tag": "@neon-tunnel",
+    "nameVi": "Lao qua đường hầm neon",
+    "nameEn": "Neon Warp Tunnel",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy quay lao vút qua đường hầm khung lục giác neon tím xanh về phía điểm sáng, tiêu đề trắng to nghiêng ở góc dưới.",
+    "keywordsVi": [
+      "đường hầm",
+      "neon",
+      "tốc độ",
+      "tiêu đề",
+      "công nghệ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu video",
+      "Sự kiện công nghệ",
+      "Nhạc điện tử"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-neon-tunnel.md",
+    "stylePrompt": "High-speed flight through an endless tunnel of glowing hexagonal neon frames in violet and cyan, light streaks and flying shards, bright vanishing point, bold white title in the lower left, black space, 3.6-second loop."
+  },
+  {
+    "id": "na-airflow-colors",
+    "tag": "@airflow-colors",
+    "nameVi": "Mô phỏng luồng khí nhiều màu",
+    "nameEn": "Colour-Mapped Airflow Simulation",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Luồng khí phụt sau tàu vũ trụ hiện thành khối cuộn dày đặc như san hô, đổi màu đỏ, xanh, trắng theo dòng chảy.",
+    "keywordsVi": [
+      "mô phỏng",
+      "luồng khí",
+      "khoa học",
+      "kỹ thuật",
+      "màu theo số liệu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích khoa học",
+      "Giới thiệu công nghệ",
+      "Bài về máy bay, quạt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/na-airflow-colors.md",
+    "stylePrompt": "Scientific airflow visualization: dense turbulent plume rendered as billowing coral-like volume, colour-mapped from red through blue to white by flow value, tiny vehicle at the tip, plain bright cyan background, slow side view."
+  },
+  {
+    "id": "na-aerosol-earth",
+    "tag": "@aerosol-earth",
+    "nameVi": "Bụi và mây xoáy quanh Trái Đất",
+    "nameEn": "Swirling Aerosol Earth Map",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bản đồ Trái Đất nhìn thẳng, muối biển xanh sáng, bụi nâu và khói xám cuộn thành dòng, bão xoáy tròn trôi qua từng ngày.",
+    "keywordsVi": [
+      "bản đồ",
+      "thời tiết",
+      "bão",
+      "Trái Đất",
+      "dòng chảy"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tin thời tiết",
+      "Bài về môi trường",
+      "Kể chuyện toàn cầu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/na-aerosol-earth.md",
+    "stylePrompt": "Satellite-style world map where invisible flows become visible: glowing blue, brown and grey streams swirl over dark oceans and continents, spiral storms drifting day by day, timelapse, small legend at the bottom."
+  },
+  {
+    "id": "cv-inkblot-mirror",
+    "tag": "@inkblot-mirror",
+    "nameVi": "Vết mực loang đối xứng",
+    "nameEn": "Symmetrical Inkblot",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "16:9",
+    "summaryVi": "Một giọt mực xanh đen rơi xuống giấy rồi loang ra hai bên giống hệt nhau, thành hình như mặt nạ hay cánh bướm.",
+    "keywordsVi": [
+      "vết mực",
+      "đối xứng",
+      "loang",
+      "tâm lý",
+      "giấy"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu bài tâm lý",
+      "Podcast suy ngẫm",
+      "Chuyển cảnh"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-inkblot-mirror.md",
+    "stylePrompt": "Symmetrical inkblot animation: one drop of dark indigo ink lands on cream paper and spreads outward in perfect mirror symmetry, feathery edges and fine splatter, shape hints at a mask or butterfly, locked top-down camera."
+  },
+  {
+    "id": "cv-ink-mountain-glow",
+    "tag": "@ink-mountain-glow",
+    "nameVi": "Núi đá bạc và dải sáng ngọc",
+    "nameEn": "Silver Peaks with Jade Light",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "2:1",
+    "summaryVi": "Dãy núi trắng bạc dựng đứng như thạch nhũ trong sương đêm, một dải sáng xanh ngọc lượn ngang qua các đỉnh.",
+    "keywordsVi": [
+      "núi",
+      "huyền ảo",
+      "sương",
+      "ánh sáng",
+      "thần thoại"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu truyện thần thoại",
+      "Nhạc cổ phong",
+      "Trà, rượu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-ink-mountain-glow.md",
+    "stylePrompt": "Ultra-wide mythic landscape: vertical silver-white peaks dissolving into night mist like ink wash turned into stone, one ribbon of jade light gliding between them, deep teal sky, slow lateral drift, small red seal accent."
+  },
+  {
+    "id": "vt-woodblock-3d",
+    "tag": "@woodblock-3d",
+    "nameVi": "Khắc gỗ Nhật dựng thành 3D",
+    "nameEn": "3D Woodblock Print World",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "16:9",
+    "summaryVi": "Nhân vật 3D đứng trước sóng, núi và mặt trời đỏ phẳng như tranh khắc gỗ, vân giấy phủ khắp, màu chàm, kem, đỏ gạch.",
+    "keywordsVi": [
+      "khắc gỗ",
+      "Nhật",
+      "sóng",
+      "3D",
+      "vân giấy"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện dân gian",
+      "Quảng cáo có hồn xưa",
+      "Hoạt hình ngắn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-woodblock-3d.md",
+    "stylePrompt": "3D characters living inside a woodblock print: flat indigo, cream and brick-red planes, stylised curling waves, printed wood-grain texture over everything, thin dark outlines, simple puppet-like acting, captions in small boxed labels."
+  },
+  {
+    "id": "vt-oil-swirl-3d",
+    "tag": "@oil-swirl-3d",
+    "nameVi": "Nhân vật 3D phủ nét sơn dầu xoáy",
+    "nameEn": "3D Under Swirling Oil Strokes",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "16:9",
+    "summaryVi": "Cậu bé và chú vịt 3D như đắp bằng nét cọ dày, bầu trời đêm sau lưng xoáy tròn xanh vàng, thoại hiện trong ô nhỏ.",
+    "keywordsVi": [
+      "sơn dầu",
+      "nét cọ",
+      "bầu trời đêm",
+      "3D",
+      "kể chuyện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện cổ tích",
+      "Nhạc thiếu nhi",
+      "Bài về hội họa"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-oil-swirl-3d.md",
+    "stylePrompt": "3D animated characters covered in thick directional oil-paint strokes, night sky of swirling blue and yellow brushwork, glowing lamps, visible impasto texture that shifts as they move, gentle dialogue captions."
+  },
+  {
+    "id": "cv-rain-night-drive",
+    "tag": "@rain-night-drive",
+    "nameVi": "Lái xe đêm mưa phố biển hiệu",
+    "nameEn": "Rainy Night Drive",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "4:5",
+    "summaryVi": "Nhìn từ sau chiếc xe chạy trên phố ướt, đèn hậu đỏ và biển hiệu hồng xanh soi xuống mặt đường, trời còn vệt cam.",
+    "keywordsVi": [
+      "lái xe",
+      "mưa đêm",
+      "biển hiệu",
+      "đường phố",
+      "tâm trạng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nhạc, podcast đêm",
+      "Quảng cáo xe",
+      "Kể chuyện tâm trạng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cv-rain-night-drive.md",
+    "stylePrompt": "Chase-camera shot behind a dark car gliding through a rain-soaked city street at dusk, red tail lights and pink-cyan shop signs mirrored on wet asphalt, last orange glow on the horizon, light rain, steady forward motion."
+  },
+  {
+    "id": "vt-open-sea",
+    "tag": "@open-sea",
+    "nameVi": "Phao biển lắc lư lúc hoàng hôn",
+    "nameEn": "Buoy on a Dusk Sea",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Phao đỏ có tháp đèn nhấp nhô giữa biển động lúc trời tím hồng, máy quay sát mặt nước rồi mở ra vệt nắng cuối.",
+    "keywordsVi": [
+      "biển",
+      "hoàng hôn",
+      "sóng",
+      "cô đơn",
+      "điện ảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu phim",
+      "Thơ, nhạc",
+      "Du lịch biển"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-open-sea.md",
+    "stylePrompt": "Cinematic ocean at dusk: a lone red navigation buoy rocking on heavy dark waves, camera almost at water level, pink-violet sky, then the last low sun laying a glittering path on the water, realistic swell, no people."
+  },
+  {
+    "id": "vt-forest-season",
+    "tag": "@forest-season",
+    "nameVi": "Khu rừng chuyển sang mùa đông",
+    "nameEn": "Forest Turning to Winter",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Cùng một khu rừng sương mù: lá vàng rụng, tuyết phủ dần đám dương xỉ rồi trắng cả mặt đất, máy quay trôi chậm.",
+    "keywordsVi": [
+      "rừng",
+      "chuyển mùa",
+      "tuyết",
+      "sương mù",
+      "thời gian"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện thời gian trôi",
+      "Phim thiên nhiên",
+      "Lời chúc cuối năm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vt-forest-season.md",
+    "stylePrompt": "One continuous slow camera drift through a misty forest while the season changes: golden leaves fall, snow gathers on ferns and branches until the ground is white, soft diffused light, photoreal detail, quiet mood."
+  },
+  {
+    "id": "na-round-flame",
+    "tag": "@round-flame",
+    "nameVi": "Ngọn lửa trong môi trường không trọng lực",
+    "nameEn": "Zero-Gravity Flame",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Lửa không nhọn lên mà phồng thành chiếc bát xanh tím viền trắng quanh vật cháy, nền đen tuyệt đối, đổi dáng rất chậm.",
+    "keywordsVi": [
+      "ngọn lửa",
+      "không trọng lực",
+      "khoa học",
+      "xanh tím",
+      "siêu thực"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu khoa học",
+      "Ảnh nền bí ẩn",
+      "Bếp, nước hoa"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/na-round-flame.md",
+    "stylePrompt": "Flame in zero gravity: instead of rising to a point it swells into a smooth glowing bowl, deep blue-violet with a pale white rim, wrapped around a dark sphere, pure black background, macro, very slow breathing movement."
+  },
+  {
+    "id": "na-schlieren-flow",
+    "tag": "@schlieren-flow",
+    "nameVi": "Camera nhìn thấy dòng chảy vô hình",
+    "nameEn": "Schlieren Flow Imaging",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "4:3",
+    "summaryVi": "Qua ô kính tròn đen trắng, chất lỏng đổ vào nước cuộn thành khối bọt và vân li ti mà mắt thường không thấy.",
+    "keywordsVi": [
+      "dòng chảy",
+      "đen trắng",
+      "ô kính tròn",
+      "thí nghiệm",
+      "vô hình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích khoa học",
+      "Chứng minh hòa tan",
+      "Hình nền trừu tượng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/na-schlieren-flow.md",
+    "stylePrompt": "Black-and-white schlieren high-speed footage seen through a round glass port: one liquid pours into another and rolls into boiling turbulent texture, density differences show as fine light and dark wrinkles, laboratory look, slow motion."
+  },
+  {
+    "id": "na-sun-closeup",
+    "tag": "@sun-closeup",
+    "nameVi": "Cận cảnh bề mặt Mặt Trời",
+    "nameEn": "Close-Up of the Sun",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Mép Mặt Trời choán khung, bề mặt đỏ tím sôi như tơ lửa, một vùng cháy trắng lóe lên cạnh rìa tối của vũ trụ.",
+    "keywordsVi": [
+      "Mặt Trời",
+      "vũ trụ",
+      "lửa",
+      "cận cảnh",
+      "năng lượng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu khoa học",
+      "Năng lượng, pin mặt trời",
+      "Nhạc hoành tráng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/na-sun-closeup.md",
+    "stylePrompt": "Extreme close-up of the Sun's edge as seen by a space telescope: churning magenta-orange plasma threads, bright white-violet flare erupting near the limb, thin loops arching into black space, slow majestic motion."
   },
   {
     "id": "lr-deep-sea-rays",

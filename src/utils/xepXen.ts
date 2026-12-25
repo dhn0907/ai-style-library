@@ -35,5 +35,25 @@ export function xepXen(ds: StyleItem[], xenHet = false): StyleItem[] {
   const dau = dem > 2 * nen.length ? 1 : 0;
   const den = (khe: number) => Math.round((khe * dem) / (nen.length + dau));
   const o = [...(dau ? [undefined] : []), ...nen];
-  return o.flatMap((s, i) => [...(s ? [s] : []), ...cungCanh.slice(den(i), den(i + 1))]);
+  const xong = o.flatMap((s, i) => [...(s ? [s] : []), ...cungCanh.slice(den(i), den(i + 1))]);
+  return xenHet ? tachNhom(xong) : xong;
+}
+
+/** Hai thẻ liền nhau trùng nhóm (một thẻ cùng cảnh rơi cạnh mẫu khác cùng nhóm) thì đổi chỗ thẻ sau với thẻ gần nhất hợp cả hai chỗ. */
+function tachNhom(ds: StyleItem[]): StyleItem[] {
+  const o = [...ds];
+  const hop = (i: number) => [i, i + 1].every((k) => k < 1 || k >= o.length || nhomCua(o[k]) !== nhomCua(o[k - 1]));
+  const doi = (i: number, j: number) => ([o[i], o[j]] = [o[j], o[i]]);
+  for (let i = 1; i < o.length; i++) {
+    if (nhomCua(o[i]) !== nhomCua(o[i - 1])) continue;
+    const gan = o.map((_, j) => j).filter((j) => j !== i).sort((a, b) => Math.abs(a - i) - Math.abs(b - i));
+    for (const j of gan) {
+      // Chỉ đổi thẻ cùng loại (cùng có hoặc cùng không có cảnh chung) để không tạo dãy ảnh cùng cảnh
+      if (!o[i].canh !== !o[j].canh) continue;
+      doi(i, j);
+      if (hop(i) && hop(j)) break;
+      doi(i, j);
+    }
+  }
+  return o;
 }
