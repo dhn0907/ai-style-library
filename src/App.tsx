@@ -129,6 +129,7 @@ export default function App() {
   const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
+  const [showContributeMenu, setShowContributeMenu] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
   const [{ kitIds: sharedKitIds, initialMix }, setSharedKitState] = useState(docSharedKitTuUrl);
@@ -477,15 +478,6 @@ export default function App() {
               </button>
             )}
             <button
-              onClick={() => setShowVideoSubmit(true)}
-              aria-label="Gửi video"
-              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
-              title="Up video phong cách mới (qua cổng kiểm trùng → gửi thẳng về kho duyệt)"
-            >
-              <Upload className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#CC6B49]" />
-              <span className="hidden sm:inline">Gửi video</span>
-            </button>
-            <button
               onClick={() => setShowConnectAi(true)}
               aria-label="Kết nối AI"
               className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
@@ -502,30 +494,73 @@ export default function App() {
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <button
-              onClick={() => setShowAddModal(true)}
-              aria-label="Thêm phong cách"
-              title="Thêm phong cách"
-              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
-              }`}
-            >
-              <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-              <span className="hidden sm:inline">Thêm phong cách</span>
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => setShowContributeMenu((v) => !v)}
+                aria-label="Đóng góp phong cách"
+                aria-expanded={showContributeMenu}
+                className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                  isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
+                }`}
+              >
+                <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden sm:inline">Đóng góp</span>
+              </button>
+              {showContributeMenu && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setShowContributeMenu(false)} />
+                  <div
+                    className={`absolute right-0 mt-2 w-60 rounded-xl border p-1.5 shadow-xl z-50 ${
+                      isDark ? 'bg-[#16181F] border-white/12 text-white' : 'bg-white border-black/10 text-[#141413]'
+                    }`}
+                  >
+                    <button
+                      onClick={() => {
+                        setShowContributeMenu(false);
+                        setShowVideoSubmit(true);
+                      }}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs flex items-start gap-2.5 transition cursor-pointer ${
+                        isDark ? 'hover:bg-white/[0.07]' : 'hover:bg-black/[0.04]'
+                      }`}
+                    >
+                      <Upload className="w-4 h-4 text-[#CC6B49] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold">Gửi video phong cách mới</div>
+                        <div className={`text-[11px] ${mutedText}`}>Qua cổng kiểm trùng → về kho duyệt</div>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowContributeMenu(false);
+                        setShowAddModal(true);
+                      }}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs flex items-start gap-2.5 transition cursor-pointer ${
+                        isDark ? 'hover:bg-white/[0.07]' : 'hover:bg-black/[0.04]'
+                      }`}
+                    >
+                      <Plus className="w-4 h-4 text-[#CC6B49] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold">Thêm phong cách bằng prompt</div>
+                        <div className={`text-[11px] ${mutedText}`}>Nhập prompt hoặc gửi lên Kho Chung</div>
+                      </div>
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </header>
 
       {/* Focused Compact Editorial Hero */}
-      <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-10 pb-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-6 pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.12]">
-              Chọn đúng phong cách AI,<br className="hidden sm:inline" /> đưa AI làm theo.
+            <h1 className="text-2xl sm:text-[34px] font-extrabold tracking-[-0.03em] leading-[1.15]">
+              Chọn đúng phong cách AI, đưa AI làm theo.
             </h1>
-            <p className={`text-sm sm:text-[15px] mt-3 leading-relaxed ${mutedText}`}>
-              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI (demo 5s), Explainer 3D, Hội họa chuyển động và Stickman — bấm Copy cho AI rồi dán vào Claude, hoặc mở thẻ để tải mẫu, ghép prompt và lấy file <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">STYLE.md</code>.
+            <p className={`text-xs sm:text-sm mt-2 leading-relaxed ${mutedText}`}>
+              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI, Explainer 3D, Hội họa và Stickman — bấm Copy cho AI hoặc mở thẻ để tải mẫu và lấy file <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">STYLE.md</code>.
             </p>
           </div>
 
@@ -559,7 +594,7 @@ export default function App() {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="mt-7 flex flex-wrap items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-1.5">
           {(
             [
               { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
@@ -580,7 +615,7 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={() => handleTabChange(item.id)}
-                className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold flex items-center gap-2 transition cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   active
                     ? isDark
                       ? 'bg-white text-black'
@@ -597,7 +632,7 @@ export default function App() {
           <button
             onClick={() => (dangChon ? thoatChon() : setDangChon(true))}
             aria-pressed={dangChon}
-            className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold flex items-center gap-2 transition cursor-pointer border border-dashed ${
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer border border-dashed ${
               dangChon ? 'bg-[#E5A93C] text-black border-transparent' : isDark ? 'border-white/30 text-zinc-300' : 'border-black/30 text-stone-700'
             }`}
           >
@@ -607,7 +642,7 @@ export default function App() {
 
         {/* Goal Filter Pills (Thực chiến theo mục tiêu) */}
         {!sharedKitIds && tab !== 'fav' && (
-          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
               <Target className="w-3 h-3" /> Mục tiêu:
             </span>
