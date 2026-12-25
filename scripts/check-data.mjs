@@ -44,6 +44,17 @@ for (const s of TAT_CA) {
   }
 }
 
+// Lời tả nói điều nhìn thấy trong demo: không dùng câu mẫu chung chung, không trùng nhau, đủ ngắn cho thẻ
+const CAU_MAU = /tạo thật bằng AI|đa nền tảng|demo thật chạy|copy nguyên cấu trúc|thay chủ thể|style\.json|^Phong cách người que/i;
+const theoTa = new Map();
+for (const s of TAT_CA) {
+  can(!CAU_MAU.test(s.summaryVi), `[${s.id}] lời tả là câu mẫu chung chung: hãy tả điều nhìn thấy trong demo`);
+  theoTa.set(s.summaryVi, [...(theoTa.get(s.summaryVi) ?? []), s.id]);
+}
+for (const s of STYLES)
+  if (['image', 'video', 'stickman'].includes(s.category)) can(s.summaryVi.length < 160, `[${s.id}] lời tả dài ${s.summaryVi.length} ký tự, cần dưới 160`);
+for (const ds of theoTa.values()) can(ds.length === 1, `lời tả trùng nhau: ${ds.join(', ')}`);
+
 // Mỗi hình/clip chỉ thuộc về một mẫu. Chưa có hình thật thì để trống, web tự hiện thẻ chữ.
 const theoHinh = new Map();
 for (const s of TAT_CA) for (const u of [s.previewUrl, s.demoVideoUrl]) if (u) theoHinh.set(u, [...(theoHinh.get(u) ?? []), s.id]);
@@ -71,10 +82,40 @@ for (const [id, ds] of Object.entries(KET_QUA_THU)) {
   }
 }
 
-for (const [khongDau, coDau] of [['ban do', 'bản đồ'], ['so lieu', 'số liệu'], ['quang cao', 'quảng cáo'], ['dong ho', 'Đồng hồ']]) {
-  const a = timKiem(STYLES, khongDau).map((s) => s.id);
-  can(a.length && a.join() === timKiem(STYLES, coDau).map((s) => s.id).join(), `tìm "${khongDau}" khác "${coDau}"`);
+// Tìm kiếm: [gõ không dấu, gõ có dấu, mẫu phải ra, mẫu không được ra khi gõ có dấu]
+const TIM = [
+  ['tien', 'tiền', 'ev-rich-vs-broke-cashflow', ['ev-evolution-agent-blobs', 'stickman-a3', 'art-01-cave']],
+  ['tien su', 'tiền sử', 'art-01-cave', ['ev-rich-vs-broke-cashflow']],
+  ['tien hoa', 'tiến hóa', 'ev-evolution-agent-blobs', ['ev-rich-vs-broke-cashflow']],
+  ['so sanh', 'so sánh', 'ev-before-after-ux-slider', []],
+  ['ban hang', 'bán hàng', 'veo-koc-product-review', []],
+  ['quang cao', 'quảng cáo', 'veo-apple-product-commercial', []],
+  ['san pham', 'sản phẩm', 'cb-sunlit-coastal-product-blitz', []],
+  ['thoi trang', 'thời trang', 'cb-y2k-streetwear-sticker-collage-style', []],
+  ['my pham', 'mỹ phẩm', 'cb-sunlit-coastal-product-blitz', []],
+  ['do an', 'đồ ăn', 'cb-tokyo-kawaii-travel-collage-poster-style', []],
+  ['tai chinh', 'tài chính', 'ev-wealth-compounding', []],
+  ['suc khoe', 'sức khỏe', 'ev-pharma-moa-whiteboard', []],
+  ['y te', 'y tế', 'ev-clinical-procedure-3d', []],
+  ['giao duc', 'giáo dục', 'stickman-b9', []],
+  ['cong nghe', 'công nghệ', 'ev-coldfusion-empire', []],
+  ['lich su', 'lịch sử', 'stickman-a5', []],
+  ['ban do', 'bản đồ', 'ev-vox-halftone', []],
+  ['so lieu', 'số liệu', 'ev-stat-chart-race', []],
+  ['dong ho', 'Đồng hồ', 'art-23-dali', []],
+];
+const ma = (q) => timKiem(STYLES, q).map((s) => s.id);
+for (const [khongDau, coDau, phaiRa, khongRa] of TIM) {
+  const [a, b] = [ma(khongDau), ma(coDau)];
+  can(a.includes(phaiRa) && b.includes(phaiRa), `tìm "${khongDau}" hoặc "${coDau}" không ra ${phaiRa}`);
+  can(b.every((id) => a.includes(id)), `tìm "${khongDau}" thiếu mẫu mà "${coDau}" có`);
+  can(!khongRa.some((id) => b.includes(id)), `tìm "${coDau}" ra nhầm ${khongRa.filter((id) => b.includes(id))}`);
+  // Tên trước, rồi từ khóa, rồi lời tả, rồi phần còn lại
+  const thuong = (x) => ` ${x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `;
+  const hang = timKiem(STYLES, coDau).map((s) => [[s.nameVi, s.tenAnh], s.tuKhoaVi ?? [], [s.summaryVi], ['']].findIndex((t, i) => i === 3 || t.some((x) => thuong(x ?? '').includes(thuong(coDau)))));
+  can(hang.every((h, i) => !i || hang[i - 1] <= h), `tìm "${coDau}": thứ tự không theo tên, từ khóa, lời tả (${hang.join('')})`);
 }
+can(ma('sức khoẻ').join() === ma('sức khỏe').join(), 'hai cách bỏ dấu "khoẻ" và "khỏe" ra khác nhau');
 
 if (loi.length) {
   console.error(`Dữ liệu có ${loi.length} lỗi:\n- ${loi.join('\n- ')}`);

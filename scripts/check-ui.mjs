@@ -6,7 +6,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { STYLES } from '../src/data/library.ts';
+import { STYLES, TAT_CA } from '../src/data/library.ts';
 import { TAM_AN } from '../src/data/demo.ts';
 
 const dist = path.join(import.meta.dirname, '..', 'dist');
@@ -65,7 +65,7 @@ const hong = [];
 const ok = (dung, ten) => (dung ? dat++ : hong.push(ten));
 const mangHong = new Set();
 
-async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '' } = {}) {
+async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', chan } = {}) {
   const { browserContextId } = await cmd('Target.createBrowserContext');
   const { targetId } = await cmd('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
@@ -81,12 +81,17 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '' } = 
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') {
       const { url: u = '', text } = m.params.entry;
       // Ảnh/clip ngoài hỏng là do máy chủ khác: báo riêng, không tính là lỗi của app
-      u && !u.startsWith(base) ? mangHong.add(`${u.split('?')[0]} (${text})`) : loi.push(`${text} ${u}`);
+      u && !u.startsWith(base) ? chan || mangHong.add(`${u.split('?')[0]} (${text})`) : loi.push(`${text} ${u}`);
     }
   });
   for (const d of ['Page', 'Runtime', 'Log']) await c(d + '.enable');
   await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: w < 500 ? 2 : 1, mobile: w < 500 });
   await c('Emulation.setFocusEmulationEnabled', { enabled: true });
+  if (chan) {
+    // Giữ yêu cầu (không trả lời) hoặc cho hỏng ngay, để thử lúc clip ngoài chưa tải được
+    nghe.push((m) => m.sessionId === sessionId && m.method === 'Fetch.requestPaused' && chan.hong && c('Fetch.failRequest', { requestId: m.params.requestId, errorReason: 'Failed' }).catch(() => {}));
+    await c('Fetch.enable', { patterns: [{ urlPattern: chan.mau }] });
+  }
   const nen = dark ? `try{localStorage.getItem('ai-style-library-theme-v1')||localStorage.setItem('ai-style-library-theme-v1','dark')}catch{}` : '';
   await c('Page.addScriptToEvaluateOnNewDocument', { source: nen + init });
   const js = async (e) => {
@@ -132,6 +137,9 @@ const tab = (t) => `[...document.querySelectorAll('section button.rounded-full')
 const hetThe = `for(let b;b=nut('Xem thêm');){b.click();await new Promise(k=>setTimeout(k,30))}`;
 const tenThe = `return $$('article h3').map(h=>h.textContent)`;
 const DOC = 'ai-vid-ugc-handheld-9x16';
+// Không còn mẫu dọc nào đang hiện: đưa clip dọc vào như mẫu tự thêm để vẫn thử được khung 9:16
+const MAU_DOC = { ...TAT_CA.find((s) => s.id === DOC), id: 'thu-clip-doc', tag: '@thu-clip-doc', nameVi: 'Clip dọc để thử' };
+const THEM_DOC = `try{localStorage.setItem('ai-style-library-custom-v1',${JSON.stringify(JSON.stringify([MAU_DOC]))})}catch{}`;
 
 async function nhomVaTim() {
   const p = await trang('nhóm và tìm', base + '/');
@@ -148,11 +156,16 @@ async function nhomVaTim() {
     const y = await p.js(hetThe + tenThe);
     ok(x.length > 5 && x.join() === y.join(), `tìm "${a}" (${x.length}) khác "${b}" (${y.length})`);
   }
-  for (const [q, can] of [['Editorial Halftone', 'Bản đồ nổi và hạt in báo chí'], ['@art-01-cave', 'Tranh hang động tiền sử'], ['truot van', 'Phim tài liệu lên đỉnh rồi lụi tàn'], ['UGC', 'Quay Tay Điện Thoại UGC 9:16 (Affiliate)']]) {
+  for (const [q, can] of [['Editorial Halftone', 'Bản đồ nổi và hạt in báo chí'], ['@art-01-cave', 'Tranh hang động tiền sử'], ['truot van', 'Phim tài liệu lên đỉnh rồi lụi tàn'], ['UGC', 'KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên']]) {
     await p.go(q);
     const r = await p.js(tenThe);
     ok(r.includes(can), `tìm "${q}" không ra "${can}"`);
   }
+  await p.go('tiền');
+  const tien = await p.js(hetThe + tenThe);
+  ok(tien.includes('Sơ đồ hai hướng dòng tiền') && !tien.some((t) => /tiến hóa|tiền sử/.test(t)), 'tìm "tiền" ra nhầm: ' + tien.join(', '));
+  await p.go('so sánh');
+  ok(/so sánh/i.test((await p.js(tenThe))[0]), 'tìm "so sánh" không ra tên khớp trước');
   await p.go('');
   ok(await p.js(`return !$$('article').some(a=>a.textContent.includes('Chưa thử')||a.textContent.includes('Editorial Halftone'))`), 'thẻ gọn, không nhãn Chưa thử');
   await p.go('zzzz');
@@ -190,8 +203,8 @@ async function thichVaLink() {
   await p.doi(`document.body.textContent.includes('Chưa có mẫu yêu thích')`, 'lời nhắn khi chưa thích mẫu nào');
   await p.mo(base + '/#/mau/khong-co');
   await p.doi(`!$('h2')&&!location.hash&&document.body.textContent.includes('Không tìm thấy mẫu')`, 'báo link sai');
-  await p.mo(`${base}/#/mau/${DOC}`);
-  ok(await p.js(`return document.body.textContent.includes('Dán vào một trong các công cụ: Google Flow')`), 'Video AI ghi công cụ theo dữ liệu');
+  await p.mo(`${base}/#/mau/veo-koc-product-review`);
+  ok(await p.js(`return document.body.textContent.includes('Dán vào một trong các công cụ: Veo 3.1')`), 'Video AI ghi công cụ theo dữ liệu');
   await p.js(`nut('Đóng').click();await new Promise(k=>setTimeout(k,200));nut('Thêm phong cách').click()`);
   await p.doi(`document.body.textContent.includes('chỉ lưu trên trình duyệt này')`, 'ghi chú ở form thêm mẫu');
   ok(await p.js(`return $('meta[name=robots]').content.includes('noindex')&&(await fetch($('link[rel=icon]').href)).ok`), 'noindex và favicon');
@@ -202,15 +215,16 @@ async function copyChoAi() {
   const p = await trang('Copy cho AI', base + '/');
   await p.js(tab('Explainer 3D'));
   await p.go('Frosted CLI');
-  await p.js(`nut('Copy cho AI').click()`);
-  await nghi(150);
+  await p.js(`await navigator.clipboard.writeText('chưa chép');nut('Copy cho AI').click()`);
+  await p.doi(`(await navigator.clipboard.readText()).startsWith('Claude, ')`, 'thẻ chép vào bảng nhớ tạm');
   const the = await p.js(`return navigator.clipboard.readText()`);
   ok(the.startsWith('Claude, ') && the.includes('[CHỦ ĐỀ CỦA BẠN]') && the.includes('Frosted CLI Walkthrough') && !(await p.js(`return location.hash`)), 'thẻ chép đoạn cho AI: ' + the);
   await p.mo(base + '/#/mau/ev-cli-terminal-launch');
-  await p.js(`nut('Copy cho AI').click()`);
-  await p.js(`$('.fixed').querySelectorAll('button').forEach(b=>b.textContent.includes('Copy cho AI')&&b.click())`);
-  await nghi(150);
-  ok((await p.js(`return navigator.clipboard.readText()`)) === the, 'chi tiết chép cùng nội dung với thẻ');
+  await p.doi(`$('.fixed h2')`, 'chi tiết để copy');
+  // Xóa bảng nhớ tạm rồi chỉ bấm nút trong chi tiết, không bấm nút của thẻ phía sau
+  await p.js(`await navigator.clipboard.writeText('chưa chép')`);
+  await p.js(`$$('.fixed button').find(b=>b.textContent.includes('Copy cho AI')).click()`);
+  await p.doi(`await navigator.clipboard.readText()===${JSON.stringify(the)}`, 'chi tiết chép cùng nội dung với thẻ');
   // Mọi link trong đoạn, của mọi mẫu đang hiện: link trong app phải mở được (link ngoài do check:links kiểm)
   const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoVideoUrl, s.previewUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
   const xau = [];
@@ -225,7 +239,7 @@ const DAU_FILE = { mp4: (b) => b.subarray(4, 8).toString() === 'ftyp', jpg: (b) 
 /** Bấm tải thật một mẫu ở mỗi nhóm rồi đọc file tải về. */
 async function taiMau() {
   const p = await trang('tải mẫu', base + '/');
-  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ai-vid-ugc-handheld-9x16', 'mp4 jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'webp jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'gif jpg']]) {
+  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'webp jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'gif jpg']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const nutTai = await p.js(`return $$('.fixed button').map(b=>b.textContent).filter(t=>/^Tải (clip|ảnh) mẫu/.test(t))`);
     ok(nutTai.length === duoi.split(' ').length, `${id}: nút tải ${nutTai}`);
@@ -247,6 +261,26 @@ async function taiMau() {
   console.log('File tải thử:', p.tai);
 }
 
+/** Clip veo nằm ở GitHub: giữ yêu cầu để xem dòng chờ, rồi cho hỏng để xem lời báo và link gốc. */
+async function chuClip(w, h) {
+  const veo = STYLES.find((s) => s.id === 'veo-nike-sport-commercial');
+  for (const [kieu, chu] of [['cho', 'Đang tải clip'], ['loi', 'Không tải được clip']]) {
+    const p = await trang(`clip ${kieu} ${w}`, base + '/', { w, h, chan: { mau: 'https://github.com/user-attachments/*', hong: kieu === 'loi' } });
+    await p.js(tab('Video AI'));
+    const the = `$$('article').filter(a=>[...a.querySelectorAll('[role=status]')].some(e=>e.textContent.includes('${chu}'))).length`;
+    await p.doi(`${the}===${STYLES.filter((s) => s.id.startsWith('veo-')).length}`, `"${chu}" trên mọi thẻ veo`);
+    if (kieu === 'loi') ok(await p.js(`return $$('article [role=status] a').every(a=>a.href.startsWith('https://github.com/')&&a.target==='_blank')`), 'thẻ lỗi có link gốc');
+    await p.vua('thẻ ' + chu);
+    await p.js(`scrollTo(0,${w < 500 ? 520 : 330})`);
+    await p.chup(`clip-${kieu}-the-${w}.png`);
+    await p.mo(`${base}/#/mau/${veo.id}`);
+    await p.doi(`$('.fixed [role=status]')?.textContent.includes('${chu}')`, `"${chu}" trong chi tiết`);
+    if (kieu === 'loi') ok(await p.js(`return $('.fixed [role=status] a').href===${JSON.stringify(veo.sourceUrl)}`), 'chi tiết lỗi có link gốc');
+    await p.chup(`clip-${kieu}-chi-tiet-${w}.png`);
+    p.xong();
+  }
+}
+
 async function chanLuuTru() {
   const p = await trang('chặn localStorage', base + '/', { init: `Object.defineProperty(window,'localStorage',{get(){throw new DOMException('chặn','SecurityError')}});` });
   await p.js(`nut('Yêu thích ').click();` + tab('Yêu thích'));
@@ -256,7 +290,7 @@ async function chanLuuTru() {
 
 async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
-  const p = await trang(ma, base + '/', { w, h, dark });
+  const p = await trang(ma, base + '/', { w, h, dark, init: THEM_DOC });
   await p.vua('trang đầu');
   for (const [t, f] of [['Video AI', 'video'], ['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
     await p.js(tab(t) + `scrollTo(0,${w < 500 ? 520 : 330})`);
@@ -266,7 +300,7 @@ async function giaoDien(w, h, dark) {
     await p.chup(`luoi-${f}-${ma}.png`);
   }
   ok(await p.js(tab('Tất cả') + hetThe + `return !document.body.textContent.includes('Chưa có hình mẫu')`), `${ma}: còn thẻ chưa có hình`);
-  for (const [id, f] of [[DOC, 'doc'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh']]) {
+  for (const [id, f] of [[MAU_DOC.id, 'doc'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const M = `$('.fixed video, .fixed .overflow-hidden img')`;
     {
@@ -274,7 +308,7 @@ async function giaoDien(w, h, dark) {
       await nghi(150);
       const d = await p.js(`const m=${M},r=m.getBoundingClientRect(),k=m.parentElement.getBoundingClientRect();return{fit:getComputedStyle(m).objectFit,tl:(m.videoWidth||m.naturalWidth)/(m.videoHeight||m.naturalHeight),trong:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height<=k.height+1,h:r.height}`);
       ok(d.fit === 'contain' && d.trong && d.h > 150, `${ma}: ${id} bị cắt ${JSON.stringify(d)}`);
-      if (id === DOC) ok(d.tl < 1 && d.h > 300, `${ma}: clip dọc quá nhỏ ${JSON.stringify(d)}`);
+      if (id === MAU_DOC.id) ok(d.tl < 1 && d.h > 300, `${ma}: clip dọc quá nhỏ ${JSON.stringify(d)}`);
     }
     await p.vua('chi tiết ' + id);
     ok(await p.js(`const m=$('.fixed .max-w-3xl');return m.scrollWidth<=m.clientWidth`), `${ma}: chi tiết ${id} tràn ngang`);
@@ -284,7 +318,7 @@ async function giaoDien(w, h, dark) {
 }
 
 // Hai bài dùng bảng nhớ tạm chung của máy nên phải chạy lần lượt
-const viec = [nhomVaTim(), thichVaLink().finally(copyChoAi), chanLuuTru(), taiMau(), giaoDien(1300, 900, false), giaoDien(1300, 900, true), giaoDien(390, 844, false), giaoDien(390, 844, true)];
+const viec = [nhomVaTim(), thichVaLink().finally(copyChoAi), chanLuuTru(), chuClip(1300, 900), chuClip(390, 844), taiMau(), giaoDien(1300, 900, false), giaoDien(1300, 900, true), giaoDien(390, 844, false), giaoDien(390, 844, true)];
 for (const r of await Promise.allSettled(viec)) if (r.status === 'rejected') hong.push(String(r.reason));
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);

@@ -21,6 +21,7 @@ export const TAM_AN: Record<string, string> = {
   'iart-isometric-animation': 'chưa có demo',
   'iart-diagram-animation': 'chưa có demo',
   'iart-repo-launch-video': 'chưa có demo',
+  'ai-vid-ugc-handheld-9x16': 'clip là đôi bạn trẻ trong siêu thị, không rõ sản phẩm; giấy phép clip không rõ và kho nguồn không có clip thay thế được phép dùng',
   'ai-vid-crystal-emotion-35mm': 'clip là cảnh siêu thị Giáng sinh, không khớp tên và lời tả; kho nguồn không có clip thay thế được phép dùng',
 };
 

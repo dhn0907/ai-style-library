@@ -166,7 +166,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-100.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Creative Ad with Real Object and Hand-Drawn Doodle) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Hạt cà phê chụp thật trên nền trắng, nét mực đen vẽ tay bay lên như làn khói. Chữ đậm căn giữa, rất nhiều khoảng trống.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -198,7 +198,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/giant-visitors",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/giant-visitors/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Giant Hand-Drawn Visitor on Real Street) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Con mèo hồng nét vẽ tay to bằng dãy nhà nằm ngủ giữa phố tuyết có tàu điện và người đi bộ. Chữ vàng khổng lồ phía sau.",
     "bestFor": [
       "Quảng cáo & Creative",
       "Poster quảng cáo / Social Media",
@@ -233,7 +233,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/quiet-luxury-furniture-nameplate-poster-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/quiet-luxury-furniture-nameplate-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Quiet Luxury Furniture Nameplate) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Ghế bành vải bông màu kem đặt đè lên chữ xanh rêu khổng lồ, nền be phẳng. Chữ chú thích nhỏ xếp gọn như trang tạp chí.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Poster quảng cáo / Social Media",
@@ -268,7 +268,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/candy-plastic-retro-desk-diorama-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/candy-plastic-retro-desk-diorama-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Candy Plastic Retro Desk Diorama) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Máy dự báo thời tiết bằng nhựa bóng màu kẹo trên bàn học, quanh là cốc mặt cười, giấy nhớ và đám mây nhỏ. Nắng ấm qua cửa sổ.",
     "bestFor": [
       "3D & Thủ công",
       "Poster quảng cáo / Social Media",
@@ -303,7 +303,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/warm-fisheye-product-impact-ad-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/warm-fisheye-product-impact-ad-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Warm Fisheye Product Impact Ad) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Máy ảnh nhỏ được bàn tay chộp giữa bắp rang bơ, ống kính mắt cá kéo cong khung hình. Ánh vàng cam ấm, chữ trắng nghiêng.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Poster quảng cáo / Social Media",
@@ -338,7 +338,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/multi-color-beverage-splash-ad-system-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/multi-color-beverage-splash-ad-system-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Multi-Color Beverage Splash Ad) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Chai nước cam nghiêng giữa tia nước bắn tung, sau lưng là chữ khối xanh trắng cỡ lớn trên nền cam rực.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Poster quảng cáo / Social Media",
@@ -373,7 +373,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/electric-blue-liquid-frame-product-poster-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/electric-blue-liquid-frame-product-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Electric Blue Liquid Frame Product) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Lon nước đứng giữa khung hình toàn xanh điện, bao quanh bởi các lon phóng to đọng giọt nước. Ánh sáng lạnh, chữ trắng gọn.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Poster quảng cáo / Social Media",
@@ -408,7 +408,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/plush-comic-toy-product-poster-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/plush-comic-toy-product-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Plush Comic Toy Product Poster) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Xe mì nhồi bông có mặt mũi phóng đi với đuôi lửa, bề mặt nỉ xù mềm. Nền kem, chữ truyện tranh đỏ vàng và nhiều nhãn nhỏ.",
     "bestFor": [
       "3D & Thủ công",
       "Poster quảng cáo / Social Media",
@@ -478,7 +478,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/crimson-noir-newsprint-editorial-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/crimson-noir-newsprint-editorial-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Crimson Noir Newsprint Editorial) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Bìa tạp chí với chân dung đen trắng trên giấy báo hạt thô, chữ có chân đỏ sẫm chạy sau đầu và cảnh đổ nát mờ ở nền.",
     "bestFor": [
       "Nghệ thuật & Editorial",
       "Poster quảng cáo / Social Media",
@@ -513,7 +513,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/primary-block-isometric-editorial-poster-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/primary-block-isometric-editorial-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Primary Block Isometric Editorial) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Bốn chậu cây hình khối xanh, vàng, đỏ, lục nối nhau theo góc nghiêng, chữ in trên mặt hộp. Nền kem, viền mảnh như bản vẽ.",
     "bestFor": [
       "3D & Thủ công",
       "Poster quảng cáo / Social Media",
@@ -548,7 +548,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/sunlit-coastal-product-blitz",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/sunlit-coastal-product-blitz/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Sunlit Coastal Product Blitz) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Hũ gel và tuýp kem đứng giữa dừa, nha đam và cát, phía sau là biển xanh nắng gắt. Chữ trắng nét cọ và huy hiệu vàng.",
     "bestFor": [
       "Quảng cáo & Ecommerce",
       "Poster quảng cáo / Social Media",
@@ -583,7 +583,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/y2k-streetwear-sticker-collage-style",
     "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/y2k-streetwear-sticker-collage-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Y2K Streetwear Sticker Collage) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Người bán hoa mặc áo gi lê, ủng vàng cắt dán giữa phố, quanh là sticker hoa viền trắng, bong bóng thoại và chữ đỏ xanh phồng.",
     "bestFor": [
       "Chân dung & Tạp chí",
       "Poster quảng cáo / Social Media",
@@ -618,7 +618,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-99.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Black and White Portrait Art) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Nửa khuôn mặt nép sát mép phải, phần còn lại là khoảng xám trống. Đen trắng, sáng bên mềm và bóng tối nuốt đường nét.",
     "bestFor": [
       "Chân dung & Tạp chí",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -650,7 +650,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-98.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Blurred Silhouette Behind Frosted Glass) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Bóng người đen nhòe áp hai bàn tay lên tấm kính mờ, ánh sáng trắng hắt từ phía sau. Chỉ đôi tay là rõ nét.",
     "bestFor": [
       "Nghệ thuật & Minimal",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -682,7 +682,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-97.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Cute and Cozy Knitted Doll) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Chú bò bông móc len tròn xoe nằm gọn trong lòng hai bàn tay, thấy rõ từng mũi len. Nắng ấm, nền nâu mờ.",
     "bestFor": [
       "3D & Thủ công",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -714,7 +714,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-96.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Custom Anime Figure) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Mô hình nhân vật tóc xanh bế em bé mặc đồ bò sữa, đặt trên bàn cạnh cốc và bút. Nhựa sơn mịn, nắng cửa sổ, nền mờ.",
     "bestFor": [
       "Anime & Figure",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -746,7 +746,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-93.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Glass Retexturing) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Tay cầm chơi game trong suốt như thủy tinh, viền óng ánh xanh, tím, lục trên nền đen, bóng phản chiếu mờ dưới chân.",
     "bestFor": [
       "Sản phẩm & 3D",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -778,7 +778,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-92.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Perspective 3D Pop-Out Effect) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Người mặc áo khoác vest, đi giày thể thao đứng chống nạnh như nhô ra khỏi màn hình điện thoại cầm tay. Nền xám sạch.",
     "bestFor": [
       "Social & Viral",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -810,7 +810,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-91.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Google Maps to Ancient Treasure Map) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Bản đồ vẽ tay trên giấy da ố, mép cháy xém: núi, vịnh, thuyền buồm, la bàn và dấu X đỏ cuối đường chấm.",
     "bestFor": [
       "Minh họa & Sáng tạo",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -842,7 +842,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-90.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Branded Mechanical Keycaps) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Bốn phím bàn phím cơ xếp cụm trên nền trắng: đen, trắng, tím và một phím trong suốt có hình đúc bên trong.",
     "bestFor": [
       "3D & Công nghệ",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -874,7 +874,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-89.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Chrome Emoji Pin) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Huy hiệu ngón tay cái bằng kim loại bóng như gương, gắn trên thẻ giấy xám có chữ in đậm. Ánh sáng phòng chụp dịu.",
     "bestFor": [
       "Icon & Branding",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -906,7 +906,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-87.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Integrating Word Meaning into Letters) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Chữ vàng hồng uốn hoa văn, có cánh chim và hình váy lồng vào nét chữ. Nền loang hồng tím nhạt, lấp lánh bụi sáng.",
     "bestFor": [
       "Typography & Poster",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -938,7 +938,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-86.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Double Exposure) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Bóng người nghiêng mặt chứa bên trong cả rừng thông, dòng suối, ngựa và núi lúc mặt trời lặn. Nền xám trơn.",
     "bestFor": [
       "Nghệ thuật & Điện ảnh",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -970,7 +970,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-85.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Surreal Interaction Scene) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Cô bé vẽ bằng bút chì xám đưa tay ôm bó hồng đủ màu như thật. Chỉ bó hoa có màu, vòm lá phía sau là nét phác.",
     "bestFor": [
       "Minh họa & Sáng tạo",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1002,7 +1002,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-83.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Glowing Lines Anatomy Diagram) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Cá mập dựng bằng lưới đường sáng xanh trên nền đen, trái tim đỏ rực ở giữa. Bên dưới là sóng nhịp và nhãn chú thích nhỏ.",
     "bestFor": [
       "Khoa học & Tech",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1034,7 +1034,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-82.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Signature City Weather Forecast) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Mô hình thành phố tí hon trên tấm đế vuông nhìn chéo từ trên cao, mây trôi giữa các tòa tháp. Nền xanh nhạt, dòng nhiệt độ ở trên.",
     "bestFor": [
       "3D Isometric",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1066,7 +1066,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-81.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (3D Translucent Glass Transformation) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Cốc giấy mang đi hóa thành khối kính mờ phủ sương, chỉ logo xanh là rõ. Cốc lơ lửng trên nền xám, bóng đổ mềm.",
     "bestFor": [
       "3D & Glass",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1098,7 +1098,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-80.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Code Style Business Card) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Bàn tay cầm tấm danh thiếp trông như cửa sổ soạn mã nền tối, thông tin viết thành dòng code nhiều màu. Phía sau là văn phòng mờ.",
     "bestFor": [
       "Tech & Branding",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1130,7 +1130,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-79.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Lego Cityscape (Shanghai Bund)) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Cảnh bến sông Thượng Hải ghép từ gạch nhựa: tháp cao phía xa, dãy nhà vàng, thuyền và xe nhỏ ở gần. Màu tươi, trời xanh.",
     "bestFor": [
       "3D & Sáng tạo",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1162,7 +1162,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-77.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Story Scene in Crystal Ball) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Quả cầu thủy tinh trên bàn gỗ chứa trăng khuyết, thỏ và các nhân vật cổ trang tí hon. Ánh vàng ấm, bụi sáng bay quanh.",
     "bestFor": [
       "Quà tặng & Cảm xúc",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1194,7 +1194,7 @@ export const STYLES: StyleItem[] = [
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
     "previewUrl": "/anh-mau/ai-img-case-75.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Ảnh tạo thật bằng AI (Social Media Frame Integration) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
+    "summaryVi": "Nhân vật chibi áo khoác đen ngồi vắt chân ra ngoài khung bài đăng, tay thả tim. Biểu tượng thích, chia sẻ nổi quanh, nền mặt nước.",
     "bestFor": [
       "3D & Mascot",
       "Ảnh sáng tạo Social / Ecommerce"
@@ -1261,7 +1261,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/e72ad1b5-5b48-4093-bccd-3feb21219d8a",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (ASMR Glass Fruit Slicing) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.",
     "bestFor": [
       "ASMR & Sensory Viral",
       "TikTok / Reels / YouTube Shorts",
@@ -1295,7 +1295,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/67e87bc3-08f2-4f8e-98f2-4abe7fb7fe29",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Amazon Box Room Unboxing) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.",
     "bestFor": [
       "Ecommerce & Unboxing",
       "TikTok / Reels / YouTube Shorts",
@@ -1328,7 +1328,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/6841698b-f300-4acb-81fa-4e41d9b521c5",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (IKEA Furniture Pop-Up Unboxing) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Thùng giấy rung giữa căn phòng trống rồi nổ tung, giường, kệ và ghế bay vào đúng chỗ. Máy đặt cố định, nắng xiên cửa sổ.",
     "bestFor": [
       "Ecommerce & Unboxing",
       "TikTok / Reels / YouTube Shorts",
@@ -1361,7 +1361,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/d2af7ffa-8080-4a7e-820d-1a8e746f6e2c",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Minimalist Tech Commercial) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Tai nghe trắng bật mở giữa tia sáng trên nền đen, tách rời thành mạch điện và linh kiện bay, kết bằng logo viền sáng.",
     "bestFor": [
       "Quảng cáo Sản phẩm",
       "TikTok / Reels / YouTube Shorts",
@@ -1385,8 +1385,8 @@ export const STYLES: StyleItem[] = [
   {
     "id": "veo-nike-sport-commercial",
     "tag": "@veo-nike-sport-commercial",
-    "nameVi": "Quảng Cáo Thể Thao Chuyển Động Nhanh (Nike)",
-    "nameEn": "Dynamic Sport Commercial",
+    "nameVi": "Logo Biến Hình Thành Sản Phẩm",
+    "nameEn": "Logo-to-Product Transformation",
     "category": "video",
     "subCategory": "Quảng cáo Sản phẩm",
     "sourceRepo": "songguoxs/awesome-video-prompts",
@@ -1394,7 +1394,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/290280be-8be6-493b-9727-e99f21c8d0c4",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Dynamic Sport Commercial) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Logo sáng vỡ vụn ráp thành giày, logo đỏ chảy xoắn thành chai nước; cảnh cuối đảo chiều, áo khoác bay lên hóa thành logo trên núi tuyết.",
     "bestFor": [
       "Quảng cáo Sản phẩm",
       "TikTok / Reels / YouTube Shorts",
@@ -1407,13 +1407,13 @@ export const STYLES: StyleItem[] = [
     ],
     "aspectRatio": "9:16 / 16:9",
     "keywords": [
-      "dynamic sport commercial",
+      "logo-to-product transformation",
       "Veo 3.1",
       "Kling",
       "AI video prompt"
     ],
     "stylePrompt": "{\n  \"description\": \"Fixed wide-angle cinematic shot of a sunlit white backdrop. The Coca-Cola logo, drawn in flowing red script, floats midair with a soft glow. The letters begin to ripple like liquid, then collapse into a glossy red stream that spirals downward. As it coils and rises, it forms the silhouette of the classic Coca-Cola glass bottle. The bottle crystallizes into solid form, covered in condensation. A 'pssst' sound is heard as the cap pops off and fizzy bubbles rise. No text.\",\n  \"style\": \"cinematic, nostalgic, sensory\",\n  \"camera\": \"fixed wide angle\",\n  \"lighting\": \"warm natural lighting with soft highlights and slight backlight\",\n  \"environment\": \"white studio backdrop with faint texture\",\n  \"elements\": [\n    \"Coca-Cola logo (red script)\",\n    \"liquid transformation stream\",\n    \"glass Coca-Cola bottle\",\n    \"fizz bubbles and condensation\",\n    \"pop of the bottle cap\",\n    \"reflections on the glass\"\n  ],\n  \"motion\": {\n    \"type\": \"logo-to-liquid-to-object\",\n    \"details\": \"logo ripples and melts into red stream, which forms the bottle and opens\"\n  },\n  \"ending\": \"The bottle stands upright, open, cold and glistening. Fade to black. No text.\",\n  \"audio\": {\n    \"voice_over\": \"none\",\n    \"music\": \"gentle nostalgic acoustic strum or soft jazz piano\",\n    \"sfx\": \"liquid ripple, bottle forming, fizz, bottle cap 'pssst'\"\n  },\n  \"text_overlay\": \"none\",\n  \"format\": \"16:9\",\n  \"keywords\": [\n    \"Coca-Cola\",\n    \"glass bottle\",\n    \"liquid transformation\",\n    \"nostalgia\",\n    \"brand reveal\",\n    \"cinematic\"\n  ]\n}",
-    "exampleSubject": "đôi giày chạy bộ bật nảy trên đường phố ướt mưa với góc máy tốc độ cao"
+    "exampleSubject": "logo của bạn chảy thành dải lỏng rồi kết lại thành chai sản phẩm"
   },
   {
     "id": "veo-ps5-exploded-assembly",
@@ -1427,7 +1427,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/4a8c540d-7efb-48b7-8953-8e041fc3453f",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (3D Exploded Product Assembly) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Các mảnh vỏ trong suốt của tay cầm chơi game bay vào, nối nhau bằng tia điện xanh rồi khép thành khối hoàn chỉnh trên nền tối.",
     "bestFor": [
       "Quảng cáo Sản phẩm",
       "TikTok / Reels / YouTube Shorts",
@@ -1460,7 +1460,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/d4d5acbf-7b3d-41f0-8865-ddb191189604",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Handcrafted Claymation Stop-Motion) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Chú lùn đất sét ôm vàng trước núi tiền xu, bỗng quái vật khổng lồ trồi lên phun lửa. Hang động rực cam, bề mặt nặn tay.",
     "bestFor": [
       "Stop-Motion & Sáng tạo",
       "TikTok / Reels / YouTube Shorts",
@@ -1493,7 +1493,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/3c9966d0-0b39-4bff-bc0f-2baf6d104ba0",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (High-Speed FPV Flythrough) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Máy quay bám sau lưng con ong lao dọc hành lang đông học sinh rồi vào phòng lớn. Ống kính mắt cá, người hai bên nhòe vì tốc độ.",
     "bestFor": [
       "Điện ảnh & Camera",
       "TikTok / Reels / YouTube Shorts",
@@ -1526,7 +1526,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/35fbbc30-dac9-424d-8bd0-1d54c8240a9d",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Natural KOC Product Review) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Một người ngồi trong phòng khách cầm loa phát sáng đổi màu, nhìn thẳng ống kính nói chuyện. Khung bán thân, máy đứng yên.",
     "bestFor": [
       "UGC & Talking Head",
       "TikTok / Reels / YouTube Shorts",
@@ -1559,7 +1559,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/b6fba2cb-c9de-4ed7-ad07-9c7576dafa2f",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Viral Creature Selfie Vlog) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Người tuyết lông trắng mặc áo thun cầm gậy tự quay trong rừng nắng, vừa nói vừa nhăn mặt trước ống kính.",
     "bestFor": [
       "Viral Comedy & Vlog",
       "TikTok / Reels / YouTube Shorts",
@@ -1592,7 +1592,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/88841eff-4d2c-4978-bf7d-8a06a8ec6bbe",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Miniature Lego World Adventure) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Người gạch nhựa đi từ phố xá xuống đáy biển, lên trạm vũ trụ rồi tới núi lửa phun trào. Chuyển cảnh nhanh, màu rực.",
     "bestFor": [
       "Stop-Motion & Sáng tạo",
       "TikTok / Reels / YouTube Shorts",
@@ -1625,7 +1625,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "demoVideoUrl": "https://github.com/user-attachments/assets/51191eeb-c848-4a4f-b3e3-6bdf6224c497",
     "isAnimatedDemo": true,
-    "summaryVi": "Video demo thật chạy trên nền tảng Veo 3 / Kling / Hailuo (Futuristic Hologram Home UI) — bấm xem clip mẫu và copy nguyên cấu trúc prompt để thay chủ thể.",
+    "summaryVi": "Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.",
     "bestFor": [
       "Điện ảnh & Sci-Fi",
       "TikTok / Reels / YouTube Shorts",

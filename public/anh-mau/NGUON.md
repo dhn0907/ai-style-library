@@ -4,7 +4,7 @@
 
 Thay đổi: đổi từ PNG sang JPG cho nhẹ, không sửa nội dung ảnh. Tự lưu để nút "Tải mẫu" chạy được vì máy chủ gốc không cho trang khác tải.
 
-Ảnh `ai-img-case-81` dùng bản GPT-4o của cùng mục (kho [jamez-bondos/awesome-gpt4o-images](https://github.com/jamez-bondos/awesome-gpt4o-images)), vì bản Gemini không ra chất kính mờ.
+Ảnh `ai-img-case-81` và `ai-img-case-93` dùng bản GPT-4o của cùng mục (kho [jamez-bondos/awesome-gpt4o-images](https://github.com/jamez-bondos/awesome-gpt4o-images)), vì bản Gemini không ra chất kính.
 
 | Ảnh | Mục trong nguồn | Người viết prompt |
 |---|---|---|

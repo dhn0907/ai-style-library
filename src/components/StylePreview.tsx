@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+import { ExternalLink, LoaderCircle, Play } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 
 interface Props {
@@ -13,6 +13,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
   const videoRef = useRef<HTMLVideoElement | null>(null);
   // Khung chi tiết co theo tỷ lệ thật của clip/ảnh để không cắt mất phần nào
   const [ratio, setRatio] = useState<number | null>(null);
+  const [clip, setClip] = useState<'cho' | 'xong' | 'loi'>('cho');
   const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : '') : 'aspect-[16/10]';
   const khung = !tall || style.customDemo ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
   const fitClass = tall ? 'object-contain' : 'object-cover';
@@ -42,10 +43,32 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           loop
           muted={muted}
           playsInline
+          onLoadedData={() => setClip('xong')}
+          onError={() => setClip('loi')}
           onLoadedMetadata={(e) => setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight || null)}
           className={`w-full h-full ${fitClass}`}
         />
-        <div className={badgePos}>
+        {/* Có ảnh bìa thì ảnh bìa đã lấp chỗ trống; không có mới cần dòng chờ */}
+        {clip === 'cho' && !style.previewUrl && (
+          <div role="status" className="absolute inset-0 flex items-center justify-center gap-2 bg-neutral-900 text-xs font-medium text-white/80 pointer-events-none">
+            <LoaderCircle className="w-4 h-4 animate-spin" /> Đang tải clip
+          </div>
+        )}
+        {clip === 'loi' && (
+          <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-neutral-900 text-xs text-white/85">
+            <span className="font-medium">Không tải được clip</span>
+            <a
+              href={style.sourceUrl || style.demoVideoUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold text-white"
+            >
+              Xem ở nguồn gốc <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        )}
+        <div className={`${badgePos} ${clip === 'xong' || (clip === 'cho' && style.previewUrl) ? '' : 'hidden'}`}>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             <span className={`w-1.5 h-1.5 rounded-full ${playing ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'}`} />
             5s Video
