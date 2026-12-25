@@ -5,5 +5,6 @@
 - `cinematic-documentary-skia.*`: xem `cinematic-skill/NGUON.md` (MIT).
 - `as-*`: xem `claude-animation-skills/NGUON.md` (MIT).
 - `es-*`: xem `explainer-style-library/NGUON.md` (MIT).
+- `lo-*`: xem `lemo-opuscar/NGUON.md` (clip CC BY 4.0).
 - `ma/*.txt`: mã demo dạng chữ thuần của các mẫu `as-*` và `es-*`, cùng giấy phép với mẫu.
 - `ugc-bung-tay-doi-do*` và `cho-pug-qua-cau*`: Viral Hub cung cấp. Bản `-the` là đoạn 5 giây không tiếng cho thẻ, bản `-day-du` đủ độ dài và có tiếng. Chỉ cắt đoạn, đổi cỡ và nén.

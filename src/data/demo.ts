@@ -139,7 +139,7 @@ export const DEMO_CU: Record<string, string> = {
 const KHO_TU_LUU = [KHO_EV, 'doorlessai/stickman-video-director', 'Moh4696/cinematic-skill'];
 
 /** Clip nén dưới 500 KB thì vỡ hình nên được phép tới 900 KB. */
-export const CLIP_NANG = new Set(['ev-battle-map-tactics', 'ev-blackhole-glsl', 'ev-domain-knowledge-poster', 'ev-empire-territory-timelapse', 'ev-industrial-flow-cutaway', 'ev-heritage-architecture-walk', 'ev-motorsport-crash-replay', 'ev-siege-fortress-diagram', 'stickman-a5', 'stickman-a8', 'stickman-b6', 'stickman-b8', 'cinematic-documentary-skia']);
+export const CLIP_NANG = new Set(['ev-battle-map-tactics', 'ev-blackhole-glsl', 'ev-domain-knowledge-poster', 'ev-empire-territory-timelapse', 'ev-industrial-flow-cutaway', 'ev-heritage-architecture-walk', 'ev-motorsport-crash-replay', 'ev-siege-fortress-diagram', 'stickman-a5', 'stickman-a8', 'stickman-b6', 'stickman-b8', 'cinematic-documentary-skia', 'lo-lidar', 'lo-microscope', 'lo-pen-plotter']);
 
 /** Hai clip Viral Hub cung cấp: tên file chung trong public/demos. */
 const CLIP_VIRAL_HUB: Record<string, string> = {

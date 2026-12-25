@@ -459,13 +459,13 @@ export default function App() {
               AS
             </div>
             <div className="flex items-baseline gap-2.5 min-w-0 whitespace-nowrap">
-              <span className="text-sm font-bold tracking-tight truncate">AI Style Library</span>
+              <span className="text-xs sm:text-sm font-bold tracking-tight truncate">AI Style Library</span>
               <span className={`text-xs font-mono hidden md:inline ${mutedText}`}>{allStyles.length} styles</span>
             </div>
           </div>
 
-          {/* Điện thoại: chỉ còn biểu tượng, vùng bấm 44px; nhãn nằm ở aria-label */}
-          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          {/* Điện thoại: mỗi nút một biểu tượng, riêng "Gửi video" chỉ còn chữ để đủ chỗ cho tên trang; vùng bấm 44px */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0 whitespace-nowrap">
             {userStyles.length > 0 && (
               <button
                 onClick={exportUserStyles}
@@ -505,11 +505,11 @@ export default function App() {
               onClick={() => setShowVideoSubmit(true)}
               aria-label="Gửi video phong cách mới"
               title="Up video phong cách mới (qua cổng kiểm trùng → gửi thẳng về kho duyệt)"
-              className={`h-11 sm:h-9 px-3 sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+              className={`h-11 sm:h-9 px-2 sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                 isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
-              <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
+              <Upload className="hidden sm:block w-3.5 h-3.5 text-[#CC6B49]" />
               <span>Gửi video</span>
             </button>
           </div>

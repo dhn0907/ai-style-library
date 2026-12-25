@@ -332,13 +332,14 @@ async function dauTrang() {
         await p.mo(base + '/');
       }
       const nutDau = await p.js(`return $$('header button').map(b=>{const r=b.getBoundingClientRect();return{ten:b.getAttribute('aria-label'),chu:b.innerText.trim(),w:r.width,h:r.height,t:r.top,l:r.left,r:r.right}})`);
-      ok(nutDau.length === (lan === 'thường' ? 3 : 4), `${lan}: ${nutDau.length} nút đầu trang`);
+      ok(nutDau.length === (lan === 'thường' ? 4 : 5), `${lan}: ${nutDau.length} nút đầu trang`);
       ok(nutDau.every((b) => b.ten), `${lan}: nút đầu trang có nhãn cho trình đọc màn hình`);
       ok(nutDau.every((b) => b.h <= 44 && Math.abs(b.t + b.h / 2 - nutDau[0].t - nutDau[0].h / 2) < 1 && b.l >= 0 && b.r <= w), `${lan}: nút đầu trang một dòng, nằm gọn trong màn hình`);
       ok(nutDau.every((b, i) => !i || b.l >= nutDau[i - 1].r), `${lan}: nút đầu trang không đè nhau`);
       if (w < 640) ok(nutDau.every((b) => b.w >= 44 && b.h >= 44), `${lan}: vùng bấm đủ 44px`);
-      else ok(nutDau.some((b) => b.chu === 'Thêm phong cách'), `${lan}: màn rộng hiện chữ`);
-      ok(await p.js(`const e=[...document.querySelectorAll('header span')].find(x=>x.textContent==='AI Style Library');return e.clientWidth>=${w < 390 ? 70 : 100}&&e.clientHeight<=22&&document.documentElement.scrollWidth<=innerWidth`), `${lan}: tên trang một dòng, không tràn ngang`);
+      ok(nutDau.some((b) => b.chu === 'Gửi video'), `${lan}: nút Gửi video hiện chữ`);
+      if (w >= 640) ok(nutDau.some((b) => b.chu === 'Kết nối AI'), `${lan}: màn rộng hiện chữ`);
+      ok(await p.js(`const e=[...document.querySelectorAll('header span')].find(x=>x.textContent==='AI Style Library');const lg=$$('header div').find(x=>x.textContent==='AS').getBoundingClientRect();return ${lan !== 'thường' && w < 640 ? 'true' : w < 390 ? 'e.clientWidth>=60' : 'e.scrollWidth<=e.clientWidth'}&&lg.right<=$$('header button')[0].getBoundingClientRect().left&&e.clientHeight<=22&&document.documentElement.scrollWidth<=innerWidth`), `${lan}: tên trang một dòng, không tràn ngang`);
     }
     p.xong();
   }

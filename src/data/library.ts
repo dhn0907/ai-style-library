@@ -1,6 +1,7 @@
 import { STYLES as CHINH, type StyleItem } from './styles.ts';
 import { ANH_ATLAS } from './anh-atlas.ts';
 import { EXPLAINER_MOI } from './mau-explainer-moi.ts';
+import { MAU_LEMO } from './mau-lemo.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
@@ -13,6 +14,7 @@ export const GOC: StyleItem[] = [
   ...CHINH.slice(0, dauExplainer),
   // Explainer mới đứng đầu nhóm Explainer để không nằm khuất ở trang cuối
   ...EXPLAINER_MOI,
+  ...MAU_LEMO,
   ...CHINH.slice(dauExplainer),
   ...ANH_ATLAS,
 ];
