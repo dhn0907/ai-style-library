@@ -27,12 +27,13 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 - `src/data/library.ts` nối `styles.ts` với các file dữ liệu riêng (`anh-atlas.ts`: 59 mẫu Ảnh AI). Lô mẫu mới nên để file riêng rồi nối vào `GOC`; mỗi mẫu ở file riêng phải ghi `ngayThem` (YYYY-MM-DD) để hiện trong bộ lọc "Mới thêm" (14 ngày tính từ lần bổ sung gần nhất).
 - `src/data/nhom-con.ts`: nhóm con của Ảnh AI (7 nhóm) và Video AI (5 nhóm). Thêm mẫu hai loại này thì chọn một nhóm có sẵn.
 - Danh mục cho AI đọc (`public/llms.txt`, `styles-index.json`, `s/*.md`) do `node scripts/generate-ai-native.mjs` sinh ra, kèm tên và lời tả tiếng Việt. Đổi dữ liệu mẫu xong phải chạy lại; `check:data` báo nếu quên. Không sửa tay các file đó.
-- `src/utils/ganGiong.ts`: "Mẫu gần giống", tính từ chữ trong dữ liệu lúc build. Explainer xếp theo kiểu thể hiện ở `src/data/kieu-the-hien.ts` (xem ảnh bìa mà ghi, một mẫu được nhiều kiểu); mẫu mới chưa ghi thì kiểu được đoán từ chữ, đúng khoảng 8/10, nên vẫn nên ghi thêm. Gợi ý nào còn lệch thì chọn tay ở `CHON_TAY`.
+- `src/utils/ganGiong.ts`: "Mẫu gần giống", tính từ chữ trong dữ liệu lúc build. Explainer xếp theo kiểu thể hiện ở `src/data/kieu-the-hien.ts` (xem ảnh bìa mà ghi, một mẫu được nhiều kiểu); `check:data` bắt mọi mẫu Explainer đang hiện phải ghi kiểu; đoán từ chữ chỉ là dự phòng, đúng khoảng 6/10. Gợi ý nào còn lệch thì chọn tay ở `CHON_TAY`.
 - `src/utils/xepXen.ts`: thứ tự thẻ. Lô ảnh vẽ chung một cảnh ghi cùng `canh` để được trải xen giữa mẫu khác (tối đa 2 thẻ liền nhau); "Mới thêm" xen nhóm mọi mẫu.
 - So sánh mẫu (`src/components/SoSanh.tsx`): link dạng `#/so-sanh/<id1>,<id2>,<id3>`.
 - Không chạy `scripts/export-style-mds.mjs`: nó xóa cả thư mục `styles/` và chỉ biết mẫu trong `styles.ts`.
 - `src/utils/search.ts`: gõ có dấu khớp đúng dấu trước; kết quả xếp theo tên, từ khóa, lời tả, rồi phần còn lại. Từ khóa tiếng Việt chỉ gắn khi demo thực sự hợp.
 - `src/data/ket-qua-thu.ts`: chỉ ghi kết quả đã thử thật (công cụ, ngày, điểm).
+- Mọi mẫu đang hiện phải khác nhau rõ về chất liệu, nét, ánh sáng hoặc bố cục; chỉ khác đề tài hay màu là trùng. Trước khi thêm mẫu, xếp cạnh cả kho để so. Mẫu trùng thì ghi vào `GIONG` trong `src/data/demo.ts` (id cất → id giữ): dữ liệu giữ nguyên, link và mục yêu thích cũ mở mẫu giữ lại, xóa dòng là hiện lại.
 - `src/data/demo.ts`: mẫu chưa có demo đúng thì đưa id vào `TAM_AN` (dữ liệu giữ nguyên, xóa dòng là hiện lại). File này cũng ghi demo cũ tự lưu, link mã demo cho AI đọc và file tải của mẫu dựng bằng code.
 - `src/utils/copyChoAi.ts`: nội dung nút "Copy cho AI". `src/utils/taiMau.ts`: nút "Tải mẫu"; hình nên tự lưu trong kho hoặc nằm ở máy chủ cho phép tải (CORS), kèm ghi công trong `NGUON.md`.
 - Hình trên thẻ (`src/components/HinhMau.tsx`): bìa tĩnh nhẹ hiện trước, clip chỉ tải khi thẻ vào gần màn hình và bị gỡ khi thẻ ra xa. Không dùng GIF hay WebP động làm `previewUrl`; đổi sang MP4 H.264 không tiếng kèm bìa.

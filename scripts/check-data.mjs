@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES as CHINH } from '../src/data/styles.ts';
 import { GOC, STYLES, TAT_CA } from '../src/data/library.ts';
-import { CLIP_NANG, DEMO_CU, TAM_AN } from '../src/data/demo.ts';
+import { CLIP_NANG, DEMO_CU, GIONG, TAM_AN } from '../src/data/demo.ts';
 import { copyChoAi } from '../src/utils/copyChoAi.ts';
 import { fileCuaMau } from '../src/utils/taiMau.ts';
 import { TIENG_VIET } from '../src/data/tieng-viet.ts';
@@ -72,7 +72,12 @@ const ids = new Set(GOC.map((s) => s.id));
 
 // Mẫu tạm ẩn vẫn còn dữ liệu; mẫu đang hiện phải có demo thật, có link cho AI và có file để tải
 for (const id of [...Object.keys(TAM_AN), ...Object.keys(DEMO_CU)]) can(ids.has(id), `demo.ts có id không tồn tại: ${id}`);
-can(STYLES.length === GOC.length - Object.keys(TAM_AN).length, 'số mẫu đang hiện không bằng tổng trừ số tạm ẩn');
+can(STYLES.length === GOC.length - Object.keys(TAM_AN).length - Object.keys(GIONG).length, 'số mẫu đang hiện không bằng tổng trừ số tạm ẩn và số cất vì trùng');
+const dangHien = new Set(STYLES.map((s) => s.id));
+for (const [cat, giu] of Object.entries(GIONG)) {
+  can(ids.has(cat) && !(cat in TAM_AN), `GIONG: ${cat} không tồn tại hoặc đã nằm trong TAM_AN`);
+  can(dangHien.has(giu), `GIONG: ${cat} trỏ tới ${giu} là mẫu không hiện`);
+}
 for (const s of STYLES) {
   can(s.previewUrl || s.demoVideoUrl || s.customDemo, `[${s.id}] đang hiện nhưng chưa có demo: thêm demo hoặc đưa vào TAM_AN`);
   can(fileCuaMau(s).length, `[${s.id}] không có file để tải`);
@@ -111,7 +116,7 @@ const TIM = [
   ['tien', 'tiền', 'ev-rich-vs-broke-cashflow', ['ev-evolution-agent-blobs', 'stickman-a3', 'art-01-cave']],
   ['tien su', 'tiền sử', 'art-01-cave', ['ev-rich-vs-broke-cashflow']],
   ['tien hoa', 'tiến hóa', 'ev-evolution-agent-blobs', ['ev-rich-vs-broke-cashflow']],
-  ['so sanh', 'so sánh', 'ev-before-after-ux-slider', []],
+  ['so sanh', 'so sánh', 'ev-globaldata-3d-scale', []],
   ['ban hang', 'bán hàng', 'veo-koc-product-review', []],
   ['quang cao', 'quảng cáo', 'veo-apple-product-commercial', []],
   ['san pham', 'sản phẩm', 'cb-sunlit-coastal-product-blitz', []],
@@ -120,14 +125,14 @@ const TIM = [
   ['qua tang', 'quà tặng', 'ai-vid-crystal-emotion-35mm', []],
   ['thoi trang', 'thời trang', 'cb-y2k-streetwear-sticker-collage-style', []],
   ['my pham', 'mỹ phẩm', 'cb-sunlit-coastal-product-blitz', []],
-  ['do an', 'đồ ăn', 'cb-tokyo-kawaii-travel-collage-poster-style', []],
+  ['do an', 'đồ ăn', 'es-dark-showroom-3d', []],
   ['tai chinh', 'tài chính', 'ev-wealth-compounding', []],
   ['suc khoe', 'sức khỏe', 'ev-pharma-moa-whiteboard', []],
   ['y te', 'y tế', 'ev-clinical-procedure-3d', []],
-  ['giao duc', 'giáo dục', 'stickman-b9', []],
+  ['giao duc', 'giáo dục', 'boss-mascot-owl-explainer', []],
   ['cong nghe', 'công nghệ', 'ev-coldfusion-empire', []],
   ['lich su', 'lịch sử', 'stickman-a5', []],
-  ['ban do', 'bản đồ', 'ev-vox-halftone', []],
+  ['ban do', 'bản đồ', 'as-paper-popup-map', []],
   ['so lieu', 'số liệu', 'ev-stat-chart-race', []],
   ['dong ho', 'Đồng hồ', 'art-23-dali', []],
   ['gap giay', 'gấp giấy', 'anh-gap-giay', []],
@@ -185,10 +190,16 @@ const chung = (a, b) => [...(kieu.get(a) ?? [])].some((k) => kieu.get(b)?.has(k)
 const gan = tinhGanGiong(STYLES);
 const daGhi = exp.filter((id) => coKieu.has(id.replace(/^ev-/, '')));
 for (const id of daGhi) can(gan[id].every((x) => chung(id, x)), `[${id}] gợi ý khác kiểu thể hiện: ${gan[id].filter((x) => !chung(id, x))}`);
-const thuMoi = new Set(daGhi.filter((_, i) => i % 7 === 0));
-const nhuMoi = tinhGanGiong(STYLES, 4, thuMoi);
-const dungKieu = [...thuMoi].flatMap((id) => nhuMoi[id].map((x) => chung(id, x))).filter(Boolean).length / (thuMoi.size * 4);
-can(dungKieu > 0.65, `mẫu Explainer chưa ghi kiểu: chỉ ${Math.round(dungKieu * 100)}% gợi ý đúng kiểu`);
+for (const id of exp) can(coKieu.has(id.replace(/^ev-/, '')), `[${id}] chưa ghi kiểu thể hiện trong kieu-the-hien.ts`);
+// Đoán kiểu bằng chữ chỉ là dự phòng cho mẫu quên ghi kiểu. Giấu lần lượt từng phần bảy số mẫu để đo trên mọi mẫu, không lệ thuộc 15 mẫu rơi trúng.
+// Kho không còn mẫu sinh đôi nên đoán khó hơn trước (đo 25/12/2026: khoảng 6/10 gợi ý đúng kiểu).
+let dungKieu = 0;
+for (let r = 0; r < 7; r++) {
+  const giau = new Set(daGhi.filter((_, i) => i % 7 === r));
+  const nhuMoi = tinhGanGiong(STYLES, 4, giau);
+  for (const id of giau) dungKieu += nhuMoi[id].filter((x) => chung(id, x)).length / (daGhi.length * 4);
+}
+can(dungKieu > 0.55, `mẫu Explainer chưa ghi kiểu: chỉ ${Math.round(dungKieu * 100)}% gợi ý đúng kiểu`);
 
 // Thứ tự thẻ: không quá 2 thẻ liền nhau cùng cảnh; "Mới thêm" xen nhóm cả khi có thêm lô Explainer mới
 const dai = (ds, khoa) => ds.reduce(([max, n, t], s) => { const k = khoa(s); const m = k && k === t ? n + 1 : k ? 1 : 0; return [Math.max(max, m), m, k]; }, [0, 0])[0];
@@ -215,7 +226,8 @@ const pub = (f) => (fs.existsSync(path.join(root, 'public', f)) ? fs.readFileSyn
 const danhMuc = taoDanhMuc();
 const cu = [...danhMuc].filter(([f, nd]) => pub(f) !== nd).map(([f]) => f);
 can(!cu.length, `${cu.length} file danh mục cho AI đã cũ (${cu.slice(0, 3).join(', ')}): chạy node scripts/generate-ai-native.mjs`);
-for (const f of fs.readdirSync(path.join(root, 'public/s'))) can(danhMuc.has(`s/${f}`), `public/s/${f} là của mẫu không còn hiện`);
+// Mẫu cất vì trùng kiểu: giữ file cũ để link đã đưa cho AI trước đây không chết
+for (const f of fs.readdirSync(path.join(root, 'public/s'))) can(danhMuc.has(`s/${f}`) || f.replace(/\.md$/, '') in GIONG, `public/s/${f} là của mẫu không còn hiện`);
 const llms = pub('llms.txt');
 const muc = new Map(JSON.parse(pub('styles-index.json') || '[]').map((s) => [s.id, s]));
 can(muc.size === STYLES.length, `styles-index.json có ${muc.size} mẫu, web có ${STYLES.length}`);
@@ -232,7 +244,7 @@ const goiMcp = (name, args) => {
   mcp({ method: 'POST', body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } } }, res);
   return kq?.result?.content?.[0]?.text ?? '';
 };
-for (const [q, id] of [['người que', 'stickman-a1'], ['nguoi que', 'stickman-a1'], ['tiền sử', 'art-01-cave'], ['bản đồ báo chí', 'ev-vox-halftone'], ['gap giay', 'anh-gap-giay'], ['vox', 'ev-vox-halftone']])
+for (const [q, id] of [['người que', 'stickman-a1'], ['nguoi que', 'stickman-a1'], ['tiền sử', 'art-01-cave'], ['bản đồ báo chí', 'as-paper-popup-map'], ['gap giay', 'anh-gap-giay'], ['vox', 'as-paper-popup-map']])
   can(JSON.parse(goiMcp('search_styles', { query: q, limit: 20 }) || '[]').some((s) => s.id === id), `api/mcp.js tìm "${q}" không ra ${id}`);
 can(goiMcp('get_style_spec', { id: 'art-01-cave' }).includes('Tranh hang động tiền sử'), 'api/mcp.js get_style_spec thiếu tên tiếng Việt');
 
@@ -241,4 +253,4 @@ if (loi.length) {
   process.exit(1);
 }
 const dem = (c) => STYLES.filter((s) => s.category === c).length;
-console.log(`Dữ liệu đạt: ${STYLES.length} mẫu đang hiện (${NHOM.map((c) => `${c} ${dem(c)}`).join(', ')}), ${Object.keys(TAM_AN).length} mẫu tạm ẩn.`);
+console.log(`Dữ liệu đạt: ${STYLES.length} mẫu đang hiện (${NHOM.map((c) => `${c} ${dem(c)}`).join(', ')}), ${Object.keys(TAM_AN).length} mẫu tạm ẩn, ${Object.keys(GIONG).length} mẫu cất vì trùng kiểu.`);

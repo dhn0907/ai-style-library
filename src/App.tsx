@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
-import { TAM_AN } from './data/demo';
+import { GIONG, TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
 import { xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
@@ -49,25 +49,28 @@ const LINK_PREFIX = '#/mau/';
 const SO_PREFIX = '#/so-sanh/';
 const MOI = mauMoi(STYLES);
 
-/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-vox-halftone hoặc ?style=ev-vox-halftone). */
+/** Mẫu đã cất vì trùng kiểu thì dùng mẫu giữ lại, để link và mục yêu thích cũ vẫn chạy. */
+const mauGiu = (id: string) => GIONG[id] ?? id;
+
+/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-bento-keynote hoặc ?style=ev-bento-keynote). */
 function idTuLink(): string | null {
   if (location.hash.startsWith(LINK_PREFIX)) {
     try {
-      return decodeURIComponent(location.hash.slice(LINK_PREFIX.length)) || null;
+      return mauGiu(decodeURIComponent(location.hash.slice(LINK_PREFIX.length))) || null;
     } catch {
       return null;
     }
   }
   if (location.hash.startsWith(SO_PREFIX)) return null;
   const sp = new URLSearchParams(location.search);
-  return sp.get('style') || null;
+  return mauGiu(sp.get('style') ?? '') || null;
 }
 
 /** Các mẫu đang so sánh, đọc từ địa chỉ trang (vd #/so-sanh/id1,id2). */
 function soTuLink(): string[] | null {
   if (!location.hash.startsWith(SO_PREFIX)) return null;
   try {
-    return [...new Set(decodeURIComponent(location.hash.slice(SO_PREFIX.length)).split(',').filter(Boolean))].slice(0, TOI_DA_SO);
+    return [...new Set(decodeURIComponent(location.hash.slice(SO_PREFIX.length)).split(',').filter(Boolean).map(mauGiu))].slice(0, TOI_DA_SO);
   } catch {
     return [];
   }
@@ -129,7 +132,7 @@ export default function App() {
   const [userStyles, setUserStyles] = useState<StyleItem[]>(() =>
     docMang(STORAGE_KEY, (x): x is StyleItem => typeof (x as StyleItem | null)?.id === 'string'),
   );
-  const [favs, setFavs] = useState<Set<string>>(() => new Set(docMang(FAV_KEY, (x): x is string => typeof x === 'string')));
+  const [favs, setFavs] = useState<Set<string>>(() => new Set(docMang(FAV_KEY, (x): x is string => typeof x === 'string').map(mauGiu)));
 
   useEffect(() => {
     ghi(THEME_KEY, isDark ? 'dark' : 'light');

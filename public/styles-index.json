@@ -345,40 +345,6 @@
     "stylePrompt": "{\n  \"style_name\": \"Plush Comic Toy Product Poster Style\",\n  \"style_slug\": \"plush-comic-toy-product-poster-style\",\n  \"style_version\": \"2026.05.15\",\n  \"style_summary\": \"A loud toy-product poster style built around one fuzzy plush product hero, retro cream poster paper, a cyan circular backdrop, oversized slanted comic typography, thick black shadows, doodle annotations, sticker labels, lightning graphics, and dense campaign microcopy.\",\n  \"category\": \"Product + Campaign\",\n  \"environment_variables\": {\n    \"SUBJECT\": \"main plush product, toy vehicle, mascot object, gadget, food mascot, or collectible prop\",\n    \"SUBJECT_ACTION\": \"parked, bouncing, leaning forward, racing, floating, charging, wobbling, or posing like a hero product\",\n    \"PRODUCT_OR_PROP\": \"plush car, scooter, radio, vending machine, snack pack, mini bus, camera, delivery pod, noodle cart, or featured toy object\",\n    \"LOCATION\": \"cream studio poster backdrop, toy catalog set, tabletop product stage, campaign poster scene, or flat editorial background\",\n    \"BACKGROUND_ELEMENTS\": \"large cyan circle, giant tilted block headline, doodle icons, sticker labels, lightning patches, warning-card graphic, small product metadata\",\n    \"MAIN_TEXT\": \"short loud campaign headline, preferably 1 to 4 words\",\n    \"SECONDARY_TEXT\": \"small product-series caption, tiny spec label, date line, mock catalog note, or playful warning label\",\n    \"ACCENT_SYMBOL\": \"lightning bolt, arrow capsule, doodle fish, cloud puff, speed line, hazard triangle, steam doodle, or stitched patch\",\n    \"WARDROBE_STYLE\": \"not applicable for objects; use plush surface styling, sewn patches, fuzzy trim, cartoon eyes, and toy-like color blocking\",\n    \"ASPECT_RATIO\": \"9:16 vertical poster or 16:9 horizontal campaign poster\",\n    \"PRODUCT_TEXTURE\": \"dens\n..."
   },
   {
-    "id": "cb-tokyo-kawaii-travel-collage-poster-style",
-    "tag": "@tokyo-kawaii-travel-collage-poster-style",
-    "nameVi": "Cắt Dán Du Lịch Thành Phố Kawaii",
-    "nameEn": "Tokyo Kawaii Travel Collage",
-    "category": "image",
-    "subCategory": "Áp phích & in ấn",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Poster du lịch cắt dán dày đặc: chữ to trên từng ô giấy, nhân vật viền trắng, nhãn dán món ăn và vé tàu. Ảnh mẫu làm về Seoul; nguồn đặt tên theo Tokyo.",
-    "keywordsVi": [
-      "du lịch",
-      "cắt dán",
-      "nhãn dán",
-      "món ăn",
-      "đồ ăn",
-      "Hàn Quốc",
-      "Seoul",
-      "dễ thương",
-      "áp phích"
-    ],
-    "bestFor": [
-      "Nghệ thuật & Editorial",
-      "Poster quảng cáo / Social Media",
-      "Ảnh đồng bộ nhận diện thương hiệu"
-    ],
-    "compatibleTools": [
-      "GPT Image 2",
-      "Midjourney",
-      "Nano Banana Pro",
-      "Flux"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/cb-tokyo-kawaii-travel-collage-poster-style.md",
-    "stylePrompt": "{\n  \"style_name\": \"Tokyo Kawaii Travel Collage Poster\",\n  \"style_slug\": \"tokyo-kawaii-travel-collage-poster-style\",\n  \"style_version\": \"1.0.0\",\n  \"style_summary\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n  \"category\": \"Travel + City\",\n  \"environment_variables\": {\n    \"SUBJECT\": \"main cutout person, character, model, traveler, idol, or fashion figure\",\n    \"SUBJECT_ACTION\": \"gesture or pose toward the viewer\",\n    \"PRODUCT_OR_PROP\": \"object, product, prop, or visual anchor\",\n    \"LOCATION\": \"environment or setting\",\n    \"BACKGROUND_ELEMENTS\": \"secondary scene details and visual texture\",\n    \"MAIN_TEXT\": \"large destination headline\",\n    \"SECONDARY_TEXT\": \"small slogan, greeting, or travel phrase\",\n    \"ACCENT_SYMBOL\": \"separator, sticker, symbol, or decorative mark\",\n    \"WARDROBE_STYLE\": \"styling, clothing, character, or visual treatment\",\n    \"ASPECT_RATIO\": \"9:16 vertical poster or 16:9 horizontal banner\"\n  },\n  \"style_fidelity_anchors\": [\n    \"Preserve the core visual identity: A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use a maximalist Japanese travel scrapbook collage layout.\",\n    \"Place the cutout subject large in the center with a sticker-like white edge.\",\n    \"Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping.\",\n \n..."
-  },
-  {
     "id": "cb-crimson-noir-newsprint-editorial-style",
     "tag": "@crimson-noir-newsprint-editorial-style",
     "nameVi": "Tạp Chí Báo In Đỏ Đen Noir",
@@ -663,36 +629,6 @@
     "stylePrompt": "retexture the image attached based on the JSON aesthetic below\n{\n  \"style\": \"photorealistic 3D render\",\n  \"material\": \"glass with transparent and iridescent effects\",\n  \"surface_texture\": \"smooth, polished with subtle reflections and refractive effects\",\n  \"lighting\": {\n    \"type\": \"studio HDRI\",\n    \"intensity\": \"high\",\n    \"direction\": \"angled top-left key light and ambient fill\",\n    \"accent_colors\": [\"blue\", \"green\", \"purple\"],\n    \"reflections\": true,\n    \"refractions\": true,\n    \"dispersion_effects\": true,\n    \"bloom\": true\n  },\n  \"color_scheme\": {\n    \"primary\": \"transparent with iridescent blue, green, and purple hues\",\n    \"secondary\": \"crystal-clear with subtle chromatic shifts\",\n    \"highlights\": \"soft, glowing accents reflecting rainbow-like effects\",\n    \"rim_light\": \"soft reflective light around edges\"\n  },\n  \"background\": {\n    \"color\": \"black\",\n    \"vignette\": true,\n    \"texture\": \"none\"\n  },\n  \"post_processing\": {\n    \"chromatic_aberration\": true,\n    \"glow\": true,\n    \"high_contrast\": true,\n    \"sharp_details\": true\n  }\n}"
   },
   {
-    "id": "ai-img-case-92",
-    "tag": "@ai-img-case-92",
-    "nameVi": "Hiệu Ứng 3D Nhảy Ra Khỏi Khung",
-    "nameEn": "Perspective 3D Pop-Out Effect",
-    "category": "image",
-    "subCategory": "Quảng cáo & sản phẩm",
-    "aspectRatio": "1:1 / 4:5",
-    "summaryVi": "Người mặc áo khoác vest, đi giày thể thao đứng chống nạnh như nhô ra khỏi màn hình điện thoại cầm tay. Nền xám sạch.",
-    "keywordsVi": [
-      "điện thoại",
-      "nhô khỏi khung",
-      "nhân vật",
-      "mạng xã hội",
-      "3D"
-    ],
-    "bestFor": [
-      "Social & Viral",
-      "Ảnh sáng tạo Social / Ecommerce"
-    ],
-    "compatibleTools": [
-      "Nano Banana",
-      "Gemini Image",
-      "GPT Image",
-      "Midjourney",
-      "Flux"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-img-case-92.md",
-    "stylePrompt": "Hyperrealistic, top-down bird's-eye view shot, a beautiful Instagram model [Anne Hathaway / see reference image], with exquisite and beautiful makeup and fashionable styling, standing on the screen of a smartphone held up by someone. The image creates a strong perspective illusion. Emphasize the 3D effect of the girl standing out from the phone. She wears black-rimmed glasses, high-street fashion, and strikes a cute, playful pose. The phone screen is treated as a dark floor, like a small stage. The scene uses strong forced perspective to show the proportional difference between the hand, the phone, and the girl. The background is clean gray, using soft indoor light, shallow depth of field, and the overall style is surrealistic photorealistic compositing. Very strong perspective."
-  },
-  {
     "id": "ai-img-case-91",
     "tag": "@ai-img-case-91",
     "nameVi": "Bản Đồ Kho Báu Cổ Trên Giấy Da",
@@ -941,38 +877,6 @@
     "stylePrompt": "Show a clear 45-degree bird’s-eye view of an isometric miniature city scene featuring Shanghai’s iconic buildings, such as the Oriental Pearl Tower and the Bund. The weather effect—cloudy—blends softly into the city, interacting gently with the architecture. Use physically based rendering (PBR) and realistic lighting. Solid color background, crisp and clean. Centered composition to highlight the precision and detail of the 3D model. Display “Shanghai Cloudy 20°C” and a cloudy weather icon at the top of the image."
   },
   {
-    "id": "ai-img-case-81",
-    "tag": "@ai-img-case-81",
-    "nameVi": "Biến Vật Thể Thành Kính Mờ 3D",
-    "nameEn": "3D Translucent Glass Transformation",
-    "category": "image",
-    "subCategory": "3D & thủ công",
-    "aspectRatio": "1:1 / 4:5",
-    "summaryVi": "Cốc giấy mang đi hóa thành khối kính mờ phủ sương, chỉ logo xanh là rõ. Cốc lơ lửng trên nền xám, bóng đổ mềm.",
-    "keywordsVi": [
-      "kính mờ",
-      "trong mờ",
-      "sản phẩm",
-      "cà phê",
-      "đồ uống",
-      "quảng cáo",
-      "3D"
-    ],
-    "bestFor": [
-      "3D & Glass",
-      "Ảnh sáng tạo Social / Ecommerce"
-    ],
-    "compatibleTools": [
-      "Nano Banana",
-      "Gemini Image",
-      "GPT Image",
-      "Midjourney",
-      "Flux"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-img-case-81.md",
-    "stylePrompt": "A soft, 3D translucent glass of the attached image with a frosty matte finish and detailed texture, original colors, centered on a light gray background, floats gently in space, soft shadows, natural lighting"
-  },
-  {
     "id": "ai-img-case-80",
     "tag": "@ai-img-case-80",
     "nameVi": "Danh Thiếp Kiểu Mã Code (JSON Card)",
@@ -1192,38 +1096,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/veo-amazon-room-unboxing.md",
     "stylePrompt": "{\n  \"scene_description\": \"A dull backyard seen from above. An Amazon package sits in the center. It opens instantly, triggering a fast, rhythmic transformation: sofas, pergola, fire pit, table, chairs, trees, plants, and lights blop into place, turning the space into a lush, high-end garden.\",\n  \"visual_style\": \"realistic\",\n  \"camera_movement\": \"aerial descent, then slow tracking-in as the garden builds\",\n  \"main_subject\": \"Amazon box triggering the creation of a furnished modern garden\",\n  \"background_setting\": \"residential backyard\",\n  \"lighting_mood\": \"warm natural afternoon light\",\n  \"audio_cue\": \"clean blop sounds for each object; soft ambient nature background\"\n}"
-  },
-  {
-    "id": "veo-ikea-room-unboxing",
-    "tag": "@veo-ikea-room-unboxing",
-    "nameVi": "Mở Hộp Nội Thất Tự Lắp Ráp (IKEA Style)",
-    "nameEn": "IKEA Furniture Pop-Up Unboxing",
-    "category": "video",
-    "subCategory": "Quảng cáo & mở hộp",
-    "aspectRatio": "9:16 / 16:9",
-    "summaryVi": "Thùng giấy rung giữa căn phòng trống rồi nổ tung, giường, kệ và ghế bay vào đúng chỗ. Máy đặt cố định, nắng xiên cửa sổ.",
-    "keywordsVi": [
-      "quảng cáo",
-      "bán hàng",
-      "sản phẩm",
-      "mở hộp",
-      "nội thất",
-      "phòng ngủ",
-      "lắp ráp",
-      "biến hình"
-    ],
-    "bestFor": [
-      "Ecommerce & Unboxing",
-      "TikTok / Reels / YouTube Shorts",
-      "Quảng cáo & Affiliate AI"
-    ],
-    "compatibleTools": [
-      "Veo 3.1",
-      "Kling",
-      "Sora"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/veo-ikea-room-unboxing.md",
-    "stylePrompt": "{\n  \"description\": \"Cinematic shot of a sunlit Scandinavian bedroom. A sealed IKEA box trembles, opens, and flat pack furniture assembles rapidly into a serene, styled room highlighted by a yellow IKEA throw on the bed. No text.\",\n  \"style\": cinematic\",\n  \"camera\": \"fixed wide angle\",\n  \"lighting\": \"natural warm with cool accents\",\n  \"room\": \"Scandinavian bedroom\",\n  \"elements\": [\n    \"IKEA box (logo visible)\",\n    \"bed with yellow throw\",\n    \"bedside tables\",\n    \"lamps\",\n    \"wardrobe\",\n    \"shelves\",\n    \"mirror\",\n    \"art\",\n    \"rug\",\n    \"curtains\",\n    \"reading chair\",\n    \"plants\"\n  ],\n  \"motion\": \"box opens, furniture assembles precisely and rapidly\",\n  \"ending\": \"calm, modern space with yellow IKEA accent\",\n  \"text\": \"none\",\n  \"keywords\": [\n    \"16:9\",\n    \"IKEA\",\n    \"Scandinavian\",\n    \"fast assembly\",\n    \"no text\",\n    \"warm & cool tones\"\n  ]\n}"
   },
   {
     "id": "veo-apple-product-commercial",
@@ -2008,68 +1880,6 @@
     "stylePrompt": "Dark cinematic 3D product showroom. An empty charcoal concrete hall with softly wet reflective floor, long industrial tube lights, light fog, and one round turntable with a glowing white ring. The product is the only colorful thing, with realistic materials and long highlight strips; everything else is desaturated gray. Fast hard cuts between low wide shot, hero close-up and a slow push. Then the product separates vertically into its parts, each with a thin white leader line and a typed label. End with a small two-bar price chart beside the product. White captions with thin black outline, film grain, subtle vignette. No brand names."
   },
   {
-    "id": "ev-3d-globe-network",
-    "tag": "@3d-globe-network",
-    "nameVi": "Mạng cáp biển và vệ tinh 3D",
-    "nameEn": "3D Subsea & Orbital Network",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một tín hiệu băng qua Đại Tây Dương, chui vào trong sợi cáp quang bọc thép rồi đi qua quỹ đạo thấp quanh Trái Đất.",
-    "keywordsVi": [
-      "bản đồ",
-      "quả địa cầu",
-      "internet",
-      "cáp quang",
-      "vệ tinh",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-3d-globe-network.md",
-    "stylePrompt": "Use the exact '3d-globe-network' (3D Subsea & Orbital Network) visual style from doorlessai/explainer-video. Trace a signal across the Atlantic, inside an armored fiber cable and through low Earth orbit. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-agent-swarm-orch",
-    "tag": "@agent-swarm-orch",
-    "nameVi": "Sơ đồ nhiều AI cùng làm việc",
-    "nameEn": "Multi-Agent Topology",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Một bộ điều phối ở giữa chia việc cho sáu khung làm việc đang chạy, có vòng kiểm tra chất lượng tự sửa lỗi.",
-    "keywordsVi": [
-      "AI",
-      "agent",
-      "tự động hóa",
-      "sơ đồ",
-      "quy trình",
-      "công nghệ"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-agent-swarm-orch.md",
-    "stylePrompt": "Use the exact 'agent-swarm-orch' (Multi-Agent Topology) visual style from doorlessai/explainer-video. Central orchestrator fanning tasks across six live sandbox panes with self-healing QA feedback. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-ai-automation-pipeline",
     "tag": "@ai-automation-pipeline",
     "nameVi": "Dây chuyền nội dung và khách hàng tự động",
@@ -2163,38 +1973,6 @@
     "stylePrompt": "Use the exact 'algorithm-manim-canvas' (Animated Algorithm Visualizer) visual style from doorlessai/explainer-video. Watch two search fronts cross a river of violet ink and trace the same shortest path. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-amerra-medical-3d",
-    "tag": "@amerra-medical-3d",
-    "nameVi": "Mặt cắt mô cơ thể 3D",
-    "nameEn": "Clinical 3D Tissue Cutaway",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo làn sương mịn đi qua khoang mũi trong suốt đến bề mặt lớp niêm mạc.",
-    "keywordsVi": [
-      "y học",
-      "y tế",
-      "giải phẫu",
-      "mũi",
-      "cơ thể người",
-      "3D",
-      "sức khỏe"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-amerra-medical-3d.md",
-    "stylePrompt": "Use the exact 'amerra-medical-3d' (Clinical 3D Tissue Cutaway) visual style from doorlessai/explainer-video. Follow a fine mist through a translucent nasal passage to the surface of the lining. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-anatomy-orbit-tutorial",
     "tag": "@anatomy-orbit-tutorial",
     "nameVi": "Bài giảng giải phẫu xoay 3D",
@@ -2229,38 +2007,6 @@
     "stylePrompt": "Use the exact 'anatomy-orbit-tutorial' (3D Anatomy Orbit Tutorial) visual style from doorlessai/explainer-video. Orbit a dissected shoulder and follow each golden muscle from the shoulder blade to the upper arm. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-ancient-athens-3d",
-    "tag": "@ancient-athens-3d",
-    "nameVi": "Phục dựng đền cổ điển 3D",
-    "nameEn": "3D Classical Temple Reconstruction",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Bay qua mái đá cẩm thạch, ngước nhìn trán tường có tranh vẽ rồi băng qua sảnh râm về phía ánh sáng.",
-    "keywordsVi": [
-      "lịch sử",
-      "kiến trúc",
-      "đền cổ",
-      "Hy Lạp",
-      "Athens",
-      "phục dựng",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-ancient-athens-3d.md",
-    "stylePrompt": "Use the exact 'ancient-athens-3d' (3D Classical Temple Reconstruction) visual style from doorlessai/explainer-video. Fly over a marble roof, look up into a painted pediment and cross the shaded hall toward daylight. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-ancient-civ-mapboard",
     "tag": "@ancient-civ-mapboard",
     "nameVi": "Bản đồ các nền văn minh cổ",
@@ -2289,39 +2035,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-ancient-civ-mapboard.md",
     "stylePrompt": "Use the exact 'ancient-civ-mapboard' (Ancient Civilization Mapboard) visual style from doorlessai/explainer-video. Ink portraits give way to a parchment atlas of sea crossings, coastal cities and painted pottery. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-api-cost-showdown",
-    "tag": "@api-cost-showdown",
-    "nameVi": "So chi phí phần mềm thuê và mã nguồn mở",
-    "nameEn": "SaaS vs. Open-Source Cost Breakdown",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Tách hóa đơn phần mềm hằng tháng thành bốn khoản có thể thay thế.",
-    "keywordsVi": [
-      "so sánh",
-      "chi phí",
-      "tài chính",
-      "phần mềm",
-      "mã nguồn mở",
-      "số liệu",
-      "tiền bạc",
-      "công nghệ"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-api-cost-showdown.md",
-    "stylePrompt": "Use the exact 'api-cost-showdown' (SaaS vs. Open-Source Cost Breakdown) visual style from doorlessai/explainer-video. Break a monthly software bill into four replaceable line items. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-astrum-space-odyssey",
@@ -2481,37 +2194,6 @@
     "stylePrompt": "Use the exact 'bazbattles-war-parchment' (Parchment Heraldry Battle Map) visual style from doorlessai/explainer-video. Ivory portraits and gilded standards track two armies across a crimson relief map. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-before-after-ux-slider",
-    "tag": "@before-after-ux-slider",
-    "nameVi": "Thanh trượt so sánh trước và sau",
-    "nameEn": "Before & After Split Wipe",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Trang thanh toán giữ nguyên vị trí trong khi thanh kéo laser gạt bỏ các nút gây rối.",
-    "keywordsVi": [
-      "so sánh",
-      "trước sau",
-      "giao diện",
-      "trang thanh toán",
-      "thiết kế",
-      "ứng dụng"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-before-after-ux-slider.md",
-    "stylePrompt": "Use the exact 'before-after-ux-slider' (Before & After Split Wipe) visual style from doorlessai/explainer-video. One checkout stays in register as a laser handle strips away competing controls. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-bento-keynote",
     "tag": "@bento-keynote",
     "nameVi": "Lưới ô tính năng kiểu buổi ra mắt",
@@ -2637,69 +2319,6 @@
     "stylePrompt": "Use the exact 'blackhole-glsl' (Relativistic Black Hole) visual style from doorlessai/explainer-video. Fall feet first toward a black hole and follow the light from the far side of its disk. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-border-microcartography",
-    "tag": "@border-microcartography",
-    "nameVi": "Bản đồ chi tiết một đường biên giới",
-    "nameEn": "Border Microcartography",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo chiếc ghim từ bản đồ thế giới đổ bóng vào từng khúc quanh của một đường biên giới.",
-    "keywordsVi": [
-      "bản đồ",
-      "biên giới",
-      "địa lý",
-      "quốc gia",
-      "địa chính trị",
-      "so sánh"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-border-microcartography.md",
-    "stylePrompt": "Use the exact 'border-microcartography' (Border Microcartography) visual style from doorlessai/explainer-video. Follow a pin from a shaded world map into the twists of a single border. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-branch-hardware-3d",
-    "tag": "@branch-hardware-3d",
-    "nameVi": "Mặt cắt vi mạch và chip 3D",
-    "nameEn": "3D Microchip & Silicon Cutaway",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đi vào bộ xử lý, từ bộ điều áp xuống đến một kênh dẫn điện duy nhất.",
-    "keywordsVi": [
-      "chip",
-      "vi mạch",
-      "phần cứng",
-      "máy tính",
-      "công nghệ",
-      "mặt cắt",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-branch-hardware-3d.md",
-    "stylePrompt": "Use the exact 'branch-hardware-3d' (3D Microchip & Silicon Cutaway) visual style from doorlessai/explainer-video. Follow a processor from its voltage regulators down to a single conducting channel. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-canon-ship-turntable",
     "tag": "@canon-ship-turntable",
     "nameVi": "Tàu vũ trụ chở hàng trên bàn xoay 3D",
@@ -2792,98 +2411,6 @@
     "stylePrompt": "Use the exact 'cellular-bio-3d' (Bioluminescent Microscopic 3D Biology) visual style from doorlessai/explainer-video. Travel from a capillary bed through a translucent cell to the rotating machinery of a mitochondrial membrane. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-cgpgrey-stick-logic",
-    "tag": "@cgpgrey-stick-logic",
-    "nameVi": "Người que cướp biển giải thích bầu cử",
-    "nameEn": "Monochrome Stick-Figure Logic",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Chín cướp biển người que bỏ phiếu chọn thuyền trưởng giữa ba ứng viên, nền màu tươi và bong bóng thoại.",
-    "keywordsVi": [
-      "người que",
-      "cướp biển",
-      "logic",
-      "bầu cử",
-      "giải thích"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cgpgrey-stick-logic.md",
-    "stylePrompt": "Use the exact 'cgpgrey-stick-logic' (Monochrome Stick-Figure Logic) visual style from doorlessai/explainer-video. Nine pirates, three candidates and a single very important hat. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-cinema-code-diff",
-    "tag": "@cinema-code-diff",
-    "nameVi": "So sánh mã nguồn và biểu đồ hiệu năng",
-    "nameEn": "Code Diff & Flamegraph",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Trình soạn mã nền tối gọn gàng cho thấy thuật toán được viết lại trực tiếp, bên cạnh biểu đồ độ trễ đang co lại.",
-    "keywordsVi": [
-      "so sánh",
-      "lập trình",
-      "mã nguồn",
-      "hiệu năng",
-      "biểu đồ",
-      "công nghệ"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cinema-code-diff.md",
-    "stylePrompt": "Use the exact 'cinema-code-diff' (Code Diff & Flamegraph) visual style from doorlessai/explainer-video. Clean dark-mode editor showing a live algorithmic refactor alongside a collapsing latency flamegraph. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-civic-infra-exploded",
-    "tag": "@civic-infra-exploded",
-    "nameVi": "Hạ tầng đô thị tách lớp",
-    "nameEn": "Civic Infrastructure Exploded",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Nhấc cả con phố lên, bóc sợi cáp ngầm dưới biển và theo một tia sáng băng qua Đại Tây Dương.",
-    "keywordsVi": [
-      "hạ tầng",
-      "thành phố",
-      "cáp biển",
-      "kỹ thuật",
-      "tách lớp",
-      "3D"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-civic-infra-exploded.md",
-    "stylePrompt": "Use the exact 'civic-infra-exploded' (Civic Infrastructure Exploded) visual style from doorlessai/explainer-video. Lift a city street, peel back a submarine cable and follow a flash of light across the Atlantic. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-clean-vector-explainer",
     "tag": "@clean-vector-explainer",
     "nameVi": "Video giải thích đồ họa phẳng gọn gàng",
@@ -2912,36 +2439,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-clean-vector-explainer.md",
     "stylePrompt": "Use the exact 'clean-vector-explainer' (Clean Vector Explainer) visual style from doorlessai/explainer-video. A tiny runner pushes a giant switch. Each morning, a colored signal traces the habit taking shape. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-cli-terminal-launch",
-    "tag": "@cli-terminal-launch",
-    "nameVi": "Giới thiệu công cụ dòng lệnh nền kính mờ",
-    "nameEn": "Frosted CLI Walkthrough",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Cửa sổ dòng lệnh trong mờ trên màn hình cực quang, chạy một lệnh dựng bên cạnh cửa sổ xem trước trực tiếp.",
-    "keywordsVi": [
-      "lập trình",
-      "dòng lệnh",
-      "phần mềm",
-      "ra mắt",
-      "công nghệ"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cli-terminal-launch.md",
-    "stylePrompt": "Use the exact 'cli-terminal-launch' (Frosted CLI Walkthrough) visual style from doorlessai/explainer-video. Translucent terminal over an aurora desktop running a one-line build alongside a live preview window. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-clinical-procedure-3d",
@@ -3007,68 +2504,6 @@
     "stylePrompt": "Use the exact 'coldfusion-empire' (Dark Tech Empire Documentary) visual style from doorlessai/explainer-video. Follow a graphics chip from a flight simulator to the racks of an AI data center. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-cosmos-ambient-odyssey",
-    "tag": "@cosmos-ambient-odyssey",
-    "nameVi": "Trôi giữa vũ trụ tĩnh lặng",
-    "nameEn": "Ambient Cosmos Odyssey",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Trôi qua một thiên hà xoắn ốc, theo các sợi vật chất quanh khoảng trống rồi lùi ra đến chân trời của không gian nhìn thấy được.",
-    "keywordsVi": [
-      "vũ trụ",
-      "thiên hà",
-      "thiên văn",
-      "khoa học",
-      "thư giãn",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cosmos-ambient-odyssey.md",
-    "stylePrompt": "Use the exact 'cosmos-ambient-odyssey' (Ambient Cosmos Odyssey) visual style from doorlessai/explainer-video. Drift through a spiral galaxy, follow filaments around a void and pull back to the horizon of visible space. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-crash-physics-3d",
-    "tag": "@crash-physics-3d",
-    "nameVi": "Mô phỏng va chạm xe 3D",
-    "nameEn": "3D Vehicle Trajectory & Impact Physics",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo chiếc xe hai cửa màu vàng vào đường hầm và xem lại khoảnh khắc cú va sượt làm đầu xe xoay đi.",
-    "keywordsVi": [
-      "ô tô",
-      "tai nạn",
-      "vật lý",
-      "va chạm",
-      "mô phỏng",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-crash-physics-3d.md",
-    "stylePrompt": "Use the exact 'crash-physics-3d' (3D Vehicle Trajectory & Impact Physics) visual style from doorlessai/explainer-video. Follow a yellow coupe into a tunnel and replay the instant a glancing blow turns its nose. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-cyberpunk-glitch",
     "tag": "@cyberpunk-glitch",
     "nameVi": "Giao diện nhiễu sóng công nghiệp",
@@ -3097,67 +2532,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cyberpunk-glitch.md",
     "stylePrompt": "Use the exact 'cyberpunk-glitch' (Industrial Glitch HUD) visual style from doorlessai/explainer-video. High-contrast yellow and carbon frames with chamfered type, telemetry matrices, and RGB cuts. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-day30-challenge-tracker",
-    "tag": "@day30-challenge-tracker",
-    "nameVi": "Bảng điểm thử thách 30 ngày",
-    "nameEn": "30-Day Experiment Scoreboard",
-    "category": "explainer",
-    "subCategory": "Shorts & Viral Hook",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Sổ đơn hàng của một thợ in đóng dấu từng lần bán được hàng và từng ngày vắng khách.",
-    "keywordsVi": [
-      "thử thách",
-      "bán hàng",
-      "số liệu",
-      "theo dõi",
-      "30 ngày",
-      "kinh doanh"
-    ],
-    "bestFor": [
-      "Shorts & Viral Hook",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-day30-challenge-tracker.md",
-    "stylePrompt": "Use the exact 'day30-challenge-tracker' (30-Day Experiment Scoreboard) visual style from doorlessai/explainer-video. A printmaker's order log stamps every sale and every quiet day. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-dayone-docu-essay",
-    "tag": "@dayone-docu-essay",
-    "nameVi": "Phim luận nét mực đen và đỏ thẫm",
-    "nameEn": "Monochrome Ink & Crimson Essay",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Một cái bóng mời thêm một phút nữa. Chiếc đồng hồ đầu giường giữ lại hóa đơn.",
-    "keywordsVi": [
-      "kể chuyện",
-      "thời gian",
-      "thói quen",
-      "đen trắng",
-      "phim tài liệu"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-dayone-docu-essay.md",
-    "stylePrompt": "Use the exact 'dayone-docu-essay' (Monochrome Ink & Crimson Essay) visual style from doorlessai/explainer-video. A shadow offers one more minute. A bedside clock keeps the receipt. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-desktop-stickman-studio",
@@ -3345,38 +2719,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-empire-rank-timeline.md",
     "stylePrompt": "Use the exact 'empire-rank-timeline' (Empire Rank Timeline) visual style from doorlessai/explainer-video. Follow five empires across the map and watch each take its place by peak land area. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-empire-territory-timelapse",
-    "tag": "@empire-territory-timelapse",
-    "nameVi": "Bản đồ tua nhanh chiếm lĩnh thị trường",
-    "nameEn": "Market Conquest Map Timelapse",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một hãng chuyển phát hư cấu từ một kho ở Portland đến sáu trung tâm đường sắt và 74% lượng bưu kiện nước Mỹ.",
-    "keywordsVi": [
-      "bản đồ",
-      "kinh doanh",
-      "thị trường",
-      "doanh nghiệp",
-      "giao hàng",
-      "số liệu",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-empire-territory-timelapse.md",
-    "stylePrompt": "Use the exact 'empire-territory-timelapse' (Market Conquest Map Timelapse) visual style from doorlessai/explainer-video. Follow a fictional parcel carrier from one Portland depot to six rail hubs and 74% of U.S. parcel volume. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-engineering-force-diagram",
@@ -3595,97 +2937,6 @@
     "stylePrompt": "Use the exact 'flotilla-track-diagram' (Flotilla Track Diagram) visual style from doorlessai/explainer-video. Follow two white tracks across a midnight sea and watch the order of events reverse. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-founder-mrr-milestone",
-    "tag": "@founder-mrr-milestone",
-    "nameVi": "Cột mốc doanh thu của nhà sáng lập",
-    "nameEn": "Founder Revenue Milestone",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo lượt đăng ký đầu tiên qua cuốn sổ cái xanh ngọc đến mức doanh thu tháng năm chữ số.",
-    "keywordsVi": [
-      "doanh thu",
-      "khởi nghiệp",
-      "tài chính",
-      "số liệu",
-      "kinh doanh",
-      "tiền bạc"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-founder-mrr-milestone.md",
-    "stylePrompt": "Use the exact 'founder-mrr-milestone' (Founder Revenue Milestone) visual style from doorlessai/explainer-video. Follow the first subscription through a sapphire ledger to a five-figure monthly run rate. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-geo-puzzle-diagram",
-    "tag": "@geo-puzzle-diagram",
-    "nameVi": "Câu đố địa lý",
-    "nameEn": "Geography Puzzles",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Tìm điểm khác nhau giữa hai bản đồ, rồi theo chiếc thuyền và một hạt phù sa đến câu trả lời.",
-    "keywordsVi": [
-      "bản đồ",
-      "địa lý",
-      "câu đố",
-      "so sánh",
-      "giáo dục"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-geo-puzzle-diagram.md",
-    "stylePrompt": "Use the exact 'geo-puzzle-diagram' (Geography Puzzles) visual style from doorlessai/explainer-video. Spot the difference between two maps, then follow a boat and a grain of silt to the answer. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-geohistory-map-chronicle",
-    "tag": "@geohistory-map-chronicle",
-    "nameVi": "Tập bản đồ phẳng tua nhanh biên giới",
-    "nameEn": "Flat Atlas & Border Timelapse",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo đường ranh giữa hai nhà nước Đức cho đến khi nó biến mất khỏi bản đồ.",
-    "keywordsVi": [
-      "bản đồ",
-      "lịch sử",
-      "biên giới",
-      "nước Đức",
-      "quốc gia"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-geohistory-map-chronicle.md",
-    "stylePrompt": "Use the exact 'geohistory-map-chronicle' (Flat Atlas & Border Timelapse) visual style from doorlessai/explainer-video. Follow the line between two German states until it disappears from the map. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-geopolitics-chokepoint",
     "tag": "@geopolitics-chokepoint",
     "nameVi": "Bản đồ và địa cầu địa chính trị 3D",
@@ -3871,37 +3122,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-illustrated-civilization-story.md",
     "stylePrompt": "Use the exact 'illustrated-civilization-story' (Hand-Drawn Chalkboard History) visual style from doorlessai/explainer-video. A raised eyebrow, a clay impression and a question the Indus Valley left us. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-industrial-flow-cutaway",
-    "tag": "@industrial-flow-cutaway",
-    "nameVi": "Mặt cắt dây chuyền nhà máy",
-    "nameEn": "Industrial Flow Cutaway",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo dòng chất lỏng qua nhà máy được cắt lớp, từ ống nạp đến ly thành phẩm đã tách.",
-    "keywordsVi": [
-      "nhà máy",
-      "sản xuất",
-      "quy trình",
-      "kỹ thuật",
-      "công nghiệp",
-      "mặt cắt"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-industrial-flow-cutaway.md",
-    "stylePrompt": "Use the exact 'industrial-flow-cutaway' (Industrial Flow Cutaway) visual style from doorlessai/explainer-video. Follow a stream through a cutaway plant, from the feed pipe to a glass of separated product. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-inflation-basket-shrink",
@@ -4276,100 +3496,6 @@
     "stylePrompt": "Use the exact 'llm-transformer-3d' (3D Neural & Math Matrix) visual style from doorlessai/explainer-video. Follow four tokens through a stack of matrices to see how context shapes the next word. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-local-vs-cloud-stack",
-    "tag": "@local-vs-cloud-stack",
-    "nameVi": "So AI trên đám mây và AI chạy tại máy",
-    "nameEn": "Cloud vs. Local AI Architecture",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một câu lệnh từ cánh cổng đám mây bị bóp băng thông vào chiếc GPU được che chắn.",
-    "keywordsVi": [
-      "so sánh",
-      "AI",
-      "đám mây",
-      "máy tính",
-      "bảo mật",
-      "công nghệ"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-local-vs-cloud-stack.md",
-    "stylePrompt": "Use the exact 'local-vs-cloud-stack' (Cloud vs. Local AI Architecture) visual style from doorlessai/explainer-video. Follow a single prompt from a throttled cloud gate into a shielded GPU. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-macbook-3d-showcase",
-    "tag": "@macbook-3d-showcase",
-    "nameVi": "Màn ra mắt laptop titan",
-    "nameEn": "Titanium Laptop Reveal",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Chiếc máy tính xách tay mở nắp trên bàn xoay sứ. Màn hình xanh đang chạy đưa máy quay vào phần ra mắt kho mã nguồn riêng.",
-    "keywordsVi": [
-      "laptop",
-      "máy tính",
-      "sản phẩm",
-      "ra mắt",
-      "công nghệ",
-      "bàn xoay",
-      "3D"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-macbook-3d-showcase.md",
-    "stylePrompt": "Use the exact 'macbook-3d-showcase' (Titanium Laptop Reveal) visual style from doorlessai/explainer-video. A hinged notebook opens on a porcelain turntable. Its live blue display carries the camera into a personalized repository launch. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-machine-cutaway-3d",
-    "tag": "@machine-cutaway-3d",
-    "nameVi": "Mặt cắt máy móc 3D",
-    "nameEn": "3D Engineering Cutaway",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một chi tiết chuyển động từ toàn bộ cỗ máy vào mặt cắt đang hoạt động rồi trở ra.",
-    "keywordsVi": [
-      "máy móc",
-      "kỹ thuật",
-      "cơ khí",
-      "mặt cắt",
-      "3D",
-      "giáo dục"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-machine-cutaway-3d.md",
-    "stylePrompt": "Use the exact 'machine-cutaway-3d' (3D Engineering Cutaway) visual style from doorlessai/explainer-video. Follow a moving part from the whole machine into a working cross section and back. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-macmave-3d-mystery",
     "tag": "@macmave-3d-mystery",
     "nameVi": "Cảnh đêm bí ẩn 3D",
@@ -4585,67 +3711,6 @@
     "stylePrompt": "Use the exact 'motorsport-crash-replay' (Motorsport Crash Replay) visual style from doorlessai/explainer-video. Follow the draft into a banked chicane and freeze the instant two wheels touch. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-nasa-cosmos-sim",
-    "tag": "@nasa-cosmos-sim",
-    "nameVi": "Mô phỏng quỹ đạo và không gian",
-    "nameEn": "Scientific Orbital & Space Simulation",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo ánh sáng từ đài quan sát trên quỹ đạo đến hình ảnh bị bẻ cong của chiếc đĩa quanh hố đen.",
-    "keywordsVi": [
-      "vũ trụ",
-      "thiên văn",
-      "hố đen",
-      "khoa học",
-      "mô phỏng",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-nasa-cosmos-sim.md",
-    "stylePrompt": "Use the exact 'nasa-cosmos-sim' (Scientific Orbital & Space Simulation) visual style from doorlessai/explainer-video. Follow light from an orbiting observatory to the warped image of a black hole’s disk. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-nation-animated-chronicle",
-    "tag": "@nation-animated-chronicle",
-    "nameVi": "Biên niên sử một quốc gia bằng hoạt hình",
-    "nameEn": "Nation Animated Chronicle",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Các triều thần vươn tay qua bàn. Trên tấm bản đồ dưới tay họ, một đất nước biến mất.",
-    "keywordsVi": [
-      "lịch sử",
-      "bản đồ",
-      "quốc gia",
-      "hoạt hình",
-      "chính trị"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-nation-animated-chronicle.md",
-    "stylePrompt": "Use the exact 'nation-animated-chronicle' (Nation Animated Chronicle) visual style from doorlessai/explainer-video. The courtiers reach across the table. On the map beneath their hands, a country disappears. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-nautical-diagram-cutaway",
     "tag": "@nautical-diagram-cutaway",
     "nameVi": "Mặt cắt kỹ thuật tàu thuyền",
@@ -4704,99 +3769,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-naval-convoy-chart.md",
     "stylePrompt": "Use the exact 'naval-convoy-chart' (Naval Convoy Chart) visual style from doorlessai/explainer-video. Follow a convoy from a banked aerial view to the pencil line on a wartime chart. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-old-vs-new-workflow",
-    "tag": "@old-vs-new-workflow",
-    "nameVi": "So cách làm thủ công và dùng AI",
-    "nameEn": "Manual vs. AI Split Comparison",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Chạy cùng một chỉnh sửa qua dòng thời gian rối rắm và qua một câu lệnh duy nhất.",
-    "keywordsVi": [
-      "so sánh",
-      "AI",
-      "quy trình",
-      "trước sau",
-      "năng suất",
-      "tự động hóa"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-old-vs-new-workflow.md",
-    "stylePrompt": "Use the exact 'old-vs-new-workflow' (Manual vs. AI Split Comparison) visual style from doorlessai/explainer-video. Run one edit through a tangled timeline and a single command. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-ops-room-track",
-    "tag": "@ops-room-track",
-    "nameVi": "Radar tác chiến và đường đi hải quân",
-    "nameEn": "Tactical Radar & Naval Unit Tracks",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo hạm đội và phi đội đi qua bờ biển dưới trăng, từng điểm định vị theo giờ GMT.",
-    "keywordsVi": [
-      "bản đồ",
-      "radar",
-      "quân sự",
-      "hải quân",
-      "lịch sử"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-ops-room-track.md",
-    "stylePrompt": "Use the exact 'ops-room-track' (Tactical Radar & Naval Unit Tracks) visual style from doorlessai/explainer-video. Follow a fleet and an air wing past a moonlit coastline, one GMT fix at a time. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-organ-physiology-anim",
-    "tag": "@organ-physiology-anim",
-    "nameVi": "Giải phẫu và dòng máu",
-    "nameEn": "Clean Clinical Anatomy & Bloodflow",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một hồng cầu qua mạch máu, xem máu đã tách lớp và nhìn chiếc van đóng lại trong tĩnh mạch chân.",
-    "keywordsVi": [
-      "y học",
-      "máu",
-      "giải phẫu",
-      "sức khỏe",
-      "cơ thể người",
-      "y tế",
-      "giáo dục"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-organ-physiology-anim.md",
-    "stylePrompt": "Use the exact 'organ-physiology-anim' (Clean Clinical Anatomy & Bloodflow) visual style from doorlessai/explainer-video. Follow a red cell through a vessel, examine separated blood and watch a valve close in a leg vein. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-oversimplified-history-stage",
@@ -4923,38 +3895,6 @@
     "stylePrompt": "Use the exact 'polity-year-morph' (Year-by-Year Political Atlas) visual style from doorlessai/explainer-video. Follow a moving frontier one year at a time, from the whole continent down to a single strait. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-polymatter-vector-econ",
-    "tag": "@polymatter-vector-econ",
-    "nameVi": "Kinh tế học đồ họa màu phấn",
-    "nameEn": "Pastel Vector Economics",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo một gói bim bim ngô từ mái cửa hàng đến bậc cửa nhà và tách riêng phần giá đội thêm khi mua trực tuyến.",
-    "keywordsVi": [
-      "kinh tế",
-      "giá cả",
-      "mua hàng trực tuyến",
-      "giao hàng",
-      "tài chính",
-      "đồ họa phẳng",
-      "so sánh"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-polymatter-vector-econ.md",
-    "stylePrompt": "Use the exact 'polymatter-vector-econ' (Pastel Vector Economics) visual style from doorlessai/explainer-video. Follow one bag of tortilla chips from a store roof to a doorstep and isolate the online markup. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-ponzi-pyramid-collapse",
     "tag": "@ponzi-pyramid-collapse",
     "nameVi": "Mô hình Ponzi kể bằng nhân vật tròn",
@@ -4987,99 +3927,6 @@
     "stylePrompt": "Use the exact 'ponzi-pyramid-collapse' (3D Ponzi Liquidity Collapse) visual style from doorlessai/explainer-video. Trace a $100 deposit up a glass pyramid and watch the base split when the money stops. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-pricing-tier-magnet",
-    "tag": "@pricing-tier-magnet",
-    "nameVi": "Bảng giá phần mềm, làm nổi gói Pro",
-    "nameEn": "SaaS Pricing & Pro-Tier Spotlight",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Ba gói kính xoay quanh nút đổi kỳ thanh toán trước khi nhóm khách Pro quy ra doanh thu hằng tháng.",
-    "keywordsVi": [
-      "bảng giá",
-      "phần mềm",
-      "so sánh",
-      "doanh thu",
-      "bán hàng",
-      "3D"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-pricing-tier-magnet.md",
-    "stylePrompt": "Use the exact 'pricing-tier-magnet' (SaaS Pricing & Pro-Tier Spotlight) visual style from doorlessai/explainer-video. Three glass plans orbit a billing switch before the Pro cohort resolves into monthly revenue. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-product-hunt-teaser",
-    "tag": "@product-hunt-teaser",
-    "nameVi": "Video ngày ra mắt sản phẩm",
-    "nameEn": "Launch Day Reel",
-    "category": "explainer",
-    "subCategory": "SaaS & Tech 3D",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đối chiếu cách làm trước và sau, thẻ sản phẩm 3D lật mặt, lời của người làm ra và cột mốc ngày ra mắt.",
-    "keywordsVi": [
-      "ra mắt",
-      "sản phẩm",
-      "trước sau",
-      "so sánh",
-      "quảng cáo",
-      "khởi nghiệp",
-      "3D"
-    ],
-    "bestFor": [
-      "SaaS & Tech 3D",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-product-hunt-teaser.md",
-    "stylePrompt": "Use the exact 'product-hunt-teaser' (Launch Day Reel) visual style from doorlessai/explainer-video. Before-and-after workflow contrast, 3D product card flip, maker quotes, and launch-day milestone lockup. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-prompt-to-profit-loop",
-    "tag": "@prompt-to-profit-loop",
-    "nameVi": "Vòng quay nội dung đa kênh",
-    "nameEn": "Multi-Channel Content Flywheel",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Xem một ý tưởng nghiên cứu biến thành năm hình thức rồi nuôi số tiếp theo.",
-    "keywordsVi": [
-      "nội dung",
-      "marketing",
-      "đa kênh",
-      "quy trình",
-      "kinh doanh"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-prompt-to-profit-loop.md",
-    "stylePrompt": "Use the exact 'prompt-to-profit-loop' (Multi-Channel Content Flywheel) visual style from doorlessai/explainer-video. Watch one research idea take five shapes and feed the next edition. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-quantum-fluid-shader",
     "tag": "@quantum-fluid-shader",
     "nameVi": "Trường sóng óng ánh",
@@ -5110,36 +3957,6 @@
     "stylePrompt": "Use the exact 'quantum-fluid-shader' (Iridescent Wavefield) visual style from doorlessai/explainer-video. Domain-warped liquid shader resolving from organic turbulence into coherent wave interference. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-quiz-countdown-hook",
-    "tag": "@quiz-countdown-hook",
-    "nameVi": "Câu đố 5 giây đếm ngược",
-    "nameEn": "5-Second Brain-Teaser Quiz Reel",
-    "category": "explainer",
-    "subCategory": "Shorts & Viral Hook",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Ba lần gấp, một cái lỗ và năm giây để đoán kết quả.",
-    "keywordsVi": [
-      "câu đố",
-      "đếm ngược",
-      "tương tác",
-      "video ngắn",
-      "giữ chân người xem"
-    ],
-    "bestFor": [
-      "Shorts & Viral Hook",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-quiz-countdown-hook.md",
-    "stylePrompt": "Use the exact 'quiz-countdown-hook' (5-Second Brain-Teaser Quiz Reel) visual style from doorlessai/explainer-video. Three folds, one hole, and five seconds to call the result. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-quote-highlighter-reel",
     "tag": "@quote-highlighter-reel",
     "nameVi": "Tô sáng câu trích trong sách",
@@ -5168,37 +3985,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-quote-highlighter-reel.md",
     "stylePrompt": "Use the exact 'quote-highlighter-reel' (Editorial Book Quote Highlighter) visual style from doorlessai/explainer-video. An open clothbound book becomes a two-color pull quote you can pass on. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-realdata-3d-columns",
-    "tag": "@realdata-3d-columns",
-    "nameVi": "So chiều cao tượng đài 3D",
-    "nameEn": "3D Monument Scale Comparison",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đi dọc hàng tượng ven sông, rồi đọc chiều cao của chúng trên các tòa tháp cắm cờ vượt lên mây.",
-    "keywordsVi": [
-      "so sánh",
-      "số liệu",
-      "chiều cao",
-      "tượng đài",
-      "biểu đồ cột",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-realdata-3d-columns.md",
-    "stylePrompt": "Use the exact 'realdata-3d-columns' (3D Monument Scale Comparison) visual style from doorlessai/explainer-video. Travel along a waterfront line of statues, then read their heights on flag-topped towers above the clouds. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-receipt-expose-scroll",
@@ -5263,36 +4049,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-rich-vs-broke-cashflow.md",
     "stylePrompt": "Use the exact 'rich-vs-broke-cashflow' (Dual-Path Cashflow Diagram) visual style from doorlessai/explainer-video. One paycheck splits between car payments and shares that can pay dividends. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-rise-fall-map-essay",
-    "tag": "@rise-fall-map-essay",
-    "nameVi": "Lịch sử phẳng với nhân vật và bản đồ",
-    "nameEn": "Bold Flat History Character & Map",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Hai phái viên thống nhất giá. Một lá cờ hạ xuống và Alaska đổi màu.",
-    "keywordsVi": [
-      "bản đồ",
-      "lịch sử",
-      "quốc gia",
-      "Alaska",
-      "đồ họa phẳng"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-rise-fall-map-essay.md",
-    "stylePrompt": "Use the exact 'rise-fall-map-essay' (Bold Flat History Character & Map) visual style from doorlessai/explainer-video. Two envoys agree on a price. A flag comes down and Alaska changes color. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-saas-spatial-tour",
@@ -5388,70 +4144,6 @@
     "stylePrompt": "Use the exact 'schooloflife-vintage-collage' (Vintage Paper-Collage Essay) visual style from doorlessai/explainer-video. Six paper portraits, two quiet people and a record that keeps skipping. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-science-scale-journeys",
-    "tag": "@science-scale-journeys",
-    "nameVi": "Hành trình tỷ lệ hàng không và vũ trụ 3D",
-    "nameEn": "3D Aerospace & Cosmic Scale",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Theo máy bay nghiên cứu màu bạc trên mây, rồi lùi ra từ vòng lửa Mặt Trời đến vũ trụ quan sát được.",
-    "keywordsVi": [
-      "vũ trụ",
-      "kích thước",
-      "so sánh",
-      "khoa học",
-      "máy bay",
-      "Mặt Trời",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-science-scale-journeys.md",
-    "stylePrompt": "Use the exact 'science-scale-journeys' (3D Aerospace & Cosmic Scale) visual style from doorlessai/explainer-video. Follow a silver research aircraft above the clouds, then pull back from a solar loop to the observable universe. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-side-hustle-scoreboard",
-    "tag": "@side-hustle-scoreboard",
-    "nameVi": "Bảng xếp hạng lợi nhuận nghề tay trái",
-    "nameEn": "ROI Tier & Ranking Scoreboard",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đặt năm công việc kinh doanh của nhà sáng tạo lên cùng một bảng điểm chín mươi ngày.",
-    "keywordsVi": [
-      "xếp hạng",
-      "so sánh",
-      "kinh doanh",
-      "nghề tay trái",
-      "kiếm tiền",
-      "số liệu",
-      "tài chính"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-side-hustle-scoreboard.md",
-    "stylePrompt": "Use the exact 'side-hustle-scoreboard' (ROI Tier & Ranking Scoreboard) visual style from doorlessai/explainer-video. Put five creator businesses on the same ninety-day score sheet. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-siege-fortress-diagram",
     "tag": "@siege-fortress-diagram",
     "nameVi": "Sơ đồ vây hãm pháo đài",
@@ -5480,37 +4172,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-siege-fortress-diagram.md",
     "stylePrompt": "Use the exact 'siege-fortress-diagram' (Siege Fortress Diagram) visual style from doorlessai/explainer-video. An engraved map of Candia tilts into relief as twenty-one years pass along the coast of Crete. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-social-thread-viral",
-    "tag": "@social-thread-viral",
-    "nameVi": "Phân tích bài đăng và đoạn chat",
-    "nameEn": "Thread & Chat Breakdown",
-    "category": "explainer",
-    "subCategory": "Shorts & Viral Hook",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Chuỗi bài đăng mạng xã hội nghiêng góc 3D đi cùng trích đoạn chat nhóm và hiệu ứng phóng to làm nổi.",
-    "keywordsVi": [
-      "mạng xã hội",
-      "bài đăng",
-      "tin nhắn",
-      "video ngắn",
-      "lan truyền",
-      "3D"
-    ],
-    "bestFor": [
-      "Shorts & Viral Hook",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-social-thread-viral.md",
-    "stylePrompt": "Use the exact 'social-thread-viral' (Thread & Chat Breakdown) visual style from doorlessai/explainer-video. 3D-angled social post thread paired with team chat excerpts and optical highlight zoom. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-spatial-command-k",
@@ -5633,37 +4294,6 @@
     "stylePrompt": "Use the exact 'sports-telestrator' (3D Sports Tactical Telestrator) visual style from doorlessai/explainer-video. A winger pulls a defender wide. Freeze the play, draw the passing lane and watch the move unfold. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
-    "id": "ev-spotlight-map-flyover",
-    "tag": "@spotlight-map-flyover",
-    "nameVi": "Bản đồ địa hình tối có đèn rọi",
-    "nameEn": "Dark Topographic Spotlight Map",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đèn rọi theo một thùng hàng vàng từ con tàu ở Honolulu đến sà lan đi Hilo.",
-    "keywordsVi": [
-      "bản đồ",
-      "vận chuyển",
-      "logistics",
-      "địa lý",
-      "tàu",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-spotlight-map-flyover.md",
-    "stylePrompt": "Use the exact 'spotlight-map-flyover' (Dark Topographic Spotlight Map) visual style from doorlessai/explainer-video. A spotlight follows one gold container from a ship in Honolulu to a barge bound for Hilo. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
     "id": "ev-stat-chart-race",
     "tag": "@stat-chart-race",
     "nameVi": "Đua cột số liệu",
@@ -5724,37 +4354,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-stick-qa-history.md",
     "stylePrompt": "Use the exact 'stick-qa-history' (Stick-Figure History Q&A) visual style from doorlessai/explainer-video. The Americans came for a port. France offered an entire territory. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-structural-load-sketch",
-    "tag": "@structural-load-sketch",
-    "nameVi": "Phác họa tải trọng kết cấu",
-    "nameEn": "Structural Load Sketches",
-    "category": "explainer",
-    "subCategory": "YouTube Editorial & Motion",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Lần theo tải trọng qua mặt cắt bê tông bằng mũi tên lực, biểu đồ uốn và mặt cắt xoay.",
-    "keywordsVi": [
-      "xây dựng",
-      "kỹ thuật",
-      "kết cấu",
-      "bê tông",
-      "sơ đồ",
-      "lực"
-    ],
-    "bestFor": [
-      "YouTube Editorial & Motion",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-structural-load-sketch.md",
-    "stylePrompt": "Use the exact 'structural-load-sketch' (Structural Load Sketches) visual style from doorlessai/explainer-video. Trace a load through a concrete section with force arrows, bending diagrams and a rotating cutaway. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-sunnyv2-rise-fall",
@@ -5937,66 +4536,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-tool-stack-blueprint.md",
     "stylePrompt": "Use the exact 'tool-stack-blueprint' (Solo Creator Tech Stack Layers) visual style from doorlessai/explainer-video. Explode a one-person production line into four glass plates and follow one idea through it. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-viral-retention-hook",
-    "tag": "@viral-retention-hook",
-    "nameVi": "Mở đầu 3 giây phá nhịp",
-    "nameEn": "3-Second Pattern-Interrupt Hook",
-    "category": "explainer",
-    "subCategory": "Shorts & Viral Hook",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Giọt nước nhảy ngược vào ống nhỏ giọt, đặt ra câu hỏi níu người xem ở lại.",
-    "keywordsVi": [
-      "mở đầu",
-      "giữ chân người xem",
-      "video ngắn",
-      "lan truyền"
-    ],
-    "bestFor": [
-      "Shorts & Viral Hook",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-viral-retention-hook.md",
-    "stylePrompt": "Use the exact 'viral-retention-hook' (3-Second Pattern-Interrupt Hook) visual style from doorlessai/explainer-video. A drop jumps back into the pipette, posing a question that holds the cut together. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
-  },
-  {
-    "id": "ev-vox-halftone",
-    "tag": "@vox-halftone",
-    "nameVi": "Bản đồ nổi và hạt in báo chí",
-    "nameEn": "Editorial Halftone & Relief Map",
-    "category": "explainer",
-    "subCategory": "3D Explainer & Science",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Lần theo bờ biển Vancouver từ quỹ đạo, rồi xem một tòa tháp mảnh chạm xuống mặt phố ra sao.",
-    "keywordsVi": [
-      "bản đồ",
-      "báo chí",
-      "thành phố",
-      "kiến trúc",
-      "Vox",
-      "3D"
-    ],
-    "bestFor": [
-      "3D Explainer & Science",
-      "Video đồ họa Code ($0 API)",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Three.js / Canvas"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-vox-halftone.md",
-    "stylePrompt": "Use the exact 'vox-halftone' (Editorial Halftone & Relief Map) visual style from doorlessai/explainer-video. Trace Vancouver’s shoreline from orbit, then see how a slender tower meets the street. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-wealth-compounding",
@@ -6344,34 +4883,6 @@
     "stylePrompt": "Create a faceless stickman animation video using style A5 (Historical Cartoon) from doorlessai/stickman-video-director: Historical stickman cartoon: a samurai story in Edo Japan. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
   },
   {
-    "id": "stickman-b5",
-    "tag": "@stickman-b5",
-    "nameVi": "B5 · Nhân vật dẫn chuyện",
-    "nameEn": "Stickman B5 — Avatar Explainer",
-    "category": "stickman",
-    "subCategory": "Stickman B-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Video giải thích về việc nhờ giúp đỡ, có người dẫn riêng biệt và các nhân vật que giàu biểu cảm.",
-    "keywordsVi": [
-      "người que",
-      "người dẫn",
-      "giải thích",
-      "thuyết trình"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-b5.md",
-    "stylePrompt": "Create a faceless stickman animation video using style B5 (Avatar Explainer) from doorlessai/stickman-video-director: B5 explainer about asking for help, with a distinctive presenter and expressive stickmen. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
     "id": "stickman-a6",
     "tag": "@stickman-a6",
     "nameVi": "A6 · Phim đen ánh hổ phách",
@@ -6428,90 +4939,6 @@
     "stylePrompt": "Create a faceless stickman animation video using style B6 (Meme Story Animation) from doorlessai/stickman-video-director: B6 · Meme Story Animation. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
   },
   {
-    "id": "stickman-a7",
-    "tag": "@stickman-a7",
-    "nameVi": "A7 · Hoạt hình tay chân ống cao su",
-    "nameEn": "Stickman A7 — Rubber Hose Animation",
-    "category": "stickman",
-    "subCategory": "Stickman A-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Nhân vật tay chân dẻo, găng trắng, bị đám mây cau có trút mưa trong ngõ phố cũ. Tông xám xanh như phim hoạt hình xưa.",
-    "keywordsVi": [
-      "người que",
-      "cổ điển",
-      "hoạt hình xưa"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-a7.md",
-    "stylePrompt": "Create a faceless stickman animation video using style A7 (Rubber Hose Animation) from doorlessai/stickman-video-director: A7 · Rubber Hose Animation. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
-    "id": "stickman-b7",
-    "tag": "@stickman-b7",
-    "nameVi": "B7 · Sân khấu điểm ảnh",
-    "nameEn": "Stickman B7 — Pixel Theater",
-    "category": "stickman",
-    "subCategory": "Stickman B-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Bộ xương tí hon đi qua các cảnh điểm ảnh: kệ lựa chọn, quán mì đêm vỡ vụn, bến biển chiều. Màu ít, chữ kiểu máy chơi game.",
-    "keywordsVi": [
-      "người que",
-      "pixel",
-      "trò chơi",
-      "sân khấu",
-      "đồ ăn"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-b7.md",
-    "stylePrompt": "Create a faceless stickman animation video using style B7 (Pixel Theater) from doorlessai/stickman-video-director: B7 · Pixel Theater. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
-    "id": "stickman-a8",
-    "tag": "@stickman-a8",
-    "nameVi": "A8 · Kiểu Studio Ghibli",
-    "nameEn": "Stickman A8 — Studio Ghibli",
-    "category": "stickman",
-    "subCategory": "Stickman A-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Người đưa thư đầu tròn đạp xe qua phố dốc ven biển, lá thư bay lên trời xanh mây trắng. Nền vẽ tay trong trẻo, nắng dịu.",
-    "keywordsVi": [
-      "người que",
-      "Ghibli",
-      "anime",
-      "Nhật Bản"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-a8.md",
-    "stylePrompt": "Create a faceless stickman animation video using style A8 (Studio Ghibli) from doorlessai/stickman-video-director: A8 · Studio Ghibli. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
     "id": "stickman-b8",
     "tag": "@stickman-b8",
     "nameVi": "B8 · Thần thoại Hy Lạp",
@@ -6538,63 +4965,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-b8.md",
     "stylePrompt": "Create a faceless stickman animation video using style B8 (Greek Mythology) from doorlessai/stickman-video-director: B8 · Greek Mythology. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
-    "id": "stickman-a9",
-    "tag": "@stickman-a9",
-    "nameVi": "A9 · Thế giới khối vuông",
-    "nameEn": "Stickman A9 — Voxel Sandbox",
-    "category": "stickman",
-    "subCategory": "Stickman A-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Nhân vật đầu khối vuông ôm hộp sáng đi qua rừng nấm tím, thắp cột đèn và làm dòng sáng vàng chảy trên lối đá. Đêm 3D lung linh.",
-    "keywordsVi": [
-      "người que",
-      "khối vuông",
-      "voxel",
-      "trò chơi",
-      "3D"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-a9.md",
-    "stylePrompt": "Create a faceless stickman animation video using style A9 (Voxel Sandbox) from doorlessai/stickman-video-director: A9 · Voxel Sandbox. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
-  },
-  {
-    "id": "stickman-b9",
-    "tag": "@stickman-b9",
-    "nameVi": "B9 · Bảng trắng vẽ tay",
-    "nameEn": "Stickman B9 — Whiteboard Animation",
-    "category": "stickman",
-    "subCategory": "Stickman B-Series",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Người que nét mảnh trên nền trắng bắc từng tấm ván qua khe rồi bước sang phía lá cờ. Gần như không màu, chữ viết tay nhỏ.",
-    "keywordsVi": [
-      "người que",
-      "bảng trắng",
-      "vẽ tay",
-      "giáo dục"
-    ],
-    "bestFor": [
-      "Kênh Faceless kể chuyện",
-      "Giải thích nhanh dễ hiểu",
-      "Video hoạt hình $0 API"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Stickman Director"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/stickman-b9.md",
-    "stylePrompt": "Create a faceless stickman animation video using style B9 (Whiteboard Animation) from doorlessai/stickman-video-director: B9 · Whiteboard Animation. Keep expressive stick-figure posing, crisp readable kinetic captions, and punchy audio-synced pacing."
   },
   {
     "id": "stickman-a10",
@@ -7361,63 +5731,6 @@
     "stylePrompt": "Create a painterly animated video in the '26_vaporwave' art style based on alchaincyf/huashu-art-motion (26_vaporwave.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
-    "id": "art-27-kirby",
-    "tag": "@art-27-kirby",
-    "nameVi": "Truyện tranh vũ trụ kiểu Jack Kirby",
-    "nameEn": "Jack Kirby cosmic comics",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Chấm in bốn màu lệch bản, mảng đen kẻ nét và các đốm năng lượng vũ trụ.",
-    "keywordsVi": [
-      "truyện tranh",
-      "siêu anh hùng",
-      "vũ trụ",
-      "Marvel"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-27-kirby.md",
-    "stylePrompt": "Create a painterly animated video in the '27_kirby' art style based on alchaincyf/huashu-art-motion (27_kirby.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "art-28-monet",
-    "tag": "@art-28-monet",
-    "nameVi": "Monet, hoa súng và cầu Nhật",
-    "nameEn": "Monet water lilies",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Nét cọ ngắn tả mặt nước phản chiếu, hoa súng trôi và gợn sóng lan.",
-    "keywordsVi": [
-      "Monet",
-      "ấn tượng",
-      "hoa súng",
-      "thiên nhiên",
-      "nước"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-28-monet.md",
-    "stylePrompt": "Create a painterly animated video in the '28_monet' art style based on alchaincyf/huashu-art-motion (28_monet.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
     "id": "art-29-seurat",
     "tag": "@art-29-seurat",
     "nameVi": "Seurat, tranh chấm màu",
@@ -7587,35 +5900,6 @@
     "stylePrompt": "Create a painterly animated video in the '34_shadowpuppet' art style based on alchaincyf/huashu-art-motion (34_shadowpuppet.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
-    "id": "art-35-shinkai",
-    "tag": "@art-35-shinkai",
-    "nameVi": "Ánh sáng kiểu Shinkai",
-    "nameEn": "Makoto Shinkai light",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Trời xanh mây lớn, luồng nắng xuyên qua cửa, dải bóng sắc cạnh và bụi sáng.",
-    "keywordsVi": [
-      "Shinkai",
-      "anime",
-      "ánh sáng",
-      "bầu trời",
-      "Nhật Bản"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-35-shinkai.md",
-    "stylePrompt": "Create a painterly animated video in the '35_shinkai' art style based on alchaincyf/huashu-art-motion (35_shinkai.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
     "id": "art-36-picasso-blue",
     "tag": "@art-36-picasso-blue",
     "nameVi": "Picasso thời kỳ xanh",
@@ -7671,35 +5955,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/art-38-giotto.md",
     "stylePrompt": "Create a painterly animated video in the '38_giotto' art style based on alchaincyf/huashu-art-motion (38_giotto.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "art-40-raphael",
-    "tag": "@art-40-raphael",
-    "nameVi": "Raphael, bố cục hài hòa",
-    "nameEn": "Raphael",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Đường nét liền mạch, nhóm người nối nhau bằng ánh mắt và cử chỉ, hình khối mềm.",
-    "keywordsVi": [
-      "Raphael",
-      "Phục Hưng",
-      "Ý",
-      "hài hòa",
-      "cổ điển"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-40-raphael.md",
-    "stylePrompt": "Create a painterly animated video in the '40_raphael' art style based on alchaincyf/huashu-art-motion (40_raphael.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
     "id": "art-41-michelangelo",
@@ -7760,35 +6015,6 @@
     "stylePrompt": "Create a painterly animated video in the '42_guardi' art style based on alchaincyf/huashu-art-motion (42_guardi.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
-    "id": "art-43-lorenzetti",
-    "tag": "@art-43-lorenzetti",
-    "nameVi": "Lorenzetti, đời sống thành phố",
-    "nameEn": "Ambrogio Lorenzetti",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Nhà cửa, đường và cổng nối nhiều hoạt động cùng lúc; người nhỏ nhưng nhìn rõ đang làm nghề gì.",
-    "keywordsVi": [
-      "Lorenzetti",
-      "thành phố",
-      "xã hội",
-      "Ý",
-      "trung cổ"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-43-lorenzetti.md",
-    "stylePrompt": "Create a painterly animated video in the '43_lorenzetti' art style based on alchaincyf/huashu-art-motion (43_lorenzetti.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
     "id": "art-44-cortona",
     "tag": "@art-44-cortona",
     "nameVi": "Cortona, Baroque cuộn chảy",
@@ -7818,91 +6044,6 @@
     "stylePrompt": "Create a painterly animated video in the '44_cortona' art style based on alchaincyf/huashu-art-motion (44_cortona.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
-    "id": "art-45-renoir",
-    "tag": "@art-45-renoir",
-    "nameVi": "Renoir, con người ấm áp",
-    "nameEn": "Renoir",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Sắc da ấm đan với phản quang lạnh, bóng vẫn có màu, dáng người và vải mềm.",
-    "keywordsVi": [
-      "Renoir",
-      "ấn tượng",
-      "con người",
-      "ấm áp"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-45-renoir.md",
-    "stylePrompt": "Create a painterly animated video in the '45_renoir' art style based on alchaincyf/huashu-art-motion (45_renoir.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "art-46-pissarro",
-    "tag": "@art-46-pissarro",
-    "nameVi": "Pissarro, nhịp sống thường ngày",
-    "nameEn": "Pissarro",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Những chạm màu nhỏ có hướng dựng nên đường, cây và người đang sinh hoạt trong khung cảnh.",
-    "keywordsVi": [
-      "Pissarro",
-      "ấn tượng",
-      "làng quê",
-      "đời thường"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-46-pissarro.md",
-    "stylePrompt": "Create a painterly animated video in the '46_pissarro' art style based on alchaincyf/huashu-art-motion (46_pissarro.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "art-47-sisley",
-    "tag": "@art-47-sisley",
-    "nameVi": "Sisley, trời và thời tiết",
-    "nameEn": "Sisley",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Bầu trời và thời tiết phủ sắc lên đất, nhà và nước; nét cọ nhẹ, xa đơn giản gần rõ.",
-    "keywordsVi": [
-      "Sisley",
-      "ấn tượng",
-      "phong cảnh",
-      "thời tiết",
-      "nước"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-47-sisley.md",
-    "stylePrompt": "Create a painterly animated video in the '47_sisley' art style based on alchaincyf/huashu-art-motion (47_sisley.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
     "id": "art-48-gauguin",
     "tag": "@art-48-gauguin",
     "nameVi": "Gauguin, mảng màu biểu tượng",
@@ -7929,35 +6070,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/art-48-gauguin.md",
     "stylePrompt": "Create a painterly animated video in the '48_gauguin' art style based on alchaincyf/huashu-art-motion (48_gauguin.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "art-50-ma-yuan",
-    "tag": "@art-50-ma-yuan",
-    "nameVi": "Mã Viễn, sơn thủy khoảng trống",
-    "nameEn": "Ma Yuan ink landscape",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Hình dồn về một phía, khoảng trống gợi không gian, nét mực gân guốc ở gần và giản lược ở xa.",
-    "keywordsVi": [
-      "Mã Viễn",
-      "sơn thủy",
-      "mực tàu",
-      "Trung Hoa",
-      "tối giản"
-    ],
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/art-50-ma-yuan.md",
-    "stylePrompt": "Create a painterly animated video in the '50_ma_yuan' art style based on alchaincyf/huashu-art-motion (50_ma_yuan.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
   },
   {
     "id": "art-51-persian-miniature",
@@ -8015,67 +6127,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/art-52-south-park.md",
     "stylePrompt": "Create a painterly animated video in the '52_south_park' art style based on alchaincyf/huashu-art-motion (52_south_park.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe."
-  },
-  {
-    "id": "cinematic-documentary-skia",
-    "tag": "@cinematic-documentary",
-    "nameVi": "Phim Tài Liệu Điều Tra Điện Ảnh (Skia)",
-    "nameEn": "Cinematic Documentary Film (Python + Skia)",
-    "category": "explainer",
-    "subCategory": "Phim Tài Liệu & Lịch Sử",
-    "aspectRatio": "16:9 / 9:16",
-    "summaryVi": "Phong cách phim tài liệu điện ảnh điều tra/lịch sử dựng hoàn toàn bằng code Python + Skia, tạo chiều sâu thị giác và nhịp kể lôi cuốn không cần render video AI đắt đỏ.",
-    "keywordsVi": [
-      "lịch sử",
-      "điều tra",
-      "phim tài liệu",
-      "bí ẩn",
-      "kể chuyện"
-    ],
-    "bestFor": [
-      "Video tài liệu / lịch sử / điều tra",
-      "Case study phân tích sâu",
-      "YouTube Faceless dài"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Python + Skia"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/cinematic-documentary-skia.md",
-    "stylePrompt": "Build a cinematic investigative documentary video using the Moh4696/cinematic-skill visual language (Python + Skia): moody archival atmosphere, crisp 1080p kinetic captions, layered photographic depth, dramatic pacing, and synchronized voiceover + documentary score."
-  },
-  {
-    "id": "anh-phim-35mm",
-    "tag": "@anh-phim-35mm",
-    "nameVi": "Ảnh Phim 35mm Đời Thường",
-    "nameEn": "35mm Film Photograph",
-    "category": "image",
-    "subCategory": "Ảnh chụp & điện ảnh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Ảnh chụp như bắt gặp: nắng cửa sổ dịu, màu ấm hơi nhạt, hạt phim mịn và vùng tối êm.",
-    "keywordsVi": [
-      "ảnh phim",
-      "máy phim",
-      "đời thường",
-      "hoài niệm",
-      "nắng cửa sổ"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Ảnh đời thường cho sản phẩm",
-      "Quảng cáo kể chuyện",
-      "Bìa bài viết"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-phim-35mm.md",
-    "stylePrompt": "35mm film photograph: warm slightly muted film colors, natural grain, soft window light, candid documentary moment. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-chup-lay-ngay",
@@ -8173,39 +6224,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-khung-hinh-dien-anh.md",
     "stylePrompt": "Cinematic film still: teal and warm orange grading, low golden sun, shallow depth of field with soft foreground blur, atmospheric light rays. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-neon-pho-dem",
-    "tag": "@anh-neon-pho-dem",
-    "nameVi": "Phim Phố Đêm Neon Thập Niên 90",
-    "nameEn": "1990s Neon City Night Film",
-    "category": "image",
-    "subCategory": "Ảnh chụp & điện ảnh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Ánh neon đỏ và xanh lục hắt qua cửa kính vào phòng tối, đèn xe nhòe thành vệt, màu đậm và hạt thô.",
-    "keywordsVi": [
-      "neon",
-      "phố đêm",
-      "Hồng Kông",
-      "thập niên 90",
-      "tâm trạng",
-      "phim"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Video tâm trạng",
-      "Thời trang",
-      "Ảnh bìa nhạc"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-neon-pho-dem.md",
-    "stylePrompt": "1990s Asian city night cinematography: saturated green and red neon light spilling into a dark room, smeared motion blur in the lights, moody heavy film grain. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-phan-mau-doi-xung",
@@ -8337,39 +6355,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-chi-xam.md",
     "stylePrompt": "Graphite pencil sketch on textured drawing paper: tonal shading with visible hatching, smudged soft areas, monochrome grey. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-chi-mau",
-    "tag": "@anh-chi-mau",
-    "nameVi": "Chì Màu Ấm Áp",
-    "nameEn": "Colored Pencil Illustration",
-    "category": "image",
-    "subCategory": "Vẽ tay & hội họa",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Nét chì màu chồng lớp mịn, thấy vân giấy, tông vàng hồng dịu như trang sách thiếu nhi.",
-    "keywordsVi": [
-      "chì màu",
-      "vẽ tay",
-      "thiếu nhi",
-      "ấm áp",
-      "thiệp",
-      "bao bì"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Sách thiếu nhi",
-      "Thiệp",
-      "Bao bì đồ thủ công"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-chi-mau.md",
-    "stylePrompt": "Colored pencil illustration: soft layered colored pencil strokes with visible paper tooth, gentle warm palette, hand-drawn warmth. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-but-bi-giay-ke",
@@ -8668,39 +6653,6 @@
     "stylePrompt": "1930s East Asian calendar poster: soft airbrushed charcoal-and-watercolor technique, rosy cheeks, pastel colors, decorative floral border with an empty calendar strip at the bottom, yellowed aged paper. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
-    "id": "anh-cu-to-mau-tay",
-    "tag": "@anh-cu-to-mau-tay",
-    "nameVi": "Ảnh Xưa Tô Màu Tay",
-    "nameEn": "Hand-Tinted Old Photograph",
-    "category": "image",
-    "subCategory": "Ảnh chụp & điện ảnh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Ảnh nâu đầu thế kỷ 20 tô nhẹ xanh và hồng lên váy, má; mép răng cưa, vết xước và nếp gấp trắng.",
-    "keywordsVi": [
-      "ảnh cũ",
-      "hoài niệm",
-      "lịch sử",
-      "gia đình",
-      "màu nâu",
-      "xưa"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Kể chuyện gia đình",
-      "Phim tài liệu",
-      "Thương hiệu lâu đời"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-cu-to-mau-tay.md",
-    "stylePrompt": "Hand-tinted early 20th century photograph: soft sepia base with delicate hand-applied tints on cheeks and fabrics, film grain, scratches and creases, deckled photo border. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
     "id": "anh-so-tay-tu-nhien-hoc",
     "tag": "@anh-so-tay-tu-nhien-hoc",
     "nameVi": "Trang Sách Tự Nhiên Học Xưa",
@@ -8895,38 +6847,6 @@
     "stylePrompt": "American comic book art: bold inking, dramatic black shadows, sharp fabric folds, vivid flat coloring, comic panel border. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
-    "id": "anh-truyen-tranh-net-sach",
-    "tag": "@anh-truyen-tranh-net-sach",
-    "nameVi": "Truyện Tranh Châu Âu Nét Sạch",
-    "nameEn": "European Clear-Line Comic",
-    "category": "image",
-    "subCategory": "Hoạt hình & truyện tranh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Nét đen mảnh đều nhau, màu phẳng không đổ bóng, phòng ốc và phố xa vẽ đủ chi tiết mà vẫn ngăn nắp.",
-    "keywordsVi": [
-      "truyện tranh",
-      "phiêu lưu",
-      "nét sạch",
-      "châu Âu",
-      "hướng dẫn"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Truyện phiêu lưu",
-      "Hướng dẫn từng bước",
-      "Minh họa bài viết"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-truyen-tranh-net-sach.md",
-    "stylePrompt": "European clear-line comic style: uniform thin clean outlines, flat colors without shading, detailed tidy background, original characters only. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
     "id": "anh-sach-tranh-thieu-nhi",
     "tag": "@anh-sach-tranh-thieu-nhi",
     "nameVi": "Sách Tranh Ru Ngủ",
@@ -8958,73 +6878,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-sach-tranh-thieu-nhi.md",
     "stylePrompt": "Contemporary children's picture book illustration: soft textured gouache and colored pencil, cozy warm palette, whimsical details, gentle storytelling mood. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-phang-khong-vien",
-    "tag": "@anh-phang-khong-vien",
-    "nameVi": "Minh Họa Phẳng Không Viền",
-    "nameEn": "Flat Vector Illustration",
-    "category": "image",
-    "subCategory": "Hoạt hình & truyện tranh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Mảng màu phẳng ghép thành hình, không viền đen, tông cam, xanh rêu, xanh đậm, thêm chút hạt mịn.",
-    "keywordsVi": [
-      "phẳng",
-      "tối giản",
-      "ứng dụng",
-      "doanh nghiệp",
-      "giải thích",
-      "hiện đại"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Minh họa ứng dụng",
-      "Bài viết doanh nghiệp",
-      "Video giải thích"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-phang-khong-vien.md",
-    "stylePrompt": "Flat vector illustration: simple shapes, no outlines, limited modern palette, subtle grain, clean editorial look. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-a-dong-do-ngoc",
-    "tag": "@anh-a-dong-do-ngoc",
-    "nameVi": "Minh Họa Á Đông Đỏ Ngọc",
-    "nameEn": "Modern East Asian Illustration",
-    "category": "image",
-    "subCategory": "Hoạt hình & truyện tranh",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Đỏ son, xanh ngọc và vàng kim; hoa văn mây, sóng nước trên vải, núi xanh và mặt trời đỏ ngoài cửa sổ.",
-    "keywordsVi": [
-      "Á Đông",
-      "Tết",
-      "trung thu",
-      "lễ hội",
-      "bao bì",
-      "hoa văn mây",
-      "quảng cáo"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Quảng cáo Tết, Trung thu",
-      "Bao bì trà bánh",
-      "Bìa lễ hội"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-a-dong-do-ngoc.md",
-    "stylePrompt": "Modern East Asian trend illustration: bold graphic shapes, traditional cloud and wave patterns, vermilion, jade green and gold palette, clean finish with paper texture. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-game-nhap-vai-pixel",
@@ -9091,39 +6944,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-trang-to-mau.md",
     "stylePrompt": "Coloring book page: clean bold black outlines only, no shading, no fill, large closed areas ready to color, white background. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-ap-phich-do-den",
-    "tag": "@anh-ap-phich-do-den",
-    "nameVi": "Áp Phích Đỏ Đen Trắng Hình Khối",
-    "nameEn": "Red-Black-White Graphic Poster",
-    "category": "image",
-    "subCategory": "Áp phích & in ấn",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Chỉ ba màu đỏ, đen, trắng ngà; người và mèo thành bóng phẳng, mảng chéo lớn cắt ngang khung.",
-    "keywordsVi": [
-      "áp phích",
-      "đỏ đen",
-      "tối giản",
-      "hình khối",
-      "sự kiện",
-      "quảng cáo"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Áp phích sự kiện",
-      "Bìa mạnh",
-      "Quảng cáo thương hiệu"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-ap-phich-do-den.md",
-    "stylePrompt": "Swiss modernist graphic poster: strict grid, flat geometric shapes and silhouettes, large diagonal color blocks, only red, black and off-white. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-hoa-tiet-thap-nien-80",
@@ -9225,39 +7045,6 @@
     "stylePrompt": "Vintage 1930s travel poster illustration: flat lithographic colors, simplified bold shapes, a scenic landscape as the focal view, warm nostalgic palette. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
-    "id": "anh-in-lua-bon-mau",
-    "tag": "@anh-in-lua-bon-mau",
-    "nameVi": "In Lụa Bốn Màu Lệch Bản",
-    "nameEn": "Screen Print Poster",
-    "category": "image",
-    "subCategory": "Áp phích & in ấn",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Vàng, cam, xanh mòng két và kem chồng lên nhau, mép màu hơi lệch, có vệt mực xước và lưới chấm.",
-    "keywordsVi": [
-      "in lụa",
-      "áp phích",
-      "áo thun",
-      "cà phê",
-      "màu mực",
-      "thủ công"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Áp phích quán",
-      "Áo thun",
-      "Bìa sự kiện"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-in-lua-bon-mau.md",
-    "stylePrompt": "Screen print poster: 3-4 flat spot colors, slight misregistration, bold simplified shapes, worn ink texture, halftone gradients. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
     "id": "anh-in-hat-hong-xanh",
     "tag": "@anh-in-hat-hong-xanh",
     "nameVi": "In Hạt Hồng Neon Xanh Két",
@@ -9289,38 +7076,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-in-hat-hong-xanh.md",
     "stylePrompt": "Risograph print: fluorescent pink and teal spot inks, grainy texture, overprint color mixing, slight misregistration, zine aesthetic. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-cham-in-phong-to",
-    "tag": "@anh-cham-in-phong-to",
-    "nameVi": "Chấm In Báo Phóng To",
-    "nameEn": "Enlarged CMYK Halftone",
-    "category": "image",
-    "subCategory": "Áp phích & in ấn",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Ảnh ghép từ chấm mực đỏ, vàng, xanh, đen to thấy rõ, nhìn gần là hạt, nhìn xa mới thành hình.",
-    "keywordsVi": [
-      "chấm in",
-      "báo in",
-      "hoài cổ",
-      "hạt mực",
-      "báo chí"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Bìa báo chí",
-      "Bài đăng hoài cổ",
-      "Nền áp phích"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-cham-in-phong-to.md",
-    "stylePrompt": "Halftone print style: the image made of clearly visible enlarged CMYK halftone dots, coarse newsprint texture, limited palette. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-in-xanh-pho",
@@ -9387,39 +7142,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-dau-khac-tay.md",
     "stylePrompt": "Hand-carved rubber stamp print: simple chunky stamped shapes, uneven ink coverage, two ink colors on cream paper, charming handmade imperfections. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-sach-giao-khoa-cu",
-    "tag": "@anh-sach-giao-khoa-cu",
-    "nameVi": "Tranh Sách Giáo Khoa Cũ",
-    "nameEn": "1950s Textbook Illustration",
-    "category": "image",
-    "subCategory": "Áp phích & in ấn",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Viền xanh mực gọn, tô cam đất và xanh xám hơi bạc trên giấy ngà, dáng ngồi ngay ngắn như bài tập đọc.",
-    "keywordsVi": [
-      "sách giáo khoa",
-      "giáo dục",
-      "hoài niệm",
-      "học sinh",
-      "xưa",
-      "bài học"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Bài học",
-      "Nội dung hoài niệm",
-      "Mẹo gia đình"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-sach-giao-khoa-cu.md",
-    "stylePrompt": "1950s school textbook illustration: simple clear line drawing with two flat printed colors, slightly faded, educational and friendly, printed paper texture. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-khac-go-den-trang",
@@ -9555,72 +7277,6 @@
     "stylePrompt": "East Asian woodblock New Year print: bold black carved outlines, bright flat pink, red, green and yellow, chubby rosy-cheeked figures, dense peony patterns, visible paper grain. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
-    "id": "anh-dat-nan",
-    "tag": "@anh-dat-nan",
-    "nameVi": "Nhân Vật Đất Nặn",
-    "nameEn": "Clay Stop-Motion Look",
-    "category": "image",
-    "subCategory": "3D & thủ công",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Tóc và mèo nặn từ đất, còn vết tay và dấu khía, đứng trong căn phòng mô hình có đèn vàng ấm.",
-    "keywordsVi": [
-      "đất nặn",
-      "đất sét",
-      "thủ công",
-      "trẻ em",
-      "mô hình",
-      "đồ ăn"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Kể chuyện trẻ em",
-      "Quảng cáo đồ ăn",
-      "Khung đầu cho video AI"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-dat-nan.md",
-    "stylePrompt": "Claymation stop-motion still: handmade plasticine figures with fingerprints and tool marks, miniature set, soft warm studio lighting. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-giay-cat-nhieu-lop",
-    "tag": "@anh-giay-cat-nhieu-lop",
-    "nameVi": "Hộp Giấy Cắt Nhiều Lớp",
-    "nameEn": "Layered Paper Shadow Box",
-    "category": "image",
-    "subCategory": "3D & thủ công",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Khung gỗ sâu chứa nhiều lớp bìa màu cắt rời, lớp trước đổ bóng lên lớp sau tạo chiều sâu thật.",
-    "keywordsVi": [
-      "giấy cắt",
-      "nhiều lớp",
-      "thủ công",
-      "thiệp",
-      "khung gỗ",
-      "trưng bày"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Thiệp nổi",
-      "Trưng bày cửa hàng",
-      "Quảng cáo lễ hội"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-giay-cat-nhieu-lop.md",
-    "stylePrompt": "Layered paper-cut shadow-box art: the scene built from many stacked layers of cut colored cardstock inside a deep wooden frame, visible cut edges, soft shadows between layers creating real depth, photographed straight on. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
     "id": "anh-gap-giay",
     "tag": "@anh-gap-giay",
     "nameVi": "Thế Giới Gấp Giấy",
@@ -9651,40 +7307,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-gap-giay.md",
     "stylePrompt": "Origami diorama: everything folded from paper with sharp crease lines and facets, paper texture, soft pastel colors, clean backdrop. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-do-choi-hop-bi-an",
-    "tag": "@anh-do-choi-hop-bi-an",
-    "nameVi": "Đồ Chơi Nhựa Đầu To",
-    "nameEn": "Designer Vinyl Toy",
-    "category": "image",
-    "subCategory": "3D & thủ công",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Tóc nhựa bóng như đúc khuôn, đầu to, mắt tròn, thân nhỏ, tông hồng kem như búp bê sưu tầm.",
-    "keywordsVi": [
-      "đồ chơi",
-      "hộp bí ẩn",
-      "mascot",
-      "sưu tầm",
-      "nhựa bóng",
-      "dễ thương",
-      "quà tặng"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Mascot thương hiệu",
-      "Quà tặng, đồ chơi",
-      "Khuyến mãi sưu tầm"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-do-choi-hop-bi-an.md",
-    "stylePrompt": "Designer vinyl collectible toy: glossy smooth plastic figures, big head and small body, simplified cute features, soft pastel set, product-shot lighting. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-vai-chap",
@@ -9886,39 +7508,6 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-vong-tron-soi-ben-trong.md",
     "stylePrompt": "Educational cutaway diagram: a realistic central scene surrounded by round magnified callouts showing the inner structure of its parts, thin leader lines, clean textbook illustration, no text. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
-  },
-  {
-    "id": "anh-do-hoa-thong-tin",
-    "tag": "@anh-do-hoa-thong-tin",
-    "nameVi": "Đồ Họa Số Liệu Quanh Nhân Vật",
-    "nameEn": "Character Infographic",
-    "category": "image",
-    "subCategory": "Sơ đồ & đồ họa thông tin",
-    "aspectRatio": "3:4 / 9:16",
-    "summaryVi": "Nhân vật hoạt hình ở giữa, quanh là biểu tượng tròn nối chấm, đồng hồ và bảng cột tăng dần có mũi tên.",
-    "keywordsVi": [
-      "số liệu",
-      "biểu đồ",
-      "biểu tượng",
-      "mẹo",
-      "báo cáo",
-      "lợi ích"
-    ],
-    "addedAt": "2026-12-25",
-    "bestFor": [
-      "Bài đăng mẹo",
-      "Báo cáo dễ hiểu",
-      "Quảng cáo lợi ích sản phẩm"
-    ],
-    "compatibleTools": [
-      "GPT Image",
-      "Nano Banana",
-      "Google Flow",
-      "Grok",
-      "Midjourney"
-    ],
-    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-do-hoa-thong-tin.md",
-    "stylePrompt": "Infographic layout: the subject as a central illustration surrounded by round icon badges joined with dotted lines, a clock and a small rising bar chart, clean modern colors, no text. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-so-do-mat-bang",

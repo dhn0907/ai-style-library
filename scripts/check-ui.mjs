@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES } from '../src/data/library.ts';
-import { TAM_AN } from '../src/data/demo.ts';
+import { GIONG, TAM_AN } from '../src/data/demo.ts';
 import { NHOM_CON } from '../src/data/nhom-con.ts';
 import { mauMoi } from '../src/utils/moiThem.ts';
 import { xepXen } from '../src/utils/xepXen.ts';
@@ -111,7 +111,7 @@ async function nhomVaTim() {
     const y = await p.js(hetThe + tenThe);
     ok(x.length > 5 && x.join() === y.join(), `tìm "${a}" (${x.length}) khác "${b}" (${y.length})`);
   }
-  for (const [q, can] of [['Editorial Halftone', 'Bản đồ nổi và hạt in báo chí'], ['@art-01-cave', 'Tranh hang động tiền sử'], ['truot van', 'Phim tài liệu lên đỉnh rồi lụi tàn'], ['UGC', 'KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên'], ['phối đồ', 'Quay Tay Điện Thoại UGC 9:16 (Affiliate)'], ['quà tặng', 'Kể Chuyện Cảm Xúc Điện Ảnh 35mm']]) {
+  for (const [q, can] of [['Paper Pop-Up', 'Giấy cắt dựng nổi trên bàn báo cũ'], ['@art-01-cave', 'Tranh hang động tiền sử'], ['truot van', 'Phim tài liệu lên đỉnh rồi lụi tàn'], ['UGC', 'KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên'], ['phối đồ', 'Quay Tay Điện Thoại UGC 9:16 (Affiliate)'], ['quà tặng', 'Kể Chuyện Cảm Xúc Điện Ảnh 35mm']]) {
     await p.go(q);
     const r = await p.js(tenThe);
     ok(r.includes(can), `tìm "${q}" không ra "${can}"`);
@@ -119,8 +119,8 @@ async function nhomVaTim() {
   await p.go('tiền');
   const tien = await p.js(hetThe + tenThe);
   ok(tien.includes('Sơ đồ hai hướng dòng tiền') && !tien.some((t) => /tiến hóa|tiền sử/.test(t)), 'tìm "tiền" ra nhầm: ' + tien.join(', '));
-  await p.go('so sánh');
-  ok(/so sánh/i.test((await p.js(tenThe))[0]), 'tìm "so sánh" không ra tên khớp trước');
+  await p.go('vũ trụ');
+  ok(/vũ trụ/i.test((await p.js(tenThe))[0]), 'tìm "vũ trụ" không ra tên khớp trước');
   await p.go('');
   ok(await p.js(`return !$$('article').some(a=>a.textContent.includes('Chưa thử')||a.textContent.includes('Editorial Halftone'))`), 'thẻ gọn, không nhãn Chưa thử');
   await p.go('zzzz');
@@ -169,12 +169,12 @@ async function thichVaLink() {
 async function copyChoAi() {
   const p = await trang('Copy cho AI', base + '/');
   await p.js(tab('Explainer 3D'));
-  await p.go('Frosted CLI');
+  await p.go('Spatial Glass');
   await p.js(`await navigator.clipboard.writeText('chưa chép');nut('Copy cho AI').click()`);
   await p.doi(`(await navigator.clipboard.readText()).startsWith('Claude, ')`, 'thẻ chép vào bảng nhớ tạm');
   const the = await p.js(`return navigator.clipboard.readText()`);
-  ok(the.startsWith('Claude, ') && the.includes('[CHỦ ĐỀ CỦA BẠN]') && the.includes('Frosted CLI Walkthrough') && !(await p.js(`return location.hash`)), 'thẻ chép đoạn cho AI: ' + the);
-  await p.mo(base + '/#/mau/ev-cli-terminal-launch');
+  ok(the.startsWith('Claude, ') && the.includes('[CHỦ ĐỀ CỦA BẠN]') && the.includes('Spatial Glass Walkthrough') && !(await p.js(`return location.hash`)), 'thẻ chép đoạn cho AI: ' + the);
+  await p.mo(base + '/#/mau/ev-saas-spatial-tour');
   await p.doi(`$('.fixed h2')`, 'chi tiết để copy');
   // Xóa bảng nhớ tạm rồi chỉ bấm nút trong chi tiết, không bấm nút của thẻ phía sau
   await p.js(`await navigator.clipboard.writeText('chưa chép')`);
@@ -185,6 +185,9 @@ async function copyChoAi() {
   const xau = [];
   await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = noiBo.pop()); ) if (!(await fetch(base + u, { method: 'HEAD' })).ok) xau.push(u); }));
   ok(!xau.length, 'link chết: ' + xau.join(', '));
+  const [cat, giu] = Object.entries(GIONG)[0];
+  await p.mo(`${base}/#/mau/${cat}`);
+  await p.doi(`$('h2')?.textContent===${JSON.stringify(STYLES.find((s) => s.id === giu).nameVi)}`, 'link mẫu đã cất mở mẫu giữ lại');
   await p.mo(`${base}/#/mau/${Object.keys(TAM_AN)[0]}`);
   await p.doi(`!$('h2')&&!location.hash&&$('article')&&document.body.textContent.includes('đang tạm ẩn')`, 'lời báo mẫu tạm ẩn');
   p.xong();
@@ -194,7 +197,7 @@ const DAU_FILE = { mp4: (b) => b.subarray(4, 8).toString() === 'ftyp', jpg: (b) 
 /** Bấm tải thật một mẫu ở mỗi nhóm rồi đọc file tải về. */
 async function taiMau() {
   const p = await trang('tải mẫu', base + '/');
-  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['anh-gap-giay', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'mp4 jpg'], [DOC, 'mp4 jpg'], [DOC2, 'mp4 jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'mp4 jpg']]) {
+  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-93', 'jpg'], ['anh-gap-giay', 'jpg'], ['cb-y2k-streetwear-sticker-collage-style', 'jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-blackhole-glsl', 'mp4 jpg'], [DOC, 'mp4 jpg'], [DOC2, 'mp4 jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'mp4 jpg']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const nutTai = await p.js(`return $$('.fixed button').map(b=>b.textContent).filter(t=>/^Tải (clip|ảnh) mẫu/.test(t))`);
     ok(nutTai.length === duoi.split(' ').length, `${id}: nút tải ${nutTai}`);
@@ -346,8 +349,8 @@ async function ganGiong(w, h) {
   await p.js(`nut('Đóng').click()`);
   await p.doi(`!$('.fixed h2')&&!location.hash&&$('article')`, 'đóng một lần là về thư viện');
   // Link kiểu cũ ?style= vẫn mở được và đóng được
-  await p.mo(`${base}/?style=ev-vox-halftone`);
-  await p.doi(`$('.fixed h2')?.textContent==='Bản đồ nổi và hạt in báo chí'`, 'link ?style= mở đúng mẫu');
+  await p.mo(`${base}/?style=ev-blackhole-glsl`);
+  await p.doi(`$('.fixed h2')?.textContent==='Hố đen theo thuyết tương đối'`, 'link ?style= mở đúng mẫu');
   await p.js(`nut('Đóng').click()`);
   await p.doi(`!$('.fixed h2')&&$('article')`, 'đóng được mẫu mở từ ?style=');
   p.xong();
@@ -386,11 +389,11 @@ async function soSanh(w, h, dark) {
   await p.mo(link);
   await p.doi(`$$('[data-so-sanh] section').length===3`, 'link so sánh mở thẳng');
   // Hai mẫu có clip: clip phải chạy cạnh nhau
-  await p.mo(`${base}/#/so-sanh/ev-vox-halftone,${DOC}`);
+  await p.mo(`${base}/#/so-sanh/ev-blackhole-glsl,${DOC}`);
   await p.doi(`$$('[data-so-sanh] video').filter(v=>v.readyState>=2&&!v.paused).length===2`, 'hai clip chạy cạnh nhau', 15000);
   await p.vua('so sánh hai clip');
   await p.chup(`so-sanh-clip-${w}.png`);
-  await p.mo(`${base}/#/so-sanh/khong-co,ev-vox-halftone`);
+  await p.mo(`${base}/#/so-sanh/khong-co,ev-blackhole-glsl`);
   await p.doi(`!$('[data-so-sanh]')&&!location.hash&&document.body.textContent.includes('không còn đủ 2 mẫu')`, 'báo link so sánh hỏng');
   if (w > 500) {
     await p.mo(`${base}/#/mau/anh-gap-giay`);
@@ -402,11 +405,11 @@ async function soSanh(w, h, dark) {
 
 /** Dùng bảng nhớ tạm nên chạy chung hàng với bài copy. */
 async function copyTrongSoSanh() {
-  const p = await trang('copy trong so sánh', `${base}/#/so-sanh/anh-gap-giay,anh-dat-nan`, { w: 390, h: 844 });
+  const p = await trang('copy trong so sánh', `${base}/#/so-sanh/anh-gap-giay,anh-vai-chap`, { w: 390, h: 844 });
   await p.js(`await navigator.clipboard.writeText('chưa chép');$$('[data-so-sanh] section')[1].querySelectorAll('button')[1].click()`);
-  await p.doi(`(await navigator.clipboard.readText()).includes('Nhân Vật Đất Nặn')`, 'copy đúng mẫu được chọn');
+  await p.doi(`(await navigator.clipboard.readText()).includes('Vải Chắp Khâu Tay')`, 'copy đúng mẫu được chọn');
   const chu = await p.js(`return navigator.clipboard.readText()`);
-  ok(chu.startsWith('Claude, ') && chu.includes('/anh-mau/atlas/anh-dat-nan.webp') && !chu.includes('Gấp Giấy'), 'đoạn copy trong so sánh: ' + chu);
+  ok(chu.startsWith('Claude, ') && chu.includes('/anh-mau/atlas/anh-vai-chap.webp') && !chu.includes('Gấp Giấy'), 'đoạn copy trong so sánh: ' + chu);
   p.xong();
 }
 
@@ -429,7 +432,7 @@ async function giaoDien(w, h, dark) {
     await p.chup(`luoi-${f}-${ma}.png`);
   }
   ok(await p.js(tab('Tất cả') + hetThe + `return !document.body.textContent.includes('Chưa có hình mẫu')`), `${ma}: còn thẻ chưa có hình`);
-  for (const [id, f] of [[DOC, 'doc'], [DOC2, 'doc-cho-pug'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh'], ['anh-khac-go-nhat', 'anh-moi']]) {
+  for (const [id, f] of [[DOC, 'doc'], [DOC2, 'doc-cho-pug'], ['ev-bento-keynote', 'demo-cu'], ['ev-blackhole-glsl', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh'], ['anh-khac-go-nhat', 'anh-moi']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const M = `($('.fixed [data-chinh]')||$('.fixed [data-bia]'))`;
     {

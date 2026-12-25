@@ -4,7 +4,7 @@ import { EXPLAINER_MOI } from './mau-explainer-moi.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
-import { TAM_AN, phuDemo } from './demo.ts';
+import { GIONG, TAM_AN, phuDemo } from './demo.ts';
 
 const dauExplainer = CHINH.findIndex((s) => s.category === 'explainer');
 
@@ -39,4 +39,4 @@ export const TAT_CA: StyleItem[] = GOC.map((s) => {
 });
 
 /** Mẫu đang hiện trên web: số đếm, tìm kiếm và bộ lọc đều tính từ đây. */
-export const STYLES: StyleItem[] = TAT_CA.filter((s) => !(s.id in TAM_AN));
+export const STYLES: StyleItem[] = TAT_CA.filter((s) => !(s.id in TAM_AN) && !(s.id in GIONG));
