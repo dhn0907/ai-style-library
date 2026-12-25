@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { X, Upload, Link2, ShieldCheck, AlertTriangle, CheckCircle2, Film, ExternalLink } from 'lucide-react';
 import type { StyleCategory, StyleItem } from '../data/styles';
-import { timKiem } from '../utils/search';
 
 interface Props {
   open: boolean;
@@ -12,6 +11,23 @@ interface Props {
 }
 
 const MAX_MB = 15;
+
+const STOP_WORDS = new Set([
+  'video', 'clip', 'anh', 'hinh', 'phong', 'cach', 'kieu', 'mau', 'moi', 'dep',
+  'hay', 'cua', 'cho', 'voi', 'mot', 'nhung', 'cac', 'nay', 'kia', 'doi', 'thuong',
+  'ngan', 'dai', 'ai', 'style', 'lam', 'tao', 'theo', 'dang', 'noi', 'dung',
+]);
+
+function normVi(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onToast }: Props) {
   const [mode, setMode] = useState<'link' | 'file'>('link');
@@ -27,13 +43,43 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Cổng kiểm tra trùng lặp 0 đồng: đối chiếu tên + mô tả với toàn bộ mẫu trong kho
+  // Cổng kiểm tra trùng lặp thông minh (0đ): chỉ so trong CÙNG nhóm + bỏ từ nối chung chung để tránh báo nhầm
   const similarStyles = useMemo(() => {
-    const q = `${title} ${description}`.trim();
-    if (q.length < 2) return [];
-    const hits = timKiem(allStyles, q);
-    return hits.slice(0, 4);
-  }, [allStyles, title, description]);
+    const raw = `${title} ${description}`.trim();
+    if (raw.length < 3) return [];
+    const tokens = normVi(raw)
+      .split(' ')
+      .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+    if (tokens.length === 0) return [];
+
+    // Chỉ đối chiếu với các mẫu cùng nhóm (cộng thêm custom nếu là video/explainer)
+    const pool = allStyles.filter(
+      (s) => s.category === category || (category === 'video' && s.category === 'custom'),
+    );
+
+    const scored = pool
+      .map((s) => {
+        const hay = normVi(
+          `${s.nameVi} ${s.nameEn} ${s.tag} ${s.subCategory} ${s.keywords.join(' ')} ${(s.tuKhoaVi || []).join(' ')}`,
+        );
+        const hayWords = new Set(hay.split(' '));
+        let hits = 0;
+        let specificHit = false;
+        for (const tok of tokens) {
+          if (hayWords.has(tok) || (tok.length >= 4 && hay.includes(tok))) {
+            hits += 1;
+            if (tok.length >= 4) specificHit = true;
+          }
+        }
+        // Chỉ coi là "gần giống" khi khớp >= 2 từ khóa có nghĩa, hoặc khớp nguyên cụm/từ khóa đặc trưng dài >= 4 ký tự
+        const strong = hits >= 2 || (tokens.length === 1 && specificHit);
+        return { style: s, hits, strong };
+      })
+      .filter((x) => x.strong)
+      .sort((a, b) => b.hits - a.hits);
+
+    return scored.slice(0, 3).map((x) => x.style);
+  }, [allStyles, title, description, category]);
 
   if (!open) return null;
 
