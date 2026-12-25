@@ -25,6 +25,7 @@ import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
 import { TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
+import { xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
 import { GOAL_FILTERS, matchesGoal, type GoalFilterId } from './utils/aiHandoff';
@@ -305,8 +306,12 @@ export default function App() {
       if (!matchesGoal(item, goalFilter)) return false;
       return subFilter === 'all' || item.subCategory === subFilter;
     });
-    return timKiem(trongNhom, query);
-  }, [allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles]);
+    if (tab === 'fav') return timKiem(trongNhom, query);
+    // Mẫu người dùng tự thêm luôn đứng đầu
+    const tuThem = new Set(userStyles.map((s) => s.id));
+    const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...xepXen(trongNhom.filter((s) => !tuThem.has(s.id)), tab === 'moi')];
+    return timKiem(xep, query);
+  }, [userStyles, allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
 
@@ -359,51 +364,56 @@ export default function App() {
     <div className={`min-h-screen transition-colors duration-200 ${bgCanvas}`}>
       {/* Minimal Sticky Navigation */}
       <header className={`sticky top-0 z-30 border-b backdrop-blur-xl ${headerBg}`}>
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-xs tracking-tight ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}>
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center font-extrabold text-xs tracking-tight ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}>
               AS
             </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-sm font-bold tracking-tight">AI Style Library</span>
-              <span className={`text-xs font-mono hidden sm:inline ${mutedText}`}>{allStyles.length} styles</span>
+            <div className="flex items-baseline gap-2.5 min-w-0 whitespace-nowrap">
+              <span className="text-sm font-bold tracking-tight truncate">AI Style Library</span>
+              <span className={`text-xs font-mono hidden md:inline ${mutedText}`}>{allStyles.length} styles</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Điện thoại: chỉ còn biểu tượng, vùng bấm 44px; nhãn nằm ở aria-label */}
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             {userStyles.length > 0 && (
               <button
                 onClick={exportUserStyles}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
+                aria-label={`Xuất JSON (${userStyles.length})`}
+                className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
               >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Xuất JSON ({userStyles.length})</span>
+                <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden md:inline">Xuất JSON ({userStyles.length})</span>
               </button>
             )}
             <button
               onClick={() => setShowConnectAi(true)}
-              className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
+              aria-label="Kết nối AI"
+              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
               title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
             >
-              <Cpu className="w-3.5 h-3.5 text-[#CC6B49]" />
-              <span>Kết nối AI</span>
+              <Cpu className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#CC6B49]" />
+              <span className="hidden sm:inline">Kết nối AI</span>
             </button>
             <button
               onClick={() => setIsDark((d) => !d)}
               aria-label="Đổi giao diện Sáng / Tối"
-              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
               title={isDark ? 'Chuyển sang nền Sáng' : 'Chuyển sang nền Tối'}
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               onClick={() => setShowAddModal(true)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+              aria-label="Thêm phong cách"
+              title="Thêm phong cách"
+              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                 isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Thêm phong cách</span>
+              <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Thêm phong cách</span>
             </button>
           </div>
         </div>

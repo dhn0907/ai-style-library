@@ -10,7 +10,9 @@ import { fileCuaMau } from '../src/utils/taiMau.ts';
 import { TIENG_VIET } from '../src/data/tieng-viet.ts';
 import { KET_QUA_THU } from '../src/data/ket-qua-thu.ts';
 import { timKiem } from '../src/utils/search.ts';
-import { tinhGanGiong } from '../src/utils/ganGiong.ts';
+import { tinhGanGiong, kieuTheHien } from '../src/utils/ganGiong.ts';
+import { KIEU } from '../src/data/kieu-the-hien.ts';
+import { xepXen } from '../src/utils/xepXen.ts';
 import { mauMoi } from '../src/utils/moiThem.ts';
 import { ANH_ATLAS } from '../src/data/anh-atlas.ts';
 import { NHOM_CON, NHOM_CUA_MAU } from '../src/data/nhom-con.ts';
@@ -172,6 +174,39 @@ for (const s of ANH_ATLAS) for (const f of ['nameVi', 'nameEn', 'summaryVi', 'st
 // Mẫu gần giống: đủ 4, không lặp, không trỏ về chính nó hay mẫu đang ẩn
 const hien = new Set(STYLES.map((s) => s.id));
 for (const [id, ds] of Object.entries(tinhGanGiong(STYLES))) can(ds.length === 4 && new Set(ds).size === 4 && !ds.includes(id) && ds.every((x) => hien.has(x)), `[${id}] mẫu gần giống sai: ${ds}`);
+
+// Kiểu thể hiện: id có thật; mẫu Explainer đã ghi kiểu phải ra toàn mẫu cùng kiểu; giả như chưa ghi (mẫu mới) thì phần lớn vẫn đoán đúng
+const exp = STYLES.filter((s) => s.category === 'explainer').map((s) => s.id);
+const coKieu = new Set(Object.values(KIEU).flatMap((x) => x.split(' ')));
+const idKieu = new Set(exp.map((id) => id.replace(/^ev-/, '')));
+for (const id of coKieu) can(idKieu.has(id), `kieu-the-hien.ts: không có mẫu Explainer "${id}"`);
+const kieu = new Map(kieuTheHien(STYLES).map((k, i) => [STYLES[i].id, k]));
+const chung = (a, b) => [...(kieu.get(a) ?? [])].some((k) => kieu.get(b)?.has(k));
+const gan = tinhGanGiong(STYLES);
+const daGhi = exp.filter((id) => coKieu.has(id.replace(/^ev-/, '')));
+for (const id of daGhi) can(gan[id].every((x) => chung(id, x)), `[${id}] gợi ý khác kiểu thể hiện: ${gan[id].filter((x) => !chung(id, x))}`);
+const thuMoi = new Set(daGhi.filter((_, i) => i % 7 === 0));
+const nhuMoi = tinhGanGiong(STYLES, 4, thuMoi);
+const dungKieu = [...thuMoi].flatMap((id) => nhuMoi[id].map((x) => chung(id, x))).filter(Boolean).length / (thuMoi.size * 4);
+can(dungKieu > 0.65, `mẫu Explainer chưa ghi kiểu: chỉ ${Math.round(dungKieu * 100)}% gợi ý đúng kiểu`);
+
+// Thứ tự thẻ: không quá 2 thẻ liền nhau cùng cảnh; "Mới thêm" xen nhóm cả khi có thêm lô Explainer mới
+const dai = (ds, khoa) => ds.reduce(([max, n, t], s) => { const k = khoa(s); const m = k && k === t ? n + 1 : k ? 1 : 0; return [Math.max(max, m), m, k]; }, [0, 0])[0];
+const nhomThe = (s) => `${s.category}/${s.subCategory}`;
+const cungBo = (a, b) => a.length === b.length && new Set(a).size === a.length && b.every((s) => a.includes(s));
+for (const [ten, ds] of [['Tất cả', STYLES], ['Ảnh AI', STYLES.filter((s) => s.category === 'image')]]) {
+  const x = xepXen(ds);
+  can(cungBo(x, ds), `${ten}: xếp xen làm mất hoặc lặp thẻ`);
+  can(dai(x, (s) => s.canh) <= 2, `${ten}: ${dai(x, (s) => s.canh)} thẻ liền nhau cùng cảnh`);
+}
+const dsMoi = STYLES.filter((s) => moi.has(s.id));
+const loMoi = STYLES.filter((s) => s.category === 'explainer' && !moi.has(s.id)).slice(0, 20);
+for (const ds of [dsMoi, [...dsMoi, ...loMoi]]) {
+  const x = xepXen(ds, true);
+  can(cungBo(x, ds), '"Mới thêm": xếp xen làm mất hoặc lặp thẻ');
+  can(dai(x, nhomThe) === 1, `"Mới thêm": ${dai(x, nhomThe)} thẻ liền nhau cùng nhóm`);
+}
+can(xepXen([...dsMoi, ...loMoi], true).slice(0, 24).filter((s) => loMoi.includes(s)).length >= 4, '"Mới thêm": lô Explainer mới bị đẩy khỏi trang đầu');
 
 // Danh mục cho AI đọc phải khớp dữ liệu và có đủ tiếng Việt cho mọi mẫu đang hiện
 const pub = (f) => (fs.existsSync(path.join(root, 'public', f)) ? fs.readFileSync(path.join(root, 'public', f), 'utf8') : '');

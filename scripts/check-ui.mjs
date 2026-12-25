@@ -7,6 +7,7 @@ import { STYLES } from '../src/data/library.ts';
 import { TAM_AN } from '../src/data/demo.ts';
 import { NHOM_CON } from '../src/data/nhom-con.ts';
 import { mauMoi } from '../src/utils/moiThem.ts';
+import { xepXen } from '../src/utils/xepXen.ts';
 import { tinhGanGiong } from '../src/utils/ganGiong.ts';
 import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 
@@ -293,9 +294,37 @@ async function nhomConVaMoi() {
   const moi = mauMoi(STYLES);
   const thay = await p.js(tab('Mới thêm') + hetThe + tenThe);
   ok(thay.length === moi.size && STYLES.filter((s) => moi.has(s.id)).every((s) => thay.includes(s.nameVi)), `"Mới thêm" hiện ${thay.length}, đúng là ${moi.size}`);
+  ok(thay.join() === xepXen(STYLES.filter((s) => moi.has(s.id)), true).map((s) => s.nameVi).join(), '"Mới thêm" xếp xen nhóm');
+  for (const [t, loai] of [['Tất cả', ''], ['Ảnh AI', 'image']]) {
+    const thu = await p.js(tab(t) + hetThe + tenThe);
+    ok(thu.join() === xepXen(STYLES.filter((s) => !loai || s.category === loai)).map((s) => s.nameVi).join(), `${t}: mẫu cùng cảnh nằm xen giữa mẫu khác`);
+  }
+  await p.js(tab('Mới thêm'));
   await p.go('gấp giấy');
   ok((await p.js(tenThe))[0] === 'Thế Giới Gấp Giấy', 'tìm trong "Mới thêm"');
   p.xong();
+}
+
+/** Đầu trang: mọi nút một dòng, có nhãn; trên điện thoại vùng bấm đủ 44px. Thử cả khi có thêm nút Xuất JSON. */
+async function dauTrang() {
+  for (const w of [360, 390, 640, 1300]) {
+    const p = await trang(`đầu trang ${w}`, base + '/', { w, h: 844 });
+    for (const lan of ['thường', 'có Xuất JSON']) {
+      if (lan !== 'thường') {
+        await p.js(`localStorage.setItem('ai-style-library-custom-v1',JSON.stringify([{...${JSON.stringify(STYLES[0])},id:'thu-dau-trang'}]))`);
+        await p.mo(base + '/');
+      }
+      const nutDau = await p.js(`return $$('header button').map(b=>{const r=b.getBoundingClientRect();return{ten:b.getAttribute('aria-label'),chu:b.innerText.trim(),w:r.width,h:r.height,t:r.top,l:r.left,r:r.right}})`);
+      ok(nutDau.length === (lan === 'thường' ? 3 : 4), `${lan}: ${nutDau.length} nút đầu trang`);
+      ok(nutDau.every((b) => b.ten), `${lan}: nút đầu trang có nhãn cho trình đọc màn hình`);
+      ok(nutDau.every((b) => b.h <= 44 && Math.abs(b.t + b.h / 2 - nutDau[0].t - nutDau[0].h / 2) < 1 && b.l >= 0 && b.r <= w), `${lan}: nút đầu trang một dòng, nằm gọn trong màn hình`);
+      ok(nutDau.every((b, i) => !i || b.l >= nutDau[i - 1].r), `${lan}: nút đầu trang không đè nhau`);
+      if (w < 640) ok(nutDau.every((b) => b.w >= 44 && b.h >= 44), `${lan}: vùng bấm đủ 44px`);
+      else ok(nutDau.some((b) => b.chu === 'Thêm phong cách'), `${lan}: màn rộng hiện chữ`);
+      ok(await p.js(`const e=[...document.querySelectorAll('header span')].find(x=>x.textContent==='AI Style Library');return e.clientWidth>=${w < 390 ? 70 : 100}&&e.clientHeight<=22&&document.documentElement.scrollWidth<=innerWidth`), `${lan}: tên trang một dòng, không tràn ngang`);
+    }
+    p.xong();
+  }
 }
 
 /** Mẫu gần giống trong chi tiết: đủ 4, bấm chuyển mẫu, đóng một lần là về thư viện. */
@@ -426,7 +455,7 @@ const chay = async (viec) => {
 };
 // Chạy hai đợt: mở quá nhiều trang có clip cùng lúc làm máy nghẽn và bài kiểm trượt oan
 await chay([nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip]);
-await chay([nhomConVaMoi, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
+await chay([nhomConVaMoi, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
 await chay([() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)]);
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);

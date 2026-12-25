@@ -118,6 +118,7 @@ export const ANH_ATLAS: StyleItem[] = DONG.map((d, i) => ({
   biaUrl: `/anh-nho/${d.id}.webp`,
   isAnimatedDemo: false,
   ngayThem: '2026-12-25',
+  canh: 'em-be-doc-sach',
   summaryVi: d.moTa,
   bestFor: d.hop,
   compatibleTools: ['GPT Image', 'Nano Banana', 'Google Flow', 'Grok', 'Midjourney'],

@@ -42,6 +42,8 @@ export interface StyleItem {
   ketQuaThu?: KetQuaThu[];
   /** Ngày thêm vào thư viện, dạng YYYY-MM-DD. Dùng cho bộ lọc "Mới thêm"; mẫu cũ không ghi. */
   ngayThem?: string;
+  /** Ảnh mẫu dùng chung một cảnh với các mẫu khác (cả lô vẽ cùng đề bài): thẻ cùng `canh` được trải xen giữa mẫu khác. */
+  canh?: string;
   /** Trang demo chạy được, tự lưu trong kho (xem demo.ts). */
   demoTrangUrl?: string;
   /** Mã nguồn demo dạng chữ thuần để AI đọc thẳng. */
