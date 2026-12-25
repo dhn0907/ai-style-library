@@ -16,6 +16,8 @@ import {
   Moon,
   X,
   Heart,
+  Cpu,
+  Target,
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -23,9 +25,13 @@ import { TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
+import { GOAL_FILTERS, matchesGoal, type GoalFilterId } from './utils/aiHandoff';
+import { registerWebMcpTools } from './utils/webmcp';
 import { StylePreview } from './components/StylePreview';
 import { StyleModal } from './components/StyleModal';
 import { AddStyleModal } from './components/AddStyleModal';
+import { ConnectAiModal } from './components/ConnectAiModal';
+import { BrandKitBar } from './components/BrandKitBar';
 
 type FilterTab = 'all' | 'fav' | StyleCategory;
 const STORAGE_KEY = 'ai-style-library-custom-v1';
@@ -34,25 +40,50 @@ const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 24;
 const LINK_PREFIX = '#/mau/';
 
-/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-vox-halftone). */
+/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-vox-halftone hoặc ?style=ev-vox-halftone). */
 function idTuLink(): string | null {
-  if (!location.hash.startsWith(LINK_PREFIX)) return null;
-  try {
-    return decodeURIComponent(location.hash.slice(LINK_PREFIX.length)) || null;
-  } catch {
-    return null;
+  if (location.hash.startsWith(LINK_PREFIX)) {
+    try {
+      return decodeURIComponent(location.hash.slice(LINK_PREFIX.length)) || null;
+    } catch {
+      return null;
+    }
   }
+  const sp = new URLSearchParams(location.search);
+  return sp.get('style') || null;
+}
+
+function docSharedKitTuUrl(): { kitIds: string[] | null; initialMix: { primaryId: string; secondaryId: string; ratio: number } | null } {
+  const sp = new URLSearchParams(location.search);
+  const mixRaw = sp.get('mix');
+  if (mixRaw) {
+    const parts = mixRaw.split(',').map((x) => x.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      const ratio = Math.max(55, Math.min(85, Number(sp.get('ratio')) || 70));
+      return { kitIds: parts, initialMix: { primaryId: parts[0], secondaryId: parts[1], ratio } };
+    }
+  }
+  const kitRaw = sp.get('kit');
+  if (kitRaw) {
+    const parts = kitRaw.split(',').map((x) => x.trim()).filter(Boolean);
+    if (parts.length > 0) return { kitIds: parts, initialMix: null };
+  }
+  return { kitIds: null, initialMix: null };
 }
 const linkGoc = () => location.pathname + location.search;
 
 export default function App() {
   const [tab, setTab] = useState<FilterTab>('all');
+  const [goalFilter, setGoalFilter] = useState<GoalFilterId>('all');
   const [subFilter, setSubFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(idTuLink);
   const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showConnectAi, setShowConnectAi] = useState(false);
+  const [webMcpActive, setWebMcpActive] = useState(false);
+  const [{ kitIds: sharedKitIds, initialMix }, setSharedKitState] = useState(docSharedKitTuUrl);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -135,6 +166,7 @@ export default function App() {
       if (e.key === 'Escape') {
         closeDetail();
         setShowAddModal(false);
+        setShowConnectAi(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -146,6 +178,11 @@ export default function App() {
     const seen = new Set<string>();
     return [...userStyles, ...STYLES].filter((s) => !seen.has(s.id) && seen.add(s.id));
   }, [userStyles]);
+
+  // Register W3C WebMCP tools silently for AI-native browsers
+  useEffect(() => {
+    setWebMcpActive(registerWebMcpTools(allStyles, openDetail));
+  }, [allStyles]);
 
   const laTuThem = (id: string) => userStyles.some((s) => s.id === id);
 
@@ -182,14 +219,26 @@ export default function App() {
     return Array.from(set);
   }, [allStyles, tab]);
 
+  const activeKitStyles = useMemo(() => {
+    if (sharedKitIds) {
+      const set = new Set(sharedKitIds);
+      return allStyles.filter((s) => set.has(s.id));
+    }
+    return allStyles.filter((s) => favs.has(s.id));
+  }, [allStyles, favs, sharedKitIds]);
+
   const filteredStyles = useMemo(() => {
+    if (sharedKitIds) {
+      return timKiem(activeKitStyles, query);
+    }
     const trongNhom = allStyles.filter((item) => {
       if (tab === 'fav') return favs.has(item.id);
       if (tab !== 'all' && item.category !== tab) return false;
+      if (!matchesGoal(item, goalFilter)) return false;
       return subFilter === 'all' || item.subCategory === subFilter;
     });
     return timKiem(trongNhom, query);
-  }, [allStyles, tab, subFilter, query, favs]);
+  }, [allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
 
@@ -263,6 +312,14 @@ export default function App() {
                 <span className="hidden sm:inline">Xuất JSON ({userStyles.length})</span>
               </button>
             )}
+            <button
+              onClick={() => setShowConnectAi(true)}
+              className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
+              title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
+            >
+              <Cpu className="w-3.5 h-3.5 text-[#CC6B49]" />
+              <span>Kết nối AI</span>
+            </button>
             <button
               onClick={() => setIsDark((d) => !d)}
               aria-label="Đổi giao diện Sáng / Tối"
@@ -361,6 +418,33 @@ export default function App() {
           })}
         </div>
 
+        {/* Goal Filter Pills (Thực chiến theo mục tiêu) */}
+        {!sharedKitIds && tab !== 'fav' && (
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+            <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
+              <Target className="w-3 h-3" /> Mục tiêu:
+            </span>
+            {GOAL_FILTERS.map((g) => (
+              <button
+                key={g.id}
+                onClick={() => {
+                  setGoalFilter(g.id);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
+                  goalFilter === g.id
+                    ? isDark
+                      ? 'bg-[#CC6B49]/25 text-[#F5C563] font-semibold'
+                      : 'bg-[#CC6B49]/15 text-[#9A4225] font-semibold'
+                    : mutedText
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Optional Sub-category Filter Pills */}
         {subCategories.length > 1 && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -397,6 +481,19 @@ export default function App() {
 
       {/* Clean Gallery Grid (Zero card-in-card clutter) */}
       <main className="max-w-[1360px] mx-auto px-5 sm:px-8 pb-20">
+        {(tab === 'fav' || Boolean(sharedKitIds)) && activeKitStyles.length > 0 && (
+          <BrandKitBar
+            kitStyles={activeKitStyles}
+            isDark={isDark}
+            isSharedKitView={Boolean(sharedKitIds)}
+            initialMix={initialMix}
+            onExitSharedKit={() => {
+              setSharedKitState({ kitIds: null, initialMix: null });
+              history.replaceState(null, '', location.pathname);
+            }}
+            onToast={showToast}
+          />
+        )}
         {displayedStyles.length === 0 ? (
           <div className={`text-center py-24 rounded-2xl border border-dashed ${isDark ? 'border-white/15' : 'border-black/15'}`}>
             <p className={`text-sm ${mutedText}`}>
@@ -520,6 +617,12 @@ export default function App() {
         onToggleFav={() => openId && toggleFav(openId)}
         link={location.origin + linkGoc() + LINK_PREFIX + encodeURIComponent(openId ?? '')}
         isUserStyle={openId !== null && laTuThem(openId)}
+      />
+      <ConnectAiModal
+        open={showConnectAi}
+        onClose={() => setShowConnectAi(false)}
+        totalStyles={allStyles.length}
+        webMcpActive={webMcpActive}
       />
       <AddStyleModal
         open={showAddModal}

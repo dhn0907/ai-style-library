@@ -1,0 +1,9 @@
+# Chrome Emoji Pin (Huy Hiệu Kim Loại Chrome 3D)
+
+- **Tag:** `@ai-img-case-89`
+- **Source:** JimmyLv/awesome-nano-banana
+
+## Core Prompt
+```text
+highly detailed 3D render of a single metallic {👍} emoji pin attached to a vertical product card, ultra-glossy chrome finish, smooth rounded 3D icon, stylized futuristic design, soft reflections, clean shadows, paper card has a die-cut euro hole at the top center, bold title “{Awesome}” above the pin, fun tagline “{Smash that ⭐ if you like it!}” below, soft gray background, soft studio lighting, minimal aesthetic
+```
