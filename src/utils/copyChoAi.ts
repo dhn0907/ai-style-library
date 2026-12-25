@@ -6,7 +6,7 @@ const laAnhTinh = (u: string) => !/\.(gif|webp)(\?|$)/i.test(u);
 export function linkChoAi(s: StyleItem, goc: string, coStyleMd: boolean): [string, string][] {
   const day = (u: string) => new URL(u, goc).href;
   const ds: [string, string][] = [];
-  if (s.demoMaUrl) ds.push(['Mã demo (đọc kỹ file này)', day(s.demoMaUrl)]);
+  if (s.demoMaUrl) ds.push([s.demoMaUrl.endsWith('.md') ? 'Hướng dẫn dựng gốc (đọc kỹ file này)' : 'Mã demo (đọc kỹ file này)', day(s.demoMaUrl)]);
   if (s.demoTrangUrl) ds.push(['Demo chạy trên trình duyệt', day(s.demoTrangUrl)]);
   const clip = s.clipDayDu || s.demoVideoUrl || s.fileTai?.clip;
   const anh = s.fileTai?.anh || s.previewUrl;

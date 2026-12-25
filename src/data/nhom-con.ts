@@ -1,10 +1,10 @@
-// Nhóm con hiện trên web cho Ảnh AI và Video AI: gom hơn 20 nhãn cũ trong styles.ts còn 7 và 5 nhóm.
+// Nhóm con hiện trên web cho Ảnh AI và Video AI: gom hơn 20 nhãn cũ trong styles.ts còn 7 và 6 nhóm.
 // Mẫu mới trong styles.ts thuộc hai loại này thì thêm một dòng ở đây; mẫu ở file riêng ghi thẳng tên nhóm vào subCategory.
 import type { StyleCategory } from './styles.ts';
 
 export const NHOM_CON: Partial<Record<StyleCategory, readonly string[]>> = {
   image: ['Quảng cáo & sản phẩm', 'Ảnh chụp & điện ảnh', 'Hoạt hình & truyện tranh', 'Vẽ tay & hội họa', 'Áp phích & in ấn', '3D & thủ công', 'Sơ đồ & đồ họa thông tin'],
-  video: ['Bán hàng & người thật', 'Quảng cáo & mở hộp', 'Điện ảnh & kể chuyện', 'Hoạt hình & thủ công', 'Thư giãn & giải trí'],
+  video: ['Bán hàng & người thật', 'Quảng cáo & mở hộp', 'Điện ảnh & kể chuyện', 'Hoạt hình & thủ công', 'Kỹ thuật quay đặc biệt', 'Thư giãn & giải trí'],
 };
 
 const xep = (nhom: string, ids: string) => ids.trim().split(/\s+/).map((id) => [id, nhom] as const);

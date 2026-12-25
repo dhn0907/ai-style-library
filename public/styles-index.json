@@ -1475,6 +1475,2855 @@
     "stylePrompt": "Authentic 35mm cinema cinematography with motivated directional light and realistic light falloff, warm golden focal glow balanced against cool dim ambient shadows, natural skin texture with honest micro-expressions, subtle handheld camera weight with smooth deceleration, gentle highlight roll-off and fine organic film grain."
   },
   {
+    "id": "wm-water-splash",
+    "tag": "@water-splash",
+    "nameVi": "Nước bắn quay siêu chậm",
+    "nameEn": "Super Slow-Motion Water Splash",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Giọt nước rơi vào ly đầy, cột nước vọt lên rồi văng thành hạt trong như pha lê, quay siêu chậm trên nền trắng tinh.",
+    "keywordsVi": [
+      "siêu chậm",
+      "giọt nước",
+      "bắn nước",
+      "ly nước",
+      "trong suốt",
+      "tươi mát",
+      "đồ uống",
+      "nền trắng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ uống, nước khoáng",
+      "Mỹ phẩm cấp ẩm",
+      "Mở đầu quảng cáo sản phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-water-splash.md",
+    "stylePrompt": "Real high-speed camera footage at about 1000 frames per second. A single drop falls into a glass filled to the brim; the surface dips, a tall thin column of water shoots up, the rim overflows and hundreds of clear beads fly outward and hang in the air. Pure white seamless background with strong backlight, so the water reads as deep blue-black outlines and bright highlights. Locked camera at rim height, very sharp, no text, movement almost frozen."
+  },
+  {
+    "id": "wm-frozen-bubble",
+    "tag": "@frozen-bubble",
+    "nameVi": "Siêu cận bong bóng đóng băng",
+    "nameEn": "Freezing Bubble Macro",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bong bóng xà phòng trên tuyết đóng băng dần, từng đốm tinh thể lớn lên rồi phủ kín mặt cầu trong nắng thấp.",
+    "keywordsVi": [
+      "siêu cận",
+      "bong bóng",
+      "đóng băng",
+      "mùa đông",
+      "nắng sớm",
+      "xóa phông",
+      "tinh thể",
+      "yên tĩnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mùa đông, sản phẩm làm mát",
+      "Khoảnh khắc thiên nhiên",
+      "Video thư giãn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-frozen-bubble.md",
+    "stylePrompt": "Real macro footage outdoors on a cold winter morning. One soap bubble rests on icy snow and freezes in front of the camera: feather-shaped crystals appear, drift and join until the whole sphere is a frosted globe. Low golden backlight makes the edge glow. Extremely shallow depth of field; forest and snow behind are soft blue and brown blur. Tripod-steady, one uninterrupted shot, natural colours, tiny details razor-sharp, no text."
+  },
+  {
+    "id": "wm-night-camera",
+    "tag": "@night-camera",
+    "nameVi": "Camera hồng ngoại ban đêm",
+    "nameEn": "Night Infrared Trail Camera",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Khu rừng đen trắng xám nhìn qua camera đặt lén ban đêm, chó hoang lặng lẽ đi ngang như bóng trắng.",
+    "keywordsVi": [
+      "ban đêm",
+      "hồng ngoại",
+      "camera ẩn",
+      "rừng",
+      "thú hoang",
+      "bí ẩn",
+      "đen trắng",
+      "theo dõi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện bí ẩn, rùng rợn",
+      "Bắt gặp bất ngờ",
+      "Quảng cáo camera an ninh"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-night-camera.md",
+    "stylePrompt": "Footage from a fixed infrared trail camera at night. Monochrome grey picture, slightly soft and noisy. The infrared lamp lights the nearest trunks and ground brightly and falls off into black behind. The frame is completely still and slightly too wide, mounted at knee height; an animal or figure walks through from one side, its eyes flaring white when it looks at the lens. No music, no camera movement, the feeling of watching something that does not know it is filmed."
+  },
+  {
+    "id": "wm-city-hyperlapse",
+    "tag": "@city-hyperlapse",
+    "nameVi": "Tua nhanh vừa đi vừa quay trong phố đêm",
+    "nameEn": "City Night Hyperlapse",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy quay lướt quanh đài phun nước và vòng đu quay rực đèn, cảnh nhảy nhanh theo nhịp, trời đêm xanh thẫm.",
+    "keywordsVi": [
+      "tua nhanh",
+      "phố đêm",
+      "du lịch",
+      "vệt sáng",
+      "nhịp nhanh",
+      "đèn thành phố",
+      "di chuyển",
+      "hyperlapse"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Du lịch, giới thiệu thành phố",
+      "Mở đầu video sự kiện",
+      "Một ngày trôi qua"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-city-hyperlapse.md",
+    "stylePrompt": "A real night hyperlapse through a big city. The camera itself travels smoothly forward or around a landmark while time runs many times faster: car lights become white and red streaks, people flicker past, clouds race, a lit Ferris wheel spins. Wide-angle lens, the landmark locked in the centre of the frame, crisp stars on street lamps, wet reflections, deep blue sky against golden lights. Slight stop-and-go pulse of still photographs, quick cuts between places on the beat."
+  },
+  {
+    "id": "wm-drone-overhead",
+    "tag": "@drone-overhead",
+    "nameVi": "Nhìn thẳng từ trên cao xuống",
+    "nameEn": "Straight-Down Drone Shot",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy bay không người lái nhìn thẳng xuống vùng đầm lầy, hồ nhỏ và rêu đỏ thành hoa văn như tranh trừu tượng.",
+    "keywordsVi": [
+      "trên cao",
+      "flycam",
+      "đầm lầy",
+      "hoa văn",
+      "thiên nhiên",
+      "trừu tượng",
+      "bao la",
+      "nhìn xuống"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bất động sản, nông trại, du lịch",
+      "Chuyển cảnh mở rộng",
+      "Nền cho lời dẫn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-drone-overhead.md",
+    "stylePrompt": "Real drone footage with the camera pointing exactly straight down. The land becomes a flat abstract pattern: dark blue pools, rust-red moss, green dots of trees, pale paths, with no horizon and no sky. The drone glides slowly sideways at constant height and never tilts, so the pattern simply slides through the frame. Soft overcast light, natural autumn colours, fine detail everywhere, perfectly smooth motion, no people, no text."
+  },
+  {
+    "id": "wm-star-timelapse",
+    "tag": "@star-timelapse",
+    "nameVi": "Dải Ngân Hà trôi qua đêm",
+    "nameEn": "Milky Way Time-Lapse",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "3:2",
+    "summaryVi": "Máy đặt yên một chỗ, cả đêm rút lại còn vài giây: dải Ngân Hà trôi ngang bầu trời sau đài thiên văn.",
+    "keywordsVi": [
+      "tua nhanh",
+      "ngân hà",
+      "bầu trời sao",
+      "đêm",
+      "thiên văn",
+      "yên tĩnh",
+      "vũ trụ",
+      "thời gian"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện vũ trụ, thời gian",
+      "Du lịch, cắm trại",
+      "Đoạn mở đầu sâu lắng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-star-timelapse.md",
+    "stylePrompt": "A real astrophotography time-lapse from a fixed tripod. A whole night passes in a few seconds: the Milky Way with its dusty core drifts diagonally across the sky, stars wheel together, thin clouds slide by, a car headlight briefly glows on the ground. A dark man-made silhouette, a dome, tent or tree, anchors one side of the frame. Wide lens, natural blue-green airglow near the horizon, gentle grain, slight flicker between frames, foreground completely still."
+  },
+  {
+    "id": "wm-infinite-zoom",
+    "tag": "@infinite-zoom",
+    "nameVi": "Phóng to mãi tới mức kính hiển vi",
+    "nameEn": "Infinite Microscope Zoom",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Mắt ruồi dưới kính hiển vi phóng to không ngừng: hàng trăm ô tròn, rồi một ô, rồi nếp gấp li ti trên ô đó.",
+    "keywordsVi": [
+      "phóng to",
+      "kính hiển vi",
+      "siêu nhỏ",
+      "côn trùng",
+      "khoa học",
+      "đen trắng",
+      "tò mò",
+      "chi tiết"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khoa học, sự thật thú vị",
+      "Soi chất liệu sản phẩm",
+      "Câu hỏi \"nhìn gần sẽ thấy gì\""
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-infinite-zoom.md",
+    "stylePrompt": "One continuous zoom that never cuts, in the look of a scanning electron microscope: pure greyscale, crisp raised texture, soft bright edges, no colour. It starts on a whole small object, dives in until a pattern of round cells fills the frame, keeps going onto a single cell, then into the fine wrinkled ridges on its surface. Each level is sharp as it arrives. Constant zoom speed, the target always centred. Optional tiny scale bar in the corner."
+  },
+  {
+    "id": "wm-uv-camera",
+    "tag": "@uv-camera",
+    "nameVi": "Camera tia cực tím soi kem chống nắng",
+    "nameEn": "Ultraviolet Camera Side by Side",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "3:2",
+    "summaryVi": "Hai khung cạnh nhau: bên thường, bên camera tia cực tím; chỗ bôi kem chống nắng hiện đen sẫm trên mặt.",
+    "keywordsVi": [
+      "tia cực tím",
+      "kem chống nắng",
+      "so sánh",
+      "mỹ phẩm",
+      "da",
+      "thí nghiệm",
+      "hai khung",
+      "chứng minh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm chống nắng",
+      "Trước và sau, thử nghiệm thật",
+      "Kiến thức chăm sóc da"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-uv-camera.md",
+    "stylePrompt": "A real side-by-side test. The same person filmed at the same moment by two cameras: on the right normal colour, on the left an ultraviolet camera with a cold monochrome picture. Skin looks slightly mottled in ultraviolet, and wherever sunscreen is spread the skin turns almost black, while the normal view shows no difference. Both halves stay perfectly in sync, plain outdoor daylight, waist-up framing, still camera, no effects. The proof is in the picture itself."
+  },
+  {
+    "id": "wm-blacklight-glow",
+    "tag": "@blacklight-glow",
+    "nameVi": "Phát sáng dưới đèn cực tím",
+    "nameEn": "Blacklight Fluorescence",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Con bọ cạp sáng xanh ngọc rực lên giữa nền cát tím thẫm khi chiếu đèn cực tím trong đêm.",
+    "keywordsVi": [
+      "phát quang",
+      "đèn tím",
+      "bọ cạp",
+      "đêm",
+      "xanh ngọc",
+      "kỳ lạ",
+      "thiên nhiên",
+      "huỳnh quang"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Sự thật thú vị về động vật",
+      "Tiệc đêm, sản phẩm dạ quang",
+      "Kiểm tra tiền, vết bẩn bằng đèn tím"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-blacklight-glow.md",
+    "stylePrompt": "Real night footage lit only by an ultraviolet torch. Everything ordinary sinks into deep violet and dark blue, while the subject fluoresces bright turquoise green as if lit from inside, every edge and joint visible. Ground texture is barely readable. Close handheld camera following the subject at its own height, slight noise, no other light source, strong contrast between the glowing body and the purple dark. Slow, slightly uneasy mood."
+  },
+  {
+    "id": "wm-datamosh",
+    "tag": "@datamosh",
+    "nameVi": "Hình vỡ khối tan vào nhau",
+    "nameEn": "Datamosh Glitch",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Khuôn mặt và cảnh nền vỡ thành mảng màu lem nhem, cảnh này chảy tràn sang cảnh kia như video bị hỏng.",
+    "keywordsVi": [
+      "lỗi hình",
+      "vỡ khối",
+      "tan chảy",
+      "nhiễu",
+      "nghệ thuật số",
+      "nổi loạn",
+      "âm nhạc",
+      "chuyển cảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video ca nhạc, thời trang",
+      "Chuyển cảnh gây sốc",
+      "Nói về ký ức, hỗn loạn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-datamosh.md",
+    "stylePrompt": "Datamosh look: real footage whose compression is deliberately broken. Moving parts drag blocks of old pixels behind them, so a face smears into the sky, colours of the previous shot stay and are pushed around by the motion of the next one. Chunky square artefacts, torn edges, oversaturated reds, blues and oranges like thick paint. No clean cuts: each scene melts into the following one. In quiet moments the image almost recovers, then collapses again."
+  },
+  {
+    "id": "wm-fractal-flight",
+    "tag": "@fractal-flight",
+    "nameVi": "Bay trong thế giới fractal 3D",
+    "nameEn": "3D Fractal Flight",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Khối hình lặp vô tận như súp lơ và san hô nhiều màu, máy quay lướt sát, càng lại gần càng hiện thêm chi tiết.",
+    "keywordsVi": [
+      "fractal",
+      "vô tận",
+      "hoa văn",
+      "toán học",
+      "ảo giác",
+      "nhiều màu",
+      "bay",
+      "trừu tượng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nhạc điện tử, hình nền sân khấu",
+      "Giải thích vô hạn, toán học",
+      "Video thôi miên"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-fractal-flight.md",
+    "stylePrompt": "Flight along the surface of a 3D mathematical fractal of the Mandelbulb kind. Bulbous towers, spirals and canyons repeat themselves at every size, like coral or cauliflower that never ends. Fine ribbed surface coloured in shifting bands of teal, magenta, yellow and olive against black. The camera glides slowly and close, turning around forms; the nearer it gets, the more new detail unfolds. Hard side light with deep crevices, perfect symmetry in places, no living things, no text."
+  },
+  {
+    "id": "wm-sand-art",
+    "tag": "@sand-art",
+    "nameVi": "Kể chuyện bằng tranh cát",
+    "nameEn": "Sand Animation on Light Table",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bàn tay rải và vuốt cát trên bàn kính sáng đèn, hình con thú và rừng cây hiện ra rồi biến thành cảnh khác.",
+    "keywordsVi": [
+      "tranh cát",
+      "bàn tay",
+      "kể chuyện",
+      "cổ tích",
+      "thủ công",
+      "xúc động",
+      "trẻ em",
+      "biến hình"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện cổ tích, chuyện gia đình",
+      "Lễ kỷ niệm, tri ân",
+      "Video cảm động"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-sand-art.md",
+    "stylePrompt": "Live sand animation filmed from directly above a glowing light table. Fine dark sand is thrown, pushed and scraped by real hands and fingertips; where sand is thin the light shines through white, pale green and warm yellow. Flowing lines and soft grainy shading form an animal, trees, the sun. The picture is never finished: a few strokes turn one scene into the next. Hands and their shadows cross the frame. No cuts, gentle rhythm of storytelling."
+  },
+  {
+    "id": "wm-food-stopmotion",
+    "tag": "@food-stopmotion",
+    "nameVi": "Nấu ăn ghép từng khung ảnh",
+    "nameEn": "Food Product Stop-Motion",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "3:2",
+    "summaryVi": "Nhìn từ trên xuống bàn bếp sáng, chảo, hũ gia vị, bàn tay rưới mật lên phô mai hiện ra từng nấc giật vui mắt.",
+    "keywordsVi": [
+      "từng khung",
+      "món ăn",
+      "nhìn từ trên",
+      "bếp",
+      "giật nấc",
+      "quảng cáo",
+      "công thức",
+      "vui mắt"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quảng cáo thực phẩm, gia vị",
+      "Hướng dẫn nấu nhanh",
+      "Bài đăng bán hàng mạng xã hội"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-food-stopmotion.md",
+    "stylePrompt": "Real stop-motion food advert made of still photographs, seen from straight above on a pale stone surface. Pan, jars and ingredients appear and shift in small jumps; now and then a hand drops in to drizzle or sprinkle and is gone in the next frame. Bright soft daylight from one side, clean styling, plenty of empty surface, fresh natural colours. About twelve pictures a second so the jerky rhythm is part of the charm. Ends on the finished dish with the pack beside it."
+  },
+  {
+    "id": "wm-3d-slapstick",
+    "tag": "@3d-slapstick",
+    "nameVi": "Hoạt hình 3D hài thú ngố",
+    "nameEn": "3D Animal Slapstick",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú lạc đà mắt lồi trượt chân trên mặt băng giữa thảo nguyên tuyết sáng trưng, động tác phóng đại rất hài.",
+    "keywordsVi": [
+      "hoạt hình 3D",
+      "hài",
+      "thú vật",
+      "lạc đà",
+      "tuyết",
+      "ngố",
+      "phóng đại",
+      "không lời"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video hài không lời",
+      "Nhân vật đại diện thương hiệu",
+      "Tình huống đời thường cường điệu"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-3d-slapstick.md",
+    "stylePrompt": "High-quality 3D cartoon comedy with no dialogue. A lanky woolly animal with huge bulging eyes, thick eyelids and rubbery limbs slips and scrambles on ice. Cartoon physics: stretch, squash, frozen pause before the fall, long reaction shots straight to camera. Bright clean high-altitude daylight, turquoise sky, white snow, distant mountains, simple uncluttered staging with the character large in frame. Orange-brown fur stands out against the pale background."
+  },
+  {
+    "id": "wm-3d-real-fur",
+    "tag": "@3d-real-fur",
+    "nameVi": "3D tả thực lông thú hoàng hôn",
+    "nameEn": "Photoreal 3D Animal Film",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú cừu lông xoăn rối như thật đứng giữa đồng cỏ xanh, nắng chiều chiếu xiên làm rõ từng lọn lông.",
+    "keywordsVi": [
+      "3D tả thực",
+      "lông thú",
+      "cừu",
+      "hoàng hôn",
+      "đồng cỏ",
+      "buồn",
+      "điện ảnh",
+      "chi tiết"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Phim ngắn triết lý, tâm trạng",
+      "Sản phẩm len, nông trại",
+      "Nhân vật thú như thật"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-3d-real-fur.md",
+    "stylePrompt": "Photoreal computer-animated film. An animal with thousands of separately visible tangled curly hairs, wet nose and tired, human-like eyes stands on a windswept green hill. Low sun breaks through heavy storm clouds and rims every hair with gold, grass blades move in the wind. Real-lens feel: shallow depth of field, slight flare, muted earthy colours. Only the expression is stylised, everything else could be a documentary. Slow close shots, melancholic, dry humour, no text."
+  },
+  {
+    "id": "wm-live-action-robot",
+    "tag": "@live-action-robot",
+    "nameVi": "Người thật đeo tay robot kỹ xảo",
+    "nameEn": "Live Action with Robotic VFX",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chàng trai thật giơ cánh tay robot dựng bằng máy tính, đèn xưởng vàng chiếu lên da và máy cùng một kiểu.",
+    "keywordsVi": [
+      "robot",
+      "kỹ xảo",
+      "khoa học viễn tưởng",
+      "phim thật",
+      "máy móc",
+      "tương lai",
+      "bụi khói",
+      "điện ảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Phim ngắn viễn tưởng",
+      "Giới thiệu máy móc, công nghệ",
+      "Mở đầu kịch tính"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-live-action-robot.md",
+    "stylePrompt": "Live-action science-fiction film where a real actor and computer-generated machinery share the shot. A young man in a pale work suit lifts his arm, and the hand is a robot: scratched off-white panels, black joints, small turning parts, lit by exactly the same workshop lamps as his face. Dust, haze, lens grain and focus fall equally on both. Dark cluttered hall behind, light shifting from cold blue to warm amber, close slow camera, small precise mechanical twitches, a quiet serious look. No text."
+  },
+  {
+    "id": "wm-underwater-cave",
+    "tag": "@underwater-cave",
+    "nameVi": "Hang động dưới nước ngập nắng",
+    "nameEn": "Underwater Cave Light",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy quay trôi trong hang ngập nước tối đen, chùm nắng xanh ngọc xòe từ miệng hang xuống tận đáy đá.",
+    "keywordsVi": [
+      "dưới nước",
+      "lặn biển",
+      "hang động",
+      "chùm nắng",
+      "xanh ngọc",
+      "khám phá",
+      "hùng vĩ",
+      "thám hiểm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Du lịch, thám hiểm",
+      "Phim tài liệu thiên nhiên",
+      "Mở đầu bí ẩn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-underwater-cave.md",
+    "stylePrompt": "Real underwater documentary footage inside a flooded cave. Almost everything is black rock; from an opening above, broad shafts of turquoise sunlight fan down through crystal-clear water. Jagged rock hangs in silhouette at the edges and the light ripples over the sandy floor. Fine particles drift through the beams. The camera floats weightlessly forward, no shake, no sudden moves. Colours limited to black, teal and pale aqua. Vast, silent, slightly dangerous."
+  },
+  {
+    "id": "wm-speedpaint",
+    "tag": "@speedpaint",
+    "nameVi": "Tua nhanh quá trình vẽ tranh",
+    "nameEn": "Digital Painting Speedpaint",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Màn hình phần mềm vẽ, từ một vệt cọ xanh hiện dần thành thác nước giữa rừng rậm chỉ trong vài giây.",
+    "keywordsVi": [
+      "vẽ tranh",
+      "tua nhanh",
+      "quá trình",
+      "phong cảnh",
+      "kỹ thuật số",
+      "cọ",
+      "từ thô tới đẹp",
+      "thư giãn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khoe quá trình làm sản phẩm",
+      "Họa sĩ, thiết kế",
+      "Nền cho lời kể"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-speedpaint.md",
+    "stylePrompt": "Screen recording of a digital painting sped up many times. The canvas starts with a few rough blocks of colour; brush strokes flicker across it, shapes are corrected, layers of light, foliage and architecture build up until a detailed forest waterfall or any other landscape appears. The painting software frame with its tool strip and colour wheel stays visible around the edge, the view zooms and rotates in quick jumps. No hand in shot. Satisfying transformation from messy to finished, ending with a short hold on the full picture."
+  },
+  {
+    "id": "lr-deep-sea-rays",
+    "tag": "@deep-sea-rays",
+    "nameVi": "Tia nắng xuyên đáy biển",
+    "nameEn": "Deep-Sea Light Rays",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Nước xanh ngọc sâu thẳm, tia nắng rọi xuống, cá voi khổng lồ bơi chậm và phát ra những vòng sóng âm mảnh.",
+    "keywordsVi": [
+      "đại dương",
+      "cá voi",
+      "dưới nước",
+      "tia nắng",
+      "yên tĩnh",
+      "thiên nhiên",
+      "cô đơn",
+      "kể chuyện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện thiên nhiên, đại dương",
+      "Video cảm xúc chậm rãi",
+      "Mở đầu về điều ít người biết"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-deep-sea-rays.md",
+    "stylePrompt": "Vertical underwater scene in deep turquoise water. Broad soft sunbeams slant down from the bright surface and fade into dark blue. One huge grey sea creature drifts slowly across the middle, small silhouettes far above it, thin pale sonar circles expanding from its head. Fine floating particles, no seabed. Short white italic serif lines low in the frame, a faint sound-wave line under them. Very slow drift, no cuts, quiet and lonely."
+  },
+  {
+    "id": "lr-text-message-story",
+    "tag": "@text-message-story",
+    "nameVi": "Kể chuyện bằng tin nhắn",
+    "nameEn": "Text Message Story",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chiếc điện thoại nghiêng nhẹ trên nền tím ấm, từng tin nhắn hiện ra kể một câu chuyện, cuối cùng tim bay kín màn hình.",
+    "keywordsVi": [
+      "tin nhắn",
+      "đoạn chat",
+      "điện thoại",
+      "gia đình",
+      "cảm động",
+      "hội thoại",
+      "bong bóng chat",
+      "tình cảm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện ngắn có hai người nhắn tin",
+      "Tình huống khách hỏi, shop trả lời",
+      "Video cảm xúc có cú xoay cuối"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-text-message-story.md",
+    "stylePrompt": "A short story told only through a phone chat. One smartphone floats slightly tilted over a warm purple-brown blurred background. Cream chat wallpaper, purple bubbles for me, white bubbles for the other person, time stamps and ticks, a keyboard at the bottom. Messages pop up one by one with a typing indicator; one draft is typed, deleted and rewritten. The last message triggers a burst of small hearts. Bold rounded title above the phone with one phrase in yellow."
+  },
+  {
+    "id": "lr-kawaii-pastel",
+    "tag": "@kawaii-pastel",
+    "nameVi": "Hoạt hình kawaii màu kẹo",
+    "nameEn": "Pastel Kawaii Cartoon",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chú mèo tròn má hồng ngồi giữa phòng màu kẹo, kính lúp tròn soi vào bụng cho thấy bên trong đang có gì.",
+    "keywordsVi": [
+      "kawaii",
+      "dễ thương",
+      "mèo",
+      "màu kẹo",
+      "pastel",
+      "trẻ em",
+      "kính lúp",
+      "đáng yêu",
+      "Nhật Bản"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích cho trẻ em, mẹ và bé",
+      "Sản phẩm dễ thương, thú cưng",
+      "Kiến thức đời sống nhẹ nhàng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-kawaii-pastel.md",
+    "stylePrompt": "Pastel kawaii cartoon with thick soft brown outlines and flat fills in mint, pink, cream and lavender. A round big-eyed animal with blushing cheeks sits in the centre of a tidy little room with a few cute props. A round magnifier slides in and shows a simple cute picture of what is happening inside. Tiny hearts and sound words float around. Rounded chunky lettering at the top, one white pill caption at the bottom. Gentle bouncing and blinking."
+  },
+  {
+    "id": "lr-toy-podium-3d",
+    "tag": "@toy-podium-3d",
+    "nameVi": "Món đồ 3D bóng đổi màu trên bục",
+    "nameEn": "Glossy 3D Toy on a Podium",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Món đồ 3D bóng loáng như nhựa xoay trên bục tròn, đổi ba màu kéo theo cả nền, rồi giá và nút mua đập xuống.",
+    "keywordsVi": [
+      "sản phẩm 3D",
+      "bục tròn",
+      "đổi màu",
+      "nhựa bóng",
+      "bán hàng",
+      "giảm giá",
+      "quảng cáo",
+      "thương mại điện tử"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu sản phẩm nhiều màu",
+      "Video chốt giá, khuyến mãi",
+      "Ra mắt món mới"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-toy-podium-3d.md",
+    "stylePrompt": "Vertical product ad in clean soft 3D. One glossy, rounded, toy-like product drops with a squash onto a white round podium against a seamless single-colour backdrop. A small colour selector switches through three colours, and product, backdrop and light all change together. Soft studio reflections, soft contact shadow, drifting bokeh. Heavy condensed headline at the top; at the end the old name is struck out, a big offer word slams in with a round badge and a button. Snappy, bouncy timing."
+  },
+  {
+    "id": "lr-liquid-marble",
+    "tag": "@liquid-marble",
+    "nameVi": "Cẩm thạch lỏng gân vàng",
+    "nameEn": "Liquid Marble with Gold Veins",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Mặt cẩm thạch hồng ngà chảy cuộn chậm, gân vàng lấp lánh, vài chữ mảnh hiện lên như hơi thở.",
+    "keywordsVi": [
+      "cẩm thạch",
+      "đá hoa",
+      "gân vàng",
+      "sang trọng",
+      "spa",
+      "mỹ phẩm",
+      "nhẹ nhàng",
+      "thư giãn",
+      "hồng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm, spa, trang sức",
+      "Lời nhắn ngắn, thư giãn",
+      "Nền cho tên thương hiệu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-liquid-marble.md",
+    "stylePrompt": "Full-frame liquid marble slowly flowing: ivory white and blush pink swirling together with thin shimmering gold veins. Soft diffused light, silky surface, an occasional droplet sends one ripple through it. Almost nothing else on screen: a thin elegant serif phrase fades in at the centre, holds, dissolves into the next one, with a tiny wide-spaced line under it. Breathing pace, long holds, no hard cuts."
+  },
+  {
+    "id": "lr-silent-horror",
+    "tag": "@silent-horror",
+    "nameVi": "Phim câm kinh dị bóng đổ",
+    "nameEn": "Expressionist Silent Horror",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cầu thang méo mó trắng đen, cửa sổ xiên, cái bóng đen cao lớn tách khỏi tường bám theo cô gái cầm đèn.",
+    "keywordsVi": [
+      "kinh dị",
+      "phim câm",
+      "bóng đen",
+      "cầu thang",
+      "trắng đen",
+      "rùng rợn",
+      "ma",
+      "căng thẳng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện ma, chuyện rùng rợn",
+      "Mở đầu giữ người xem",
+      "Cảnh báo chiêu lừa theo kiểu bí ẩn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-silent-horror.md",
+    "stylePrompt": "Silent horror film look inspired by 1920s expressionist stage sets, in cold black and grey. A crooked staircase with striped steps, leaning windows, painted hard shadows, no straight verticals. A small figure with a lantern climbs, and a tall hooded shadow slowly peels off the wall and follows. Film flicker, grain, vignette. Text appears only as short ornate intertitle cards. Slow creeping movement, then one sudden dark cut."
+  },
+  {
+    "id": "lr-kinetic-sand",
+    "tag": "@kinetic-sand",
+    "nameVi": "Cắt cát động nhiều lớp",
+    "nameEn": "Kinetic Sand Slicing",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Con dao cắt khối cát nhiều lớp màu thành từng lát đổ xuống, lát cuối lộ vòng tròn cầu vồng bên trong.",
+    "keywordsVi": [
+      "cắt cát",
+      "thỏa mãn",
+      "xả stress",
+      "nhiều lớp màu",
+      "dao cắt",
+      "3D",
+      "thư giãn",
+      "gây nghiện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video thỏa mãn giữ người xem",
+      "Chia nhỏ một con số thành từng lát",
+      "Lộ điều bất ngờ bên trong"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-kinetic-sand.md",
+    "stylePrompt": "Oddly satisfying 3D video. A solid block of kinetic sand with neat coloured layers (blue, orange, green, purple) sits on a cream table with candy sprinkles. A flat blade presses down and cuts clean slices that lean, fall and crumble softly at the edges; the final cut reveals a hidden rainbow ring pattern inside. Fine grainy matte texture, soft daylight, close three-quarter camera that barely moves. One rounded caption pill per slice."
+  },
+  {
+    "id": "lr-azulejo-tiles",
+    "tag": "@azulejo-tiles",
+    "nameVi": "Tranh gạch men xanh Bồ Đào Nha",
+    "nameEn": "Azulejo Blue Tiles",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bức tranh ghép từ gạch men trắng xanh, cô gái đứng bên cửa sổ nhìn ra biển, gạch lật từng cột để đổi cảnh.",
+    "keywordsVi": [
+      "gạch men",
+      "xanh trắng",
+      "Bồ Đào Nha",
+      "hoa văn",
+      "cổ điển",
+      "lật ô",
+      "biển",
+      "du lịch"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Du lịch, văn hóa, ẩm thực",
+      "Kể một từ, một câu nói hay",
+      "Bộ sưu tập gốm, nội thất"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-azulejo-tiles.md",
+    "stylePrompt": "A picture painted in cobalt blue on glazed white square ceramic tiles, like an old Portuguese azulejo wall. Visible tile grid, hand-painted brush shading in several blues only, ornate scroll border and corner rosettes, a cartouche with elegant lettering on top. Inside the frame a quiet scene: a figure at an arched window looking at the sea. To change scene, tiles flip column by column in a wave and show the next picture. Slight glaze shine, no other colours."
+  },
+  {
+    "id": "lr-puppet-diner",
+    "tag": "@puppet-diner",
+    "nameVi": "Rối gỗ 3D trong quán đêm",
+    "nameEn": "Puppet Diner at Night",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Ông chủ quán là con rối gỗ có khớp tay, đứng sau quầy dưới ánh đèn vàng, ngoài kia phố mưa ướt soi bóng đèn.",
+    "keywordsVi": [
+      "rối gỗ",
+      "quán ăn",
+      "đêm mưa",
+      "ấm áp",
+      "3D",
+      "kể chuyện",
+      "hoài niệm",
+      "điện ảnh"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện quán nhỏ, nghề nghiệp",
+      "Tâm sự cuối ngày",
+      "Phim ngắn thương hiệu ẩm thực"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-puppet-diner.md",
+    "stylePrompt": "Miniature stop-motion style 3D set. A tiny eatery glows amber on a rainy night street, wet asphalt mirroring its lights; then inside, an old shopkeeper made as a wooden puppet with visible ball joints and round glasses stands behind the counter. Warm tungsten lamp above, neon sign behind, calendar on the tiled wall, steam and dust in the light. Shallow depth of field, small stepped puppet movements, slow push-in. Small soft subtitle at the top."
+  },
+  {
+    "id": "lr-material-switch",
+    "tag": "@material-switch",
+    "nameVi": "Một cảnh biến qua mười chất liệu",
+    "nameEn": "One Scene, Ten Materials",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cùng một cảnh khinh khí cầu giữ nguyên bố cục, nhưng cứ mỗi giây lại thành đèn LED, nét laser, dập nổi vàng, hạt nhựa.",
+    "keywordsVi": [
+      "biến hóa",
+      "chất liệu",
+      "đổi phong cách",
+      "khinh khí cầu",
+      "chuyển cảnh",
+      "LED",
+      "laser",
+      "dập nổi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khoe nhiều phong cách trong một video",
+      "Trước và sau, nhiều phiên bản",
+      "Mở đầu bắt mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-material-switch.md",
+    "stylePrompt": "One simple composition stays locked in place while its material changes every second: LED dots, green oscilloscope lines, embossed gold foil, plastic beads, oil paint, graffiti on brick, neon line, pixel dither. Shapes and positions never move, so the eye compares materials only. Each change is a fast diagonal wipe on the beat. Small label at the top names and numbers the material; one caption bar at the bottom stays constant."
+  },
+  {
+    "id": "lr-action-trailer",
+    "tag": "@action-trailer",
+    "nameVi": "Trailer phim hành động nhại",
+    "nameEn": "Mock Action Movie Trailer",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Món đồ bình thường được dựng như phim bom tấn: lửa nổ, khói, bay chậm, rồi tên hiện bằng chữ kim loại khổng lồ.",
+    "keywordsVi": [
+      "trailer",
+      "phim hành động",
+      "nổ",
+      "lửa",
+      "chậm",
+      "chữ kim loại",
+      "hài",
+      "hoành tráng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quảng cáo hài cho tiệm nhỏ",
+      "Ra mắt, đếm ngược khuyến mãi",
+      "Làm quá một chuyện nhỏ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-action-trailer.md",
+    "stylePrompt": "Parody blockbuster trailer for an ordinary product. Dark teal space, the object tumbles in slow motion through a fireball, sparks and drifting smoke, hit by hard rim light. Between shots, black cards with short tense lines in wide steel capitals. Finale: light rays burst from behind the object and a huge bevelled chrome-and-gold title slams in with a camera shake, small credit block and a red button below. Deadly serious tone, orange against teal."
+  },
+  {
+    "id": "lr-photocopy-zine",
+    "tag": "@photocopy-zine",
+    "nameVi": "Báo tay photocopy cắt dán",
+    "nameEn": "Photocopied Punk Zine",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Trang báo tự làm trắng đen lem mực, chữ cắt từ báo, chấm tram, băng keo và một màu đỏ cam đập vào mắt.",
+    "keywordsVi": [
+      "zine",
+      "photocopy",
+      "cắt dán",
+      "đường phố",
+      "nổi loạn",
+      "trắng đen đỏ",
+      "băng keo",
+      "streetwear"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thời trang đường phố, đợt hàng mới",
+      "Tuyên bố, quan điểm mạnh",
+      "Sự kiện âm nhạc"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-photocopy-zine.md",
+    "stylePrompt": "Do-it-yourself punk zine page, photocopied in rough black and white with toner smudges, coarse halftone dots and torn edges, plus one single orange-red ink. Ransom-note headline made of mismatched cut-out letters. Scissors cut along dashed lines, stickers get slapped on, strips of tape hold small boxes with icons. Everything jitters at a low frame rate as if each frame were copied again. Barcode, tiny fake column text, round stamp badge."
+  },
+  {
+    "id": "lr-balloon-twist",
+    "tag": "@balloon-twist",
+    "nameVi": "Bóng bay xoắn thành nhân vật",
+    "nameEn": "Twisted Balloon Characters",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chú cá sấu ghép từ bóng bay xoắn đứng giữa phòng hồng, thân bóng căng phản sáng, bóng bay nhỏ bay lên.",
+    "keywordsVi": [
+      "bóng bay",
+      "bóng xoắn",
+      "dễ thương",
+      "3D",
+      "sinh nhật",
+      "cá sấu",
+      "vui nhộn",
+      "trẻ em"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Sản phẩm trẻ em, tiệc sinh nhật",
+      "Quảng cáo vui, dễ nhớ",
+      "Giải thích nhẹ nhàng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-balloon-twist.md",
+    "stylePrompt": "Cute 3D world where every character and prop is made of twisted modelling balloons: long latex segments with pinched joints, visible knots, tight glossy highlights and slightly see-through edges. A green balloon animal with googly eyes and a red bow stands in a soft pink studio room, a pump and spare balloons on a turquoise balloon table. Movements squeak, bounce and wobble; one balloon inflates and twists into a new object. Chunky yellow numbers and speech bubble."
+  },
+  {
+    "id": "lr-anime-food",
+    "tag": "@anime-food",
+    "nameVi": "Món ăn anime lấp lánh",
+    "nameEn": "Sparkling Anime Food",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cận cảnh bát nước dùng vẽ kiểu anime vàng óng, mỡ hành lấp lánh, đũa gắp lên bốc hơi rồi lùi ra quán đêm.",
+    "keywordsVi": [
+      "món ăn",
+      "anime",
+      "bát mì",
+      "lấp lánh",
+      "nóng hổi",
+      "đũa gắp",
+      "quán ăn",
+      "ẩm thực",
+      "thèm ăn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quán ăn, món mới",
+      "Review đồ ăn không cần quay thật",
+      "Mở đầu video ẩm thực"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-anime-food.md",
+    "stylePrompt": "Appetising food in high-detail anime background style. Extreme close-up of a blue-and-white bowl: golden glossy broth with round oil highlights, bright toppings, curling steam and small star sparkles. Chopsticks lift the noodles in slow motion and droplets shine. Then the camera pulls back to a cosy night eatery with red lanterns and a dark wooden table. Warm orange light, painted textures, rich saturated colours. A red ribbon with the dish name lands at the end."
+  },
+  {
+    "id": "lr-fluffy-candy",
+    "tag": "@fluffy-candy",
+    "nameVi": "Thế giới kẹo 3D lông xù",
+    "nameEn": "Fluffy Candy 3D World",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cục bông trắng xù đeo nơ hồng bước ra từ cỗ máy màu kẹo, bong bóng xà phòng bay khắp nơi.",
+    "keywordsVi": [
+      "lông xù",
+      "bông",
+      "màu kẹo",
+      "thú cưng",
+      "3D",
+      "dễ thương",
+      "bong bóng",
+      "trước sau"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thú cưng, chăm sóc, giặt là",
+      "Trước và sau khi dùng sản phẩm",
+      "Đồ chơi, quà tặng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-fluffy-candy.md",
+    "stylePrompt": "Soft pastel 3D candy world in pink, lilac and mint. A small round character covered in long fluffy fur, tiny face, pink bow. It starts muddy and matted, rolls into a rounded toy-like machine with a big round door, bubbles fly, and it bounces out bright white and extra fluffy. Fur strands move and catch the light. Smooth plastic props, soap bubbles, creamy soft shadows. Small label pills say BEFORE and AFTER; a progress bar fills up."
+  },
+  {
+    "id": "lr-nineties-desktop",
+    "tag": "@nineties-desktop",
+    "nameVi": "Màn hình máy tính thập niên 90",
+    "nameEn": "1990s Pixel Desktop",
+    "category": "explainer",
+    "subCategory": "SaaS & Tech 3D",
+    "aspectRatio": "9:16",
+    "summaryVi": "Màn hình máy tính cũ bằng pixel, con trỏ bấm mở từng cửa sổ, hộp cài đặt chạy phần trăm trên nền hoàng hôn tím.",
+    "keywordsVi": [
+      "máy tính cũ",
+      "thập niên 90",
+      "cửa sổ",
+      "hộp thoại",
+      "pixel",
+      "hoài niệm",
+      "cài đặt",
+      "con trỏ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu tính năng theo kiểu hoài niệm",
+      "Danh sách từng mục bật lên",
+      "Shop online, đồ thủ công"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-nineties-desktop.md",
+    "stylePrompt": "A 1990s home computer desktop drawn in pixel art. Dithered purple sunset wallpaper with a mountain silhouette, blocky icons on the left, a taskbar at the bottom, grey bevelled windows with a coloured title bar. An arrow cursor moves by itself, double-clicks, and windows pop open hard with no easing: an install dialog with a filling progress bar, stacked cards for each feature, a final window with one big button. Bitmap font, limited palette, tiny clicks."
+  },
+  {
+    "id": "lr-frutiger-aero",
+    "tag": "@frutiger-aero",
+    "nameVi": "Trời xanh kính bóng đầu 2000",
+    "nameEn": "Frutiger Aero Gloss",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Trời xanh, đồi cỏ mướt, bong bóng kính bóng loáng và chai nước trong veo như giao diện máy tính năm 2007.",
+    "keywordsVi": [
+      "trời xanh",
+      "bong bóng",
+      "kính bóng",
+      "năm 2000",
+      "tươi mát",
+      "cỏ xanh",
+      "nước",
+      "trong veo",
+      "hoài niệm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ uống, nước, sản phẩm sạch",
+      "Ứng dụng muốn gợi hoài niệm",
+      "Video mùa hè"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-frutiger-aero.md",
+    "stylePrompt": "Mid-2000s glossy optimism, the Frutiger Aero look. Bright blue sky with sun flare and fluffy clouds, saturated rolling green grass, floating soap bubbles, water droplets and a few flying leaves. The product sits in crystal glass and shiny gel shapes with strong white highlights on the upper half. Buttons are aqua capsules with inner glow. Everything clean, wet, transparent and airy. Bubbles rise and pop, light sweeps over the glass, friendly rounded lettering."
+  },
+  {
+    "id": "lr-knit-world",
+    "tag": "@knit-world",
+    "nameVi": "Thế giới đan len từng mũi",
+    "nameEn": "Knitted Yarn World",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cả khung hình là vải len đan: đồi len, mặt trời len, chú heo len rung nhẹ như quay từng khung.",
+    "keywordsVi": [
+      "len",
+      "đan móc",
+      "thủ công",
+      "ấm áp",
+      "dễ thương",
+      "mùa đông",
+      "từng mũi",
+      "đồ handmade"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ thủ công, len, quà tặng",
+      "Chuyện nhẹ nhàng cho bé",
+      "Mùa đông, Giáng sinh"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-knit-world.md",
+    "stylePrompt": "The entire frame is one piece of knitting. Sky, hills and ground are rows of V-shaped stitches in soft wool colours, the lower half a granny-square crochet blanket. Raised knitted pieces, a yellow sun with looped rays, puffy clouds, a pink piglet, are sewn on top with visible yarn thickness and tiny shadows. Movement is choppy like stop-motion at eight frames a second, and new shapes grow stitch by stitch. Text sits on a sewn cream label."
+  },
+  {
+    "id": "lr-frost-window",
+    "tag": "@frost-window",
+    "nameVi": "Kính đóng băng tan lộ ánh đèn",
+    "nameEn": "Frosted Window Melting",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Băng hoa phủ kín ô kính xanh lạnh, một lỗ tan dần mở ra, bên trong là tách cà phê và ánh đèn vàng nhòe.",
+    "keywordsVi": [
+      "băng",
+      "kính",
+      "mùa đông",
+      "ấm lạnh",
+      "cà phê",
+      "lộ dần",
+      "ánh đèn",
+      "ấm cúng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ uống nóng, quán cà phê",
+      "Hé lộ sản phẩm mới",
+      "Video mùa lạnh, Giáng sinh"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-frost-window.md",
+    "stylePrompt": "A cold night-blue window pane covered edge to edge with feathery fern-like ice crystals growing in fine detail. In the centre the frost melts from one warm spot, water beads run down, and the hole widens to reveal a softly blurred cosy interior: golden bokeh lights and one hot cup in focus. Strong contrast of icy blue outside and amber inside. Slow and quiet; a serif line fades in over the melted area at the end."
+  },
+  {
+    "id": "lr-gummy-jelly",
+    "tag": "@gummy-jelly",
+    "nameVi": "Thạch dẻo trong suốt nảy rung",
+    "nameEn": "Bouncy Gummy Jelly 3D",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Vòng kẹo phủ đường, khối thạch và gấu dẻo trong suốt rơi xuống sàn gương tím, nảy và rung bần bật.",
+    "keywordsVi": [
+      "kẹo dẻo",
+      "thạch",
+      "gấu dẻo",
+      "trong suốt",
+      "nảy",
+      "rung",
+      "đồ ăn vặt",
+      "3D",
+      "ngọt ngào"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kẹo, đồ ăn vặt, trà sữa",
+      "Quảng cáo màu sắc cho giới trẻ",
+      "Mở đầu vui mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-gummy-jelly.md",
+    "stylePrompt": "Playful 3D candy scene. Translucent jelly cubes, gummy bears and a big sugar-coated ring fall onto a purple-pink mirror floor, squash, bounce and wobble with believable jelly physics. Light passes through the candy and glows at the thin edges; tiny sugar crystals sparkle. Saturated red, lime, violet and blue. Seamless gradient background, clear reflections, low close camera. The brand name in glossy rounded letters wobbles in the same way."
+  },
+  {
+    "id": "lr-pearl-desert",
+    "tag": "@pearl-desert",
+    "nameVi": "Sa mạc xà cừ siêu thực",
+    "nameEn": "Pearl Desert Dreamscape",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Sa mạc tím ánh ngọc trai, vật thể sáng trắng treo trên trời, cây pha lê mọc lên, phụ đề hiện từng cụm như truyện ngắn.",
+    "keywordsVi": [
+      "sa mạc",
+      "ngọc trai",
+      "xà cừ",
+      "siêu thực",
+      "khoa học viễn tưởng",
+      "mơ màng",
+      "tím",
+      "huyền ảo"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Truyện ngắn viễn tưởng",
+      "Nước hoa, mỹ phẩm cao cấp",
+      "Video nhạc nhẹ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-pearl-desert.md",
+    "stylePrompt": "Surreal 3D dreamscape in violet and lilac. An empty desert whose dunes and crystals have a mother-of-pearl sheen that shifts between pink, white and blue. Smooth pearl spheres hang in a hazy dusk sky; a glowing ringed object floats down and casts a soft column of light, and pale crystal plants grow where it touches. Slow gliding camera, floating dust, soft bloom. White serif subtitles appear phrase by phrase, like a tiny science-fiction story."
+  },
+  {
+    "id": "lr-velvet-stage",
+    "tag": "@velvet-stage",
+    "nameVi": "Sân khấu nhung đỏ đèn rọi",
+    "nameEn": "Red Velvet Stage Reveal",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Rèm nhung đỏ viền vàng mở ra giữa hai giá nến, món đồ hiện lên trong vòng sáng tròn như nhân vật chính.",
+    "keywordsVi": [
+      "sân khấu",
+      "rèm nhung",
+      "đèn rọi",
+      "sang trọng",
+      "ra mắt",
+      "đỏ vàng",
+      "bất ngờ",
+      "nhà hát"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Hé lộ sản phẩm, giải thưởng",
+      "Mời sự kiện, khai trương",
+      "Mở đầu trang trọng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-velvet-stage.md",
+    "stylePrompt": "An opera-house stage seen straight on, perfectly symmetrical. Heavy crimson velvet curtains with gold fringe inside an ornate gilded frame, tall candelabras with real flames on both sides, dark polished floor. The curtains part, a round spotlight snaps on and one object rises into it, slowly turning, with floating golden dust and a hint of smoke. Deep red, gold and black only. Elegant serif title and date fade in on the stage floor."
+  },
+  {
+    "id": "lr-sequin-macro",
+    "tag": "@sequin-macro",
+    "nameVi": "Siêu cận mặt vải hạt cườm",
+    "nameEn": "Bead and Sequin Macro",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Ống kính siêu cận lướt trên bề mặt hạt cườm xanh tím li ti, chỉ một hoa văn tròn như con mắt được lấy nét.",
+    "keywordsVi": [
+      "siêu cận",
+      "macro",
+      "hạt cườm",
+      "kim sa",
+      "lấp lánh",
+      "chi tiết",
+      "xóa phông",
+      "chất liệu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khoe chất liệu vải, túi, trang sức",
+      "Sự thật thú vị về thiên nhiên",
+      "Mở đầu gây tò mò"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-sequin-macro.md",
+    "stylePrompt": "Extreme macro shot gliding over a curved surface covered in thousands of tiny glass beads and scales in electric blue and violet, with two dark seams running through it. Razor-thin depth of field: only one round amber-and-teal eye pattern is sharp, everything else melts into sparkling bokeh. A few clear droplets sit on the beads. Tiny specular glints flicker as the light moves. Slow focus pull and side drift; a soft serif line at the bottom."
+  },
+  {
+    "id": "lr-spirograph-70s",
+    "tag": "@spirograph-70s",
+    "nameVi": "Thước vẽ hoa văn thập niên 70",
+    "nameEn": "1970s Spirograph Drawing",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bánh răng nhựa quay trên giấy trong nắng chiều, bút màu vẽ dần bông hoa nhiều cánh, hình ngả nâu như tivi cũ.",
+    "keywordsVi": [
+      "thước vẽ",
+      "hoa văn",
+      "thập niên 70",
+      "hoài niệm",
+      "nắng chiều",
+      "bút màu",
+      "đồ chơi",
+      "vòng xoay"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ chơi, họa cụ, thủ công",
+      "Video hoài niệm tuổi thơ",
+      "Nền cho lời kể nhẹ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-spirograph-70s.md",
+    "stylePrompt": "A warm 1970s television commercial look: rounded picture corners, faded brown-orange film colour, soft grain and gentle flicker. From above, late afternoon window light falls on a checkered tablecloth and a sheet of paper. A toothed plastic wheel rolls inside a ring and a coloured pen draws a looping geometric flower line by line, in pink, green, yellow and blue, until the pattern glows. Rounded bubbly 70s lettering at the end. Slow and hypnotic."
+  },
+  {
+    "id": "lr-sketch-to-dish",
+    "tag": "@sketch-to-dish",
+    "nameVi": "Phác chì hóa món thật",
+    "nameEn": "Pencil Sketch to Real Dish",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Món ăn được phác bằng chì trên giấy kẻ, tờ giấy trượt đi và tô mì đủ màu nằm đúng vị trí nét vẽ.",
+    "keywordsVi": [
+      "phác thảo",
+      "bút chì",
+      "món ăn",
+      "nhìn từ trên",
+      "bàn gỗ",
+      "biến hóa",
+      "trước sau",
+      "ẩm thực"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quán ăn giới thiệu món",
+      "Từ ý tưởng tới thành phẩm",
+      "Trước và sau"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-sketch-to-dish.md",
+    "stylePrompt": "Top-down shot. On lined cream paper a pencil sketches a dish and its side plates as thin grey outlines. Then the paper slides away and the finished full-colour dish sits in exactly the same place on a dark wooden table: glossy toppings, curling steam, folded cloth, spoon and dipping bowls. Perfect match between drawn lines and real shapes is the whole trick. A tiny switch at the top flips from SKETCH to REAL. Calm rhythm, warm light, elegant serif line at the end."
+  },
+  {
+    "id": "lr-indigo-batik",
+    "tag": "@indigo-batik",
+    "nameVi": "Vải chàm vẽ sáp ong",
+    "nameEn": "Indigo Wax-Resist Cloth",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tấm vải nhấc khỏi chum nhuộm, màu xanh lục loang dần thành chàm đậm, hoa văn trắng vẽ sáp hiện rõ từng vòng.",
+    "keywordsVi": [
+      "vải chàm",
+      "nhuộm",
+      "sáp ong",
+      "thổ cẩm",
+      "vùng cao",
+      "hoa văn",
+      "thủ công",
+      "dân tộc",
+      "xanh chàm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ thủ công, vải, trang trí nhà",
+      "Chuyện làng nghề, du lịch",
+      "Quy trình làm ra sản phẩm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-indigo-batik.md",
+    "stylePrompt": "Handwoven cloth fills the frame, hanging and rippling slightly, with visible coarse threads. It has just come out of the dye vat: wet yellow-green slowly oxidises into deep indigo from the edges inward. White wax-resist lines stay clean and form concentric sun circles, spirals, dots and zigzag borders, slightly uneven like hand work. Only indigo, white and a fading green. The fabric drips, settles, and short white serif text appears in the lower band."
+  },
+  {
+    "id": "lr-water-puppet-night",
+    "tag": "@water-puppet-night",
+    "nameVi": "Múa rối nước đêm hội",
+    "nameEn": "Water Puppet Night Stage",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Thủy đình mái đỏ thắp đèn lồng, con rối sơn bóng và rồng vàng phun nước diễn trên mặt hồ soi bóng.",
+    "keywordsVi": [
+      "rối nước",
+      "thủy đình",
+      "rồng",
+      "đèn lồng",
+      "lễ hội",
+      "Việt Nam",
+      "dân gian",
+      "du lịch",
+      "3D"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quảng bá du lịch, văn hóa Việt",
+      "Kể tích xưa",
+      "Tết, lễ hội"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-water-puppet-night.md",
+    "stylePrompt": "Vietnamese water puppet theatre at night, in rich 3D. A red-tiled pavilion with hanging lanterns and a woven bamboo screen stands in a dark pond; glossy lacquered wooden puppets, a farmer in a conical hat, ducks, a golden dragon, glide on the surface. The dragon spouts water, spray and small fireworks sparkle, and everything is mirrored in the rippling water. Deep blue night, vermilion, gold. Gentle swaying puppet motion, slow push toward the stage."
+  },
+  {
+    "id": "lr-minhwa-tiger",
+    "tag": "@minhwa-tiger",
+    "nameVi": "Tranh cuộn hổ dân gian Hàn Quốc",
+    "nameEn": "Korean Minhwa Scroll",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tranh cuộn viền lụa xanh mở ra, chú hổ ngộ nghĩnh dưới gốc thông cử động như hình giấy cắt, chim khách đậu cành.",
+    "keywordsVi": [
+      "tranh dân gian",
+      "hổ",
+      "Hàn Quốc",
+      "tranh cuộn",
+      "cây thông",
+      "giấy cũ",
+      "ngộ nghĩnh",
+      "truyền thống"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nhà hàng, sản phẩm Hàn Quốc",
+      "Truyện cổ tích con vật",
+      "Năm Dần, chúc mừng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-minhwa-tiger.md",
+    "stylePrompt": "A Korean minhwa folk painting come alive. A hanging scroll with blue silk borders and wooden rollers opens on aged ivory paper. A goofy round-eyed tiger with dry-brush stripes sits under a red-barked pine, a magpie on the branch, curly cloud shapes and a flat red sun above, dotted grass below. Mineral pigments, naive proportions, no perspective. Parts move like jointed paper cut-outs: tail, head, wings. A red seal stamps the corner to finish."
+  },
+  {
+    "id": "lr-kintsugi",
+    "tag": "@kintsugi",
+    "nameVi": "Gốm vỡ hàn gắn bằng vàng",
+    "nameEn": "Kintsugi Gold Repair",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Mảnh bát vỡ bay lại ghép vào nhau trong nắng xiên, vàng lỏng chảy theo từng vết nứt, rồi trà xanh rót đầy.",
+    "keywordsVi": [
+      "gốm vỡ",
+      "hàn gắn",
+      "vàng",
+      "Nhật Bản",
+      "chữa lành",
+      "bát trà",
+      "sâu lắng",
+      "3D"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bài học vượt qua đổ vỡ",
+      "Đồ gốm, trà, thủ công",
+      "Video chữa lành, truyền cảm hứng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-kintsugi.md",
+    "stylePrompt": "Quiet cinematic 3D on a dark brown background with one slanting beam of light. Shards of a dark ceramic bowl float in slow motion and fly back together, piece by piece. Molten gold runs along the cracks, glows, cools and stays as raised shining seams. The repaired bowl turns slowly and a thin stream of green tea fills it, light steam rising. Matte clay against bright gold, dust in the light, very little text, long pauses."
+  },
+  {
+    "id": "lr-madhubani",
+    "tag": "@madhubani",
+    "nameVi": "Tranh Madhubani Ấn Độ",
+    "nameEn": "Madhubani Folk Painting",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đôi công xòe đuôi quanh cây đời, voi hồng bên hồ sen, mọi hình viền nét đôi và lấp kín hoa văn tự vẽ ra.",
+    "keywordsVi": [
+      "Ấn Độ",
+      "chim công",
+      "voi",
+      "hoa văn",
+      "dân gian",
+      "rực rỡ",
+      "đối xứng",
+      "cưới hỏi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tiệc cưới, bánh kẹo, quà tặng",
+      "Giới thiệu văn hóa Ấn Độ",
+      "Thiệp mời động"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-madhubani.md",
+    "stylePrompt": "Madhubani folk painting from India drawing itself on handmade paper with ragged edges. Flat bright magenta, blue, green and ochre inside double black outlines, every gap filled with fine hatching, dots and leaves. Two peacocks face each other around a tree of life, a sun with a face above, an elephant by a lotus pond below, all inside a patterned border. Strict left-right symmetry. Lines are drawn first, then colours fill in, then small parts sway."
+  },
+  {
+    "id": "lr-ebru-marbling",
+    "tag": "@ebru-marbling",
+    "nameVi": "Vẽ màu trên mặt nước ebru",
+    "nameEn": "Ebru Water Marbling",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đốm màu nổi trên khay nước, cây kim kéo nhẹ biến chúng thành trái tim, tờ giấy úp xuống là in được cả bức tranh.",
+    "keywordsVi": [
+      "ebru",
+      "vẽ trên nước",
+      "loang màu",
+      "Thổ Nhĩ Kỳ",
+      "cây kim",
+      "thư giãn",
+      "nghệ thuật",
+      "in giấy"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video thư giãn, mê mắt",
+      "Họa cụ, giấy, thiệp",
+      "Nền cho lời nhắn yêu thương"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-ebru-marbling.md",
+    "stylePrompt": "Turkish ebru marbling filmed from directly above. A shallow tray of thickened water; drops of red, green, blue, yellow and white paint fall and spread into floating rounded patches that never mix. A thin needle drags through them and pulls the colours into veins, then into a layered heart or flower. Finally a sheet of paper is laid on the surface and lifted with the finished print. Crisp colour edges, slight wet shine, slow hypnotic hand rhythm."
+  },
+  {
+    "id": "lr-weaving-loom",
+    "tag": "@weaving-loom",
+    "nameVi": "Khung cửi dệt từng hàng sợi",
+    "nameEn": "Weaving Loom Pattern",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Khung cửi dệt từng hàng sợi xanh đỏ vàng, dải vải hoa văn dài dần rồi quấn thành chiếc khăn trên ma-nơ-canh.",
+    "keywordsVi": [
+      "dệt vải",
+      "khung cửi",
+      "thổ cẩm",
+      "khăn",
+      "hoa văn",
+      "thủ công",
+      "thời trang",
+      "sợi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thời trang, vải, làng nghề",
+      "Kiên trì từng chút một",
+      "Quy trình làm ra sản phẩm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-weaving-loom.md",
+    "stylePrompt": "A wooden loom seen from the front. Rows of thread in green, gold, red and black lock into place one by one with a steady beat, building bold geometric blocks in the style of a woven festival cloth. Threads have thickness and tiny shadows. When the strip is long enough, strips join side by side into fabric, and the fabric wraps around a tailor’s mannequin as a finished scarf in a dim shop with shelves of folded cloth. Rhythmic, tactile, proud."
+  },
+  {
+    "id": "lr-fileteado-sign",
+    "tag": "@fileteado-sign",
+    "nameVi": "Biển hiệu hoa cuộn Fileteado",
+    "nameEn": "Fileteado Sign Painting",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Biển hiệu sơn tay nền đen bóng, dây lá cuộn vàng xanh mọc ra, ruy băng chữ và viên bi 3D giả nổi bật.",
+    "keywordsVi": [
+      "biển hiệu",
+      "sơn tay",
+      "hoa cuộn",
+      "Argentina",
+      "ruy băng",
+      "cổ điển",
+      "bóng loáng",
+      "trang trí"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tên quán, tiệm bánh, tiệm tóc",
+      "Khung cho câu nói hay",
+      "Nhãn sản phẩm cổ điển"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-fileteado-sign.md",
+    "stylePrompt": "Hand-painted fileteado porteño sign from Buenos Aires on glossy black enamel. Mirror-symmetrical acanthus scrolls in gold, sky blue and red, each with a bright highlight and dark shadow line that makes it look raised; flowers, small balls and a banner ribbon carrying bold shaded lettering. The ornaments grow outward from the centre as if painted stroke by stroke, then a round badge with the product appears below. Tiled shop wall behind."
+  },
+  {
+    "id": "lr-chicha-neon",
+    "tag": "@chicha-neon",
+    "nameVi": "Áp phích dạ quang Chicha",
+    "nameEn": "Chicha Neon Poster",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Áp phích nền đen dán trên tường gạch, chữ khối dạ quang hồng vàng xanh nảy theo nhịp trống, người nhảy in bóng.",
+    "keywordsVi": [
+      "dạ quang",
+      "áp phích",
+      "tiệc",
+      "âm nhạc",
+      "Peru",
+      "chữ khối",
+      "sôi động",
+      "đêm",
+      "sự kiện"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đêm nhạc, sự kiện, khai trương",
+      "Sale chớp nhoáng",
+      "Thông báo cần nổi bật"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-chicha-neon.md",
+    "stylePrompt": "Peruvian chicha street poster, silkscreened with fluorescent inks on black. Thick blocky hand-cut capitals fill the sheet in bands of hot pink, lemon, orange, lime and cyan that fade into each other, with thin outlines, small stars and two dancing silhouettes over a striped sunset. The posters slap onto a dark brick wall one after another and the letters jump on the drum beat, with quick ink misprint shifts. Loud, cheap and joyful."
+  },
+  {
+    "id": "lr-tattoo-flash",
+    "tag": "@tattoo-flash",
+    "nameVi": "Tờ mẫu xăm cổ điển",
+    "nameEn": "Vintage Tattoo Flash Sheet",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tờ giấy ngả màu dán băng keo đầy hình xăm cổ điển: tim, én, hoa hồng, mèo đen; từng hình bật lên thành nhãn dán.",
+    "keywordsVi": [
+      "hình xăm",
+      "cổ điển",
+      "nhãn dán",
+      "hoa hồng",
+      "trái tim",
+      "chim én",
+      "cá tính",
+      "giấy cũ"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tiệm xăm, barber, thời trang",
+      "Danh sách có hình minh họa",
+      "Bộ nhãn dán thương hiệu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-tattoo-flash.md",
+    "stylePrompt": "An old-school tattoo flash sheet taped to a dark wooden wall under a hanging lamp. Yellowed paper with small designs spread evenly: heart with banner, swallow, rose, key, black cat, winged animal. Heavy black outlines, whip-shaded black, only red, green and mustard colour. One at a time each drawing peels off as a white-edged sticker, grows, wiggles and lands back. Hand-lettered banner headline, tiny notes along the bottom."
+  },
+  {
+    "id": "lr-molten-metal",
+    "tag": "@molten-metal",
+    "nameVi": "Rót kim loại nóng chảy",
+    "nameEn": "Molten Metal Pour",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Dòng kim loại sáng rực rót vào khuôn, tia lửa văng, chớp trắng rồi chiếc nhẫn bóng gương xoay trong bóng tối.",
+    "keywordsVi": [
+      "kim loại",
+      "nóng chảy",
+      "tia lửa",
+      "nhẫn",
+      "trang sức",
+      "chế tác",
+      "rực sáng",
+      "3D",
+      "sang trọng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trang sức, đồ kim loại",
+      "Quá trình tôi luyện, ra lò",
+      "Hé lộ sản phẩm cao cấp"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-molten-metal.md",
+    "stylePrompt": "Cinematic 3D macro in darkness. A crucible tilts and white-hot liquid metal pours in a thick glowing stream into a small mould, throwing sparks and lighting the deep red workshop around it. The surface shimmers and cools from white to orange. A flash fills the frame, then the finished polished piece turns slowly above a black mirror floor with a thin rim of gold light. Heat haze, shallow focus, slow heavy motion, almost no text."
+  },
+  {
+    "id": "lr-tarot-cards",
+    "tag": "@tarot-cards",
+    "nameVi": "Rút bài tarot trên nhung đỏ",
+    "nameEn": "Tarot Card Reading",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Ba lá bài in kiểu cổ nằm trên nhung đỏ cạnh ngọn nến, lá giữa lật lên phóng to lộ hình và tên.",
+    "keywordsVi": [
+      "tarot",
+      "bói bài",
+      "nhung đỏ",
+      "nến",
+      "huyền bí",
+      "lật bài",
+      "dự đoán",
+      "chọn một"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chọn một lá, xem kết quả",
+      "Dự báo tuần, cung hoàng đạo",
+      "Ba lựa chọn sản phẩm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-tarot-cards.md",
+    "stylePrompt": "A mystical card reading on dark red velvet lit by one flickering candle. Three face-down cards with a red lattice back slide into place. The middle one lifts, flips and grows to show an old lithograph picture: thick ink lines, misregistered flat colours, Roman numeral on top, title on a ribbon below. Then the others turn. Faint gold astrology circles on the cloth, soft vignette. A cream paper slip with the message closes the scene. Slow, suspenseful."
+  },
+  {
+    "id": "lr-psychedelic-60s",
+    "tag": "@psychedelic-60s",
+    "nameVi": "Áp phích ảo giác thập niên 60",
+    "nameEn": "1960s Psychedelic Poster",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Màu tím, xanh nõn chuối, hồng chói xoáy vào nhau, chữ uốn lượn như tan chảy quanh ly nước, nền đầy họa tiết giọt nước.",
+    "keywordsVi": [
+      "ảo giác",
+      "thập niên 60",
+      "hippie",
+      "xoáy",
+      "chữ uốn lượn",
+      "màu chói",
+      "âm nhạc",
+      "áp phích"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ uống, quán sinh tố",
+      "Sự kiện âm nhạc",
+      "Mở đầu bắt mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-psychedelic-60s.md",
+    "stylePrompt": "A 1960s psychedelic concert poster in motion. Clashing flat colours, violet, acid green, hot pink, orange, vibrate against each other with hard edges. The whole sheet melts and swirls into the centre like a whirlpool, then resolves into a drink or object inside a sunburst oval, surrounded by floating paisley drops. Hand-drawn lettering bends and swells to fill its frame. Constant slow wave distortion, rippled poster border, slightly rough ink edges."
+  },
+  {
+    "id": "lr-light-painting",
+    "tag": "@light-painting",
+    "nameVi": "Vẽ chữ bằng vệt sáng đêm",
+    "nameEn": "Long-Exposure Light Painting",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bóng người mờ trong phòng tối, đèn LED ở tay để lại vệt sáng neon dài rồi viết thành tên giữa không trung.",
+    "keywordsVi": [
+      "vệt sáng",
+      "phơi sáng",
+      "neon",
+      "nhảy múa",
+      "đêm",
+      "năng động",
+      "vẽ bằng đèn",
+      "thể thao"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Lớp nhảy, phòng tập",
+      "Hiện tên thương hiệu",
+      "Mở đầu âm nhạc"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-light-painting.md",
+    "stylePrompt": "Long-exposure light painting filmed at night in a dark studio. A barely visible human figure moves with small LED lights on hands and shoes; every movement leaves a smooth glowing ribbon in cyan, pink and white that hangs in the air and slowly fades. The trails tighten and write a word in one continuous stroke. Black floor with faint reflections, soft coloured bokeh of a city behind. Flowing dance rhythm, camera almost still."
+  },
+  {
+    "id": "lr-led-billboard-3d",
+    "tag": "@led-billboard-3d",
+    "nameVi": "Biển LED 3D nhô khỏi tòa nhà",
+    "nameEn": "Naked-Eye 3D Billboard",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Màn hình LED ôm góc tòa nhà trong đêm, cây kem và chú gấu tuyết như bước ra ngoài, người qua đường giơ máy quay.",
+    "keywordsVi": [
+      "biển quảng cáo",
+      "LED",
+      "3D",
+      "tòa nhà",
+      "ảo giác",
+      "thành phố",
+      "kem",
+      "khổng lồ",
+      "viral"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ra mắt sản phẩm cho hoành tráng",
+      "Đồ ăn vặt, đồ uống",
+      "Video dễ được chia sẻ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-led-billboard-3d.md",
+    "stylePrompt": "Night street view of a huge curved LED screen wrapped around the corner of a building. The content is an anamorphic illusion: inside a deep white room on the screen, a giant product and a small mascot lean out past the frame edge as if leaving the building. Crisp 3D shading and a cast shadow over the border sell the trick. Small dark silhouettes of people below hold up phones; wet road reflects the glow. Camera is fixed at street level."
+  },
+  {
+    "id": "lr-postage-stamp",
+    "tag": "@postage-stamp",
+    "nameVi": "Tem thư xé đôi đóng dấu",
+    "nameEn": "Postage Stamp Tear",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Con tem răng cưa trên giấy gói nâu bị xé làm đôi lộ hình bên trong, dấu bưu điện đỏ đóng cộp xuống.",
+    "keywordsVi": [
+      "tem thư",
+      "bưu điện",
+      "con dấu",
+      "giấy nâu",
+      "mở hộp",
+      "đơn hàng",
+      "cổ điển",
+      "xé giấy"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở hộp, giao hàng",
+      "So sánh hai phần",
+      "Ưu đãi có hạn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-postage-stamp.md",
+    "stylePrompt": "Everything happens on brown kraft paper like a parcel. A large postage stamp with perforated edges, printed in cream and deep teal with fine engraved lines, lies in the centre. It tears down the dotted middle, the two halves slide apart and tilt, and a red circular postmark slams across them with ink texture and a small shake. A barcode shipping label and wavy cancel lines below. Slab-serif headline in dark brown with one red phrase."
+  },
+  {
+    "id": "lr-kaleidoscope",
+    "tag": "@kaleidoscope",
+    "nameVi": "Kính vạn hoa xoay đối xứng",
+    "nameEn": "Kaleidoscope Pattern",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Vòng tròn tím hồng chia nhiều múi soi gương, tim và tam giác xoay lồng vào nhau thành hoa văn mới không ngừng.",
+    "keywordsVi": [
+      "kính vạn hoa",
+      "đối xứng",
+      "xoay",
+      "hoa văn",
+      "tím hồng",
+      "thôi miên",
+      "kỷ niệm",
+      "trái tim"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ăn mừng cột mốc người theo dõi",
+      "Nền cho con số lớn",
+      "Đoạn nghỉ mê mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-kaleidoscope.md",
+    "stylePrompt": "A kaleidoscope seen from the front: one big circle divided into mirrored wedges, filled with small hearts, triangles, beads and gems in violet, magenta, cyan and gold. The pieces slide and rotate so the pattern keeps folding into a new star or flower, always perfectly symmetrical around the centre. Plain pale pink background so the circle stands out. A rounded pill with a counting number sits below, small tags pop around it. Loops seamlessly."
+  },
+  {
+    "id": "lr-lacquer-eggshell",
+    "tag": "@lacquer-eggshell",
+    "nameVi": "Sơn mài khảm vỏ trứng",
+    "nameEn": "Vietnamese Lacquer with Eggshell",
+    "category": "artmotion",
+    "subCategory": "Hội họa chuyển động",
+    "aspectRatio": "9:16",
+    "summaryVi": "Mặt sơn mài đỏ đen bóng sâu, trăng khảm vỏ trứng rạn, bông sen dát vàng lá từng ô, viền chỉ vàng mảnh.",
+    "keywordsVi": [
+      "sơn mài",
+      "vỏ trứng",
+      "hoa sen",
+      "vàng lá",
+      "Việt Nam",
+      "sang trọng",
+      "mỹ nghệ",
+      "truyền thống",
+      "Tết"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quà tặng, mỹ nghệ, trà, rượu",
+      "Câu chuyện làng nghề",
+      "Lời chúc Tết trang trọng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-lacquer-eggshell.md",
+    "stylePrompt": "Vietnamese lacquer painting: a deep polished surface that fades from cinnabar red to near black, with faint diagonal polishing marks and a sheen that slides across it. A full moon inlaid with cracked cream eggshell mosaic, below it a lotus built from small uneven squares of gold leaf with thin red veins, framed by two fine gold lines. Pieces are laid in one at a time. Now and then the gold layer splits into red, green and blue copies and snaps back. Gold serif lettering."
+  },
+  {
+    "id": "lr-zoetrope-bamboo",
+    "tag": "@zoetrope-bamboo",
+    "nameVi": "Đèn quay hoạt hình bằng tre",
+    "nameEn": "Bamboo Zoetrope",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chiếc trống tre có khe hở quay tròn, nhìn qua khe thấy hình bên trong chuyển động, dưới là dải phim chạy.",
+    "keywordsVi": [
+      "đồ chơi xưa",
+      "tre",
+      "quay tròn",
+      "hoạt hình đầu tiên",
+      "dải phim",
+      "thủ công",
+      "quy trình",
+      "lịch sử"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích quy trình lặp lại",
+      "Lịch sử hình ảnh động",
+      "Nghề thủ công"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-zoetrope-bamboo.md",
+    "stylePrompt": "A hand-made bamboo zoetrope on a clean cream background: a round drum of thin bamboo slats with slots, wooden rims, turning at a steady speed. Through the slots a sequence of small dark figures appears to move. A thin scanning band of green light travels around the drum and marks one slot at a time; below, a matching strip of film frames advances and highlights the same frame. Soft studio shadow, warm wood texture, tidy educational layout."
+  },
+  {
+    "id": "lr-fish-tank-data",
+    "tag": "@fish-tank-data",
+    "nameVi": "Bể cá số liệu",
+    "nameEn": "Fish Tank Data Table",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bảng số liệu nằm trong bể cá, mỗi dòng là một con cá to nhỏ theo con số, bơi ra khỏi ô khi được nhắc tới.",
+    "keywordsVi": [
+      "bể cá",
+      "số liệu",
+      "bảng tính",
+      "so sánh",
+      "chi tiêu",
+      "cá",
+      "dưới nước",
+      "xếp hạng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "So sánh khoản lớn khoản nhỏ",
+      "Báo cáo chi tiêu, doanh số",
+      "Biến bảng khô khan thành vui"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-fish-tank-data.md",
+    "stylePrompt": "An aquarium that is also a spreadsheet. Clear turquoise water with light shafts, bubbles, weeds and pebbles at the bottom; over it a thin white table with a formula bar at the top. Every row has a fish whose size and colour match its number: a tiny grey one for small costs, a huge orange one for the biggest. The fish wriggle out of their cells, swim to rank themselves and the largest gets a small tag. Clean geometric sans-serif, easy to read."
+  },
+  {
+    "id": "lr-clay-tablet",
+    "tag": "@clay-tablet",
+    "nameVi": "Tin nhắn khắc trên đất sét",
+    "nameEn": "Clay Tablet Messages",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đoạn chat được khắc lên tấm đất nung như chữ cổ, cây que ấn từng dòng, bong bóng tin nhắn lõm xuống đất.",
+    "keywordsVi": [
+      "đất sét",
+      "khắc chữ",
+      "cổ đại",
+      "tin nhắn",
+      "đất nung",
+      "hài hước",
+      "lịch sử",
+      "giao tiếp"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện xưa kể kiểu nay",
+      "Mẹo ứng xử, nhắn tin khéo",
+      "Video lịch sử vui"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-clay-tablet.md",
+    "stylePrompt": "A modern chat screen carved into an ancient clay tablet. One slab of terracotta fills the frame, warm orange-brown, with chipped rounded edges and fine cracks, lit from the side so every groove has a shadow. Message bubbles are pressed-in rounded boxes, letters are engraved one by one by a wooden stylus that leaves small crumbs. The input bar and ruler marks are carved too. Single material, single colour; humour comes from the contrast."
+  },
+  {
+    "id": "lr-denim-patch",
+    "tag": "@denim-patch",
+    "nameVi": "Thêu miếng vá áo jean",
+    "nameEn": "Denim Patch Embroidery",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cây kim kéo chỉ vàng trên vải jean xanh, chữ và miếng vá tròn hình núi mặt trời hiện dần từng mũi khâu.",
+    "keywordsVi": [
+      "vải jean",
+      "thêu",
+      "miếng vá",
+      "chỉ vàng",
+      "thời trang",
+      "túi quần",
+      "thủ công",
+      "tái chế"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quần áo, túi, phụ kiện",
+      "Sửa đồ cũ, tái chế",
+      "Hiện tên thương hiệu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-denim-patch.md",
+    "stylePrompt": "Close view of dark blue denim with visible twill weave, seams, orange double stitching and a back pocket with copper rivets. A real needle pulls golden thread and sews letters stitch by stitch in raised satin stitch; then a round patch appears, its border whipped in yellow thread, with a simple sun-and-mountain picture filled in by coloured threads. Threads have shine and thickness, the cloth puckers slightly. Something slides out of the pocket at the end."
+  },
+  {
+    "id": "lr-mooncake-mold",
+    "tag": "@mooncake-mold",
+    "nameVi": "Chữ in từ khuôn bánh gỗ",
+    "nameEn": "Wooden Mold Pressed Letters",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Khuôn gỗ úp xuống rồi nhấc lên, chiếc bánh vàng ruộm hiện ra với chữ và hoa văn nổi rõ từng nét.",
+    "keywordsVi": [
+      "khuôn bánh",
+      "trung thu",
+      "gỗ",
+      "chữ nổi",
+      "bánh nướng",
+      "quà tặng",
+      "mùa lễ",
+      "truyền thống"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mùa Trung thu, Tết, quà biếu",
+      "Lời chúc ngắn",
+      "Đồ ăn truyền thống"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-mooncake-mold.md",
+    "stylePrompt": "Warm dark wooden table top in low golden light. A carved hardwood mould presses down on a ball of dough, taps, lifts, and leaves a round golden cake with scalloped edges. The message is the relief itself: bold raised letters and small patterns, with oven-browned high points and soft shadows in the grooves. Fine flour dust in the air. Each new word is another cake from the same mould. Elegant serif headline above in cream and amber."
+  },
+  {
+    "id": "lr-bronze-drum",
+    "tag": "@bronze-drum",
+    "nameVi": "Hoa văn trống đồng tỏa sáng",
+    "nameEn": "Bronze Drum Radiance",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Mặt trống đồng xanh rêu với ngôi sao giữa tâm, vòng chim lạc quay chậm, hàng trăm đốm vàng bắn ra thành hoa.",
+    "keywordsVi": [
+      "trống đồng",
+      "Đông Sơn",
+      "chim lạc",
+      "Việt Nam",
+      "hoa văn",
+      "lịch sử",
+      "đốm sáng",
+      "hào hùng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Lịch sử, văn hóa Việt Nam",
+      "Thử thách, đếm ngày",
+      "Mở đầu trang nghiêm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-bronze-drum.md",
+    "stylePrompt": "The face of an ancient Dong Son bronze drum seen straight on: green patina, a many-pointed star in the centre, concentric rings of flying birds, dotted bands and geometric borders in fine engraved lines. The rings rotate slowly in opposite directions. On each beat, hundreds of golden sparks shoot out from the star in flower-like radial waves, like an arcade bullet pattern. Small score and progress bar around the edge, heavy slab headline in cream and orange."
+  },
+  {
+    "id": "lr-led-ticker",
+    "tag": "@led-ticker",
+    "nameVi": "Bảng điện chữ chạy LED",
+    "nameEn": "LED Ticker Board",
+    "category": "explainer",
+    "subCategory": "SaaS & Tech 3D",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bảng điện tử đen như sàn chứng khoán, chữ hổ phách ghép từ chấm đèn chạy ngang, ô nào khớp thì sáng xanh.",
+    "keywordsVi": [
+      "bảng điện",
+      "LED",
+      "chữ chạy",
+      "chứng khoán",
+      "chấm sáng",
+      "tài chính",
+      "sân bay",
+      "số liệu"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tin tài chính, giá cả",
+      "Câu nói hay hiện từng chữ",
+      "Thông báo giờ, lịch"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-led-ticker.md",
+    "stylePrompt": "An electronic trading board filling the frame. Everything is drawn with small round LED dots on black panels with thin metal gaps: amber headline text, two rows of words scrolling in opposite directions, and a small price table in green, red and violet. When the two rows line up, a green frame lights up around the matching words. Slight glow around lit dots, unlit dots still faintly visible, real clock in the corner. Mechanical, steady, no curves."
+  },
+  {
+    "id": "lr-sidewalk-chalk-3d",
+    "tag": "@sidewalk-chalk-3d",
+    "nameVi": "Phấn vỉa hè 3D đánh lừa mắt",
+    "nameEn": "3D Sidewalk Chalk Illusion",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Hình vẽ phấn trên vỉa hè xám, nhìn đúng góc thì cột biểu đồ như mọc lên khỏi mặt đất, cạnh đó là dấu chân đứng xem.",
+    "keywordsVi": [
+      "phấn màu",
+      "vỉa hè",
+      "3D",
+      "ảo giác",
+      "đường phố",
+      "biểu đồ",
+      "vẽ tay",
+      "góc nhìn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Số liệu tăng trưởng",
+      "Mẹo nhìn đúng góc",
+      "Video đường phố, trẻ trung"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-sidewalk-chalk-3d.md",
+    "stylePrompt": "Looking down at grey pavement slabs with a phone camera. Pastel chalk draws itself on the ground, dusty and slightly uneven, at first a stretched odd shape. The camera walks round to a marked spot with chalk footprints, and from that angle the drawing snaps into a perfect 3D illusion: a pit with coloured bars rising out of the ground and a white arrow. Real chalk sticks lie beside it. Hand-written chalk lettering, daylight, small camera overlay in the corner."
+  },
+  {
+    "id": "lr-ferrofluid-maze",
+    "tag": "@ferrofluid-maze",
+    "nameVi": "Mực từ bò trong mê cung",
+    "nameEn": "Ferrofluid Maze",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chất lỏng đen dựng gai tua tủa tràn vào mê cung trắng, vạch sáng xanh dẫn đường từ đầu này sang đầu kia.",
+    "keywordsVi": [
+      "mực từ",
+      "nam châm",
+      "mê cung",
+      "chất lỏng đen",
+      "gai nhọn",
+      "khoa học",
+      "tìm đường",
+      "bảo mật"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Tìm lối ra cho một vấn đề",
+      "Bảo mật, công nghệ",
+      "Thí nghiệm khoa học lạ mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-ferrofluid-maze.md",
+    "stylePrompt": "Top view of a clean white maze box under bright neutral light. Glossy black ferrofluid creeps through the corridors, its surface bristling into sharp magnetic spikes that lean toward a hidden moving magnet. It fills dead ends and shrinks back, while a thin cyan line traces the correct route from a blue marker to a red one. Pure white, black and one glowing accent. Precise shadows, liquid highlights, heavy black sans-serif headline above."
+  },
+  {
+    "id": "lr-paper-doll",
+    "tag": "@paper-doll",
+    "nameVi": "Búp bê giấy thay đồ",
+    "nameEn": "Paper Doll Dress-Up",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô búp bê giấy có viền trắng đứng giữa trang, váy áo cắt giấy có tai gập lần lượt úp lên người, thẻ số ghi từng bộ.",
+    "keywordsVi": [
+      "búp bê giấy",
+      "thay đồ",
+      "phối đồ",
+      "thời trang",
+      "cắt giấy",
+      "tuổi thơ",
+      "quần áo",
+      "bộ sưu tập"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Phối đồ, giới thiệu quần áo",
+      "Ba lựa chọn trong một video",
+      "Shop thời trang nữ, trẻ em"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-paper-doll.md",
+    "stylePrompt": "A vintage paper-doll catalogue page on warm cream paper. A simple flat girl figure with a white cut-out edge stands on a small round base. Paper clothes with folding tabs, a yellow blouse, a striped dress, a green shirt, lift off the page, flip over and press onto her with a soft snap; the unused ones stay scattered around as cut pieces. A red swing tag shows the outfit number, a round badge counts. Serif headline in dark and brick red."
+  },
+  {
+    "id": "lr-saigon-sign-paint",
+    "tag": "@saigon-sign-paint",
+    "nameVi": "Biển hiệu kẻ tay Sài Gòn",
+    "nameEn": "Saigon Hand-Painted Sign",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tấm biển gỗ sơn xanh, cọ kẻ từng chữ vàng đỏ đổ bóng dày, sơn còn chảy giọt, dưới là mái hiên sọc.",
+    "keywordsVi": [
+      "biển hiệu",
+      "kẻ tay",
+      "Sài Gòn",
+      "hoài cổ",
+      "chữ đổ bóng",
+      "sơn",
+      "quán xá",
+      "vỉa hè"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quán ăn, tiệm nhỏ",
+      "Hiện tên cửa hàng",
+      "Chuyện phố cũ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-saigon-sign-paint.md",
+    "stylePrompt": "An old Saigon shop sign being painted by hand. A blue wooden board with a thin yellow line border hangs above a green-and-white striped awning. A flat brush fills in thick capital letters stroke by stroke, yellow with an orange-red block shadow and a white highlight; the paint is wet, edges wobble slightly and a few drips run down. Small script line on top, small caps below. Warm street light, faded wood and dust, cheerful and local."
+  },
+  {
+    "id": "lr-ct-slices",
+    "tag": "@ct-slices",
+    "nameVi": "Cắt lớp từng lát như máy CT",
+    "nameEn": "CT Slice Breakdown",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tia sáng quét ngang, vật được tách thành nhiều lát mỏng phát màu bay tách nhau, thanh trượt cho biết đang ở lát thứ mấy.",
+    "keywordsVi": [
+      "cắt lớp",
+      "CT",
+      "từng lát",
+      "bên trong",
+      "quét",
+      "cấu tạo",
+      "phát sáng",
+      "bóc tách"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Cấu tạo bên trong sản phẩm",
+      "Bóc tách chi phí",
+      "Kiến thức y khoa, kỹ thuật"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-ct-slices.md",
+    "stylePrompt": "Medical-scanner look on near-black burgundy. A bright white scan plane moves through an object and leaves behind a stack of thin luminous cross-sections, like glass slices in hot pink, lime and yellow. The slices spread apart, tilt so each pattern can be seen, then close back into the whole object. Thin leader lines name each layer; at the bottom a slider with a slice counter and millimetre readout moves in sync. Serif headline on top. Calm and precise."
+  },
+  {
+    "id": "lr-crowd-run",
+    "tag": "@crowd-run",
+    "nameVi": "Đám đông chạy qua cổng nhân",
+    "nameEn": "Crowd Gate Runner Game",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đám người xanh tí hon chạy trên cầu, qua cổng cộng thì đông lên, qua cổng trừ thì vơi, số trên đầu nhảy liên tục.",
+    "keywordsVi": [
+      "game",
+      "đám đông",
+      "cổng nhân",
+      "chạy",
+      "quảng cáo game",
+      "tăng trưởng",
+      "lãi kép",
+      "vui"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích lãi kép, tích lũy",
+      "Chọn đúng, chọn sai",
+      "Mở đầu giữ người xem"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-crowd-run.md",
+    "stylePrompt": "Hyper-casual mobile game ad look. A bright 3D bridge with blue and white stripes runs toward the horizon over a turquoise sea. A crowd of tiny smooth blue figures runs away from the camera with a number bubble floating above. Translucent gates show +10, x2 or -5; passing through instantly grows or shrinks the crowd. The last gate multiplies everything and the mass fills the bridge. Bold white outlined headline on top. Fast, clean, readable at a glance."
+  },
+  {
+    "id": "lr-pull-pin",
+    "tag": "@pull-pin",
+    "nameVi": "Rút chốt cứu kho vàng",
+    "nameEn": "Pull-the-Pin Puzzle",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Ống kính đứng chứa vàng và dung nham ngăn bởi các chốt, rút sai chốt là hỏng hết và tua lại, rút đúng thì vàng đổ đầy hũ.",
+    "keywordsVi": [
+      "rút chốt",
+      "giải đố",
+      "game",
+      "vàng",
+      "dung nham",
+      "thứ tự",
+      "quảng cáo game",
+      "chọn đúng sai"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Việc nào làm trước, việc nào sau",
+      "Sai lầm thường gặp",
+      "Câu đố giữ người xem"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-pull-pin.md",
+    "stylePrompt": "Mobile puzzle ad look on a dark navy background. A tall glass tube with thick pale walls is divided by sliding golden pins with round handles, each labelled. Hundreds of tiny glossy balls, gold on top, glowing red lava or blue water between, press against the pins. A wrong pin is pulled, everything spills and burns, the scene rewinds quickly; then the right order lets gold pour into the jar below, which fills up and shines. Real falling-ball physics, bold headline."
+  },
+  {
+    "id": "lr-claw-machine",
+    "tag": "@claw-machine",
+    "nameVi": "Máy gắp thú chọn phần thưởng",
+    "nameEn": "Arcade Claw Machine",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tủ gắp thú đèn hồng tím đầy viên nang màu, càng gắp hụt lần đầu, lần sau trúng và viên nang bung ra kết quả.",
+    "keywordsVi": [
+      "máy gắp thú",
+      "trò chơi",
+      "may mắn",
+      "phần thưởng",
+      "hồi hộp",
+      "đèn LED",
+      "quà tặng",
+      "khuyến mãi"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quay số, tặng quà",
+      "Chọn một trong nhiều mẹo",
+      "Bật mí ưu đãi"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-claw-machine.md",
+    "stylePrompt": "Front view of an arcade claw machine in hot pink and purple, chasing LED bulbs around the frame, striped back wall, glass reflections. Inside, a heap of two-colour plastic capsules, each with a small label. A chrome claw lowers, grabs, slips, and the capsule falls: MISS sign flashes. Second try, it lifts one, swings, drops it in the chute; the capsule pops open and the result card fills the glass. Joystick and buttons at the bottom. Suspense first, then a burst."
+  },
+  {
+    "id": "lr-holo-card",
+    "tag": "@holo-card",
+    "nameVi": "Mở gói thẻ ánh kim cực hiếm",
+    "nameEn": "Holographic Card Pack Opening",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Gói giấy bạc bị xé, thẻ trượt ra, lá cuối lóa cầu vồng xoay nghiêng khoe tên và chỉ số giữa tia sáng tỏa.",
+    "keywordsVi": [
+      "thẻ bài",
+      "ánh kim",
+      "mở gói",
+      "cầu vồng",
+      "cực hiếm",
+      "sưu tầm",
+      "chỉ số",
+      "hồi hộp"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giới thiệu sản phẩm bằng chỉ số",
+      "Hé lộ món hiếm, giới hạn",
+      "Giới thiệu thành viên"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-holo-card.md",
+    "stylePrompt": "Trading-card pack opening on a dark violet background. A crinkled silver foil pack tears along the top, cards slide out one after another; the last one stays face down for a beat, then flips. Its holographic foil shifts through rainbow colours as the card tilts in 3D, with a gold frame, a centre illustration, three stat bars and a rarity ribbon on the corner. Light rays burst behind it. Tension, flash, then slow showing-off rotation. Bold white headline above."
+  },
+  {
+    "id": "lr-karaoke-vcd",
+    "tag": "@karaoke-vcd",
+    "nameVi": "Karaoke đĩa VCD hoàng hôn",
+    "nameEn": "VCD Karaoke Sunset",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Nền biển hoàng hôn mờ nhòe, hàng dừa đen, lời hát viền dày đổi màu theo nhịp, có nhãn NAM và NỮ như đĩa karaoke xưa.",
+    "keywordsVi": [
+      "karaoke",
+      "đĩa VCD",
+      "hoàng hôn",
+      "biển",
+      "lời bài hát",
+      "hoài niệm",
+      "song ca",
+      "hài"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chế lời hài hước",
+      "Hoài niệm thế hệ 8x 9x",
+      "Lời nhắn theo nhịp nhạc"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-karaoke-vcd.md",
+    "stylePrompt": "Early-2000s Vietnamese karaoke VCD look. A slightly blurry, over-saturated tropical sunset: magenta and orange sky, sun on the sea, black palm silhouettes, glitter on the waves, soft video noise. Two lines of thick outlined lyrics at the bottom fill with colour syllable by syllable in time with the song; blue tag for the male part, pink for the female part, four dots count in. Cheesy wipe transitions to a waterfall. Sincere and funny."
+  },
+  {
+    "id": "lr-diffraction-fabric",
+    "tag": "@diffraction-fabric",
+    "nameVi": "Tà áo tím ánh cầu vồng",
+    "nameEn": "Diffraction Áo Dài",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Hai tà áo dài tím uốn thành chữ S trên nền vàng chanh, mặt vải loang ánh cầu vồng như mặt đĩa, thẻ màu bay vào.",
+    "keywordsVi": [
+      "áo dài",
+      "cầu vồng",
+      "ánh kim",
+      "thời trang",
+      "tím Huế",
+      "bảng màu",
+      "vải lụa",
+      "hiện đại"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ sưu tập thời trang",
+      "Bảng màu mới",
+      "Ra mắt vải, lụa"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/lr-diffraction-fabric.md",
+    "stylePrompt": "Bold fashion spot on a flat acid-lime background. A purple áo dài on an invisible mannequin; its two long panels float and curl into an S shape, and the silk shimmers with rainbow diffraction bands like the back of a compact disc, moving as it folds. Solid colour swatch cards with small labels fly in and line up. A sweep of the fabric splits a beam of white light into a spectrum that uncovers the headline. High contrast, crisp edges, elegant black serif."
+  },
+  {
+    "id": "mg-inflated-type",
+    "tag": "@inflated-type",
+    "nameVi": "Chữ phồng hơi trên sàn đệm hồng",
+    "nameEn": "Inflated 3D Letters",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chữ hồng căng phồng như bóng bay nảy trên tấm sàn kết từ nghìn viên bi mềm, sàn lún xuống rồi đổi sang tím.",
+    "keywordsVi": [
+      "chữ phồng",
+      "bóng bay",
+      "mềm mại",
+      "hồng",
+      "3D",
+      "nảy",
+      "bi tròn",
+      "dễ thương"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm, chăn nệm, đồ mềm",
+      "Hiện tên thương hiệu",
+      "Mở đầu dễ chịu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/mg-inflated-type.md",
+    "stylePrompt": "Soft photoreal 3D. Fat inflated letters in glossy hot-pink vinyl drop one after another onto a floor made of thousands of small matte beads in neat rows; the floor sinks under each letter and sends a gentle wave outward. The letters squash, bounce and settle against each other with visible seams and pinched corners. Pale pink sky, warm sunlight, soft shadows. As the last letter lands, the wave recolours the beads from cream to lilac. One tiny line of text under the word."
+  },
+  {
+    "id": "mg-liquid-blobs",
+    "tag": "@liquid-blobs",
+    "nameVi": "Giọt lỏng hợp lại thành chữ",
+    "nameEn": "Liquid Drops Forming Words",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "16:9",
+    "summaryVi": "Những giọt lỏng cam hồng tím bóng bẩy rơi, tách, nhập vào nhau trên sàn gương tối rồi đông thành một từ.",
+    "keywordsVi": [
+      "chất lỏng",
+      "giọt",
+      "hợp nhất",
+      "tím hồng",
+      "bóng bẩy",
+      "chữ",
+      "mượt",
+      "gương"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm, tinh dầu, nước hoa",
+      "Hiện tên thương hiệu",
+      "Nói về pha trộn, kết hợp"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/mg-liquid-blobs.md",
+    "stylePrompt": "Liquid motion graphics on a deep plum background with a faint mirror floor. A glossy translucent blob, orange melting into magenta and violet, drips, stretches into a thin neck, splits into four round drops and merges again with elastic surface tension. Inner glow and tiny bubbles are visible inside. The drops line up, swell and become the letters of one short word; their undersides keep dripping a little. Continuous single shot, slow stretch then quick snap, no hard edges."
+  },
+  {
+    "id": "mg-shape-morph",
+    "tag": "@shape-morph",
+    "nameVi": "Một hình biến hóa kể chuyện",
+    "nameEn": "One Shape Morphing",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "16:9",
+    "summaryVi": "Giữa nền màu trơn, tách cà phê thành mặt trời, hoàng hôn, chim biển rồi máy bay giấy, không cắt cảnh lần nào.",
+    "keywordsVi": [
+      "biến hình",
+      "tối giản",
+      "biểu tượng",
+      "màu trơn",
+      "liền mạch",
+      "phẳng",
+      "nhịp nhàng",
+      "đồ họa"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể một ngày bằng biểu tượng",
+      "Giới thiệu thương hiệu ngắn",
+      "Danh sách ý nối nhau"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/mg-shape-morph.md",
+    "stylePrompt": "Minimal flat motion design. One simple icon sits in the centre of a plain solid colour and never disappears: a black coffee cup rolls up into a red sun, the sun sinks into a striped sea at dusk, then shrinks to a white dot that opens into a seagull, and the gull folds into a paper plane. Every change is a smooth reshaping of the same outline, and the background flips to a new bold colour at the same moment: cream, yellow, red and blue, white. Light paper grain, elastic timing, no text until the last shape becomes a word."
+  },
+  {
+    "id": "mg-variety-captions",
+    "tag": "@variety-captions",
+    "nameVi": "Chữ nổ kiểu gameshow trên clip thật",
+    "nameEn": "Variety Show Captions",
+    "category": "explainer",
+    "subCategory": "Shorts & Viral Hook",
+    "aspectRatio": "9:16",
+    "summaryVi": "Clip mèo quay thật bị phủ chữ viền dày, tia nổ, dấu mộc và khung viền giấy như chương trình giải trí châu Á.",
+    "keywordsVi": [
+      "gameshow",
+      "chữ nổ",
+      "hài",
+      "mèo",
+      "nhãn dán",
+      "biểu cảm",
+      "chương trình giải trí",
+      "viền dày"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Vlog hài, thú cưng",
+      "Nhấn cảm xúc trong clip quay thật",
+      "Review vui nhộn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/mg-variety-captions.md",
+    "stylePrompt": "Asian variety-show editing over real phone footage. The clip freezes on a funny expression, the subject is cut out with a thick white torn border and pops forward over a striped or sunburst background. Huge tilted lettering with double outlines and bright gradient slams in on a jagged star, small question marks, sweat drops and arrows wiggle around the face, a round red stamp thumps down. Pink, yellow, cyan and red, every hit on a sound effect. Between hits the real footage plays normally with a small label."
+  },
+  {
+    "id": "pc-jewel-papercraft",
+    "tag": "@jewel-papercraft",
+    "nameVi": "Giấy thủ công viền vàng nhiều lớp",
+    "nameEn": "Gilded Layered Papercraft",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "1:1",
+    "summaryVi": "Đoàn tàu đỏ viền vàng chạy qua cầu vòm trong thành phố giấy xanh đêm, từng lớp giấy có gờ và bóng thật.",
+    "keywordsVi": [
+      "giấy thủ công",
+      "viền vàng",
+      "nhiều lớp",
+      "cổ tích",
+      "tàu hỏa",
+      "lễ hội",
+      "rực rỡ",
+      "sa bàn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Lễ hội, Giáng sinh, Tết",
+      "Chuyện thiếu nhi",
+      "Giới thiệu quà tặng, bánh kẹo"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Antigravity"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/pc-jewel-papercraft.md",
+    "stylePrompt": "Lavish handcrafted paper diorama. Dozens of layers of thick coloured card, each edge trimmed with embossed gold foil and tiny printed patterns: a red and gold train with small animal passengers crosses an arched viaduct through a midnight-blue paper city with glowing windows. Visible card thickness, slots and folded joints, real shadows between layers, very dense ornament. Jewel colours: ruby, emerald, sapphire, gold. Macro lens with blurred foreground pieces, camera tracks beside the train."
+  },
+  {
     "id": "as-open-world-2000",
     "tag": "@open-world-2000",
     "nameVi": "Game thế giới mở đời 2000",
