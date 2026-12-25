@@ -1,5 +1,16 @@
 export type StyleCategory = 'image' | 'video' | 'explainer' | 'artmotion' | 'stickman' | 'custom';
 
+/** Một lần thử thật. Chỉ điền khi đã thử, xem ket-qua-thu.ts. */
+export interface KetQuaThu {
+  /** Công cụ đã dùng, vd "Claude Code" */
+  congCu: string;
+  /** Ngày thử, dạng YYYY-MM-DD */
+  ngay: string;
+  /** Điểm từ 0 đến 10 */
+  diem?: number;
+  ghiChu?: string;
+}
+
 export interface StyleItem {
   id: string;
   tag: string;
@@ -22,6 +33,13 @@ export interface StyleItem {
   stylePrompt: string;
   fullStyleMd?: string;
   exampleSubject: string;
+  /** Tên Anh để hiển thị (nameEn của một số mẫu là mã thô). */
+  tenAnh?: string;
+  /** Từ khóa tiếng Việt để tìm. */
+  tuKhoaVi?: string[];
+  /** Bảng màu cho thẻ chữ khi chưa có hình mẫu. */
+  bangMau?: string[];
+  ketQuaThu?: KetQuaThu[];
 }
 
 export const STYLES: StyleItem[] = [
@@ -8532,134 +8550,6 @@ export const STYLES: StyleItem[] = [
     ],
     "stylePrompt": "Create a painterly animated video in the '55_dunhuang' art style based on alchaincyf/huashu-art-motion (55_dunhuang.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe.",
     "fullStyleMd": "# 55_dunhuang\n\nSource: alchaincyf/huashu-art-motion",
-    "exampleSubject": "Một câu chuyện ngắn về hành trình khởi nghiệp Ecommerce từ con số 0"
-  },
-  {
-    "id": "art-index",
-    "tag": "@art-index",
-    "nameVi": "INDEX",
-    "nameEn": "INDEX",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động (36 Styles)",
-    "sourceRepo": "alchaincyf/huashu-art-motion",
-    "sourceUrl": "https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/INDEX.md",
-    "previewUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/main/assets/%E5%85%A8%E9%A3%8E%E6%A0%BC%E6%80%BB%E8%A7%88.jpg",
-    "isAnimatedDemo": false,
-    "summaryVi": "Phong cách hội họa chuyển động INDEX từ huashu-art-motion.",
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "aspectRatio": "16:9 / 9:16",
-    "keywords": [
-      "art-index",
-      "huashu-art-motion",
-      "art painting animation"
-    ],
-    "stylePrompt": "Create a painterly animated video in the 'INDEX' art style based on alchaincyf/huashu-art-motion (INDEX.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe.",
-    "fullStyleMd": "# INDEX\n\nSource: alchaincyf/huashu-art-motion",
-    "exampleSubject": "Một câu chuyện ngắn về hành trình khởi nghiệp Ecommerce từ con số 0"
-  },
-  {
-    "id": "art-",
-    "tag": "@art-",
-    "nameVi": "_转场_迁移测试",
-    "nameEn": "_转场_迁移测试",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động (36 Styles)",
-    "sourceRepo": "alchaincyf/huashu-art-motion",
-    "sourceUrl": "https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/_%E8%BD%AC%E5%9C%BA_%E8%BF%81%E7%A7%BB%E6%B5%8B%E8%AF%95.md",
-    "previewUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/main/assets/%E5%85%A8%E9%A3%8E%E6%A0%BC%E6%80%BB%E8%A7%88.jpg",
-    "isAnimatedDemo": false,
-    "summaryVi": "Phong cách hội họa chuyển động _转场_迁移测试 từ huashu-art-motion.",
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "aspectRatio": "16:9 / 9:16",
-    "keywords": [
-      "art-",
-      "huashu-art-motion",
-      "art painting animation"
-    ],
-    "stylePrompt": "Create a painterly animated video in the '_转场_迁移测试' art style based on alchaincyf/huashu-art-motion (_转场_迁移测试.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe.",
-    "fullStyleMd": "# _转场_迁移测试\n\nSource: alchaincyf/huashu-art-motion",
-    "exampleSubject": "Một câu chuyện ngắn về hành trình khởi nghiệp Ecommerce từ con số 0"
-  },
-  {
-    "id": "art-",
-    "tag": "@art-",
-    "nameVi": "_重做进度",
-    "nameEn": "_重做进度",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động (36 Styles)",
-    "sourceRepo": "alchaincyf/huashu-art-motion",
-    "sourceUrl": "https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/_%E9%87%8D%E5%81%9A%E8%BF%9B%E5%BA%A6.md",
-    "previewUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/main/assets/%E5%85%A8%E9%A3%8E%E6%A0%BC%E6%80%BB%E8%A7%88.jpg",
-    "isAnimatedDemo": false,
-    "summaryVi": "Phong cách hội họa chuyển động _重做进度 từ huashu-art-motion.",
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "aspectRatio": "16:9 / 9:16",
-    "keywords": [
-      "art-",
-      "huashu-art-motion",
-      "art painting animation"
-    ],
-    "stylePrompt": "Create a painterly animated video in the '_重做进度' art style based on alchaincyf/huashu-art-motion (_重做进度.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe.",
-    "fullStyleMd": "# _重做进度\n\nSource: alchaincyf/huashu-art-motion",
-    "exampleSubject": "Một câu chuyện ngắn về hành trình khởi nghiệp Ecommerce từ con số 0"
-  },
-  {
-    "id": "art-",
-    "tag": "@art-",
-    "nameVi": "_音轨_艺术史速通",
-    "nameEn": "_音轨_艺术史速通",
-    "category": "artmotion",
-    "subCategory": "Hội họa chuyển động (36 Styles)",
-    "sourceRepo": "alchaincyf/huashu-art-motion",
-    "sourceUrl": "https://github.com/alchaincyf/huashu-art-motion/blob/main/references/%E9%A3%8E%E6%A0%BC%E9%85%8D%E6%96%B9/_%E9%9F%B3%E8%BD%A8_%E8%89%BA%E6%9C%AF%E5%8F%B2%E9%80%9F%E9%80%9A.md",
-    "previewUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/main/assets/%E5%85%A8%E9%A3%8E%E6%A0%BC%E6%80%BB%E8%A7%88.jpg",
-    "isAnimatedDemo": false,
-    "summaryVi": "Phong cách hội họa chuyển động _音轨_艺术史速通 từ huashu-art-motion.",
-    "bestFor": [
-      "Video nghệ thuật & kể chuyện",
-      "Hoạt hình chuyển động bằng Code",
-      "Claude Code / Antigravity"
-    ],
-    "compatibleTools": [
-      "Claude Code",
-      "Antigravity",
-      "Canvas / SVG / Remotion"
-    ],
-    "aspectRatio": "16:9 / 9:16",
-    "keywords": [
-      "art-",
-      "huashu-art-motion",
-      "art painting animation"
-    ],
-    "stylePrompt": "Create a painterly animated video in the '_音轨_艺术史速通' art style based on alchaincyf/huashu-art-motion (_音轨_艺术史速通.md). Design one hero keyframe first, then animate brush strokes, atmospheric lighting, and signature transitions strictly following the full STYLE.md recipe.",
-    "fullStyleMd": "# _音轨_艺术史速通\n\nSource: alchaincyf/huashu-art-motion",
     "exampleSubject": "Một câu chuyện ngắn về hành trình khởi nghiệp Ecommerce từ con số 0"
   },
   {

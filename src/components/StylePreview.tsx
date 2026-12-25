@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 
@@ -11,7 +11,12 @@ interface Props {
 
 export function StylePreview({ style, tall = false, playing = true, muted = true }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const ratioClass = tall ? 'h-64 sm:h-80' : 'aspect-[16/10]';
+  // Khung chi tiết co theo tỷ lệ thật của clip/ảnh để không cắt mất phần nào
+  const [ratio, setRatio] = useState<number | null>(null);
+  const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : '') : 'aspect-[16/10]';
+  const khung = !tall || style.customDemo ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
+  const fitClass = tall ? 'object-contain' : 'object-cover';
+  const badgePos = tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3';
   const pauseClass = playing ? '' : 'anim-paused';
 
   useEffect(() => {
@@ -28,7 +33,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
   // 1. REAL 5-SECOND VIDEO DEMO (.mp4 / .webm)
   if (style.demoVideoUrl) {
     return (
-      <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-950`}>
+      <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-950`} style={khung}>
         <video
           ref={videoRef}
           src={style.demoVideoUrl}
@@ -37,9 +42,10 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           loop
           muted={muted}
           playsInline
-          className="w-full h-full object-cover"
+          onLoadedMetadata={(e) => setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight || null)}
+          className={`w-full h-full ${fitClass}`}
         />
-        <div className="absolute top-3 left-3">
+        <div className={badgePos}>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             <span className={`w-1.5 h-1.5 rounded-full ${playing ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'}`} />
             5s Video
@@ -81,7 +87,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
             </div>
           </div>
         </div>
-        <div className="absolute top-3 left-3">
+        <div className={badgePos}>
           <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
             <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
           </span>
@@ -139,7 +145,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
             <span>SẠCH 100%</span>
           </div>
         </div>
-        <div className="absolute top-3 left-3">
+        <div className={badgePos}>
           <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
             <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
           </span>
@@ -172,7 +178,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           </div>
           <div className="h-1" />
         </div>
-        <div className="absolute top-3 left-3">
+        <div className={badgePos}>
           <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
             <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
           </span>
@@ -181,9 +187,28 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
     );
   }
 
-  // 3. REAL AI IMAGES / ANIMATED WEBP / ANIMATED GIF
-  const motionClass =
-    style.category === 'video'
+  // 3. CHƯA CÓ HÌNH MẪU: thẻ chữ và bảng màu lấy từ repo nguồn
+  if (style.bangMau) {
+    const [nen] = style.bangMau;
+    return (
+      <div className={`relative w-full ${ratioClass} overflow-hidden flex flex-col`} style={{ ...khung, backgroundColor: nen }}>
+        <div className="flex-1 flex flex-col justify-center px-6 sm:px-8 bg-black/45 text-white">
+          <div className="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">{style.nameVi}</div>
+          <div className="mt-2 text-xs font-medium text-white/85">Chưa có hình mẫu · bảng màu lấy từ nguồn</div>
+        </div>
+        <div className="flex h-1/4 shrink-0">
+          {style.bangMau.map((mau) => (
+            <span key={mau} className="flex-1" style={{ backgroundColor: mau }} title={mau} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // 4. REAL AI IMAGES / ANIMATED WEBP / ANIMATED GIF
+  const motionClass = tall
+    ? ''
+    : style.category === 'video'
       ? style.motionType === 'handheld'
         ? 'anim-handheld'
         : style.motionType === 'stopmotion'
@@ -192,13 +217,14 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
       : 'transition-transform duration-700 ease-out group-hover:scale-[1.03]';
 
   return (
-    <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-900 ${pauseClass}`}>
+    <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-900 ${pauseClass}`} style={khung}>
       {style.previewUrl ? (
         <img
           src={style.previewUrl}
           alt={style.nameVi}
           loading="lazy"
-          className={`w-full h-full object-cover ${motionClass}`}
+          onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null)}
+          className={`w-full h-full ${fitClass} ${motionClass}`}
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center bg-neutral-900 text-neutral-400 font-mono text-xs">
@@ -213,7 +239,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
       )}
 
       {style.isAnimatedDemo && (
-        <div className="absolute top-3 left-3">
+        <div className={badgePos}>
           <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             <Play className="w-2.5 h-2.5 fill-current" /> Demo
           </span>

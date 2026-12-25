@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:data": "node scripts/check-data.mjs",
+    "check:ui": "node scripts/check-ui.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

@@ -1,12 +1,13 @@
 # AI Style Library
 
-Thư viện tổng hợp **27 phong cách chuẩn hóa** cho **Ảnh AI**, **Video AI** và **Video Motion bằng Code (Claude / Remotion)** — chỉ cần 1 từ khóa (`@tag`), 1 đoạn Prompt hoặc 1 file `STYLE.md` để AI hiểu và tạo đúng phong cách ngay lập tức.
+Thư viện phong cách cho **Ảnh AI**, **Video AI** và **video dựng bằng code** (Explainer 3D, Art Motion, Stickman). Xem mẫu, chọn, gõ chủ đề rồi chép prompt.
 
 ## Tính năng chính
-- **3 nhóm phong cách rõ ràng:**
-  - **Ảnh AI (9 phong cách):** Studio Sản phẩm tối giản, Raw Smartphone UGC, Tạp chí Giấy Kem, Cận cảnh chất liệu, 3D Clay Isometric, Swiss Grid Poster, Phim 35mm, Vector Phẳng, Công nghệ Đen nhám.
-  - **Video AI (9 phong cách):** Quay tay UGC 9:16, POV Đôi tay ASMR, Điện ảnh 35mm, Warm Noir Tài liệu, Stop-Motion, Quảng cáo Slow-Motion, Hoạt hình 3D Pixar, Hoài niệm 90s, Chia đôi Trước–Sau.
-  - **Video Code / Claude (9 phong cách):** Sổ Tay Kem Ô Ly, Tối Ấm Bằng Chứng Thật, Tạp chí Vox, Kurzgesagt Vector, Bảng đen 3Blue1Brown, SaaS 3D Launch, Vẽ tay Bảng trắng, CLI Terminal Demo, Chữ chuyển động Thụy Sĩ.
+- **Chia theo nhóm:** Tự sáng tạo, Ảnh AI, Video AI, Explainer 3D, Art Motion, Stickman. Số lượng trên giao diện tính thẳng từ dữ liệu.
+- **Tìm không cần dấu:** gõ `ban do` hay `bản đồ` đều ra như nhau; tìm được cả tên Anh và tag.
+- **Yêu thích:** bấm trái tim để lưu; danh sách nằm trên trình duyệt đang dùng.
+- **Link riêng từng mẫu:** `/#/mau/<id>`, có nút "Chép link" trong chi tiết.
+- **Chỉ rõ nơi dán prompt** và mẫu đã có ai thử chưa.
 - **Ghép Prompt nhanh (Quick Prompt Builder):** Nhập tên sản phẩm/chủ đề → tự ghép với Style Prompt thành lệnh hoàn chỉnh để copy 1 chạm.
 - **Hồ sơ `STYLE.md` cho AI Agent:** Tích hợp sẵn thư mục `styles/<id>/STYLE.md` và `AGENTS.md` để Claude Code / Antigravity / Cursor đọc trực tiếp.
 
@@ -15,6 +16,19 @@ Thư viện tổng hợp **27 phong cách chuẩn hóa** cho **Ảnh AI**, **Vid
 npm install
 npm run dev
 ```
+
+## Kiểm tra trước khi gửi thay đổi
+```bash
+npm run build        # kiểm kiểu và build
+npm run check:data   # id/tag trùng, thiếu tiếng Việt, hình dùng chung (cần Node 22.18+)
+npm run check:ui     # mở bản build bằng Chrome headless và bấm thử như người dùng
+```
+
+## Dữ liệu nằm ở đâu
+- `src/data/styles.ts`: bản gốc (prompt, STYLE.md, tên Anh).
+- `src/data/tieng-viet.ts`: tên, mô tả, từ khóa tiếng Việt và hình riêng cho Explainer, Art Motion, Stickman.
+- `src/data/ket-qua-thu.ts`: kết quả thử thật (công cụ, ngày, điểm). Mẫu chưa có ở đây hiện "Chưa thử".
+- `public/art-motion/`: hình mẫu Art Motion, nguồn và giấy phép ghi trong `NGUON.md`.
 
 ## Cách đẩy lên Vercel (miễn phí, 1 phút)
 1. Tạo 1 repository mới trên GitHub và đẩy thư mục này lên.

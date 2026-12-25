@@ -1,4 +1,5 @@
 import type { StyleItem } from '../data/styles';
+import { GOC_THEO_ID } from '../data/library';
 
 export function buildCombinedPrompt(style: StyleItem, subject: string): string {
   const cleanSubject = subject.trim() || style.exampleSubject;
@@ -10,7 +11,9 @@ export function buildCombinedPrompt(style: StyleItem, subject: string): string {
   return `Subject: ${cleanSubject}\n\nStyle Prompt (${style.tag} — ${style.nameEn}):\n${style.stylePrompt}`;
 }
 
-export function buildStyleMd(style: StyleItem): string {
+export function buildStyleMd(item: StyleItem): string {
+  // STYLE.md luôn lấy từ bản gốc, không theo bản dịch trên giao diện
+  const style = GOC_THEO_ID.get(item.id) ?? item;
   if (style.fullStyleMd && style.fullStyleMd.trim().length > 0) {
     return style.fullStyleMd;
   }

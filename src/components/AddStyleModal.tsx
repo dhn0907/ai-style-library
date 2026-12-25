@@ -82,6 +82,10 @@ export function AddStyleModal({ open, onClose, onAdd }: Props) {
           </button>
         </div>
 
+        <p className="mb-4 px-3 py-2.5 rounded-xl bg-[#E5A93C]/10 border border-[#E5A93C]/25 text-xs text-[#F5C563] leading-relaxed">
+          Mẫu bạn thêm chỉ lưu trên trình duyệt này. Người khác và máy khác không thấy; xóa dữ liệu trình duyệt là mất. Muốn giữ lại, bấm "Xuất JSON" ở đầu trang.
+        </p>
+
         <form onSubmit={handleSubmit} className="space-y-3.5 text-sm">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>

@@ -1,15 +1,20 @@
 import { useState } from 'react';
-import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX } from 'lucide-react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { StylePreview } from './StylePreview';
+import { moTaKetQua, noiDan } from '../utils/huongDan';
 import { buildCombinedPrompt, buildStyleMd } from '../utils/styleMarkdown';
 
 interface Props {
   style: StyleItem | null;
   onClose: () => void;
+  isFav: boolean;
+  onToggleFav: () => void;
+  link: string;
+  isUserStyle: boolean;
 }
 
-export function StyleModal({ style, onClose }: Props) {
+export function StyleModal({ style, onClose, isFav, onToggleFav, link, isUserStyle }: Props) {
   const [activeTab, setActiveTab] = useState<'builder' | 'prompt' | 'md'>('builder');
   const [subject, setSubject] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -20,7 +25,7 @@ export function StyleModal({ style, onClose }: Props) {
 
   const combinedPrompt = buildCombinedPrompt(style, subject);
   const styleMd = buildStyleMd(style);
-  const hasPauseControl = Boolean(style.demoVideoUrl) || style.category === 'video' || Boolean(style.customDemo);
+  const hasPauseControl = Boolean(style.demoVideoUrl) || style.motionType === 'lightsweep' || Boolean(style.customDemo);
 
   const handleCopy = async (text: string, key: string) => {
     try {
@@ -42,40 +47,40 @@ export function StyleModal({ style, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Preview Stage */}
-        <div className="relative">
-          <StylePreview style={style} tall playing={playing} muted={muted} />
+        <div className="relative shrink-0">
+          <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
           <button
             onClick={onClose}
             aria-label="Đóng"
-            className="absolute top-3 left-3 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer"
+            className="absolute top-2 left-1.5 sm:top-3 sm:left-3 z-30 w-9 h-9 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center border border-white/15 transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           {hasPauseControl && (
-            <div className="absolute bottom-3 right-3 z-30 flex items-center gap-2">
+            <div className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-3 z-30 flex flex-col sm:flex-row items-center gap-2">
               {style.demoVideoUrl && (
                 <button
                   onClick={() => setMuted((m) => !m)}
-                  className="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
+                  className="w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
                 >
                   {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#F5C563]" />}
-                  {muted ? 'Bật tiếng' : 'Đang có tiếng'}
+                  <span className="sr-only sm:not-sr-only">{muted ? 'Bật tiếng' : 'Đang có tiếng'}</span>
                 </button>
               )}
               <button
                 onClick={() => setPlaying((p) => !p)}
-                className="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
+                className="w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
               >
                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                {playing ? 'Tạm dừng' : 'Chạy Demo'}
+                <span className="sr-only sm:not-sr-only">{playing ? 'Tạm dừng' : 'Chạy Demo'}</span>
               </button>
             </div>
           )}
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-6 overflow-y-auto space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 min-w-[240px]">
@@ -91,9 +96,28 @@ export function StyleModal({ style, onClose }: Props) {
                 <span className="text-xs font-mono text-zinc-500">· {style.aspectRatio}</span>
               </div>
               <h2 className="text-2xl font-bold text-white">{style.nameVi}</h2>
+              {style.tenAnh && style.tenAnh !== style.nameVi && <p className="text-xs text-zinc-500 mt-0.5">{style.tenAnh}</p>}
               <p className="text-sm text-zinc-400 mt-1">{style.summaryVi}</p>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={onToggleFav}
+                aria-pressed={isFav}
+                className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs text-zinc-300 flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-rose-500 text-rose-500' : ''}`} />
+                <span>{isFav ? 'Đã thích' : 'Yêu thích'}</span>
+              </button>
+              <button
+                onClick={() => handleCopy(link, 'link')}
+                title={isUserStyle ? 'Mẫu tự thêm: link chỉ mở được trên trình duyệt này' : 'Chép link mở thẳng mẫu này'}
+                className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs text-zinc-300 flex items-center gap-1.5 transition cursor-pointer"
+              >
+                {copiedKey === 'link' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Link2 className="w-3.5 h-3.5" />}
+                <span>{copiedKey === 'link' ? 'Đã chép link' : 'Chép link'}</span>
+              </button>
+            {style.sourceUrl && (
             <a
               href={style.sourceUrl}
               target="_blank"
@@ -103,6 +127,28 @@ export function StyleModal({ style, onClose }: Props) {
               <span>Nguồn gốc</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
+            )}
+            </div>
+          </div>
+
+          {/* Nơi dán prompt và kết quả thử */}
+          <div className="bg-[#E5A93C]/10 border border-[#E5A93C]/25 rounded-xl p-3.5 text-sm">
+            <div className="flex items-start gap-2 text-[#F5C563] font-semibold">
+              <ClipboardPaste className="w-4 h-4 mt-0.5 shrink-0" />
+              <p>{noiDan(style)}</p>
+            </div>
+            <div className="mt-2 text-xs text-zinc-300">
+              {style.ketQuaThu?.length ? (
+                <ul className="space-y-1">
+                  {style.ketQuaThu.map((k) => (
+                    <li key={`${k.congCu}-${k.ngay}`}>Đã thử: {moTaKetQua(k)}</li>
+                  ))}
+                </ul>
+              ) : (
+                'Chưa thử: chưa có ai ghi kết quả dùng thật cho mẫu này.'
+              )}
+            </div>
+            {isUserStyle && <p className="mt-2 text-xs text-zinc-300">Mẫu tự thêm: link chỉ mở được trên trình duyệt này.</p>}
           </div>
 
           {/* Compatible Tools & Best For */}

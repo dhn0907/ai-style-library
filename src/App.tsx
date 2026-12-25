@@ -15,23 +15,41 @@ import {
   Sun,
   Moon,
   X,
+  Heart,
 } from 'lucide-react';
-import { STYLES, type StyleCategory, type StyleItem } from './data/styles';
+import type { StyleCategory, StyleItem } from './data/styles';
+import { STYLES } from './data/library';
+import { timKiem } from './utils/search';
+import { docMang, ghi } from './utils/storage';
 import { StylePreview } from './components/StylePreview';
 import { StyleModal } from './components/StyleModal';
 import { AddStyleModal } from './components/AddStyleModal';
 
-type FilterTab = 'all' | StyleCategory;
+type FilterTab = 'all' | 'fav' | StyleCategory;
 const STORAGE_KEY = 'ai-style-library-custom-v1';
 const THEME_KEY = 'ai-style-library-theme-v1';
+const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 24;
+const LINK_PREFIX = '#/mau/';
+
+/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-vox-halftone). */
+function idTuLink(): string | null {
+  if (!location.hash.startsWith(LINK_PREFIX)) return null;
+  try {
+    return decodeURIComponent(location.hash.slice(LINK_PREFIX.length)) || null;
+  } catch {
+    return null;
+  }
+}
+const linkGoc = () => location.pathname + location.search;
 
 export default function App() {
   const [tab, setTab] = useState<FilterTab>('all');
   const [subFilter, setSubFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [selectedStyle, setSelectedStyle] = useState<StyleItem | null>(null);
+  const [openId, setOpenId] = useState<string | null>(idTuLink);
+  const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -46,26 +64,64 @@ export default function App() {
     }
   });
 
-  const [userStyles, setUserStyles] = useState<StyleItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as StyleItem[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [userStyles, setUserStyles] = useState<StyleItem[]>(() =>
+    docMang(STORAGE_KEY, (x): x is StyleItem => typeof (x as StyleItem | null)?.id === 'string'),
+  );
+  const [favs, setFavs] = useState<Set<string>>(() => new Set(docMang(FAV_KEY, (x): x is string => typeof x === 'string')));
 
   useEffect(() => {
-    try {
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-    } catch {}
+    ghi(THEME_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userStyles));
-    } catch {}
+    ghi(STORAGE_KEY, JSON.stringify(userStyles));
   }, [userStyles]);
+
+  useEffect(() => {
+    ghi(FAV_KEY, JSON.stringify([...favs]));
+  }, [favs]);
+
+  const toggleFav = (id: string) =>
+    setFavs((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  // Mỗi mẫu có link riêng. Mở thẳng từ link thì chèn trang thư viện vào trước để nút Back đóng chi tiết.
+  useEffect(() => {
+    if (idTuLink() && !history.state?.moChiTiet) {
+      const link = location.href;
+      history.replaceState(null, '', linkGoc());
+      history.pushState({ moChiTiet: true }, '', link);
+    }
+    const dongBo = () => {
+      dangDong.current = false;
+      setOpenId(idTuLink());
+    };
+    window.addEventListener('popstate', dongBo);
+    window.addEventListener('hashchange', dongBo);
+    return () => {
+      window.removeEventListener('popstate', dongBo);
+      window.removeEventListener('hashchange', dongBo);
+    };
+  }, []);
+
+  const openDetail = (id: string) => {
+    history.pushState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
+    setOpenId(id);
+  };
+
+  const closeDetail = () => {
+    if (!idTuLink() || dangDong.current) return;
+    if (history.state?.moChiTiet) {
+      dangDong.current = true; // back() chạy trễ, chặn bấm đóng hai lần
+      history.back();
+    } else {
+      history.replaceState(null, '', linkGoc());
+      setOpenId(null);
+    }
+  };
 
   // Keyboard shortcut: "/" or Cmd/Ctrl+K focuses search
   useEffect(() => {
@@ -75,7 +131,7 @@ export default function App() {
         searchInputRef.current?.focus();
       }
       if (e.key === 'Escape') {
-        setSelectedStyle(null);
+        closeDetail();
         setShowAddModal(false);
       }
     };
@@ -83,11 +139,25 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const allStyles = useMemo(() => [...userStyles, ...STYLES], [userStyles]);
+  // Mỗi id chỉ xuất hiện một lần: id trùng làm React giữ lại thẻ cũ khi đổi nhóm
+  const allStyles = useMemo(() => {
+    const seen = new Set<string>();
+    return [...userStyles, ...STYLES].filter((s) => !seen.has(s.id) && seen.add(s.id));
+  }, [userStyles]);
+
+  const selectedStyle = useMemo(() => allStyles.find((s) => s.id === openId) ?? null, [allStyles, openId]);
+
+  useEffect(() => {
+    if (openId && !selectedStyle) {
+      showToast('Không tìm thấy mẫu trong link này');
+      closeDetail();
+    }
+  }, [openId, selectedStyle]);
 
   const counts = useMemo(
     () => ({
       all: allStyles.length,
+      fav: allStyles.filter((s) => favs.has(s.id)).length,
       custom: allStyles.filter((s) => s.category === 'custom').length,
       image: allStyles.filter((s) => s.category === 'image').length,
       video: allStyles.filter((s) => s.category === 'video').length,
@@ -95,12 +165,12 @@ export default function App() {
       artmotion: allStyles.filter((s) => s.category === 'artmotion').length,
       stickman: allStyles.filter((s) => s.category === 'stickman').length,
     }),
-    [allStyles],
+    [allStyles, favs],
   );
 
   // Dynamic sub-categories for the currently active tab
   const subCategories = useMemo(() => {
-    if (tab === 'all') return [];
+    if (tab === 'all' || tab === 'fav') return [];
     const set = new Set<string>();
     allStyles.forEach((s) => {
       if (s.category === tab) set.add(s.subCategory);
@@ -109,27 +179,13 @@ export default function App() {
   }, [allStyles, tab]);
 
   const filteredStyles = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return allStyles.filter((item) => {
+    const trongNhom = allStyles.filter((item) => {
+      if (tab === 'fav') return favs.has(item.id);
       if (tab !== 'all' && item.category !== tab) return false;
-      if (subFilter !== 'all' && item.subCategory !== subFilter) return false;
-      if (!q) return true;
-      const haystack = [
-        item.nameVi,
-        item.nameEn,
-        item.tag,
-        item.subCategory,
-        item.sourceRepo,
-        item.summaryVi,
-        ...item.keywords,
-        ...item.bestFor,
-        ...item.compatibleTools,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
+      return subFilter === 'all' || item.subCategory === subFilter;
     });
-  }, [allStyles, tab, subFilter, query]);
+    return timKiem(trongNhom, query);
+  }, [allStyles, tab, subFilter, query, favs]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
 
@@ -247,7 +303,7 @@ export default function App() {
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="Tìm Vox, UGC, Ghibli, 3D..."
+              placeholder="Tìm bản đồ, số liệu, quảng cáo..."
               className={`w-full pl-10 pr-14 py-2.5 rounded-xl border text-sm focus:outline-none transition ${inputBg}`}
             />
             {query ? (
@@ -276,6 +332,7 @@ export default function App() {
               { id: 'explainer', label: 'Explainer 3D', count: counts.explainer, icon: Code2 },
               { id: 'artmotion', label: 'Art Motion', count: counts.artmotion, icon: Palette },
               { id: 'stickman', label: 'Stickman', count: counts.stickman, icon: Sparkles },
+              { id: 'fav', label: 'Yêu thích', count: counts.fav, icon: Heart },
             ] as const
           ).map((item) => {
             const Icon = item.icon;
@@ -338,7 +395,11 @@ export default function App() {
       <main className="max-w-[1360px] mx-auto px-5 sm:px-8 pb-20">
         {displayedStyles.length === 0 ? (
           <div className={`text-center py-24 rounded-2xl border border-dashed ${isDark ? 'border-white/15' : 'border-black/15'}`}>
-            <p className={`text-sm ${mutedText}`}>Không tìm thấy phong cách nào khớp với "{query}".</p>
+            <p className={`text-sm ${mutedText}`}>
+              {tab === 'fav' && !query.trim()
+                ? 'Chưa có mẫu yêu thích. Bấm hình trái tim trên thẻ để lưu lại.'
+                : `Không tìm thấy phong cách nào khớp với "${query}".`}
+            </p>
             <button
               onClick={() => {
                 setQuery('');
@@ -355,10 +416,23 @@ export default function App() {
               {displayedStyles.map((item) => (
                 <article
                   key={item.id}
-                  onClick={() => setSelectedStyle(item)}
+                  onClick={() => openDetail(item.id)}
                   className={`group rounded-2xl border overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer ${cardBg}`}
                 >
-                  <StylePreview style={item} />
+                  <div className="relative">
+                    <StylePreview style={item} />
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFav(item.id);
+                      }}
+                      aria-pressed={favs.has(item.id)}
+                      aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
+                      className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer"
+                    >
+                      <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
+                    </button>
+                  </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -377,6 +451,10 @@ export default function App() {
                     <h3 className="text-[16px] font-bold tracking-tight leading-snug">
                       {item.nameVi}
                     </h3>
+                    <div className={`mt-1 flex items-center justify-between gap-2 text-[11px] ${mutedText}`}>
+                      <span className="truncate">{item.tenAnh && item.tenAnh !== item.nameVi ? item.tenAnh : ''}</span>
+                      <span className={`shrink-0 px-1.5 py-0.5 rounded border ${subtleBg}`}>{item.ketQuaThu?.length ? 'Đã thử' : 'Chưa thử'}</span>
+                    </div>
                     <p className={`text-[13px] mt-1.5 leading-relaxed line-clamp-2 flex-1 ${mutedText}`}>
                       {item.summaryVi}
                     </p>
@@ -426,13 +504,20 @@ export default function App() {
 
       {/* Subtle Floating Copy Toast */}
       {toastMsg && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2">
           <Check className="w-3.5 h-3.5 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
       )}
 
-      <StyleModal style={selectedStyle} onClose={() => setSelectedStyle(null)} />
+      <StyleModal
+        style={selectedStyle}
+        onClose={closeDetail}
+        isFav={openId !== null && favs.has(openId)}
+        onToggleFav={() => openId && toggleFav(openId)}
+        link={location.origin + linkGoc() + LINK_PREFIX + encodeURIComponent(openId ?? '')}
+        isUserStyle={userStyles.some((s) => s.id === openId)}
+      />
       <AddStyleModal
         open={showAddModal}
         onClose={() => setShowAddModal(false)}
