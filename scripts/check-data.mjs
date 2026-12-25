@@ -2,8 +2,7 @@
 // Kiểm dữ liệu thư viện: npm run check:data (cần Node 22.18 trở lên để đọc thẳng file .ts)
 import fs from 'node:fs';
 import path from 'node:path';
-import { STYLES as GOC } from '../src/data/styles.ts';
-import { STYLES, TAT_CA } from '../src/data/library.ts';
+import { GOC, STYLES, TAT_CA } from '../src/data/library.ts';
 import { CLIP_NANG, DEMO_CU, TAM_AN } from '../src/data/demo.ts';
 import { copyChoAi } from '../src/utils/copyChoAi.ts';
 import { fileCuaMau } from '../src/utils/taiMau.ts';
@@ -34,7 +33,7 @@ for (const s of TAT_CA) {
   for (const f of ['bestFor', 'compatibleTools', 'keywords'])
     can(Array.isArray(s[f]) && s[f].length && s[f].every((x) => x.trim()), `${o} ${f} rỗng`);
   can(!/^_|^\d+_|^index$/i.test(s.nameVi), `${o} tên còn là mã thô: "${s.nameVi}"`);
-  for (const u of [s.previewUrl, s.biaUrl, s.demoVideoUrl, s.clipDayDu, s.demoTrangUrl, s.fileTai?.clip, s.fileTai?.anh])
+  for (const u of [s.previewUrl, s.biaUrl, s.demoVideoUrl, s.clipDayDu, s.demoTrangUrl, s.demoMaUrl, s.fileTai?.clip, s.fileTai?.anh])
     if (u?.startsWith('/')) can(fs.existsSync(path.join(root, 'public', u)), `${o} thiếu file public${u}`);
   can(fs.existsSync(path.join(root, 'styles', s.id, 'STYLE.md')), `${o} thiếu styles/${s.id}/STYLE.md`);
   if (CAN_DICH.includes(s.category)) {

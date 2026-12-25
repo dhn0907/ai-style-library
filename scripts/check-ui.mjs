@@ -177,7 +177,7 @@ async function copyChoAi() {
   await p.js(`$$('.fixed button').find(b=>b.textContent.includes('Copy cho AI')).click()`);
   await p.doi(`await navigator.clipboard.readText()===${JSON.stringify(the)}`, 'chi tiết chép cùng nội dung với thẻ');
   // Mọi link trong đoạn, của mọi mẫu đang hiện: link trong app phải mở được (link ngoài do check:links kiểm)
-  const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoVideoUrl, s.clipDayDu, s.previewUrl, s.biaUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
+  const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoMaUrl, s.demoVideoUrl, s.clipDayDu, s.previewUrl, s.biaUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
   const xau = [];
   await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = noiBo.pop()); ) if (!(await fetch(base + u, { method: 'HEAD' })).ok) xau.push(u); }));
   ok(!xau.length, 'link chết: ' + xau.join(', '));
