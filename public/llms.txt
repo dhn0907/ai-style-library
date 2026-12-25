@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 244 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
+> Curated registry of 249 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -13,7 +13,7 @@
 - [Tối Ấm 100% Bằng Chứng Thật (Warm Noir) / Warm Noir Real-Proof Documentary (@warm-noir-real-proof)](https://ai-style-library.vercel.app/s/boss-warm-noir-real-proof.md): Luật 80-15-5: 80% nền nâu-than #110F0E, 15% chữ kem & 100% ảnh chụp màn hình thật (GitHub, sách, số liệu), 5% vàng mật #E5A93C và đỏ gạch bỏ rác.
 - [Cú Mascot Kiến Thức Ecom 9:16 (Độc Bản) / Owl Mascot Ecommerce Explainer 9:16 (@mascot-owl-explainer)](https://ai-style-library.vercel.app/s/boss-mascot-owl-explainer.md): Phong cách Mascot độc bản kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.
 
-## Ảnh AI (Midjourney, GPT Image 2, Nano Banana, Flux) (73)
+## Ảnh AI (Midjourney, GPT Image 2, Nano Banana, Flux) (76)
 - [Quảng Cáo Vật Thật + Nét Vẽ Tay / Creative Ad with Real Object and Hand-Drawn Doodle (@ai-img-case-100)](https://ai-style-library.vercel.app/s/ai-img-case-100.md): Hạt cà phê chụp thật trên nền trắng, nét mực đen vẽ tay bay lên như làn khói. Chữ đậm căn giữa, rất nhiều khoảng trống.
 - [Quái Vật Vẽ Tay Khổng Lồ Giữa Phố Thật / Giant Hand-Drawn Visitor on Real Street (@giant-visitors)](https://ai-style-library.vercel.app/s/cb-giant-visitors.md): Con mèo hồng nét vẽ tay to bằng dãy nhà nằm ngủ giữa phố tuyết có tàu điện và người đi bộ. Chữ vàng khổng lồ phía sau.
 - [Nội Thất Quiet Luxury Bảng Tên Tạp Chí / Quiet Luxury Furniture Nameplate (@quiet-luxury-furniture-nameplate-poster-style)](https://ai-style-library.vercel.app/s/cb-quiet-luxury-furniture-nameplate-poster-style.md): Ghế bành vải bông màu kem đặt đè lên chữ xanh rêu khổng lồ, nền be phẳng. Chữ chú thích nhỏ xếp gọn như trang tạp chí.
@@ -31,6 +31,7 @@
 - [Thú Bông Len Đan Thủ Công (Knitted) / Cute and Cozy Knitted Doll (@ai-img-case-97)](https://ai-style-library.vercel.app/s/ai-img-case-97.md): Chú bò bông móc len tròn xoe nằm gọn trong lòng hai bàn tay, thấy rõ từng mũi len. Nắng ấm, nền nâu mờ.
 - [Mô Hình Anime Đặt Trên Bàn / Custom Anime Figure (@ai-img-case-96)](https://ai-style-library.vercel.app/s/ai-img-case-96.md): Mô hình nhân vật tóc xanh bế em bé mặc đồ bò sữa, đặt trên bàn cạnh cốc và bút. Nhựa sơn mịn, nắng cửa sổ, nền mờ.
 - [Chuyển Chất Liệu Kính Trong Suốt 3D / Glass Retexturing (@ai-img-case-93)](https://ai-style-library.vercel.app/s/ai-img-case-93.md): Tay cầm chơi game trong suốt như thủy tinh, viền óng ánh xanh, tím, lục trên nền đen, bóng phản chiếu mờ dưới chân.
+- [Hiệu Ứng 3D Nhảy Ra Khỏi Khung / Perspective 3D Pop-Out Effect (@ai-img-case-92)](https://ai-style-library.vercel.app/s/ai-img-case-92.md): Người mặc áo khoác vest, đi giày thể thao đứng chống nạnh như nhô ra khỏi màn hình điện thoại cầm tay. Nền xám sạch.
 - [Bản Đồ Kho Báu Cổ Trên Giấy Da / Google Maps to Ancient Treasure Map (@ai-img-case-91)](https://ai-style-library.vercel.app/s/ai-img-case-91.md): Bản đồ vẽ tay trên giấy da ố, mép cháy xém: núi, vịnh, thuyền buồm, la bàn và dấu X đỏ cuối đường chấm.
 - [Phím Cơ 3D Thương Hiệu (Keycaps) / Branded Mechanical Keycaps (@ai-img-case-90)](https://ai-style-library.vercel.app/s/ai-img-case-90.md): Bốn phím bàn phím cơ xếp cụm trên nền trắng: đen, trắng, tím và một phím trong suốt có hình đúc bên trong.
 - [Huy Hiệu Kim Loại Chrome 3D / Chrome Emoji Pin (@ai-img-case-89)](https://ai-style-library.vercel.app/s/ai-img-case-89.md): Huy hiệu ngón tay cái bằng kim loại bóng như gương, gắn trên thẻ giấy xám có chữ in đậm. Ánh sáng phòng chụp dịu.
@@ -39,6 +40,7 @@
 - [Vẽ Chì Tương Tác Siêu Thực / Surreal Interaction Scene (@ai-img-case-85)](https://ai-style-library.vercel.app/s/ai-img-case-85.md): Cô bé vẽ bằng bút chì xám đưa tay ôm bó hồng đủ màu như thật. Chỉ bó hoa có màu, vòm lá phía sau là nét phác.
 - [Sơ Đồ Giải Phẫu Đường Phát Sáng / Glowing Lines Anatomy Diagram (@ai-img-case-83)](https://ai-style-library.vercel.app/s/ai-img-case-83.md): Cá mập dựng bằng lưới đường sáng xanh trên nền đen, trái tim đỏ rực ở giữa. Bên dưới là sóng nhịp và nhãn chú thích nhỏ.
 - [Thành Phố Isometric 3D Dự Báo Thời Tiết / Signature City Weather Forecast (@ai-img-case-82)](https://ai-style-library.vercel.app/s/ai-img-case-82.md): Mô hình thành phố tí hon trên tấm đế vuông nhìn chéo từ trên cao, mây trôi giữa các tòa tháp. Nền xanh nhạt, dòng nhiệt độ ở trên.
+- [Biến Vật Thể Thành Kính Mờ 3D / 3D Translucent Glass Transformation (@ai-img-case-81)](https://ai-style-library.vercel.app/s/ai-img-case-81.md): Cốc giấy mang đi hóa thành khối kính mờ phủ sương, chỉ logo xanh là rõ. Cốc lơ lửng trên nền xám, bóng đổ mềm.
 - [Danh Thiếp Kiểu Mã Code (JSON Card) / Code Style Business Card (@ai-img-case-80)](https://ai-style-library.vercel.app/s/ai-img-case-80.md): Bàn tay cầm tấm danh thiếp trông như cửa sổ soạn mã nền tối, thông tin viết thành dòng code nhiều màu. Phía sau là văn phòng mờ.
 - [Thành Phố Xếp Hình LEGO 3D / Lego Cityscape (Shanghai Bund) (@ai-img-case-79)](https://ai-style-library.vercel.app/s/ai-img-case-79.md): Cảnh bến sông Thượng Hải ghép từ gạch nhựa: tháp cao phía xa, dãy nhà vàng, thuyền và xe nhỏ ở gần. Màu tươi, trời xanh.
 - [Khung Cảnh Kể Chuyện Trong Quả Cầu Pha Lê / Story Scene in Crystal Ball (@ai-img-case-77)](https://ai-style-library.vercel.app/s/ai-img-case-77.md): Quả cầu thủy tinh trên bàn gỗ chứa trăng khuyết, thỏ và các nhân vật cổ trang tí hon. Ánh vàng ấm, bụi sáng bay quanh.
@@ -78,6 +80,7 @@
 - [Khắc Đồng Minh Họa Sách Cổ / Antique Copperplate Etching (@anh-khac-dong-sach-co)](https://ai-style-library.vercel.app/s/anh-khac-dong-sach-co.md): Nét nâu cực mảnh đan chéo tạo bóng, viền ép bản in quanh tranh, giấy ngà như sách thế kỷ 19.
 - [Tranh Khắc Gỗ Nhật Cổ / Japanese Woodblock Print (@anh-khac-go-nhat)](https://ai-style-library.vercel.app/s/anh-khac-go-nhat.md): Áo kimono xanh chàm hoa trắng, viền đen dứt khoát, màu phẳng, xa xa là núi tuyết, thuyền buồm và hoa đào.
 - [Tranh Tết Khắc Gỗ / New Year Woodblock Print (@anh-tranh-tet-khac-go)](https://ai-style-library.vercel.app/s/anh-tranh-tet-khac-go.md): Em bé má đỏ mặc áo hoa, viền mực đen dày, hồng, đỏ, lục, vàng phẳng rực rỡ, hoa mẫu đơn phủ kín.
+- [Nhân Vật Đất Nặn / Clay Stop-Motion Look (@anh-dat-nan)](https://ai-style-library.vercel.app/s/anh-dat-nan.md): Tóc và mèo nặn từ đất, còn vết tay và dấu khía, đứng trong căn phòng mô hình có đèn vàng ấm.
 - [Thế Giới Gấp Giấy / Origami Diorama (@anh-gap-giay)](https://ai-style-library.vercel.app/s/anh-gap-giay.md): Người, mèo và lá cây gấp từ giấy, nếp gấp sắc thành mặt phẳng nhỏ, màu nhạt, nắng xiên qua phòng.
 - [Vải Chắp Khâu Tay / Fabric Applique and Stitching (@anh-vai-chap)](https://ai-style-library.vercel.app/s/anh-vai-chap.md): Quần áo, gối, mèo ghép từ vải nỉ và vải hoa, đường chỉ khâu nổi rõ, cúc áo gắn trên rèm.
 - [Tranh Thêu Khung Tròn / Silk Embroidery Hoop (@anh-theu-khung-tron)](https://ai-style-library.vercel.app/s/anh-theu-khung-tron.md): Tranh thêu chỉ mảnh căng trong khung gỗ tròn có chốt vặn, vải trắng nhăn quanh, thấy hướng từng mũi chỉ.
@@ -103,7 +106,7 @@
 - [Giao Diện Tương Lai Sci-Fi Hologram / Futuristic Hologram Home UI (@veo-scifi-hologram-ui)](https://ai-style-library.vercel.app/s/veo-scifi-hologram-ui.md): Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.
 - [Kể Chuyện Cảm Xúc Điện Ảnh 35mm / 35mm Emotional Storytelling Film (@ai-vid-crystal-emotion-35mm)](https://ai-style-library.vercel.app/s/ai-vid-crystal-emotion-35mm.md): Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.
 
-## Explainer 3D & Motion Code (Remotion, HTML/Canvas) (102)
+## Explainer 3D & Motion Code (Remotion, HTML/Canvas) (104)
 - [Game thế giới mở đời 2000 / Early-2000s Open-World Game (@open-world-2000)](https://ai-style-library.vercel.app/s/as-open-world-2000.md): Xe cũ lao qua phố đêm ướt mưa đèn neon, xe cảnh sát đuổi sau. Có bản đồ tròn, năm ngôi sao và dòng chữ vàng báo xong nhiệm vụ.
 - [Game mô phỏng đời sống đời 2004 / 2004 Life-Sim Game (@life-sim-2004)](https://ai-style-library.vercel.app/s/as-life-sim-2004.md): Căn bếp cắt bỏ tường nhìn chéo từ trên cao, nhân vật có viên pha lê trên đầu. Máy nướng bốc cháy, các thanh nhu cầu tụt đỏ.
 - [Người đồ chơi khối tròn cạnh / Rounded Toy-Block World (@toy-blocks-world)](https://ai-style-library.vercel.app/s/as-toy-blocks-world.md): Lớp học 3D màu tươi, các bạn nhỏ tay chân khối tròn cạnh. Sàn vỡ thành dung nham, cậu mũ len vàng nhảy qua từng bàn học.
@@ -134,6 +137,7 @@
 - [Tàu vũ trụ chở hàng trên bàn xoay 3D / Cinematic Ship Turntable (@canon-ship-turntable)](https://ai-style-library.vercel.app/s/ev-canon-ship-turntable.md): Xoay quanh chiếc tàu vũ trụ chở hàng chân cao, chui xuống gầm xem chốt giữ hàng rồi đo khoảng hở vừa đủ cho thùng hàng.
 - [Người que tối giản, hài tỉnh bơ / Deadpan Minimalist Stick Doodle (@casually-minimal-doodle)](https://ai-style-library.vercel.app/s/ev-casually-minimal-doodle.md): Một nét bút dạ xiêu vẹo, một cái nhìn dài đến ngượng ngùng và một biểu đồ làm lộ câu đùa.
 - [Sinh học hiển vi phát sáng 3D / Bioluminescent Microscopic 3D Biology (@cellular-bio-3d)](https://ai-style-library.vercel.app/s/ev-cellular-bio-3d.md): Đi từ mạng mao mạch, xuyên qua tế bào trong mờ, tới cỗ máy đang quay trên màng ty thể.
+- [Người que cướp biển giải thích bầu cử / Monochrome Stick-Figure Logic (@cgpgrey-stick-logic)](https://ai-style-library.vercel.app/s/ev-cgpgrey-stick-logic.md): Chín cướp biển người que bỏ phiếu chọn thuyền trưởng giữa ba ứng viên, nền màu tươi và bong bóng thoại.
 - [Video giải thích đồ họa phẳng gọn gàng / Clean Vector Explainer (@clean-vector-explainer)](https://ai-style-library.vercel.app/s/ev-clean-vector-explainer.md): Người chạy bộ tí hon đẩy một công tắc khổng lồ. Mỗi sáng, một tín hiệu màu vẽ dần thói quen đang hình thành.
 - [Thủ thuật y khoa và ca sinh 3D / Clinical Procedures & Childbirth in 3D (@clinical-procedure-3d)](https://ai-style-library.vercel.app/s/ev-clinical-procedure-3d.md): Theo dõi một ca sinh từ đường rạch đầu tiên đến mũi khâu cuối, có cận cảnh phẫu thuật và dòng thời gian bốn giai đoạn.
 - [Phim tài liệu đế chế công nghệ tông tối / Dark Tech Empire Documentary (@coldfusion-empire)](https://ai-style-library.vercel.app/s/ev-coldfusion-empire.md): Theo một con chip đồ họa từ trình mô phỏng bay đến các tủ máy trong trung tâm dữ liệu AI.
@@ -185,6 +189,7 @@
 - [Mô hình Ponzi kể bằng nhân vật tròn / 3D Ponzi Liquidity Collapse (@ponzi-pyramid-collapse)](https://ai-style-library.vercel.app/s/ev-ponzi-pyramid-collapse.md): Nhân vật đầu tròn nhiều màu, viền đen, chuyền tiền qua kim tự tháp bốn tầng cho đến khi nó vỡ vụn. Nền trắng, khung đỏ.
 - [Trường sóng óng ánh / Iridescent Wavefield (@quantum-fluid-shader)](https://ai-style-library.vercel.app/s/ev-quantum-fluid-shader.md): Chất lỏng biến dạng chuyển từ hỗn loạn tự nhiên thành các sóng giao thoa nhịp nhàng.
 - [Tô sáng câu trích trong sách / Editorial Book Quote Highlighter (@quote-highlighter-reel)](https://ai-style-library.vercel.app/s/ev-quote-highlighter-reel.md): Cuốn sách bìa vải đang mở trở thành câu trích hai màu mà bạn có thể chia sẻ tiếp.
+- [So chiều cao tượng đài 3D / 3D Monument Scale Comparison (@realdata-3d-columns)](https://ai-style-library.vercel.app/s/ev-realdata-3d-columns.md): Đi dọc hàng tượng ven sông, rồi đọc chiều cao của chúng trên các tòa tháp cắm cờ vượt lên mây.
 - [Hóa đơn cuộn bóc tách chi phí / Itemized Cost Receipt Unroll (@receipt-expose-scroll)](https://ai-style-library.vercel.app/s/ev-receipt-expose-scroll.md): Chiếc máy cộng theo báo giá thuê nhà gỗ đến tận bước thanh toán.
 - [Sơ đồ hai hướng dòng tiền / Dual-Path Cashflow Diagram (@rich-vs-broke-cashflow)](https://ai-style-library.vercel.app/s/ev-rich-vs-broke-cashflow.md): Một khoản lương chia đôi: trả góp xe hoặc mua cổ phần có thể trả cổ tức.
 - [Dạo quanh giao diện kính / Spatial Glass Walkthrough (@saas-spatial-tour)](https://ai-style-library.vercel.app/s/ev-saas-spatial-tour.md): Không gian làm việc kính mờ nghiêng phối cảnh, con trỏ di chuyển có dàn dựng, hộp lệnh Command-K và số liệu trực tiếp.

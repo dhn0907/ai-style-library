@@ -629,6 +629,36 @@
     "stylePrompt": "retexture the image attached based on the JSON aesthetic below\n{\n  \"style\": \"photorealistic 3D render\",\n  \"material\": \"glass with transparent and iridescent effects\",\n  \"surface_texture\": \"smooth, polished with subtle reflections and refractive effects\",\n  \"lighting\": {\n    \"type\": \"studio HDRI\",\n    \"intensity\": \"high\",\n    \"direction\": \"angled top-left key light and ambient fill\",\n    \"accent_colors\": [\"blue\", \"green\", \"purple\"],\n    \"reflections\": true,\n    \"refractions\": true,\n    \"dispersion_effects\": true,\n    \"bloom\": true\n  },\n  \"color_scheme\": {\n    \"primary\": \"transparent with iridescent blue, green, and purple hues\",\n    \"secondary\": \"crystal-clear with subtle chromatic shifts\",\n    \"highlights\": \"soft, glowing accents reflecting rainbow-like effects\",\n    \"rim_light\": \"soft reflective light around edges\"\n  },\n  \"background\": {\n    \"color\": \"black\",\n    \"vignette\": true,\n    \"texture\": \"none\"\n  },\n  \"post_processing\": {\n    \"chromatic_aberration\": true,\n    \"glow\": true,\n    \"high_contrast\": true,\n    \"sharp_details\": true\n  }\n}"
   },
   {
+    "id": "ai-img-case-92",
+    "tag": "@ai-img-case-92",
+    "nameVi": "Hiệu Ứng 3D Nhảy Ra Khỏi Khung",
+    "nameEn": "Perspective 3D Pop-Out Effect",
+    "category": "image",
+    "subCategory": "Quảng cáo & sản phẩm",
+    "aspectRatio": "1:1 / 4:5",
+    "summaryVi": "Người mặc áo khoác vest, đi giày thể thao đứng chống nạnh như nhô ra khỏi màn hình điện thoại cầm tay. Nền xám sạch.",
+    "keywordsVi": [
+      "điện thoại",
+      "nhô khỏi khung",
+      "nhân vật",
+      "mạng xã hội",
+      "3D"
+    ],
+    "bestFor": [
+      "Social & Viral",
+      "Ảnh sáng tạo Social / Ecommerce"
+    ],
+    "compatibleTools": [
+      "Nano Banana",
+      "Gemini Image",
+      "GPT Image",
+      "Midjourney",
+      "Flux"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-img-case-92.md",
+    "stylePrompt": "Hyperrealistic, top-down bird's-eye view shot, a beautiful Instagram model [Anne Hathaway / see reference image], with exquisite and beautiful makeup and fashionable styling, standing on the screen of a smartphone held up by someone. The image creates a strong perspective illusion. Emphasize the 3D effect of the girl standing out from the phone. She wears black-rimmed glasses, high-street fashion, and strikes a cute, playful pose. The phone screen is treated as a dark floor, like a small stage. The scene uses strong forced perspective to show the proportional difference between the hand, the phone, and the girl. The background is clean gray, using soft indoor light, shallow depth of field, and the overall style is surrealistic photorealistic compositing. Very strong perspective."
+  },
+  {
     "id": "ai-img-case-91",
     "tag": "@ai-img-case-91",
     "nameVi": "Bản Đồ Kho Báu Cổ Trên Giấy Da",
@@ -875,6 +905,38 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-img-case-82.md",
     "stylePrompt": "Show a clear 45-degree bird’s-eye view of an isometric miniature city scene featuring Shanghai’s iconic buildings, such as the Oriental Pearl Tower and the Bund. The weather effect—cloudy—blends softly into the city, interacting gently with the architecture. Use physically based rendering (PBR) and realistic lighting. Solid color background, crisp and clean. Centered composition to highlight the precision and detail of the 3D model. Display “Shanghai Cloudy 20°C” and a cloudy weather icon at the top of the image."
+  },
+  {
+    "id": "ai-img-case-81",
+    "tag": "@ai-img-case-81",
+    "nameVi": "Biến Vật Thể Thành Kính Mờ 3D",
+    "nameEn": "3D Translucent Glass Transformation",
+    "category": "image",
+    "subCategory": "3D & thủ công",
+    "aspectRatio": "1:1 / 4:5",
+    "summaryVi": "Cốc giấy mang đi hóa thành khối kính mờ phủ sương, chỉ logo xanh là rõ. Cốc lơ lửng trên nền xám, bóng đổ mềm.",
+    "keywordsVi": [
+      "kính mờ",
+      "trong mờ",
+      "sản phẩm",
+      "cà phê",
+      "đồ uống",
+      "quảng cáo",
+      "3D"
+    ],
+    "bestFor": [
+      "3D & Glass",
+      "Ảnh sáng tạo Social / Ecommerce"
+    ],
+    "compatibleTools": [
+      "Nano Banana",
+      "Gemini Image",
+      "GPT Image",
+      "Midjourney",
+      "Flux"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-img-case-81.md",
+    "stylePrompt": "A soft, 3D translucent glass of the attached image with a frosty matte finish and detailed texture, original colors, centered on a light gray background, floats gently in space, soft shadows, natural lighting"
   },
   {
     "id": "ai-img-case-80",
@@ -2409,6 +2471,36 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cellular-bio-3d.md",
     "stylePrompt": "Use the exact 'cellular-bio-3d' (Bioluminescent Microscopic 3D Biology) visual style from doorlessai/explainer-video. Travel from a capillary bed through a translucent cell to the rotating machinery of a mitochondrial membrane. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
+  },
+  {
+    "id": "ev-cgpgrey-stick-logic",
+    "tag": "@cgpgrey-stick-logic",
+    "nameVi": "Người que cướp biển giải thích bầu cử",
+    "nameEn": "Monochrome Stick-Figure Logic",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "16:9 / 9:16",
+    "summaryVi": "Chín cướp biển người que bỏ phiếu chọn thuyền trưởng giữa ba ứng viên, nền màu tươi và bong bóng thoại.",
+    "keywordsVi": [
+      "người que",
+      "cướp biển",
+      "logic",
+      "bầu cử",
+      "giải thích"
+    ],
+    "bestFor": [
+      "YouTube Editorial & Motion",
+      "Video đồ họa Code ($0 API)",
+      "Claude Code / Antigravity"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-cgpgrey-stick-logic.md",
+    "stylePrompt": "Use the exact 'cgpgrey-stick-logic' (Monochrome Stick-Figure Logic) visual style from doorlessai/explainer-video. Nine pirates, three candidates and a single very important hat. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-clean-vector-explainer",
@@ -3985,6 +4077,37 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-quote-highlighter-reel.md",
     "stylePrompt": "Use the exact 'quote-highlighter-reel' (Editorial Book Quote Highlighter) visual style from doorlessai/explainer-video. An open clothbound book becomes a two-color pull quote you can pass on. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
+  },
+  {
+    "id": "ev-realdata-3d-columns",
+    "tag": "@realdata-3d-columns",
+    "nameVi": "So chiều cao tượng đài 3D",
+    "nameEn": "3D Monument Scale Comparison",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9 / 9:16",
+    "summaryVi": "Đi dọc hàng tượng ven sông, rồi đọc chiều cao của chúng trên các tòa tháp cắm cờ vượt lên mây.",
+    "keywordsVi": [
+      "so sánh",
+      "số liệu",
+      "chiều cao",
+      "tượng đài",
+      "biểu đồ cột",
+      "3D"
+    ],
+    "bestFor": [
+      "3D Explainer & Science",
+      "Video đồ họa Code ($0 API)",
+      "Claude Code / Antigravity"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ev-realdata-3d-columns.md",
+    "stylePrompt": "Use the exact 'realdata-3d-columns' (3D Monument Scale Comparison) visual style from doorlessai/explainer-video. Travel along a waterfront line of statues, then read their heights on flag-topped towers above the clouds. Follow the full STYLE.md specification for colors, typography, camera choreography, and 1080p zero-overlap motion."
   },
   {
     "id": "ev-receipt-expose-scroll",
@@ -7275,6 +7398,39 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-tranh-tet-khac-go.md",
     "stylePrompt": "East Asian woodblock New Year print: bold black carved outlines, bright flat pink, red, green and yellow, chubby rosy-cheeked figures, dense peony patterns, visible paper grain. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
+  },
+  {
+    "id": "anh-dat-nan",
+    "tag": "@anh-dat-nan",
+    "nameVi": "Nhân Vật Đất Nặn",
+    "nameEn": "Clay Stop-Motion Look",
+    "category": "image",
+    "subCategory": "3D & thủ công",
+    "aspectRatio": "3:4 / 9:16",
+    "summaryVi": "Tóc và mèo nặn từ đất, còn vết tay và dấu khía, đứng trong căn phòng mô hình có đèn vàng ấm.",
+    "keywordsVi": [
+      "đất nặn",
+      "đất sét",
+      "thủ công",
+      "trẻ em",
+      "mô hình",
+      "đồ ăn"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể chuyện trẻ em",
+      "Quảng cáo đồ ăn",
+      "Khung đầu cho video AI"
+    ],
+    "compatibleTools": [
+      "GPT Image",
+      "Nano Banana",
+      "Google Flow",
+      "Grok",
+      "Midjourney"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/anh-dat-nan.md",
+    "stylePrompt": "Claymation stop-motion still: handmade plasticine figures with fingerprints and tool marks, miniature set, soft warm studio lighting. Render the whole image faithfully in this one style so it is instantly recognizable. No watermark, no signature, no logo."
   },
   {
     "id": "anh-gap-giay",

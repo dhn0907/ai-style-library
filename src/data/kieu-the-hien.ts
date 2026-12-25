@@ -28,15 +28,15 @@ export const KIEU: Record<string, string> = {
   'tế bào phóng to': 'bio-cellular-micro cellular-bio-3d dopamine-brain-spike',
   'giải phẫu có nhãn': 'anatomy-orbit-tutorial clinical-procedure-3d pharma-moa-whiteboard',
   'vũ trụ': 'astrum-space-odyssey blackhole-glsl kurzgesagt-cosmos globaldata-3d-scale wealth-scale-skyscraper',
-  'so kích thước 3D': 'globaldata-3d-scale wealth-scale-skyscraper domino-chain-3d',
-  'công trình 3D': 'heritage-architecture-walk hoog-3d-monolith lemmino-noir-dossier split-timeline-heist as-city-route-3d github-3d-skyline',
+  'so kích thước 3D': 'globaldata-3d-scale wealth-scale-skyscraper domino-chain-3d realdata-3d-columns',
+  'công trình 3D': 'heritage-architecture-walk hoog-3d-monolith lemmino-noir-dossier split-timeline-heist as-city-route-3d github-3d-skyline realdata-3d-columns',
   'dựng lại cảnh 3D': 'motorsport-crash-replay fern-3d-crime-room macmave-3d-mystery split-timeline-heist aviation-blackbox-radar lemmino-noir-dossier as-what-if-3d',
   'va chạm, thể thao 3D': 'motorsport-crash-replay sports-telestrator domino-chain-3d as-what-if-3d',
   'phim tài liệu tông tối':
     'billion-dark-cinema magnates-corkboard coldfusion-empire lemmino-noir-dossier fern-3d-crime-room macmave-3d-mystery sunnyv2-rise-fall as-one-horizon',
-  'người que, nét vẽ tay': 'casually-minimal-doodle desktop-stickman-studio mindset-minimal-ink clean-vector-explainer satire-punch-explainer as-hairline-tree',
+  'người que, nét vẽ tay': 'casually-minimal-doodle desktop-stickman-studio mindset-minimal-ink clean-vector-explainer satire-punch-explainer as-hairline-tree cgpgrey-stick-logic',
   'nhân vật hoạt hình':
-    'ponzi-pyramid-collapse infographics-flat-motion oversimplified-history-stage stick-qa-history rich-vs-broke-cashflow es-round-critters',
+    'ponzi-pyramid-collapse infographics-flat-motion oversimplified-history-stage stick-qa-history rich-vs-broke-cashflow es-round-critters cgpgrey-stick-logic',
   'lịch sử kể bằng nhân vật vẽ':
     'ancient-civ-mapboard illustrated-civilization-story oversimplified-history-stage stick-qa-history siege-fortress-diagram epichistory-3d-campaign',
   'tranh minh họa kể chuyện':
