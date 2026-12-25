@@ -4574,6 +4574,856 @@
     "stylePrompt": "Calm bright living room in soft morning sun. The camera slides sideways past a blurred foreground object such as a sofa arm or a plant, and the product comes into view in its natural place in the room; the move slows and settles on it. Dappled leaf shadows sway gently over the fabric and wall. Cream and wood tones, airy, shallow depth of field, no people."
   },
   {
+    "id": "bh-day-chuyen-xuong",
+    "tag": "@factory-line-close-up",
+    "nameVi": "Chạy trên dây chuyền trong xưởng",
+    "nameEn": "Factory Line Close-Up",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bánh vòng lăn trên băng chuyền inox về phía ống kính, chui qua tấm màn kem trắng đang chảy và phủ bóng.",
+    "keywordsVi": [
+      "bán hàng",
+      "nhà máy",
+      "dây chuyền",
+      "quy trình sản xuất",
+      "đồ ăn",
+      "bánh kẹo",
+      "quảng cáo",
+      "xem xưởng"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Giới thiệu xưởng, quy trình làm hàng",
+      "Bánh kẹo, thực phẩm đóng gói",
+      "Hàng cần cho thấy làm sạch, làm thật"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-day-chuyen-xuong.md",
+    "stylePrompt": "Low camera sitting on a stainless steel conveyor, looking straight down the production line. The product travels toward the lens and passes under a machine that coats, fills or stamps it, coming out finished and glossy. Neat rows of the same product repeat into the soft background. Clean bright factory light, shallow depth of field, real machine hum and wet pattering sounds, steady rhythm, no text, no people in focus."
+  },
+  {
+    "id": "bh-roi-len",
+    "tag": "@knitted-puppet-commercial",
+    "nameVi": "Rối len đóng quảng cáo",
+    "nameEn": "Knitted Puppet Commercial",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bàn tay rối len nhúng túi trà vào cốc kính, rồi chú khỉ len mặc áo thun nâng cốc uống ngon lành cạnh chồng hộp trà.",
+    "keywordsVi": [
+      "bán hàng",
+      "con rối",
+      "rối tay",
+      "len",
+      "trà",
+      "đồ uống",
+      "quảng cáo vui",
+      "nhân vật"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Đồ uống, bánh kẹo cho gia đình",
+      "Thương hiệu muốn có nhân vật riêng",
+      "Quảng cáo vui, dễ nhớ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-roi-len.md",
+    "stylePrompt": "Live-action commercial starring a hand puppet made of knitted wool, on a clean white tabletop against a plain pale wall. Shot 1: close-up of the knitted hand using the product. Shot 2: the puppet, wearing a plain white T-shirt, tries the product and reacts with a happy open mouth, a small stack of product boxes beside it. Visible yarn texture, slightly clumsy real puppet movement, soft daylight, gentle humour."
+  },
+  {
+    "id": "bh-goi-don-hang",
+    "tag": "@pack-an-order-with-me",
+    "nameVi": "Tự tay xếp hộp gói đơn cho khách",
+    "nameEn": "Pack an Order With Me",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Nhìn từ trên xuống mặt bàn gỗ, hai tay xếp hũ mật ong và thìa gỗ vào hộp hoa văn, thả tấm thiệp rồi gập nắp.",
+    "keywordsVi": [
+      "bán hàng",
+      "gói hàng",
+      "đóng đơn",
+      "đóng hộp",
+      "hộp quà",
+      "thiệp cảm ơn",
+      "shop nhỏ",
+      "affiliate"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Shop nhỏ khoe cách gói đơn",
+      "Hộp quà, set quà tặng",
+      "Video đóng đơn hằng ngày"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-goi-don-hang.md",
+    "stylePrompt": "Top-down shot over a warm wooden table. Two hands quickly pack an order: line a patterned box, set the product in with a soft clink, add one small extra, drop in a thank-you card, then fold the lid shut and press it down. Crisp side daylight with clear shadows, tidy table, real packing sounds, brisk satisfying rhythm, no face, no captions."
+  },
+  {
+    "id": "bh-bieu-tuong-bien-hinh",
+    "tag": "@morphing-3d-icon-ad",
+    "nameVi": "Biểu tượng 3D biến hình trên phông trơn",
+    "nameEn": "Morphing 3D Icon Ad",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Dấu hỏi nhiều màu tách khối, cuộn thành vòng biểu đồ rồi các biểu tượng ngôi sao, tin nhắn bay quanh trên nền xanh lá.",
+    "keywordsVi": [
+      "bán hàng",
+      "phần mềm",
+      "ứng dụng",
+      "dịch vụ",
+      "biểu tượng 3D",
+      "biến hình",
+      "quảng cáo app",
+      "khảo sát"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Quảng cáo ứng dụng, phần mềm",
+      "Dịch vụ khó quay thành hình",
+      "Mở đầu video giới thiệu tính năng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-bieu-tuong-bien-hinh.md",
+    "stylePrompt": "Glossy 3D icon animation on one plain solid-colour background. A single chunky object made of colourful segments rotates in the centre, breaks apart and re-forms into a second object that explains the service, then small rounded icons pop out and orbit around it before snapping together into a final symbol. Soft studio light, subtle contact shadow, crisp clicks and whooshes, one short white headline beside the object."
+  },
+  {
+    "id": "bh-xe-ham-toi",
+    "tag": "@dark-tunnel-title-punch",
+    "nameVi": "Chữ lớn đè lên xe trong hầm tối",
+    "nameEn": "Dark Tunnel Title Punch",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc xe bạc lao tới trong đường hầm mù khói xanh lạnh, chữ trắng thật to đập vào giữa hình theo nhịp.",
+    "keywordsVi": [
+      "bán hàng",
+      "ô tô",
+      "xe máy",
+      "quảng cáo xe",
+      "chữ to",
+      "hầm tối",
+      "ngầu",
+      "ra mắt"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Ra mắt xe, phụ kiện xe",
+      "Sản phẩm cần vẻ mạnh mẽ",
+      "Video mở màn sự kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xe-ham-toi.md",
+    "stylePrompt": "Cinematic teaser in a dark tunnel lit only by a row of cold strip lights fading into haze. The product or vehicle comes slowly toward the low camera, light bars sliding over its surface. Huge bold white capital letters punch onto the middle of the screen one word at a time, then whip away to reveal the product again. Cold blue-black tones, wet floor reflections, deep engine-like bass hits on every word."
+  },
+  {
+    "id": "bh-xe-ven-bien",
+    "tag": "@coastal-sunset-car-drive",
+    "nameVi": "Xe chạy đường ven biển lúc hoàng hôn",
+    "nameEn": "Coastal Sunset Car Drive",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc xe xanh rêu ôm cua sát vách đá bên biển, nắng chiều chói vào ống kính, máy quay chạy phía trước rồi áp sát.",
+    "keywordsVi": [
+      "bán hàng",
+      "ô tô",
+      "quảng cáo xe",
+      "hoàng hôn",
+      "biển",
+      "đường đèo",
+      "du lịch",
+      "điện ảnh"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Quảng cáo ô tô, xe máy",
+      "Thuê xe, du lịch tự lái",
+      "Phụ kiện đi đường xa"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xe-ven-bien.md",
+    "stylePrompt": "Classic car commercial at sunset on a winding coastal road, cliffs on one side and calm sea on the other. The camera drives ahead of the vehicle, then swings alongside and drops low as it passes. Sun just above the horizon flaring into the lens, golden rim light on the bodywork, clean reflections, smooth stabilised movement, no text, no visible badge."
+  },
+  {
+    "id": "bh-man-hinh-dat-hang",
+    "tag": "@on-screen-add-to-cart",
+    "nameVi": "Con trỏ bấm nút mua trên màn hình",
+    "nameEn": "On-Screen Add to Cart",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Trang bán hàng nền trắng chỉ có chai xịt đỏ, giá thật to và nút vàng; bàn tay con trỏ bấm vào, nút sáng lóe.",
+    "keywordsVi": [
+      "bán hàng",
+      "đặt hàng online",
+      "giỏ hàng",
+      "giá",
+      "nút mua",
+      "website",
+      "kêu gọi mua",
+      "chốt đơn"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Cảnh cuối kêu gọi đặt hàng",
+      "Quảng cáo website, sàn bán hàng",
+      "Báo giá, báo khuyến mãi"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-man-hinh-dat-hang.md",
+    "stylePrompt": "Straight-on view of a very clean online shop page filling the frame. White background, one product standing in the centre, a big bold price under it and one bright yellow button. A cartoon hand cursor glides in, hovers and clicks; the button flashes with a small burst. Crisp interface, slow gentle zoom toward the product, soft mouse click sounds, nothing else on the page."
+  },
+  {
+    "id": "bh-tieu-pham-hai",
+    "tag": "@absurd-office-comedy-ad",
+    "nameVi": "Tiểu phẩm hài vào thẳng tình huống lố",
+    "nameEn": "Absurd Office Comedy Ad",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người đàn ông ướt sũng mặc áo phao, cầm mái chèo xô cửa kính xông vào văn phòng rồi lao tới bàn mở máy tính.",
+    "keywordsVi": [
+      "bán hàng",
+      "hài",
+      "tình huống",
+      "văn phòng",
+      "quảng cáo vui",
+      "kịch ngắn",
+      "du lịch",
+      "dịch vụ"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Quảng cáo dịch vụ, du lịch",
+      "Mở đầu gây chú ý trong 2 giây đầu",
+      "Thương hiệu thích giọng hài"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-tieu-pham-hai.md",
+    "stylePrompt": "Deadpan comedy commercial shot like a real film. In a quiet modern office someone bursts through the glass doors dressed for a completely different situation, soaked and out of breath, and rushes to a desk to solve one urgent everyday problem with the product or service. Played totally serious, natural daylight, wide shot first, then a quick cut closer, real room sounds, no captions."
+  },
+  {
+    "id": "bh-ban-tin",
+    "tag": "@news-desk-sale-report",
+    "nameVi": "Bản tin trường quay báo tin khuyến mãi",
+    "nameEn": "News Desk Sale Report",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người dẫn mặc vest ngồi bàn tin xanh, chỉ tay vào túi mua sắm in dấu phần trăm rồi cắt sang cảnh khách đông kín cửa hàng.",
+    "keywordsVi": [
+      "bán hàng",
+      "bản tin",
+      "thời sự",
+      "người dẫn",
+      "khuyến mãi",
+      "giảm giá",
+      "trường quay",
+      "khai trương"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Báo khuyến mãi, khai trương",
+      "Ra mắt sản phẩm mới",
+      "Kể tin thương hiệu cho vui"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-ban-tin.md",
+    "stylePrompt": "Parody TV news report about the product. Shot 1: an anchor in a suit at a glossy blue news desk speaks to camera and gestures at a big screen showing a simple icon of the offer. Shot 2: hard cut to the scene itself, a wide shot of a busy store full of people. Bright even studio light, smooth slow push-in, confident newsreader tone, invented channel look with no real logo and no small text."
+  },
+  {
+    "id": "bh-san-dien",
+    "tag": "@fashion-runway-walk",
+    "nameVi": "Sải bước trên sàn diễn giữa hai hàng khách",
+    "nameEn": "Fashion Runway Walk",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người mẫu mặc váy bạc đính mảnh gương đi thẳng về ống kính, hai bên là khách ngồi trong bóng tối, đèn tím rọi từ trên.",
+    "keywordsVi": [
+      "bán hàng",
+      "thời trang",
+      "sàn diễn",
+      "người mẫu",
+      "catwalk",
+      "váy",
+      "bộ sưu tập",
+      "ra mắt"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Ra mắt bộ sưu tập thời trang",
+      "Giày dép, túi xách, trang sức",
+      "Video mở màn sự kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-san-dien.md",
+    "stylePrompt": "Fashion show runway at night. One model walks confidently straight toward the camera wearing the product, starting full length and ending in a medium shot. Rows of seated guests on both sides stay in dark silhouette, tall blurred screens glow behind, violet and white beams come down from the ceiling. Glossy floor reflections, steady low camera, pulsing electronic music, sharp fabric detail."
+  },
+  {
+    "id": "bh-rot-nuoc-sui-bot",
+    "tag": "@pour-over-ice-on-white",
+    "nameVi": "Rót nước vào ly đá trên nền trắng tinh",
+    "nameEn": "Pour Over Ice on White",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Dòng nước hổ phách rót xuống ly thủy tinh đầy đá viên tròn, bọt khí nổi lên, nền trắng sạch không có gì khác.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ uống",
+      "nước ngọt",
+      "trà đá",
+      "đá viên",
+      "rót nước",
+      "giải khát",
+      "quảng cáo"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Trà, nước ngọt, đồ uống lạnh",
+      "Thực đơn quán nước",
+      "Cảnh chèn cho video đồ uống"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-rot-nuoc-sui-bot.md",
+    "stylePrompt": "Beverage commercial on a pure white seamless background. A clear glass packed with large round ice balls stands in the centre while the drink is poured in from the top edge of the frame. Bubbles race upward, the level rises, the ice shifts and crackles, and the camera moves slowly closer to the rim. High-key light, sharp edges, loud fizz and ice cracks, no label, no text."
+  },
+  {
+    "id": "bh-go-ban-phim",
+    "tag": "@tech-sound-hands-on",
+    "nameVi": "Tay dùng đồ công nghệ nghe rõ từng tiếng",
+    "nameEn": "Tech Sound Hands-On",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "aspectRatio": "16:9",
+    "summaryVi": "Ngón tay ấn chậm từng phím rồi hai tay gõ nhanh trên bàn phím cơ màu kem, máy quay sát mặt bàn tối, nghe rõ tiếng phím.",
+    "keywordsVi": [
+      "bán hàng",
+      "ASMR",
+      "âm thanh",
+      "bàn phím",
+      "đồ công nghệ",
+      "góc làm việc",
+      "tay không lộ mặt",
+      "review sản phẩm"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Bàn phím, chuột, đồ bàn làm việc",
+      "Sản phẩm có âm thanh hay",
+      "Kênh không lộ mặt"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-go-ban-phim.md",
+    "stylePrompt": "Close hands-only product video on a dark desk mat. First one finger slowly presses a single part of the product so the travel and the sound are clear, then both hands use it at full speed. Three-quarter top angle, soft side light, natural skin, crisp surface texture. Sound is the hero: deep, clean, close-recorded clicks and taps in perfect sync, no music, no voice, no face."
+  },
+  {
+    "id": "bh-cao-phan-ma",
+    "tag": "@crushed-makeup-texture",
+    "nameVi": "Cạo vỡ mặt phấn cho thấy độ mịn",
+    "nameEn": "Crushed Makeup Texture",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "aspectRatio": "16:9",
+    "summaryVi": "Lưỡi dao nhỏ cạo vào hộp phấn má hồng còn nguyên, mặt phấn nứt thành mảng rồi vụn mịn, nhìn từ trên xuống nền trắng.",
+    "keywordsVi": [
+      "bán hàng",
+      "ASMR",
+      "mỹ phẩm",
+      "phấn má",
+      "trang điểm",
+      "chất phấn",
+      "cận cảnh",
+      "thư giãn"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Phấn má, phấn mắt, phấn phủ",
+      "Khoe chất và độ mịn mỹ phẩm",
+      "Video thư giãn gắn sản phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-cao-phan-ma.md",
+    "stylePrompt": "Top-down macro of an untouched pressed powder compact on a white surface. A small metal spatula digs into the centre; the smooth surface cracks into flakes, then crumbles into soft fine powder as the blade scrapes and spreads it. Bright even light, rich colour, every grain visible, slow deliberate movement. Close gritty scraping sounds, no music, no text."
+  },
+  {
+    "id": "bh-can-mieng-to",
+    "tag": "@big-bite-close-up",
+    "nameVi": "Cắn một miếng to sát ống kính",
+    "nameEn": "Big Bite Close-Up",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "aspectRatio": "16:9",
+    "summaryVi": "Khung hình chỉ có nửa dưới gương mặt: miệng cắn miếng sáp ong căng mọng trên que gỗ, mật vàng chảy dài.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ ăn",
+      "mukbang",
+      "ASMR",
+      "ăn thử",
+      "cắn",
+      "giòn",
+      "cận cảnh"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Đồ ăn vặt, bánh, trái cây",
+      "Đồ giòn, dẻo, nhiều sốt",
+      "Video ăn thử cho quán ăn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-can-mieng-to.md",
+    "stylePrompt": "Extreme close-up of only the lower half of a face against a dark blurred background. The person brings the food up to the lips and takes one big bite; the surface breaks, the filling or sauce stretches and drips, then slow chewing. Warm side light making the food glow, natural skin, sharp food texture. Loud clean crunch and chewing sounds, no music, no words."
+  },
+  {
+    "id": "bh-xe-doi-rau",
+    "tag": "@fresh-produce-tear-in-slow-motion",
+    "nameVi": "Xé đôi rau tươi bắn nước quay chậm",
+    "nameEn": "Fresh Produce Tear in Slow Motion",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai bàn tay nắm cây xà lách rồi xé toạc làm đôi, giọt nước bay tung trước nền xanh nhạt mờ.",
+    "keywordsVi": [
+      "bán hàng",
+      "rau củ",
+      "trái cây",
+      "thực phẩm sạch",
+      "tươi",
+      "quay chậm",
+      "nông sản",
+      "ASMR"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Rau củ, trái cây, nông sản",
+      "Quán salad, đồ ăn lành mạnh",
+      "Siêu thị, giao rau tận nhà"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xe-doi-rau.md",
+    "stylePrompt": "Slow-motion food shot. Two hands grip a whole fresh vegetable or fruit in the centre of the frame and pull it firmly apart; the crisp fibres split open and water droplets burst into the air. Pale green out-of-focus garden background, soft bright daylight, backlit droplets, very sharp leaf veins. Loud juicy crunch and tearing sound, no text."
+  },
+  {
+    "id": "bh-chao-lua",
+    "tag": "@wok-fire-kitchen-shot",
+    "nameVi": "Chảo lửa bùng cháy trong bếp nhà hàng",
+    "nameEn": "Wok Fire Kitchen Shot",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Lửa vàng bốc cao quanh chiếc chảo gang, tay đầu bếp xóc thịt và rau tung lên trong gian bếp tối.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ ăn",
+      "nhà hàng",
+      "quán ăn",
+      "lửa",
+      "xào",
+      "bếp",
+      "đầu bếp"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Quán ăn, nhà hàng, giao đồ ăn",
+      "Bếp gas, chảo, gia vị",
+      "Mở đầu video món xào"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-chao-lua.md",
+    "stylePrompt": "Handheld close-up in a dark professional kitchen. A black wok sits on a roaring burner, tall yellow flames licking up its side while the cook stirs fast and tosses the food so it arcs through the air and lands back. Smoke catches the warm firelight, sparks and steam everywhere, face out of frame. Quick energetic rhythm, real sizzling, metal clacking and flame whoosh."
+  },
+  {
+    "id": "bh-bay-mon",
+    "tag": "@fine-dining-plating",
+    "nameVi": "Bày món kiểu nhà hàng sang",
+    "nameEn": "Fine Dining Plating",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Thìa rót sốt loang tròn trên đĩa trắng, kẹp đặt miếng bò áp chảo vào giữa rồi rắc lá thơm, ánh sáng xám lạnh.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ ăn",
+      "nhà hàng",
+      "món cao cấp",
+      "bày món",
+      "bít tết",
+      "đầu bếp",
+      "thực đơn"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Nhà hàng, tiệc cưới, khách sạn",
+      "Thực phẩm cao cấp",
+      "Giới thiệu thực đơn mới"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-bay-mon.md",
+    "stylePrompt": "Quiet fine-dining commercial at the kitchen pass. A wide white plate fills the frame at table height. Three calm cuts: a spoon lets sauce fall and draws a clean circle, tongs place the main piece exactly in the centre, fingers drop a few herbs. The camera then rests on the finished dish. Cool neutral light, dark steel background, slow precise hands, soft real sounds, no face."
+  },
+  {
+    "id": "bh-may-chay-that",
+    "tag": "@appliance-proof-demo",
+    "nameVi": "Máy chạy thật cho xem kết quả",
+    "nameEn": "Appliance Proof Demo",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tay ấn chặt nắp máy xay, rau củ còn nguyên miếng quay tít thành súp mịn ngay trước ống kính, rồi lùi ra người nấu.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ gia dụng",
+      "máy xay",
+      "dùng thử",
+      "chứng minh",
+      "nhà bếp",
+      "review sản phẩm",
+      "trước sau"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Máy xay, nồi chiên, máy hút bụi",
+      "Sản phẩm cần chứng minh chạy tốt",
+      "Video bán đồ gia dụng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-may-chay-that.md",
+    "stylePrompt": "Honest product demo in a lived-in home kitchen. Shot 1: hands press the lid or switch firmly. Shot 2: tight close-up of the machine working, so the viewer sees the contents change from rough chunks to a smooth finished result without a cut. Shot 3: pull back to the person standing beside it, satisfied. Natural daylight, real motor sound, simple colours, no captions."
+  },
+  {
+    "id": "bh-phim-ngan",
+    "tag": "@mini-drama-cold-open",
+    "nameVi": "Phim ngắn kịch tính trong quán cà phê",
+    "nameEn": "Mini Drama Cold Open",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đôi nam nữ ngồi lặng hai bên bàn cạnh cửa kính, rồi cắt sát gương mặt cô gái mắt ngấn buồn, tông màu lạnh.",
+    "keywordsVi": [
+      "bán hàng",
+      "phim ngắn",
+      "kịch tính",
+      "tình cảm",
+      "cặp đôi",
+      "tâm trạng",
+      "drama",
+      "kể chuyện"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Kịch bản phim ngắn lồng sản phẩm",
+      "Quà tặng, mỹ phẩm, trang sức",
+      "Mở đầu gây tò mò"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-phim-ngan.md",
+    "stylePrompt": "Vertical short-drama opening. Shot 1: wide view across an empty table of two people sitting in silence by a cafe window, faces half in shadow. Shot 2: tight close-up of one of them, holding back tears, looking up slowly. Shot 3: the other person looks away. Cool grey-blue daylight outside, dim warm lamps inside, shallow focus, long pauses, low piano. The product appears later as the turning point."
+  },
+  {
+    "id": "bh-hat-rap",
+    "tag": "@jingle-duo-on-solid-backdrop",
+    "nameVi": "Hát quảng cáo trước phông một màu",
+    "nameEn": "Jingle Duo on Solid Backdrop",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Hai người đứng cạnh nhau trước phông cam rực, micro dựng sát miệng, cô gái đọc rap theo nhịp, máy quay đứng yên.",
+    "keywordsVi": [
+      "bán hàng",
+      "hát",
+      "rap",
+      "nhạc quảng cáo",
+      "phông màu",
+      "micro",
+      "vui nhộn",
+      "cặp đôi"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Bài hát quảng cáo, slogan",
+      "Khuyến mãi, lễ hội",
+      "Thương hiệu trẻ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-hat-rap.md",
+    "stylePrompt": "Vertical music-style ad. Two people stand side by side, full length, in front of a single saturated solid-colour backdrop, each with a microphone. One performs a short catchy rhyme about the product with small hand moves while the other nods along, then they swap. Locked-off camera, flat bright studio light with soft shadows on the backdrop, clean everyday outfits, strong beat, no props, no text."
+  },
+  {
+    "id": "bh-meo-dau-bep",
+    "tag": "@pet-playing-the-chef",
+    "nameVi": "Thú cưng đóng vai đầu bếp",
+    "nameEn": "Pet Playing the Chef",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chú mèo lông cam đội mũ đầu bếp ngồi sau chảo bốc hơi, rồi khoe đĩa mì thành phẩm với vẻ mặt nghiêm túc.",
+    "keywordsVi": [
+      "bán hàng",
+      "mèo",
+      "thú cưng",
+      "chó mèo",
+      "hài",
+      "đồ ăn",
+      "đầu bếp",
+      "dễ thương"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Thức ăn, phụ kiện thú cưng",
+      "Quán ăn muốn video vui",
+      "Gia vị, đồ bếp"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-meo-dau-bep.md",
+    "stylePrompt": "Photorealistic vertical comedy ad with a pet doing a human job. Shot 1: a fluffy cat in a small white chef hat sits upright behind the counter while food steams in front of it. Shot 2: closer, the cat sits proudly beside the finished plate and stares into the lens with a very serious face. Real fur and real paws, natural small movements only, bright home kitchen, soft daylight, no talking mouth, no text."
+  },
+  {
+    "id": "bh-gau-bong-du-lich",
+    "tag": "@product-goes-traveling",
+    "nameVi": "Sản phẩm đi du lịch như nhân vật chính",
+    "nameEn": "Product Goes Traveling",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chú gấu bông quàng khăn đỏ ngồi tàu điện gỗ ngắm phố, rồi ngồi quán bên tách cà phê, không có người nào xuất hiện.",
+    "keywordsVi": [
+      "bán hàng",
+      "gấu bông",
+      "đồ chơi",
+      "du lịch",
+      "dễ thương",
+      "nhân vật",
+      "kể chuyện",
+      "quà tặng"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Đồ chơi, thú bông, quà lưu niệm",
+      "Du lịch, khách sạn",
+      "Kể chuyện nhiều tập bằng sản phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-gau-bong-du-lich.md",
+    "stylePrompt": "Vertical storybook-style live-action video where the product is the traveller. Shot 1: it sits alone by the window of an old wooden tram as the city slides past. Shot 2: it sits at a small cafe table with a tiny cup. Shot 3: it watches the sunset from a riverside wall. Eye-level with the product, warm soft light, only tiny believable movements, real locations, no people in focus, no text."
+  },
+  {
+    "id": "bh-flash-gat",
+    "tag": "@hard-flash-y2k-party",
+    "nameVi": "Đèn flash gắt kiểu máy ảnh đầu 2000",
+    "nameEn": "Hard Flash Y2K Party",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái đeo bờm tai mèo cầm cốc đỏ quay lại cười trước ống kính, đèn flash chiếu thẳng để bóng đổ đậm lên tường.",
+    "keywordsVi": [
+      "bán hàng",
+      "y2k",
+      "flash",
+      "tiệc",
+      "thời trang",
+      "giới trẻ",
+      "máy ảnh cũ",
+      "đồ uống"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Thời trang trẻ, phụ kiện",
+      "Đồ uống, tiệc tùng, sự kiện",
+      "Bộ sưu tập theo mùa lễ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-flash-gat.md",
+    "stylePrompt": "Vertical early-2000s digicam party look. One person stands close to a plain wall at night holding or wearing the product, turns to the lens, laughs and flashes a peace sign. Harsh direct on-camera flash, bright skin, hard dark shadow right behind them, background party falling into warm darkness with blurred string lights. Slight handheld wobble, casual framing, no filter text, no date stamp."
+  },
+  {
+    "id": "bh-ban-tiec-nen",
+    "tag": "@candlelit-feast-glide",
+    "nameVi": "Lướt dọc bàn tiệc dưới ánh nến",
+    "nameEn": "Candlelit Feast Glide",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy quay lướt qua bàn gỗ bày gà quay, bí ngô, ly và nến cháy trong phòng tối ấm, dừng ở người chủ tiệc nâng ly.",
+    "keywordsVi": [
+      "bán hàng",
+      "bàn tiệc",
+      "đồ ăn",
+      "lễ tết",
+      "nến",
+      "gia đình",
+      "sum họp",
+      "đặt tiệc"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Mâm cỗ, đặt tiệc, đồ ăn lễ",
+      "Bát đĩa, khăn bàn, đồ trang trí",
+      "Quảng cáo sum họp cuối năm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-ban-tiec-nen.md",
+    "stylePrompt": "Holiday dinner commercial in a dim cozy dining room lit mostly by candles. The camera glides low along a long wooden table past full dishes, glasses and seasonal decorations, flames flickering in the foreground, guests only partly visible. Then cut to the host smiling and raising a glass toward the table. Deep warm shadows, amber highlights, slow smooth move, quiet room sounds, no text."
+  },
+  {
+    "id": "bh-song-day",
+    "tag": "@desk-toy-comes-alive",
+    "nameVi": "Món đồ trên bàn bỗng cựa mình",
+    "nameEn": "Desk Toy Comes Alive",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tượng cáo nhỏ đứng im cạnh ống bút bỗng liếc mắt, nghiêng đầu rồi bước một bước trên mặt bàn gỗ sáng.",
+    "keywordsVi": [
+      "bán hàng",
+      "đồ chơi",
+      "mô hình",
+      "sống dậy",
+      "dễ thương",
+      "bàn làm việc",
+      "linh vật",
+      "quà tặng"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Đồ chơi, mô hình, móc khóa",
+      "Linh vật thương hiệu",
+      "Quà tặng trẻ em"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-song-day.md",
+    "stylePrompt": "Vertical shot at desk height. A small collectible figure or product stands perfectly still beside a pencil cup and a notebook. After a beat its eyes move, it tilts its head, looks into the lens, then takes one small step forward. Real toy materials with soft plastic shine, bright window light from behind, shallow focus, tiny believable movements, camera almost still, no hands, no text."
+  },
+  {
     "id": "pf-painted-set-1902",
     "tag": "@painted-set-1902",
     "nameVi": "Phim ảo thuật phông vẽ 1902",

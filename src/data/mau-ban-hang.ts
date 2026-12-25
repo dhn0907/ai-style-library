@@ -1,8 +1,8 @@
 import type { StyleItem } from './styles.ts';
 
 /**
- * 31 mẫu Video AI bán hàng `bh-*`: cầm sản phẩm nói, thử đồ, mở hộp, cận cảnh sản phẩm, đồ ăn thức uống.
- * Clip của RefVid (CC BY 4.0), coleam00/ai-content-factory (MIT) và Viral Hub tự tạo: giữ dòng ghi công ở STYLE.md và public/demos/ban-hang/NGUON.md.
+ * 56 mẫu Video AI bán hàng `bh-*`: cầm sản phẩm nói, thử đồ, mở hộp, cận cảnh sản phẩm, đồ ăn thức uống.
+ * Clip của RefVid (CC BY 4.0), microsoft/AVGen-Bench (MIT), coleam00/ai-content-factory (MIT) và Viral Hub tự tạo: giữ dòng ghi công ở STYLE.md và public/demos/ban-hang/NGUON.md.
  */
 export const MAU_BAN_HANG: StyleItem[] = [
   {
@@ -1508,5 +1508,1216 @@ export const MAU_BAN_HANG: StyleItem[] = [
     ],
     "stylePrompt": "Calm bright living room in soft morning sun. The camera slides sideways past a blurred foreground object such as a sofa arm or a plant, and the product comes into view in its natural place in the room; the move slows and settles on it. Dappled leaf shadows sway gently over the fabric and wall. Cream and wood tones, airy, shallow depth of field, no people.",
     "exampleSubject": "Vỏ gối thêu tay"
+  },
+  {
+    "id": "bh-day-chuyen-xuong",
+    "ngayThem": "2026-12-26",
+    "tag": "@factory-line-close-up",
+    "nameVi": "Chạy trên dây chuyền trong xưởng",
+    "nameEn": "Factory Line Close-Up",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/ads",
+    "previewUrl": "/demos/bh-day-chuyen-xuong.webp",
+    "demoVideoUrl": "/demos/bh-day-chuyen-xuong.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-day-chuyen-xuong.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Bánh vòng lăn trên băng chuyền inox về phía ống kính, chui qua tấm màn kem trắng đang chảy và phủ bóng.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "nhà máy",
+      "dây chuyền",
+      "quy trình sản xuất",
+      "đồ ăn",
+      "bánh kẹo",
+      "quảng cáo",
+      "xem xưởng"
+    ],
+    "bestFor": [
+      "Giới thiệu xưởng, quy trình làm hàng",
+      "Bánh kẹo, thực phẩm đóng gói",
+      "Hàng cần cho thấy làm sạch, làm thật"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "factory line",
+      "conveyor",
+      "production process",
+      "food commercial"
+    ],
+    "stylePrompt": "Low camera sitting on a stainless steel conveyor, looking straight down the production line. The product travels toward the lens and passes under a machine that coats, fills or stamps it, coming out finished and glossy. Neat rows of the same product repeat into the soft background. Clean bright factory light, shallow depth of field, real machine hum and wet pattering sounds, steady rhythm, no text, no people in focus.",
+    "exampleSubject": "Bánh trung thu chạy qua máy phủ trứng"
+  },
+  {
+    "id": "bh-roi-len",
+    "ngayThem": "2026-12-26",
+    "tag": "@knitted-puppet-commercial",
+    "nameVi": "Rối len đóng quảng cáo",
+    "nameEn": "Knitted Puppet Commercial",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/ads",
+    "previewUrl": "/demos/bh-roi-len.webp",
+    "demoVideoUrl": "/demos/bh-roi-len.mp4",
+    "clipDayDu": "/demos/bh-roi-len-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-roi-len.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Bàn tay rối len nhúng túi trà vào cốc kính, rồi chú khỉ len mặc áo thun nâng cốc uống ngon lành cạnh chồng hộp trà.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "con rối",
+      "rối tay",
+      "len",
+      "trà",
+      "đồ uống",
+      "quảng cáo vui",
+      "nhân vật"
+    ],
+    "bestFor": [
+      "Đồ uống, bánh kẹo cho gia đình",
+      "Thương hiệu muốn có nhân vật riêng",
+      "Quảng cáo vui, dễ nhớ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "puppet",
+      "knitted",
+      "mascot commercial",
+      "tea ad"
+    ],
+    "stylePrompt": "Live-action commercial starring a hand puppet made of knitted wool, on a clean white tabletop against a plain pale wall. Shot 1: close-up of the knitted hand using the product. Shot 2: the puppet, wearing a plain white T-shirt, tries the product and reacts with a happy open mouth, a small stack of product boxes beside it. Visible yarn texture, slightly clumsy real puppet movement, soft daylight, gentle humour.",
+    "exampleSubject": "Rối len pha gói trà gừng"
+  },
+  {
+    "id": "bh-goi-don-hang",
+    "ngayThem": "2026-12-26",
+    "tag": "@pack-an-order-with-me",
+    "nameVi": "Tự tay xếp hộp gói đơn cho khách",
+    "nameEn": "Pack an Order With Me",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Veo_3.1_quality/ads",
+    "previewUrl": "/demos/bh-goi-don-hang.webp",
+    "demoVideoUrl": "/demos/bh-goi-don-hang.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-goi-don-hang.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Nhìn từ trên xuống mặt bàn gỗ, hai tay xếp hũ mật ong và thìa gỗ vào hộp hoa văn, thả tấm thiệp rồi gập nắp.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "gói hàng",
+      "đóng đơn",
+      "đóng hộp",
+      "hộp quà",
+      "thiệp cảm ơn",
+      "shop nhỏ",
+      "affiliate"
+    ],
+    "bestFor": [
+      "Shop nhỏ khoe cách gói đơn",
+      "Hộp quà, set quà tặng",
+      "Video đóng đơn hằng ngày"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "pack an order",
+      "packing asmr",
+      "small business",
+      "top-down"
+    ],
+    "stylePrompt": "Top-down shot over a warm wooden table. Two hands quickly pack an order: line a patterned box, set the product in with a soft clink, add one small extra, drop in a thank-you card, then fold the lid shut and press it down. Crisp side daylight with clear shadows, tidy table, real packing sounds, brisk satisfying rhythm, no face, no captions.",
+    "exampleSubject": "Đóng hộp quà mật ong cho khách"
+  },
+  {
+    "id": "bh-bieu-tuong-bien-hinh",
+    "ngayThem": "2026-12-26",
+    "tag": "@morphing-3d-icon-ad",
+    "nameVi": "Biểu tượng 3D biến hình trên phông trơn",
+    "nameEn": "Morphing 3D Icon Ad",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Wan_2.6/ads",
+    "previewUrl": "/demos/bh-bieu-tuong-bien-hinh.webp",
+    "demoVideoUrl": "/demos/bh-bieu-tuong-bien-hinh.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-bieu-tuong-bien-hinh.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Dấu hỏi nhiều màu tách khối, cuộn thành vòng biểu đồ rồi các biểu tượng ngôi sao, tin nhắn bay quanh trên nền xanh lá.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "phần mềm",
+      "ứng dụng",
+      "dịch vụ",
+      "biểu tượng 3D",
+      "biến hình",
+      "quảng cáo app",
+      "khảo sát"
+    ],
+    "bestFor": [
+      "Quảng cáo ứng dụng, phần mềm",
+      "Dịch vụ khó quay thành hình",
+      "Mở đầu video giới thiệu tính năng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "3d icons",
+      "morph",
+      "app ad",
+      "saas commercial"
+    ],
+    "stylePrompt": "Glossy 3D icon animation on one plain solid-colour background. A single chunky object made of colourful segments rotates in the centre, breaks apart and re-forms into a second object that explains the service, then small rounded icons pop out and orbit around it before snapping together into a final symbol. Soft studio light, subtle contact shadow, crisp clicks and whooshes, one short white headline beside the object.",
+    "exampleSubject": "Ứng dụng quản lý đơn hàng"
+  },
+  {
+    "id": "bh-xe-ham-toi",
+    "ngayThem": "2026-12-26",
+    "tag": "@dark-tunnel-title-punch",
+    "nameVi": "Chữ lớn đè lên xe trong hầm tối",
+    "nameEn": "Dark Tunnel Title Punch",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/ads",
+    "previewUrl": "/demos/bh-xe-ham-toi.webp",
+    "demoVideoUrl": "/demos/bh-xe-ham-toi.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-xe-ham-toi.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Chiếc xe bạc lao tới trong đường hầm mù khói xanh lạnh, chữ trắng thật to đập vào giữa hình theo nhịp.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "ô tô",
+      "xe máy",
+      "quảng cáo xe",
+      "chữ to",
+      "hầm tối",
+      "ngầu",
+      "ra mắt"
+    ],
+    "bestFor": [
+      "Ra mắt xe, phụ kiện xe",
+      "Sản phẩm cần vẻ mạnh mẽ",
+      "Video mở màn sự kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "car commercial",
+      "tunnel",
+      "big type",
+      "dark cinematic"
+    ],
+    "stylePrompt": "Cinematic teaser in a dark tunnel lit only by a row of cold strip lights fading into haze. The product or vehicle comes slowly toward the low camera, light bars sliding over its surface. Huge bold white capital letters punch onto the middle of the screen one word at a time, then whip away to reveal the product again. Cold blue-black tones, wet floor reflections, deep engine-like bass hits on every word.",
+    "exampleSubject": "Ra mắt mẫu xe điện mới"
+  },
+  {
+    "id": "bh-xe-ven-bien",
+    "ngayThem": "2026-12-26",
+    "tag": "@coastal-sunset-car-drive",
+    "nameVi": "Xe chạy đường ven biển lúc hoàng hôn",
+    "nameEn": "Coastal Sunset Car Drive",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/car-cinematic-drive",
+    "previewUrl": "/demos/bh-xe-ven-bien.webp",
+    "demoVideoUrl": "/demos/bh-xe-ven-bien.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-xe-ven-bien.jpg"
+    },
+    "khongTieng": true,
+    "isAnimatedDemo": true,
+    "summaryVi": "Chiếc xe xanh rêu ôm cua sát vách đá bên biển, nắng chiều chói vào ống kính, máy quay chạy phía trước rồi áp sát.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "ô tô",
+      "quảng cáo xe",
+      "hoàng hôn",
+      "biển",
+      "đường đèo",
+      "du lịch",
+      "điện ảnh"
+    ],
+    "bestFor": [
+      "Quảng cáo ô tô, xe máy",
+      "Thuê xe, du lịch tự lái",
+      "Phụ kiện đi đường xa"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "car commercial",
+      "coastal road",
+      "sunset",
+      "tracking shot"
+    ],
+    "stylePrompt": "Classic car commercial at sunset on a winding coastal road, cliffs on one side and calm sea on the other. The camera drives ahead of the vehicle, then swings alongside and drops low as it passes. Sun just above the horizon flaring into the lens, golden rim light on the bodywork, clean reflections, smooth stabilised movement, no text, no visible badge.",
+    "exampleSubject": "Dịch vụ thuê xe tự lái đi biển"
+  },
+  {
+    "id": "bh-man-hinh-dat-hang",
+    "ngayThem": "2026-12-26",
+    "tag": "@on-screen-add-to-cart",
+    "nameVi": "Con trỏ bấm nút mua trên màn hình",
+    "nameEn": "On-Screen Add to Cart",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Veo_3.1_quality/ads",
+    "previewUrl": "/demos/bh-man-hinh-dat-hang.webp",
+    "demoVideoUrl": "/demos/bh-man-hinh-dat-hang.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-man-hinh-dat-hang.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Trang bán hàng nền trắng chỉ có chai xịt đỏ, giá thật to và nút vàng; bàn tay con trỏ bấm vào, nút sáng lóe.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đặt hàng online",
+      "giỏ hàng",
+      "giá",
+      "nút mua",
+      "website",
+      "kêu gọi mua",
+      "chốt đơn"
+    ],
+    "bestFor": [
+      "Cảnh cuối kêu gọi đặt hàng",
+      "Quảng cáo website, sàn bán hàng",
+      "Báo giá, báo khuyến mãi"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "add to cart",
+      "screen recording",
+      "call to action",
+      "online store"
+    ],
+    "stylePrompt": "Straight-on view of a very clean online shop page filling the frame. White background, one product standing in the centre, a big bold price under it and one bright yellow button. A cartoon hand cursor glides in, hovers and clicks; the button flashes with a small burst. Crisp interface, slow gentle zoom toward the product, soft mouse click sounds, nothing else on the page.",
+    "exampleSubject": "Chai xịt vệ sinh màn hình giá 99K"
+  },
+  {
+    "id": "bh-tieu-pham-hai",
+    "ngayThem": "2026-12-26",
+    "tag": "@absurd-office-comedy-ad",
+    "nameVi": "Tiểu phẩm hài vào thẳng tình huống lố",
+    "nameEn": "Absurd Office Comedy Ad",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/ads",
+    "previewUrl": "/demos/bh-tieu-pham-hai.webp",
+    "demoVideoUrl": "/demos/bh-tieu-pham-hai.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-tieu-pham-hai.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Người đàn ông ướt sũng mặc áo phao, cầm mái chèo xô cửa kính xông vào văn phòng rồi lao tới bàn mở máy tính.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "hài",
+      "tình huống",
+      "văn phòng",
+      "quảng cáo vui",
+      "kịch ngắn",
+      "du lịch",
+      "dịch vụ"
+    ],
+    "bestFor": [
+      "Quảng cáo dịch vụ, du lịch",
+      "Mở đầu gây chú ý trong 2 giây đầu",
+      "Thương hiệu thích giọng hài"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "comedy ad",
+      "absurd situation",
+      "office",
+      "short sketch"
+    ],
+    "stylePrompt": "Deadpan comedy commercial shot like a real film. In a quiet modern office someone bursts through the glass doors dressed for a completely different situation, soaked and out of breath, and rushes to a desk to solve one urgent everyday problem with the product or service. Played totally serious, natural daylight, wide shot first, then a quick cut closer, real room sounds, no captions.",
+    "exampleSubject": "Đặt vé du lịch gấp giữa giờ làm"
+  },
+  {
+    "id": "bh-ban-tin",
+    "ngayThem": "2026-12-26",
+    "tag": "@news-desk-sale-report",
+    "nameVi": "Bản tin trường quay báo tin khuyến mãi",
+    "nameEn": "News Desk Sale Report",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/news",
+    "previewUrl": "/demos/bh-ban-tin.webp",
+    "demoVideoUrl": "/demos/bh-ban-tin.mp4",
+    "clipDayDu": "/demos/bh-ban-tin-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-ban-tin.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Người dẫn mặc vest ngồi bàn tin xanh, chỉ tay vào túi mua sắm in dấu phần trăm rồi cắt sang cảnh khách đông kín cửa hàng.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "bản tin",
+      "thời sự",
+      "người dẫn",
+      "khuyến mãi",
+      "giảm giá",
+      "trường quay",
+      "khai trương"
+    ],
+    "bestFor": [
+      "Báo khuyến mãi, khai trương",
+      "Ra mắt sản phẩm mới",
+      "Kể tin thương hiệu cho vui"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "news desk",
+      "anchor",
+      "sale announcement",
+      "studio"
+    ],
+    "stylePrompt": "Parody TV news report about the product. Shot 1: an anchor in a suit at a glossy blue news desk speaks to camera and gestures at a big screen showing a simple icon of the offer. Shot 2: hard cut to the scene itself, a wide shot of a busy store full of people. Bright even studio light, smooth slow push-in, confident newsreader tone, invented channel look with no real logo and no small text.",
+    "exampleSubject": "Tin khai trương cửa hàng giảm 30%"
+  },
+  {
+    "id": "bh-san-dien",
+    "ngayThem": "2026-12-26",
+    "tag": "@fashion-runway-walk",
+    "nameVi": "Sải bước trên sàn diễn giữa hai hàng khách",
+    "nameEn": "Fashion Runway Walk",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Veo_3.1_quality/news",
+    "previewUrl": "/demos/bh-san-dien.webp",
+    "demoVideoUrl": "/demos/bh-san-dien.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-san-dien.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Người mẫu mặc váy bạc đính mảnh gương đi thẳng về ống kính, hai bên là khách ngồi trong bóng tối, đèn tím rọi từ trên.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "thời trang",
+      "sàn diễn",
+      "người mẫu",
+      "catwalk",
+      "váy",
+      "bộ sưu tập",
+      "ra mắt"
+    ],
+    "bestFor": [
+      "Ra mắt bộ sưu tập thời trang",
+      "Giày dép, túi xách, trang sức",
+      "Video mở màn sự kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "runway",
+      "catwalk",
+      "fashion show",
+      "collection launch"
+    ],
+    "stylePrompt": "Fashion show runway at night. One model walks confidently straight toward the camera wearing the product, starting full length and ending in a medium shot. Rows of seated guests on both sides stay in dark silhouette, tall blurred screens glow behind, violet and white beams come down from the ceiling. Glossy floor reflections, steady low camera, pulsing electronic music, sharp fabric detail.",
+    "exampleSubject": "Bộ sưu tập váy dạ hội cuối năm"
+  },
+  {
+    "id": "bh-rot-nuoc-sui-bot",
+    "ngayThem": "2026-12-26",
+    "tag": "@pour-over-ice-on-white",
+    "nameVi": "Rót nước vào ly đá trên nền trắng tinh",
+    "nameEn": "Pour Over Ice on White",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/asmr",
+    "previewUrl": "/demos/bh-rot-nuoc-sui-bot.webp",
+    "demoVideoUrl": "/demos/bh-rot-nuoc-sui-bot.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-rot-nuoc-sui-bot.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Dòng nước hổ phách rót xuống ly thủy tinh đầy đá viên tròn, bọt khí nổi lên, nền trắng sạch không có gì khác.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ uống",
+      "nước ngọt",
+      "trà đá",
+      "đá viên",
+      "rót nước",
+      "giải khát",
+      "quảng cáo"
+    ],
+    "bestFor": [
+      "Trà, nước ngọt, đồ uống lạnh",
+      "Thực đơn quán nước",
+      "Cảnh chèn cho video đồ uống"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "drink pour",
+      "ice",
+      "white background",
+      "beverage commercial"
+    ],
+    "stylePrompt": "Beverage commercial on a pure white seamless background. A clear glass packed with large round ice balls stands in the centre while the drink is poured in from the top edge of the frame. Bubbles race upward, the level rises, the ice shifts and crackles, and the camera moves slowly closer to the rim. High-key light, sharp edges, loud fizz and ice cracks, no label, no text.",
+    "exampleSubject": "Trà tắc mật ong đá viên"
+  },
+  {
+    "id": "bh-go-ban-phim",
+    "ngayThem": "2026-12-26",
+    "tag": "@tech-sound-hands-on",
+    "nameVi": "Tay dùng đồ công nghệ nghe rõ từng tiếng",
+    "nameEn": "Tech Sound Hands-On",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/asmr",
+    "previewUrl": "/demos/bh-go-ban-phim.webp",
+    "demoVideoUrl": "/demos/bh-go-ban-phim.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-go-ban-phim.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Ngón tay ấn chậm từng phím rồi hai tay gõ nhanh trên bàn phím cơ màu kem, máy quay sát mặt bàn tối, nghe rõ tiếng phím.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "ASMR",
+      "âm thanh",
+      "bàn phím",
+      "đồ công nghệ",
+      "góc làm việc",
+      "tay không lộ mặt",
+      "review sản phẩm"
+    ],
+    "bestFor": [
+      "Bàn phím, chuột, đồ bàn làm việc",
+      "Sản phẩm có âm thanh hay",
+      "Kênh không lộ mặt"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "asmr",
+      "keyboard",
+      "hands only",
+      "desk setup"
+    ],
+    "stylePrompt": "Close hands-only product video on a dark desk mat. First one finger slowly presses a single part of the product so the travel and the sound are clear, then both hands use it at full speed. Three-quarter top angle, soft side light, natural skin, crisp surface texture. Sound is the hero: deep, clean, close-recorded clicks and taps in perfect sync, no music, no voice, no face.",
+    "exampleSubject": "Bàn phím cơ cho dân văn phòng"
+  },
+  {
+    "id": "bh-cao-phan-ma",
+    "ngayThem": "2026-12-26",
+    "tag": "@crushed-makeup-texture",
+    "nameVi": "Cạo vỡ mặt phấn cho thấy độ mịn",
+    "nameEn": "Crushed Makeup Texture",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Sora_2/asmr",
+    "previewUrl": "/demos/bh-cao-phan-ma.webp",
+    "demoVideoUrl": "/demos/bh-cao-phan-ma.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-cao-phan-ma.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Lưỡi dao nhỏ cạo vào hộp phấn má hồng còn nguyên, mặt phấn nứt thành mảng rồi vụn mịn, nhìn từ trên xuống nền trắng.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "ASMR",
+      "mỹ phẩm",
+      "phấn má",
+      "trang điểm",
+      "chất phấn",
+      "cận cảnh",
+      "thư giãn"
+    ],
+    "bestFor": [
+      "Phấn má, phấn mắt, phấn phủ",
+      "Khoe chất và độ mịn mỹ phẩm",
+      "Video thư giãn gắn sản phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "makeup destruction",
+      "asmr",
+      "texture",
+      "cosmetics macro"
+    ],
+    "stylePrompt": "Top-down macro of an untouched pressed powder compact on a white surface. A small metal spatula digs into the centre; the smooth surface cracks into flakes, then crumbles into soft fine powder as the blade scrapes and spreads it. Bright even light, rich colour, every grain visible, slow deliberate movement. Close gritty scraping sounds, no music, no text.",
+    "exampleSubject": "Phấn má hồng đất cho da ngăm"
+  },
+  {
+    "id": "bh-can-mieng-to",
+    "ngayThem": "2026-12-26",
+    "tag": "@big-bite-close-up",
+    "nameVi": "Cắn một miếng to sát ống kính",
+    "nameEn": "Big Bite Close-Up",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/asmr",
+    "previewUrl": "/demos/bh-can-mieng-to.webp",
+    "demoVideoUrl": "/demos/bh-can-mieng-to.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-can-mieng-to.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Khung hình chỉ có nửa dưới gương mặt: miệng cắn miếng sáp ong căng mọng trên que gỗ, mật vàng chảy dài.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ ăn",
+      "mukbang",
+      "ASMR",
+      "ăn thử",
+      "cắn",
+      "giòn",
+      "cận cảnh"
+    ],
+    "bestFor": [
+      "Đồ ăn vặt, bánh, trái cây",
+      "Đồ giòn, dẻo, nhiều sốt",
+      "Video ăn thử cho quán ăn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "mukbang",
+      "big bite",
+      "food asmr",
+      "extreme close-up"
+    ],
+    "stylePrompt": "Extreme close-up of only the lower half of a face against a dark blurred background. The person brings the food up to the lips and takes one big bite; the surface breaks, the filling or sauce stretches and drips, then slow chewing. Warm side light making the food glow, natural skin, sharp food texture. Loud clean crunch and chewing sounds, no music, no words.",
+    "exampleSubject": "Bánh mì chảo giòn chảy phô mai"
+  },
+  {
+    "id": "bh-xe-doi-rau",
+    "ngayThem": "2026-12-26",
+    "tag": "@fresh-produce-tear-in-slow-motion",
+    "nameVi": "Xé đôi rau tươi bắn nước quay chậm",
+    "nameEn": "Fresh Produce Tear in Slow Motion",
+    "category": "video",
+    "subCategory": "Thư giãn & giải trí",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/asmr",
+    "previewUrl": "/demos/bh-xe-doi-rau.webp",
+    "demoVideoUrl": "/demos/bh-xe-doi-rau.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-xe-doi-rau.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Hai bàn tay nắm cây xà lách rồi xé toạc làm đôi, giọt nước bay tung trước nền xanh nhạt mờ.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "rau củ",
+      "trái cây",
+      "thực phẩm sạch",
+      "tươi",
+      "quay chậm",
+      "nông sản",
+      "ASMR"
+    ],
+    "bestFor": [
+      "Rau củ, trái cây, nông sản",
+      "Quán salad, đồ ăn lành mạnh",
+      "Siêu thị, giao rau tận nhà"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "fresh produce",
+      "slow motion",
+      "water droplets",
+      "food commercial"
+    ],
+    "stylePrompt": "Slow-motion food shot. Two hands grip a whole fresh vegetable or fruit in the centre of the frame and pull it firmly apart; the crisp fibres split open and water droplets burst into the air. Pale green out-of-focus garden background, soft bright daylight, backlit droplets, very sharp leaf veins. Loud juicy crunch and tearing sound, no text.",
+    "exampleSubject": "Rau xà lách Đà Lạt giao trong ngày"
+  },
+  {
+    "id": "bh-chao-lua",
+    "ngayThem": "2026-12-26",
+    "tag": "@wok-fire-kitchen-shot",
+    "nameVi": "Chảo lửa bùng cháy trong bếp nhà hàng",
+    "nameEn": "Wok Fire Kitchen Shot",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Veo_3.1_quality/cooking",
+    "previewUrl": "/demos/bh-chao-lua.webp",
+    "demoVideoUrl": "/demos/bh-chao-lua.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-chao-lua.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Lửa vàng bốc cao quanh chiếc chảo gang, tay đầu bếp xóc thịt và rau tung lên trong gian bếp tối.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ ăn",
+      "nhà hàng",
+      "quán ăn",
+      "lửa",
+      "xào",
+      "bếp",
+      "đầu bếp"
+    ],
+    "bestFor": [
+      "Quán ăn, nhà hàng, giao đồ ăn",
+      "Bếp gas, chảo, gia vị",
+      "Mở đầu video món xào"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "wok fire",
+      "stir fry",
+      "restaurant ad",
+      "flames"
+    ],
+    "stylePrompt": "Handheld close-up in a dark professional kitchen. A black wok sits on a roaring burner, tall yellow flames licking up its side while the cook stirs fast and tosses the food so it arcs through the air and lands back. Smoke catches the warm firelight, sparks and steam everywhere, face out of frame. Quick energetic rhythm, real sizzling, metal clacking and flame whoosh.",
+    "exampleSubject": "Bún xào bò quán vỉa hè"
+  },
+  {
+    "id": "bh-bay-mon",
+    "ngayThem": "2026-12-26",
+    "tag": "@fine-dining-plating",
+    "nameVi": "Bày món kiểu nhà hàng sang",
+    "nameEn": "Fine Dining Plating",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Seedance_2/cooking",
+    "previewUrl": "/demos/bh-bay-mon.webp",
+    "demoVideoUrl": "/demos/bh-bay-mon.mp4",
+    "clipDayDu": "/demos/bh-bay-mon-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-bay-mon.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Thìa rót sốt loang tròn trên đĩa trắng, kẹp đặt miếng bò áp chảo vào giữa rồi rắc lá thơm, ánh sáng xám lạnh.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ ăn",
+      "nhà hàng",
+      "món cao cấp",
+      "bày món",
+      "bít tết",
+      "đầu bếp",
+      "thực đơn"
+    ],
+    "bestFor": [
+      "Nhà hàng, tiệc cưới, khách sạn",
+      "Thực phẩm cao cấp",
+      "Giới thiệu thực đơn mới"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "plating",
+      "fine dining",
+      "restaurant",
+      "chef hands"
+    ],
+    "stylePrompt": "Quiet fine-dining commercial at the kitchen pass. A wide white plate fills the frame at table height. Three calm cuts: a spoon lets sauce fall and draws a clean circle, tongs place the main piece exactly in the centre, fingers drop a few herbs. The camera then rests on the finished dish. Cool neutral light, dark steel background, slow precise hands, soft real sounds, no face.",
+    "exampleSubject": "Món cá hồi sốt chanh leo của nhà hàng"
+  },
+  {
+    "id": "bh-may-chay-that",
+    "ngayThem": "2026-12-26",
+    "tag": "@appliance-proof-demo",
+    "nameVi": "Máy chạy thật cho xem kết quả",
+    "nameEn": "Appliance Proof Demo",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "microsoft/AVGen-Bench",
+    "sourceUrl": "https://huggingface.co/datasets/microsoft/AVGen-Bench/tree/69eb2a20b2d47659be7cd40984baf02b7f2395a8/Wan_2.6/cooking",
+    "previewUrl": "/demos/bh-may-chay-that.webp",
+    "demoVideoUrl": "/demos/bh-may-chay-that.mp4",
+    "clipDayDu": "/demos/bh-may-chay-that-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-may-chay-that.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Tay ấn chặt nắp máy xay, rau củ còn nguyên miếng quay tít thành súp mịn ngay trước ống kính, rồi lùi ra người nấu.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ gia dụng",
+      "máy xay",
+      "dùng thử",
+      "chứng minh",
+      "nhà bếp",
+      "review sản phẩm",
+      "trước sau"
+    ],
+    "bestFor": [
+      "Máy xay, nồi chiên, máy hút bụi",
+      "Sản phẩm cần chứng minh chạy tốt",
+      "Video bán đồ gia dụng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "appliance demo",
+      "blender",
+      "proof",
+      "kitchen gadget"
+    ],
+    "stylePrompt": "Honest product demo in a lived-in home kitchen. Shot 1: hands press the lid or switch firmly. Shot 2: tight close-up of the machine working, so the viewer sees the contents change from rough chunks to a smooth finished result without a cut. Shot 3: pull back to the person standing beside it, satisfied. Natural daylight, real motor sound, simple colours, no captions.",
+    "exampleSubject": "Máy xay nấu cháo cho bé"
+  },
+  {
+    "id": "bh-phim-ngan",
+    "ngayThem": "2026-12-26",
+    "tag": "@mini-drama-cold-open",
+    "nameVi": "Phim ngắn kịch tính trong quán cà phê",
+    "nameEn": "Mini Drama Cold Open",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/mini-drama-scene",
+    "previewUrl": "/demos/bh-phim-ngan.webp",
+    "demoVideoUrl": "/demos/bh-phim-ngan.mp4",
+    "clipDayDu": "/demos/bh-phim-ngan-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-phim-ngan.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Đôi nam nữ ngồi lặng hai bên bàn cạnh cửa kính, rồi cắt sát gương mặt cô gái mắt ngấn buồn, tông màu lạnh.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "phim ngắn",
+      "kịch tính",
+      "tình cảm",
+      "cặp đôi",
+      "tâm trạng",
+      "drama",
+      "kể chuyện"
+    ],
+    "bestFor": [
+      "Kịch bản phim ngắn lồng sản phẩm",
+      "Quà tặng, mỹ phẩm, trang sức",
+      "Mở đầu gây tò mò"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "mini drama",
+      "short drama",
+      "couple",
+      "emotional story"
+    ],
+    "stylePrompt": "Vertical short-drama opening. Shot 1: wide view across an empty table of two people sitting in silence by a cafe window, faces half in shadow. Shot 2: tight close-up of one of them, holding back tears, looking up slowly. Shot 3: the other person looks away. Cool grey-blue daylight outside, dim warm lamps inside, shallow focus, long pauses, low piano. The product appears later as the turning point.",
+    "exampleSubject": "Chiếc nhẫn làm lành sau cãi vã"
+  },
+  {
+    "id": "bh-hat-rap",
+    "ngayThem": "2026-12-26",
+    "tag": "@jingle-duo-on-solid-backdrop",
+    "nameVi": "Hát quảng cáo trước phông một màu",
+    "nameEn": "Jingle Duo on Solid Backdrop",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/rap-duo-booth",
+    "previewUrl": "/demos/bh-hat-rap.webp",
+    "demoVideoUrl": "/demos/bh-hat-rap.mp4",
+    "clipDayDu": "/demos/bh-hat-rap-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-hat-rap.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Hai người đứng cạnh nhau trước phông cam rực, micro dựng sát miệng, cô gái đọc rap theo nhịp, máy quay đứng yên.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "hát",
+      "rap",
+      "nhạc quảng cáo",
+      "phông màu",
+      "micro",
+      "vui nhộn",
+      "cặp đôi"
+    ],
+    "bestFor": [
+      "Bài hát quảng cáo, slogan",
+      "Khuyến mãi, lễ hội",
+      "Thương hiệu trẻ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "jingle",
+      "rap duo",
+      "solid backdrop",
+      "music ad"
+    ],
+    "stylePrompt": "Vertical music-style ad. Two people stand side by side, full length, in front of a single saturated solid-colour backdrop, each with a microphone. One performs a short catchy rhyme about the product with small hand moves while the other nods along, then they swap. Locked-off camera, flat bright studio light with soft shadows on the backdrop, clean everyday outfits, strong beat, no props, no text.",
+    "exampleSubject": "Bài rap giới thiệu trà sữa mới"
+  },
+  {
+    "id": "bh-meo-dau-bep",
+    "ngayThem": "2026-12-26",
+    "tag": "@pet-playing-the-chef",
+    "nameVi": "Thú cưng đóng vai đầu bếp",
+    "nameEn": "Pet Playing the Chef",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/pet-chef",
+    "previewUrl": "/demos/bh-meo-dau-bep.webp",
+    "demoVideoUrl": "/demos/bh-meo-dau-bep.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-meo-dau-bep.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Chú mèo lông cam đội mũ đầu bếp ngồi sau chảo bốc hơi, rồi khoe đĩa mì thành phẩm với vẻ mặt nghiêm túc.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "mèo",
+      "thú cưng",
+      "chó mèo",
+      "hài",
+      "đồ ăn",
+      "đầu bếp",
+      "dễ thương"
+    ],
+    "bestFor": [
+      "Thức ăn, phụ kiện thú cưng",
+      "Quán ăn muốn video vui",
+      "Gia vị, đồ bếp"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "pet",
+      "cat chef",
+      "funny animal",
+      "food ad"
+    ],
+    "stylePrompt": "Photorealistic vertical comedy ad with a pet doing a human job. Shot 1: a fluffy cat in a small white chef hat sits upright behind the counter while food steams in front of it. Shot 2: closer, the cat sits proudly beside the finished plate and stares into the lens with a very serious face. Real fur and real paws, natural small movements only, bright home kitchen, soft daylight, no talking mouth, no text.",
+    "exampleSubject": "Pate mèo vị cá ngừ"
+  },
+  {
+    "id": "bh-gau-bong-du-lich",
+    "ngayThem": "2026-12-26",
+    "tag": "@product-goes-traveling",
+    "nameVi": "Sản phẩm đi du lịch như nhân vật chính",
+    "nameEn": "Product Goes Traveling",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/plush-adventure",
+    "previewUrl": "/demos/bh-gau-bong-du-lich.webp",
+    "demoVideoUrl": "/demos/bh-gau-bong-du-lich.mp4",
+    "clipDayDu": "/demos/bh-gau-bong-du-lich-day-du.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-gau-bong-du-lich.jpg"
+    },
+    "khongTieng": true,
+    "isAnimatedDemo": true,
+    "summaryVi": "Chú gấu bông quàng khăn đỏ ngồi tàu điện gỗ ngắm phố, rồi ngồi quán bên tách cà phê, không có người nào xuất hiện.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "gấu bông",
+      "đồ chơi",
+      "du lịch",
+      "dễ thương",
+      "nhân vật",
+      "kể chuyện",
+      "quà tặng"
+    ],
+    "bestFor": [
+      "Đồ chơi, thú bông, quà lưu niệm",
+      "Du lịch, khách sạn",
+      "Kể chuyện nhiều tập bằng sản phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "plush toy",
+      "travel story",
+      "product as character",
+      "cute"
+    ],
+    "stylePrompt": "Vertical storybook-style live-action video where the product is the traveller. Shot 1: it sits alone by the window of an old wooden tram as the city slides past. Shot 2: it sits at a small cafe table with a tiny cup. Shot 3: it watches the sunset from a riverside wall. Eye-level with the product, warm soft light, only tiny believable movements, real locations, no people in focus, no text.",
+    "exampleSubject": "Móc khóa gấu bông đi Đà Lạt"
+  },
+  {
+    "id": "bh-flash-gat",
+    "ngayThem": "2026-12-26",
+    "tag": "@hard-flash-y2k-party",
+    "nameVi": "Đèn flash gắt kiểu máy ảnh đầu 2000",
+    "nameEn": "Hard Flash Y2K Party",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/halloween-y2k-flash",
+    "previewUrl": "/demos/bh-flash-gat.webp",
+    "demoVideoUrl": "/demos/bh-flash-gat.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-flash-gat.jpg"
+    },
+    "khongTieng": true,
+    "isAnimatedDemo": true,
+    "summaryVi": "Cô gái đeo bờm tai mèo cầm cốc đỏ quay lại cười trước ống kính, đèn flash chiếu thẳng để bóng đổ đậm lên tường.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "y2k",
+      "flash",
+      "tiệc",
+      "thời trang",
+      "giới trẻ",
+      "máy ảnh cũ",
+      "đồ uống"
+    ],
+    "bestFor": [
+      "Thời trang trẻ, phụ kiện",
+      "Đồ uống, tiệc tùng, sự kiện",
+      "Bộ sưu tập theo mùa lễ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "y2k",
+      "direct flash",
+      "party",
+      "digicam look"
+    ],
+    "stylePrompt": "Vertical early-2000s digicam party look. One person stands close to a plain wall at night holding or wearing the product, turns to the lens, laughs and flashes a peace sign. Harsh direct on-camera flash, bright skin, hard dark shadow right behind them, background party falling into warm darkness with blurred string lights. Slight handheld wobble, casual framing, no filter text, no date stamp.",
+    "exampleSubject": "Bờm tóc và áo khoác mùa lễ hội"
+  },
+  {
+    "id": "bh-ban-tiec-nen",
+    "ngayThem": "2026-12-26",
+    "tag": "@candlelit-feast-glide",
+    "nameVi": "Lướt dọc bàn tiệc dưới ánh nến",
+    "nameEn": "Candlelit Feast Glide",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/thanksgiving-table",
+    "previewUrl": "/demos/bh-ban-tiec-nen.webp",
+    "demoVideoUrl": "/demos/bh-ban-tiec-nen.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-ban-tiec-nen.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Máy quay lướt qua bàn gỗ bày gà quay, bí ngô, ly và nến cháy trong phòng tối ấm, dừng ở người chủ tiệc nâng ly.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "bàn tiệc",
+      "đồ ăn",
+      "lễ tết",
+      "nến",
+      "gia đình",
+      "sum họp",
+      "đặt tiệc"
+    ],
+    "bestFor": [
+      "Mâm cỗ, đặt tiệc, đồ ăn lễ",
+      "Bát đĩa, khăn bàn, đồ trang trí",
+      "Quảng cáo sum họp cuối năm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "16:9",
+    "keywords": [
+      "feast table",
+      "candlelight",
+      "family dinner",
+      "holiday ad"
+    ],
+    "stylePrompt": "Holiday dinner commercial in a dim cozy dining room lit mostly by candles. The camera glides low along a long wooden table past full dishes, glasses and seasonal decorations, flames flickering in the foreground, guests only partly visible. Then cut to the host smiling and raising a glass toward the table. Deep warm shadows, amber highlights, slow smooth move, quiet room sounds, no text.",
+    "exampleSubject": "Mâm cỗ Tết đặt sẵn giao tận nhà"
+  },
+  {
+    "id": "bh-song-day",
+    "ngayThem": "2026-12-26",
+    "tag": "@desk-toy-comes-alive",
+    "nameVi": "Món đồ trên bàn bỗng cựa mình",
+    "nameEn": "Desk Toy Comes Alive",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "refvid/awesome-reference-to-video-prompts",
+    "sourceUrl": "https://refvid.com/toy-comes-alive",
+    "previewUrl": "/demos/bh-song-day.webp",
+    "demoVideoUrl": "/demos/bh-song-day.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-song-day.jpg"
+    },
+    "khongTieng": true,
+    "isAnimatedDemo": true,
+    "summaryVi": "Tượng cáo nhỏ đứng im cạnh ống bút bỗng liếc mắt, nghiêng đầu rồi bước một bước trên mặt bàn gỗ sáng.",
+    "tuKhoaVi": [
+      "bán hàng",
+      "đồ chơi",
+      "mô hình",
+      "sống dậy",
+      "dễ thương",
+      "bàn làm việc",
+      "linh vật",
+      "quà tặng"
+    ],
+    "bestFor": [
+      "Đồ chơi, mô hình, móc khóa",
+      "Linh vật thương hiệu",
+      "Quà tặng trẻ em"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "toy comes alive",
+      "figure",
+      "mascot",
+      "magic moment"
+    ],
+    "stylePrompt": "Vertical shot at desk height. A small collectible figure or product stands perfectly still beside a pencil cup and a notebook. After a beat its eyes move, it tilts its head, looks into the lens, then takes one small step forward. Real toy materials with soft plastic shine, bright window light from behind, shallow focus, tiny believable movements, camera almost still, no hands, no text.",
+    "exampleSubject": "Mô hình linh vật thương hiệu tặng kèm"
   }
 ];
