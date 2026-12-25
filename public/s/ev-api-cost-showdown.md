@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So chi phí phần mềm thuê và mã nguồn mở
+>
+> **Lời tả:** Tách hóa đơn phần mềm hằng tháng thành bốn khoản có thể thay thế.
+>
+> **Từ khóa:** so sánh, chi phí, tài chính, phần mềm, mã nguồn mở, số liệu, tiền bạc, công nghệ
+
 # 80 · $420 SaaS Stack vs $0 Open-Source
 
 高价订阅栈与零成本开源平替 · AI 工作流与科技横评

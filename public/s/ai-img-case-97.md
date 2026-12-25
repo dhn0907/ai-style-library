@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thú Bông Len Đan Thủ Công (Knitted)
+>
+> **Lời tả:** Chú bò bông móc len tròn xoe nằm gọn trong lòng hai bàn tay, thấy rõ từng mũi len. Nắng ấm, nền nâu mờ.
+>
+> **Từ khóa:** thú bông, len, móc len, thủ công, đồ chơi, dễ thương, quà tặng
+
 # Cute and Cozy Knitted Doll (Thú Bông Len Đan Thủ Công (Knitted))
 
 - **Tag:** `@ai-img-case-97`

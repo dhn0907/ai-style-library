@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ vây hãm pháo đài
+>
+> **Lời tả:** Bản đồ khắc Candia nghiêng lên thành địa hình nổi khi hai mươi mốt năm trôi qua dọc bờ biển Crete.
+>
+> **Từ khóa:** bản đồ, lịch sử, chiến tranh, pháo đài, quân sự
+
 # Siege Fortress Diagram · 要塞攻城剖面图解
 
 [24-second demo](demo/index.html) · [Portrait](demo/index.html?aspect=9:16) · [Metadata](style.json)

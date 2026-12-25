@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3)
+>
+> **Lời tả:** Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, mở hộp, giao hàng, sân vườn, ngoài trời, nội thất, biến hình
+
 # Amazon Box Garden Unboxing (Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3))
 
 - **Tag:** `@veo-amazon-room-unboxing`

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt dây chuyền nhà máy
+>
+> **Lời tả:** Theo dòng chất lỏng qua nhà máy được cắt lớp, từ ống nạp đến ly thành phẩm đã tách.
+>
+> **Từ khóa:** nhà máy, sản xuất, quy trình, kỹ thuật, công nghiệp, mặt cắt
+
 # Industrial Flow Cutaway · 工业流程剖视动画
 
 Follow one stream through a machine. The opening pairs a glass of black crude with a glass of amber distillate. Between them, a section through the tower reveals how the two are related. Keep the cut face, pipe connections and flow direction visible as the camera moves.

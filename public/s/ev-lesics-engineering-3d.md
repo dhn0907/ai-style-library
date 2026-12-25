@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt động cơ điện 3D
+>
+> **Lời tả:** Tách rời động cơ và theo dòng điện từ cuộn dây đồng đến chiếc quạt đang quay.
+>
+> **Từ khóa:** kỹ thuật, động cơ, điện, máy móc, mặt cắt, 3D, giáo dục
+
 # Lesics 3D Physics & Machine Working
 
 **Lesics 高精密三维电机与物理拆解** · `lesics-engineering-3d` · 24 seconds · 30 fps

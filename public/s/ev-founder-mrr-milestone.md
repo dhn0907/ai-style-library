@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Cột mốc doanh thu của nhà sáng lập
+>
+> **Lời tả:** Theo lượt đăng ký đầu tiên qua cuốn sổ cái xanh ngọc đến mức doanh thu tháng năm chữ số.
+>
+> **Từ khóa:** doanh thu, khởi nghiệp, tài chính, số liệu, kinh doanh, tiền bạc
+
 # Fieldnote · The first $50,000
 
 A fictional subscription business tells its first year through one number. The violet coins carry Fieldnote’s folded-page mark. Their reeded edges echo the lines of the ledger paper.

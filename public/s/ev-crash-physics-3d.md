@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô phỏng va chạm xe 3D
+>
+> **Lời tả:** Theo chiếc xe hai cửa màu vàng vào đường hầm và xem lại khoảnh khắc cú va sượt làm đầu xe xoay đi.
+>
+> **Từ khóa:** ô tô, tai nạn, vật lý, va chạm, mô phỏng, 3D
+
 # 3D Vehicle Trajectory & Impact Physics
 
 三维车辆动力学与碰撞仿真演练 · 06-science-3d

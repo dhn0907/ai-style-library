@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So cách làm thủ công và dùng AI
+>
+> **Lời tả:** Chạy cùng một chỉnh sửa qua dòng thời gian rối rắm và qua một câu lệnh duy nhất.
+>
+> **Từ khóa:** so sánh, AI, quy trình, trước sau, năng suất, tự động hóa
+
 # 77 · 8 Hours Manual vs 4 Minutes AI
 
 传统苦力与 AI 效率暴击对比 · AI 工作流与科技横评

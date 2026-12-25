@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thế Giới Lego Thu Nhỏ Phiêu Lưu
+>
+> **Lời tả:** Người gạch nhựa đi từ phố xá xuống đáy biển, lên trạm vũ trụ rồi tới núi lửa phun trào. Chuyển cảnh nhanh, màu rực.
+>
+> **Từ khóa:** xếp hình, gạch nhựa, đồ chơi, phiêu lưu, núi lửa, đáy biển, vũ trụ
+
 # Miniature Lego World Adventure (Thế Giới Lego Thu Nhỏ Phiêu Lưu)
 
 - **Tag:** `@veo-lego-miniature-world`

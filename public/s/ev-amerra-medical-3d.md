@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt mô cơ thể 3D
+>
+> **Lời tả:** Theo làn sương mịn đi qua khoang mũi trong suốt đến bề mặt lớp niêm mạc.
+>
+> **Từ khóa:** y học, y tế, giải phẫu, mũi, cơ thể người, 3D, sức khỏe
+
 # Amerra Clinical 3D Tissue Cutaway
 ## Amerra 医疗三维器官与药理剖视
 

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Video giải thích đồ họa phẳng gọn gàng
+>
+> **Lời tả:** Người chạy bộ tí hon đẩy một công tắc khổng lồ. Mỗi sáng, một tín hiệu màu vẽ dần thói quen đang hình thành.
+>
+> **Từ khóa:** đồ họa phẳng, thói quen, giải thích, vector, phát triển bản thân
+
 # Clean Vector Explainer · 极简矢量视觉科普
 
 A white figure in a vermilion scarf leans into a switch bigger than its body. By the final shot the same switch clicks over unaided. Keep the camera side-on so the change in effort reads from the silhouette alone.

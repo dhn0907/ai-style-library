@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quay Tay Điện Thoại UGC 9:16 (Affiliate)
+>
+> **Lời tả:** Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.
+>
+> **Từ khóa:** thời trang, quần áo, phối đồ, bán hàng, thử đồ, người dùng thật, affiliate, video ngắn
+
 # Raw Handheld Smartphone UGC 9:16 (Quay Tay Điện Thoại UGC 9:16 (Affiliate))
 
 - **Tag:** `@ai-vid-ugc-handheld-9x16`

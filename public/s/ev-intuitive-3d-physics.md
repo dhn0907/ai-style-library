@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Vật lý 3D trực quan
+>
+> **Lời tả:** Theo các mũi tên đỏ quanh mạch điện vàng, rồi nhìn vào trong bóng bán dẫn để thấy điều gì khiến electron chuyển động.
+>
+> **Từ khóa:** vật lý, điện, khoa học, giáo dục, mạch điện, 3D
+
 # 138 · Intuitive 3D Physics / 直观三维物理演示
 
 A circuit floats in black space. Turn down the green control and the red arrows disappear, even as the battery voltage holds steady. A cut through the blue transistor reveals why.

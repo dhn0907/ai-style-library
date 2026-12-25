@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tuyến tàu lan rộng
+>
+> **Lời tả:** Theo tuyến đường sắt ven sông băng qua sông ra ngoại ô, từng ga một.
+>
+> **Từ khóa:** bản đồ, tàu điện, giao thông, thành phố, tăng trưởng
+
 # 109 · Metro Line Growth / 地铁线路年代生长图
 
 **1900 to 2026: How One Rail Grid Rewired a Megacity** follows the fictional Bay City Metro. The coastline, opening dates and distances illustrate a possible network history. The geographic map and typography take their cues from [@MetroLiner](https://www.youtube.com/@MetroLiner).

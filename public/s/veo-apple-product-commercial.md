@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quảng Cáo Công Nghệ Tối Giản (Apple Style)
+>
+> **Lời tả:** Tai nghe trắng bật mở giữa tia sáng trên nền đen, tách rời thành mạch điện và linh kiện bay, kết bằng logo viền sáng.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, công nghệ, tai nghe, linh kiện, nền đen, tối giản
+
 # Minimalist Tech Commercial (Quảng Cáo Công Nghệ Tối Giản (Apple Style))
 
 - **Tag:** `@veo-apple-product-commercial`

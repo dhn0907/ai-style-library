@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phim tài liệu đế chế công nghệ tông tối
+>
+> **Lời tả:** Theo một con chip đồ họa từ trình mô phỏng bay đến các tủ máy trong trung tâm dữ liệu AI.
+>
+> **Từ khóa:** công nghệ, doanh nghiệp, lịch sử, chip, AI, phim tài liệu
+
 # ColdFusion Dark Tech Documentary · ColdFusion 暗黑科技与商业纪实
 
 **NVIDIA | From Games to AI** follows one idea across five shots. A flight simulator redraws many pixels together. A parallel array shows how the work can be divided. The same visual pattern returns in rows of machines training a model.

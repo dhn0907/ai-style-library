@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Giới thiệu công cụ dòng lệnh nền kính mờ
+>
+> **Lời tả:** Cửa sổ dòng lệnh trong mờ trên màn hình cực quang, chạy một lệnh dựng bên cạnh cửa sổ xem trước trực tiếp.
+>
+> **Từ khóa:** lập trình, dòng lệnh, phần mềm, ra mắt, công nghệ
+
 # 19 · Neon Glass CLI & DevTool Launch (`cli-terminal-launch`)
 
 ## Aesthetic & Creator Use Case

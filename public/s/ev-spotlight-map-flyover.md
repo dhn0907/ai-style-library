@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ địa hình tối có đèn rọi
+>
+> **Lời tả:** Đèn rọi theo một thùng hàng vàng từ con tàu ở Honolulu đến sà lan đi Hilo.
+>
+> **Từ khóa:** bản đồ, vận chuyển, logistics, địa lý, tàu, 3D
+
 # Hawaii’s Logistics Problem
 
 A gold container is bound for Hilo. Why does its ship stop in Honolulu? The camera follows the box across the pier, then pulls back to show the second voyage.

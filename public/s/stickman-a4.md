@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** A4 · Kể chuyện ấm cúng
+>
+> **Lời tả:** Người que kể chuyện ấm cúng: cảnh đời thường nhiều màu và những khoảnh khắc dễ đồng cảm.
+>
+> **Từ khóa:** người que, đời thường, ấm áp, kể chuyện
+
 # Stickman A4 — Cozy Storytelling
 
 - **Source:** `doorlessai/stickman-video-director`

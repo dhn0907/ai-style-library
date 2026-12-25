@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên
+>
+> **Lời tả:** Một người ngồi trong phòng khách cầm loa phát sáng đổi màu, nhìn thẳng ống kính nói chuyện. Khung bán thân, máy đứng yên.
+>
+> **Từ khóa:** bán hàng, quảng cáo, sản phẩm, công nghệ, đánh giá, người dùng thật, loa, affiliate
+
 # Natural KOC Product Review (KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên)
 
 - **Tag:** `@veo-koc-product-review`

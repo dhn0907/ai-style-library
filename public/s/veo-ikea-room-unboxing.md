@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mở Hộp Nội Thất Tự Lắp Ráp (IKEA Style)
+>
+> **Lời tả:** Thùng giấy rung giữa căn phòng trống rồi nổ tung, giường, kệ và ghế bay vào đúng chỗ. Máy đặt cố định, nắng xiên cửa sổ.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, mở hộp, nội thất, phòng ngủ, lắp ráp, biến hình
+
 # IKEA Furniture Pop-Up Unboxing (Mở Hộp Nội Thất Tự Lắp Ráp (IKEA Style))
 
 - **Tag:** `@veo-ikea-room-unboxing`

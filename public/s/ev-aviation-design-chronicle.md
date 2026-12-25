@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt máy bay 3D kiểu điện ảnh
+>
+> **Lời tả:** Xoay quanh chiếc máy bay chở khách vùng cực, bóc lớp vỏ bạc và lần theo đường bay đã định hình đôi cánh của nó.
+>
+> **Từ khóa:** máy bay, hàng không, lịch sử, mặt cắt, kỹ thuật, 3D
+
 # Aviation Design Chronicle · 航空器设计编年史（电影感 CGI）
 
 **Aurora • Over the North Pole** is a fictional design study. The aircraft, dates, dimensions and performance figures illustrate a design story. The simplified polar chart is for screen use only.

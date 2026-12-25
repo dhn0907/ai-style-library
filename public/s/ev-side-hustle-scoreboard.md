@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bảng xếp hạng lợi nhuận nghề tay trái
+>
+> **Lời tả:** Đặt năm công việc kinh doanh của nhà sáng tạo lên cùng một bảng điểm chín mươi ngày.
+>
+> **Từ khóa:** xếp hạng, so sánh, kinh doanh, nghề tay trái, kiếm tiền, số liệu, tài chính
+
 # 79 · 5 Digital Models Ranked by Real ROI
 
 五大数字副业回报实测榜 · AI 工作流与科技横评

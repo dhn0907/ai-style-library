@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Biến Vật Thể Thành Kính Mờ 3D
+>
+> **Lời tả:** Cốc giấy mang đi hóa thành khối kính mờ phủ sương, chỉ logo xanh là rõ. Cốc lơ lửng trên nền xám, bóng đổ mềm.
+>
+> **Từ khóa:** kính mờ, trong mờ, sản phẩm, cà phê, đồ uống, quảng cáo, 3D
+
 # 3D Translucent Glass Transformation (Biến Vật Thể Thành Kính Mờ 3D)
 
 - **Tag:** `@ai-img-case-81`

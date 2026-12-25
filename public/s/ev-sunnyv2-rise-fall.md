@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phim tài liệu lên đỉnh rồi lụi tàn
+>
+> **Lời tả:** Một người trượt ván mất bốn năm gây dựng khán giả. Trong ba phút, 4,2 triệu người đăng ký rời đi.
+>
+> **Từ khóa:** nhà sáng tạo, YouTube, nổi tiếng, phim tài liệu, số liệu
+
 # Four Years in Gold
 
 A fictional skater reaches 14.2 million subscribers. Three minutes later, ten million remain. This 24-second demo runs at 30 fps with the `docu_drone` score.

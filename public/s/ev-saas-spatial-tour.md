@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Dạo quanh giao diện kính
+>
+> **Lời tả:** Không gian làm việc kính mờ nghiêng phối cảnh, con trỏ di chuyển có dàn dựng, hộp lệnh Command-K và số liệu trực tiếp.
+>
+> **Từ khóa:** phần mềm, ứng dụng, giao diện, giới thiệu, công nghệ, số liệu, 3D
+
 # 02 · Linear-Grade 3D Spatial SaaS Tour (`saas-spatial-tour`)
 
 ## Visual DNA & Storytelling Premise

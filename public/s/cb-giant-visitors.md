@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quái Vật Vẽ Tay Khổng Lồ Giữa Phố Thật
+>
+> **Lời tả:** Con mèo hồng nét vẽ tay to bằng dãy nhà nằm ngủ giữa phố tuyết có tàu điện và người đi bộ. Chữ vàng khổng lồ phía sau.
+>
+> **Từ khóa:** quái vật, mèo, đường phố, vẽ tay, áp phích, mùa đông
+
 # Giant Hand-Drawn Visitor on Real Street (Quái Vật Vẽ Tay Khổng Lồ Giữa Phố Thật)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`giant-visitors`)

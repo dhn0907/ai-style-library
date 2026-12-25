@@ -7,13 +7,14 @@ interface Props {
   tall?: boolean;
   playing?: boolean;
   muted?: boolean;
+  khung?: string;
 }
 
-export function StylePreview({ style, tall = false, playing = true, muted = true }: Props) {
+export function StylePreview({ style, tall = false, playing = true, muted = true, khung }: Props) {
   // 1. CLIP HOẶC ẢNH THẬT
-  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} />;
+  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} khung={khung} />;
 
-  const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : 'aspect-video max-h-[50vh]') : 'aspect-[16/10]';
+  const ratioClass = khung ?? (tall ? (style.customDemo ? 'h-64 sm:h-80' : 'aspect-video max-h-[50vh]') : 'aspect-[16/10]');
   const badgePos = tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3';
   const pauseClass = playing ? '' : 'anim-paused';
 

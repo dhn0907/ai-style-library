@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Lịch sử phẳng với nhân vật và bản đồ
+>
+> **Lời tả:** Hai phái viên thống nhất giá. Một lá cờ hạ xuống và Alaska đổi màu.
+>
+> **Từ khóa:** bản đồ, lịch sử, quốc gia, Alaska, đồ họa phẳng
+
 # Bold Flat History Character & Map / 粗线扁平历史人物与版图叙事
 
 [History Scope](https://www.youtube.com/@HistoryScope) · [Why Is Russia Like This?](https://www.youtube.com/watch?v=hJrYfw5dLVI)

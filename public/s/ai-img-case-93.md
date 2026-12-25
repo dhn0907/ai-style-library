@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chuyển Chất Liệu Kính Trong Suốt 3D
+>
+> **Lời tả:** Tay cầm chơi game trong suốt như thủy tinh, viền óng ánh xanh, tím, lục trên nền đen, bóng phản chiếu mờ dưới chân.
+>
+> **Từ khóa:** thủy tinh, kính, trong suốt, óng ánh, sản phẩm, công nghệ, tay cầm chơi game, 3D
+
 # Glass Retexturing (Chuyển Chất Liệu Kính Trong Suốt 3D)
 
 - **Tag:** `@ai-img-case-93`

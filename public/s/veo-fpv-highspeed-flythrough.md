@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** FPV Drone Bay Xuyên Tốc Độ Cao
+>
+> **Lời tả:** Máy quay bám sau lưng con ong lao dọc hành lang đông học sinh rồi vào phòng lớn. Ống kính mắt cá, người hai bên nhòe vì tốc độ.
+>
+> **Từ khóa:** góc nhìn thứ nhất, bay, tốc độ, con ong, trường học, mắt cá
+
 # High-Speed FPV Flythrough (FPV Drone Bay Xuyên Tốc Độ Cao)
 
 - **Tag:** `@veo-fpv-highspeed-flythrough`

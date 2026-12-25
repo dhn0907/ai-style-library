@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ lực trong kỹ thuật
+>
+> **Lời tả:** Theo dòng chảy qua đoạn ống thu hẹp, với mặt cắt, lực ép và phương trình giải thích chuyển động.
+>
+> **Từ khóa:** kỹ thuật, vật lý, sơ đồ, lực, dòng chảy, giáo dục
+
 # Engineering Force Diagram · 工程受力图解
 
 The Efficient Engineer’s Bernoulli thumbnail sets the visual hierarchy. A white streamline crosses a luminous blue pipe between two numbered stations. Brushed silver couplings carry the pipe out of frame. A mottled cobalt and wine background leaves deep shadows behind the equation.

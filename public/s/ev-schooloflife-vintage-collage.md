@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hoạt hình mảng màu phẳng về tình cảm
+>
+> **Lời tả:** Các ô chân dung, hai người ngồi lặng trên ghế sofa và chiếc đĩa hát nhảy kim, vẽ bằng mảng màu phẳng mép thô như giấy cắt.
+>
+> **Từ khóa:** tâm lý, tình cảm, các mối quan hệ, mảng màu, giấy cắt, kể chuyện
+
 # The School of Life Vintage Paper Collage
 
 人生学校复古黄色纸面拼贴哲学风 · 07-courses-books

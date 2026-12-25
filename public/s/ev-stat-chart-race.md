@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Đua cột số liệu
+>
+> **Lời tả:** Theo mười cột màu qua một nghìn năm đổi thứ hạng.
+>
+> **Từ khóa:** số liệu, biểu đồ, xếp hạng, so sánh, thống kê, lịch sử
+
 # 154 · Statistical Chart Race / 统计赛跑图
 
 The reference is the supplied Data Is Beautiful thumbnail for *What Kills Us?* The demo uses **simulated shares among ten causes**. The curves illustrate ranking changes and have no historical or medical authority.

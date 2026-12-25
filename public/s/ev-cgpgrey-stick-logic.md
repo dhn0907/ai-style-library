@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Người que cướp biển giải thích bầu cử
+>
+> **Lời tả:** Chín cướp biển người que bỏ phiếu chọn thuyền trưởng giữa ba ứng viên, nền màu tươi và bong bóng thoại.
+>
+> **Từ khóa:** người que, cướp biển, logic, bầu cử, giải thích
+
 # CGP Grey Monochrome Stick Logic · CGP Grey 极简黑白火柴人逻辑动画
 
 **Who Gets the Hat?** is a 24-second, 30 fps explanation of plurality voting. Nine pirates choose between three candidates. Four votes win the hat even though five pirates preferred somebody else. The new captain's first order gives the losing candidates a job.

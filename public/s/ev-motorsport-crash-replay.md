@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phát lại va chạm đua xe
+>
+> **Lời tả:** Bám luồng gió sau xe trước vào khúc cua nghiêng và dừng hình đúng lúc hai bánh xe chạm nhau.
+>
+> **Từ khóa:** đua xe, thể thao, tai nạn, va chạm, ô tô, 3D
+
 # Motorsport Crash Replay · 赛车事故三维复盘
 
 [Turn 4 Apex: 4.8G Slipstream Replay](demo/index.html) follows red car 27 as it leaves the wake of blue car 08 and clips its right rear. This fictional incident uses an illustrative 4.8 G peak. The model estimates approach speed from the racing spline. The contact pulse, slide loads and wake are authored for the replay.

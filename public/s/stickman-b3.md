@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** B3 · Tivi hoài cổ
+>
+> **Lời tả:** Chuyện bí ẩn hư cấu trên truyền hình lúc 3 giờ sáng theo kiểu tivi xưa, nhân vật trắng tròn trịa.
+>
+> **Từ khóa:** người que, tivi, hoài cổ, bí ẩn, đêm
+
 # Stickman B3 — Retro TV
 
 - **Source:** `doorlessai/stickman-video-director`

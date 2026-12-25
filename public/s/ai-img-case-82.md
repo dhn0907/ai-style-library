@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thành Phố Isometric 3D Dự Báo Thời Tiết
+>
+> **Lời tả:** Mô hình thành phố tí hon trên tấm đế vuông nhìn chéo từ trên cao, mây trôi giữa các tòa tháp. Nền xanh nhạt, dòng nhiệt độ ở trên.
+>
+> **Từ khóa:** thời tiết, thành phố, khối nghiêng, Thượng Hải, kiến trúc, mô hình, 3D
+
 # Signature City Weather Forecast (Thành Phố Isometric 3D Dự Báo Thời Tiết)
 
 - **Tag:** `@ai-img-case-82`

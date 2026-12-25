@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sân khấu tối so kích thước 3D
+>
+> **Lời tả:** Lia qua hàng thiên thể được tạc nổi từ Hyperion đến Ganymede, đường kính treo phía trên mặt sàn.
+>
+> **Từ khóa:** so sánh, kích thước, số liệu, vũ trụ, vệ tinh tự nhiên, 3D
+
 # Dark Studio 3D Scale Arena · 纯黑摄影棚级 3D 尺度排队对比
 
 A camera travels right along a row of moons and dwarf planets. Each world rests on the same charcoal floor, with the next larger body entering from the right. The first frame puts tiny, irregular Hyperion beside Mimas, Enceladus and Ceres.

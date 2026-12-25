@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Trôi giữa vũ trụ tĩnh lặng
+>
+> **Lời tả:** Trôi qua một thiên hà xoắn ốc, theo các sợi vật chất quanh khoảng trống rồi lùi ra đến chân trời của không gian nhìn thấy được.
+>
+> **Từ khóa:** vũ trụ, thiên hà, thiên văn, khoa học, thư giãn, 3D
+
 # Ambient Cosmos Odyssey · 氛围宇宙漫游片
 
 Use the white centre of a sphere as the pivot for a journey through scale. In the SEA reference, the blue upper rim carries most of the light. The lower hemisphere nearly disappears into black, leaving short copper glints. Keep that imbalance even as the camera moves.

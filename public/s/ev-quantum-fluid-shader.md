@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Trường sóng óng ánh
+>
+> **Lời tả:** Chất lỏng biến dạng chuyển từ hỗn loạn tự nhiên thành các sóng giao thoa nhịp nhàng.
+>
+> **Từ khóa:** trừu tượng, sóng, vật lý, nền chuyển động, chất lỏng
+
 # 18 · GLSL Iridescent Liquid Metal & Wavefield (`quantum-fluid-shader`)
 
 ## Visual DNA & Aesthetic Intent

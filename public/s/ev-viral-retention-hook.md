@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mở đầu 3 giây phá nhịp
+>
+> **Lời tả:** Giọt nước nhảy ngược vào ống nhỏ giọt, đặt ra câu hỏi níu người xem ở lại.
+>
+> **Từ khóa:** mở đầu, giữ chân người xem, video ngắn, lan truyền
+
 # 90 · 3-Second Pattern-Interrupt Hook
 
 黄金 3 秒完播钩子解剖

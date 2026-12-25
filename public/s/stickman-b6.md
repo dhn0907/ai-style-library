@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** B6 · Kể chuyện kiểu meme
+>
+> **Lời tả:** Cô bé đầu tròn viền đen dày thổi bông bồ công anh giữa đồng cỏ xanh rực. Phụ đề trắng to, nét mặt phóng đại, cắt cảnh nhanh.
+>
+> **Từ khóa:** người que, meme, hài hước, kể chuyện
+
 # Stickman B6 — Meme Story Animation
 
 - **Source:** `doorlessai/stickman-video-director`

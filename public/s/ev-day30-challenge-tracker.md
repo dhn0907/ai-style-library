@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bảng điểm thử thách 30 ngày
+>
+> **Lời tả:** Sổ đơn hàng của một thợ in đóng dấu từng lần bán được hàng và từng ngày vắng khách.
+>
+> **Từ khóa:** thử thách, bán hàng, số liệu, theo dõi, 30 ngày, kinh doanh
+
 # 75 · 30-Day Experiment Scoreboard
 
 30 天副业挑战实测榜

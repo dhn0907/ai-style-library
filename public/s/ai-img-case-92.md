@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hiệu Ứng 3D Nhảy Ra Khỏi Khung
+>
+> **Lời tả:** Người mặc áo khoác vest, đi giày thể thao đứng chống nạnh như nhô ra khỏi màn hình điện thoại cầm tay. Nền xám sạch.
+>
+> **Từ khóa:** điện thoại, nhô khỏi khung, nhân vật, mạng xã hội, 3D
+
 # Perspective 3D Pop-Out Effect (Hiệu Ứng 3D Nhảy Ra Khỏi Khung)
 
 - **Tag:** `@ai-img-case-92`

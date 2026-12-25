@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chiến dịch lịch sử 3D giàu không khí
+>
+> **Lời tả:** Vị chỉ huy ra hiệu qua khoảng trống giữa cơn bão. Tấm hải đồ vẽ tay theo hạm đội của ông qua eo biển.
+>
+> **Từ khóa:** lịch sử, chiến tranh, bản đồ, hải quân, chiến dịch, 3D
+
 # Epic History Atmospheric 3D Campaign · 史诗历史戏剧化三维战役画卷
 
 *The Narrow Sea* is a fictional naval passage. Leontes looks across the water, signals to the fleet, and the ships round an island while the ranks watch from the quay. The place, route and commander are original. The visual reference is the supplied [Epic History](https://www.youtube.com/@EpichistoryTv) montage, including the close profile, the low-angle gesture, the small italic portrait title and the painted chart.

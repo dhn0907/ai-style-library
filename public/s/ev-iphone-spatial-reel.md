@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quay giới thiệu điện thoại trong studio
+>
+> **Lời tả:** Điện thoại 3D trên phông nền ấm liền mạch, có sóng âm trực tiếp ở Dynamic Island và các thẻ vuốt được.
+>
+> **Từ khóa:** điện thoại, ứng dụng, sản phẩm, ra mắt, quảng cáo, 3D, công nghệ
+
 # 02 · 3D Smartphone App Showreel (`iphone-spatial-reel`)
 
 ## Visual DNA & Medium Identity

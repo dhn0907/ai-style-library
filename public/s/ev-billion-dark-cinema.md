@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phim luận về giàu có tông đen tối giản
+>
+> **Lời tả:** Quân tốt vàng tiến lên, cát rơi và một cầu thang vươn ra từ khối cẩm thạch đen.
+>
+> **Từ khóa:** tài chính, tiền bạc, làm giàu, tỷ phú, tối giản
+
 # Wealth in Chiaroscuro · 暗黑财富叙事电影
 
 *Quiet Discipline: The Silent Wealth Curve* runs for 24 seconds at 30 fps. Each shot lasts one 4.8-second bar of `docu_drone`. The small crown above the type returns as a coin die, then the opening king reappears at the summit.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Nội Thất Quiet Luxury Bảng Tên Tạp Chí
+>
+> **Lời tả:** Ghế bành vải bông màu kem đặt đè lên chữ xanh rêu khổng lồ, nền be phẳng. Chữ chú thích nhỏ xếp gọn như trang tạp chí.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, nội thất, ghế, sang trọng, tạp chí, tối giản
+
 # Quiet Luxury Furniture Nameplate (Nội Thất Quiet Luxury Bảng Tên Tạp Chí)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`quiet-luxury-furniture-nameplate-poster-style`)

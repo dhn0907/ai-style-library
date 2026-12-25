@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** A5 · Hoạt hình lịch sử
+>
+> **Lời tả:** Người que hoạt hình lịch sử: chuyện samurai ở Nhật Bản thời Edo.
+>
+> **Từ khóa:** người que, lịch sử, Nhật Bản, samurai
+
 # Stickman A5 — Historical Cartoon
 
 - **Source:** `doorlessai/stickman-video-director`

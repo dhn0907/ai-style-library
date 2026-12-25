@@ -5,11 +5,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES } from '../src/data/library.ts';
 import { TAM_AN } from '../src/data/demo.ts';
+import { NHOM_CON } from '../src/data/nhom-con.ts';
+import { mauMoi } from '../src/utils/moiThem.ts';
+import { tinhGanGiong } from '../src/utils/ganGiong.ts';
 import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 
 const anh = path.resolve(process.argv[2] || tmp('asl-anh-'));
 fs.mkdirSync(anh, { recursive: true });
-gioiHan(100);
+gioiHan(140);
 
 let dat = 0;
 const hong = [];
@@ -190,7 +193,7 @@ const DAU_FILE = { mp4: (b) => b.subarray(4, 8).toString() === 'ftyp', jpg: (b) 
 /** Bấm tải thật một mẫu ở mỗi nhóm rồi đọc file tải về. */
 async function taiMau() {
   const p = await trang('tải mẫu', base + '/');
-  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'mp4 jpg'], [DOC, 'mp4 jpg'], [DOC2, 'mp4 jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'mp4 jpg']]) {
+  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['anh-gap-giay', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'mp4 jpg'], [DOC, 'mp4 jpg'], [DOC2, 'mp4 jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'mp4 jpg']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const nutTai = await p.js(`return $$('.fixed button').map(b=>b.textContent).filter(t=>/^Tải (clip|ảnh) mẫu/.test(t))`);
     ok(nutTai.length === duoi.split(' ').length, `${id}: nút tải ${nutTai}`);
@@ -274,6 +277,110 @@ async function biaVaClip() {
   p.xong();
 }
 
+/** Nhóm con đã gom và bộ lọc "Mới thêm". */
+async function nhomConVaMoi() {
+  const p = await trang('nhóm con và mới thêm', base + '/');
+  for (const [t, loai] of [['Ảnh AI', 'image'], ['Video AI', 'video']]) {
+    const hang = `[...nut('Tất cả nhóm con').parentElement.querySelectorAll('button')]`;
+    const ten = await p.js(tab(t) + `return ${hang}.slice(1).map(b=>b.textContent)`);
+    ok(ten.join() === NHOM_CON[loai].join(), `${t}: nhóm con là ${ten}`);
+    for (const n of ten) {
+      const so = await p.js(`${hang}.find(b=>b.textContent===${JSON.stringify(n)}).click();await new Promise(k=>setTimeout(k,60));` + hetThe + `return $$('article').length`);
+      const dung = STYLES.filter((s) => s.category === loai && s.subCategory === n).length;
+      ok(so === dung, `${t} / ${n}: hiện ${so}, đúng là ${dung}`);
+    }
+  }
+  const moi = mauMoi(STYLES);
+  const thay = await p.js(tab('Mới thêm') + hetThe + tenThe);
+  ok(thay.length === moi.size && STYLES.filter((s) => moi.has(s.id)).every((s) => thay.includes(s.nameVi)), `"Mới thêm" hiện ${thay.length}, đúng là ${moi.size}`);
+  await p.go('gấp giấy');
+  ok((await p.js(tenThe))[0] === 'Thế Giới Gấp Giấy', 'tìm trong "Mới thêm"');
+  p.xong();
+}
+
+/** Mẫu gần giống trong chi tiết: đủ 4, bấm chuyển mẫu, đóng một lần là về thư viện. */
+async function ganGiong(w, h) {
+  const p = await trang(`gần giống ${w}`, `${base}/#/mau/anh-gap-giay`, { w, h });
+  const dung = tinhGanGiong(STYLES);
+  const ten = (id) => STYLES.find((s) => s.id === id).nameVi;
+  const doc = `$$('[data-gan-giong] p').map(e=>e.textContent)`;
+  await p.doi(`${doc}.length===4`, '4 mẫu gần giống');
+  const hien = await p.js(`return ${doc}`);
+  ok(hien.join() === dung['anh-gap-giay'].map(ten).join(), 'mẫu gần giống đúng bảng tính sẵn: ' + hien);
+  await p.js(`$('[data-gan-giong]').scrollIntoView()`);
+  await p.doi(`$$('[data-gan-giong] img').every(i=>i.naturalWidth)`, 'hình mẫu gần giống');
+  await p.vua('mẫu gần giống');
+  await p.chup(`gan-giong-${w}.png`);
+  await p.js(`$('[data-gan-giong] [aria-label^="Mở mẫu"]').click()`);
+  await p.doi(`$('.fixed h2').textContent===${JSON.stringify(hien[0])}&&location.hash==='#/mau/${dung['anh-gap-giay'][0]}'`, 'chuyển sang mẫu gần giống');
+  ok(await p.js(`return $('[data-gan-giong]').parentElement.scrollTop===0`), 'mẫu mới đọc lại từ đầu');
+  await p.js(`nut('Đóng').click()`);
+  await p.doi(`!$('.fixed h2')&&!location.hash&&$('article')`, 'đóng một lần là về thư viện');
+  // Link kiểu cũ ?style= vẫn mở được và đóng được
+  await p.mo(`${base}/?style=ev-vox-halftone`);
+  await p.doi(`$('.fixed h2')?.textContent==='Bản đồ nổi và hạt in báo chí'`, 'link ?style= mở đúng mẫu');
+  await p.js(`nut('Đóng').click()`);
+  await p.doi(`!$('.fixed h2')&&$('article')`, 'đóng được mẫu mở từ ?style=');
+  p.xong();
+}
+
+/** So sánh: chọn 2-3 thẻ, xem cạnh nhau, copy đúng mẫu, Back và Esc quay lại, link mở thẳng. */
+async function soSanh(w, h, dark) {
+  const p = await trang(`so sánh ${w}`, base + '/', { w, h, dark });
+  await p.js(tab('Mới thêm') + `nut('So sánh').click()`);
+  await p.doi(`$('[data-thanh-so]')`, 'thanh so sánh');
+  ok(await p.js(`return $('[data-thanh-so] button:not([aria-label])').disabled&&!$('article [aria-label^="Yêu thích"]')`), `${w}: chưa đủ 2 mẫu thì nút xem bị khóa`);
+  await p.js(`for(const a of $$('article').slice(0,4)){a.click();await new Promise(k=>setTimeout(k,50))}`);
+  ok(await p.js(`return $$('article [aria-pressed=true]').length===3&&document.body.textContent.includes('So sánh tối đa 3 mẫu')&&!location.hash`), `${w}: chọn tối đa 3, không mở chi tiết`);
+  await p.vua('thanh so sánh');
+  await p.js(`scrollTo(0,${w < 500 ? 700 : 330})`);
+  await p.doi(`$('article [data-bia]').naturalWidth`, 'bìa thẻ đang chọn');
+  await p.chup(`so-sanh-chon-${w}.png`);
+  const ten = await p.js(tenThe);
+  ok(await p.js(`const o=$$('[data-thanh-so] button').map(b=>b.getBoundingClientRect());return o.every((r,i)=>!i||o[i-1].right<=r.left+1)`), `${w}: nút trên thanh so sánh đè lên nhau`);
+  await p.js(`$('[data-thanh-so] button:not([aria-label])').click()`);
+  await p.doi(`$$('[data-so-sanh] section [data-bia]').filter(i=>i.naturalWidth).length===3`, '3 demo cạnh nhau', 12000);
+  const d = await p.js(`return $$('[data-so-sanh] section').map(s=>{const r=s.getBoundingClientRect(),k=s.firstElementChild.getBoundingClientRect();return{t:Math.round(r.top),b:r.bottom,h:k.height,fit:getComputedStyle(s.querySelector('[data-bia]')).objectFit}})`);
+  ok(d.every((x) => x.t >= 0 && x.b <= h && x.h > 150 && x.fit === 'contain'), `${w}: cả 3 demo phải nằm trọn màn hình ${JSON.stringify(d)}`);
+  ok((new Set(d.map((x) => x.t)).size === 1) === w > 500, `${w}: máy tính xếp cột, điện thoại xếp chồng`);
+  await p.vua('khung so sánh');
+  await p.chup(`so-sanh-${w}.png`);
+  await p.js(`$$('[data-so-sanh] section')[1].querySelector('h3').closest('button').click()`);
+  await p.doi(`$('.fixed h2')?.textContent===${JSON.stringify(ten[1])}`, 'mở chi tiết từ so sánh');
+  await p.js(`nut('Đóng').click()`);
+  await p.doi(`$$('[data-so-sanh] section').length===3`, 'đóng chi tiết thì về so sánh');
+  const link = await p.js(`return location.href`);
+  await p.phim('Escape');
+  await p.doi(`!$('[data-so-sanh]')&&$('[data-thanh-so]')&&!location.hash`, 'Esc về lại chỗ chọn');
+  await p.js(`$('[data-thanh-so] [aria-label="Thoát so sánh"]').click()`);
+  await p.doi(`!$('[data-thanh-so]')&&$('article [aria-label^="Yêu thích"]')`, 'thoát so sánh trả lại thẻ thường');
+  await p.mo(link);
+  await p.doi(`$$('[data-so-sanh] section').length===3`, 'link so sánh mở thẳng');
+  // Hai mẫu có clip: clip phải chạy cạnh nhau
+  await p.mo(`${base}/#/so-sanh/ev-vox-halftone,${DOC}`);
+  await p.doi(`$$('[data-so-sanh] video').filter(v=>v.readyState>=2&&!v.paused).length===2`, 'hai clip chạy cạnh nhau', 15000);
+  await p.vua('so sánh hai clip');
+  await p.chup(`so-sanh-clip-${w}.png`);
+  await p.mo(`${base}/#/so-sanh/khong-co,ev-vox-halftone`);
+  await p.doi(`!$('[data-so-sanh]')&&!location.hash&&document.body.textContent.includes('không còn đủ 2 mẫu')`, 'báo link so sánh hỏng');
+  if (w > 500) {
+    await p.mo(`${base}/#/mau/anh-gap-giay`);
+    await p.js(`nut('So sánh với 2 mẫu đầu').click()`);
+    await p.doi(`$$('[data-so-sanh] section').length===3&&$('[data-so-sanh] h3').textContent==='Thế Giới Gấp Giấy'`, 'so sánh từ chi tiết');
+  }
+  p.xong();
+}
+
+/** Dùng bảng nhớ tạm nên chạy chung hàng với bài copy. */
+async function copyTrongSoSanh() {
+  const p = await trang('copy trong so sánh', `${base}/#/so-sanh/anh-gap-giay,anh-dat-nan`, { w: 390, h: 844 });
+  await p.js(`await navigator.clipboard.writeText('chưa chép');$$('[data-so-sanh] section')[1].querySelectorAll('button')[1].click()`);
+  await p.doi(`(await navigator.clipboard.readText()).includes('Nhân Vật Đất Nặn')`, 'copy đúng mẫu được chọn');
+  const chu = await p.js(`return navigator.clipboard.readText()`);
+  ok(chu.startsWith('Claude, ') && chu.includes('/anh-mau/atlas/anh-dat-nan.webp') && !chu.includes('Gấp Giấy'), 'đoạn copy trong so sánh: ' + chu);
+  p.xong();
+}
+
 async function chanLuuTru() {
   const p = await trang('chặn localStorage', base + '/', { init: `Object.defineProperty(window,'localStorage',{get(){throw new DOMException('chặn','SecurityError')}});` });
   await p.js(`nut('Yêu thích ').click();` + tab('Yêu thích'));
@@ -285,7 +392,7 @@ async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
   const p = await trang(ma, base + '/', { w, h, dark });
   await p.vua('trang đầu');
-  for (const [t, f] of [['Video AI', 'video'], ['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
+  for (const [t, f] of [['Mới thêm', 'moi-them'], ['Ảnh AI', 'anh-ai'], ['Video AI', 'video'], ['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
     await p.js(tab(t) + `scrollTo(0,${w < 500 ? 520 : 330})`);
     // Ảnh động nặng: chỉ cần đã hiện, không chờ tải hết mọi khung
     await p.doi(`$$('article img').slice(0,2).every(i=>i.naturalWidth)`, `hình nhóm ${t}`, 20000);
@@ -293,7 +400,7 @@ async function giaoDien(w, h, dark) {
     await p.chup(`luoi-${f}-${ma}.png`);
   }
   ok(await p.js(tab('Tất cả') + hetThe + `return !document.body.textContent.includes('Chưa có hình mẫu')`), `${ma}: còn thẻ chưa có hình`);
-  for (const [id, f] of [[DOC, 'doc'], [DOC2, 'doc-cho-pug'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh']]) {
+  for (const [id, f] of [[DOC, 'doc'], [DOC2, 'doc-cho-pug'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh'], ['anh-khac-go-nhat', 'anh-moi']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const M = `($('.fixed [data-chinh]')||$('.fixed [data-bia]'))`;
     {
@@ -319,7 +426,8 @@ const chay = async (viec) => {
 };
 // Chạy hai đợt: mở quá nhiều trang có clip cùng lúc làm máy nghẽn và bài kiểm trượt oan
 await chay([nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip]);
-await chay([() => thichVaLink().finally(copyChoAi), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)]);
+await chay([nhomConVaMoi, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
+await chay([() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)]);
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);
 if (hong.length) console.error(`Hỏng ${hong.length}, đạt ${dat}:\n- ${hong.join('\n- ')}`);

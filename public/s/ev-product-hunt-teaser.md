@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Video ngày ra mắt sản phẩm
+>
+> **Lời tả:** Đối chiếu cách làm trước và sau, thẻ sản phẩm 3D lật mặt, lời của người làm ra và cột mốc ngày ra mắt.
+>
+> **Từ khóa:** ra mắt, sản phẩm, trước sau, so sánh, quảng cáo, khởi nghiệp, 3D
+
 # 07 · Product Hunt #1 Launch Teaser (`product-hunt-teaser`)
 
 ## Visual DNA & Storytelling Premise

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Khoa học vũ trụ đồ họa phẳng
+>
+> **Lời tả:** Chuyến thám hiểm bên bờ biển theo chùm sáng trắng đi qua khối pha lê vào bầu trời đầy màu sắc.
+>
+> **Từ khóa:** khoa học, vũ trụ, ánh sáng, đồ họa phẳng, giáo dục
+
 # Kurzgesagt Bold Vector Cosmos · Kurzgesagt 高饱和扁平矢量宇宙科普
 
 **A Rainbow in a Crystal / 晶体里的彩虹** follows a pilot and a robot as they lift a crystal out of the spray, test it and watch white light separate into colors. The 24-second demo runs at 30 fps. Its five shots share one visual anchor, a lilac prism with a white glint on its upper point.

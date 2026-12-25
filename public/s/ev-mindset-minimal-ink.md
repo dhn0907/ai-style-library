@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bài luận tư duy nét mực tối giản
+>
+> **Lời tả:** Người đọc lạc mất chỗ đang đọc. Chiếc chuông đỏ nhỏ chỉ cách tìm lại.
+>
+> **Từ khóa:** tư duy, phát triển bản thân, tập trung, tối giản, vẽ tay
+
 # Minimal Ink Mindset Essays · 极简思维哲理动画
 
 **The Noise Subtraction Principle** follows a reader who loses their place after a single ping. Keep the book, bell and reader recognizable at every scale.

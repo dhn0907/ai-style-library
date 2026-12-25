@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô phỏng tiến hóa bằng các cục tròn
+>
+> **Lời tả:** Xem hai cục tròn tranh nhau bữa trưa, rồi theo cái giá của trận đánh đó qua năm mươi thế hệ.
+>
+> **Từ khóa:** tiến hóa, sinh học, mô phỏng, khoa học, lý thuyết trò chơi
+
 # Evolutionary Blob Agents · 进化智能体斑点模拟
 
 **Day 1 to Generation 50: How Cooperation Emerges** · 24 seconds · 30 fps · `bento_warm`

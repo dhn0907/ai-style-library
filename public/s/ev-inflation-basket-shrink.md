@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sức mua và hàng bớt lượng
+>
+> **Lời tả:** Theo 100 đô la qua lối đi siêu thị, cân gói hàng đã nhẹ đi và so tiền mặt với một phương án giả định chống lạm phát theo chỉ số giá tiêu dùng.
+>
+> **Từ khóa:** lạm phát, tài chính, tiền bạc, giá cả, kinh tế, so sánh, siêu thị
+
 # 65 · The $100 inflation test
 
 A 24-second, 30 fps grocery experiment for 1920 × 1080 and 1080 × 1920. A fixed sum buys less over time. A separate example shows how the same price can buy a smaller package.

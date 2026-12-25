@@ -7,6 +7,8 @@ interface Props {
   tall: boolean;
   playing: boolean;
   muted: boolean;
+  /** Lớp chiều cao của khung khi so sánh: hiện trọn hình trong khung này thay cho 16:10. */
+  khung?: string;
 }
 
 type TrangThai = 'cho' | 'xong' | 'loi';
@@ -42,7 +44,7 @@ function useViTri(luonXem: boolean) {
 }
 
 /** Ảnh bìa nhẹ hiện trước, clip hoặc ảnh lớn chồng lên khi đã tải; luôn có dòng trạng thái khi chưa có hình. */
-export function HinhMau({ style, tall, playing, muted }: Props) {
+export function HinhMau({ style, tall, playing, muted, khung: khungSo }: Props) {
   const { ref, gan, trong } = useViTri(tall);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const clipUrl = (tall && style.clipDayDu) || style.demoVideoUrl || '';
@@ -91,8 +93,8 @@ export function HinhMau({ style, tall, playing, muted }: Props) {
 
   const khung = !tall ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
   // Hình dọc trên thẻ ngang: hiện trọn khung trên nền bìa làm mờ để không cắt mất đầu người
-  const docTrenThe = !tall && Boolean(biaUrl) && ratio !== null && ratio < 0.8;
-  const fit = tall || docTrenThe ? 'object-contain' : 'object-cover';
+  const docTrenThe = !tall && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
+  const fit = tall || khungSo || docTrenThe ? 'object-contain' : 'object-cover';
   const lop = `absolute inset-0 w-full h-full ${fit}`;
   const motion =
     tall || clipUrl
@@ -116,7 +118,7 @@ export function HinhMau({ style, tall, playing, muted }: Props) {
   );
 
   return (
-    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${tall ? '' : 'aspect-[16/10]'} overflow-hidden bg-neutral-900 ${playing ? '' : 'anim-paused'}`} style={khung}>
+    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${khungSo ?? (tall ? '' : 'aspect-[16/10]')} overflow-hidden bg-neutral-900 ${playing ? '' : 'anim-paused'}`} style={khung}>
       {docTrenThe && bia === 'xong' && <img src={biaUrl} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60" />}
       {biaUrl && (
         <img

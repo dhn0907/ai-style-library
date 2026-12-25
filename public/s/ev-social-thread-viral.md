@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phân tích bài đăng và đoạn chat
+>
+> **Lời tả:** Chuỗi bài đăng mạng xã hội nghiêng góc 3D đi cùng trích đoạn chat nhóm và hiệu ứng phóng to làm nổi.
+>
+> **Từ khóa:** mạng xã hội, bài đăng, tin nhắn, video ngắn, lan truyền, 3D
+
 # 09 · Viral X Thread & Chat Receipts (`social-thread-viral`)
 
 ## Visual DNA & Storytelling Premise

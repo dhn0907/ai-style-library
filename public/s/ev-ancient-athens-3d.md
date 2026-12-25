@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phục dựng đền cổ điển 3D
+>
+> **Lời tả:** Bay qua mái đá cẩm thạch, ngước nhìn trán tường có tranh vẽ rồi băng qua sảnh râm về phía ánh sáng.
+>
+> **Từ khóa:** lịch sử, kiến trúc, đền cổ, Hy Lạp, Athens, phục dựng, 3D
+
 # Ancient Monument Full 3D Reconstruction · 古雅典与经典神庙纯 3D 建筑漫游
 
 [Demo](demo/index.html) · 24 seconds · 30 fps · 16:9 and 9:16 · `minimal_pad`

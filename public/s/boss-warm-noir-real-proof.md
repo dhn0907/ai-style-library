@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tối Ấm 100% Bằng Chứng Thật (Warm Noir)
+>
+> **Lời tả:** Luật 80-15-5: 80% nền nâu-than #110F0E, 15% chữ kem & 100% ảnh chụp màn hình thật (GitHub, sách, số liệu), 5% vàng mật #E5A93C và đỏ gạch bỏ rác.
+>
+> **Từ khóa:** bằng chứng, ảnh chụp màn hình, nền tối, tông ấm
+
 # Warm Noir Real-Proof Documentary
 
 - **80% Background:** `#110F0E` espresso charcoal + subtle warm honey diagonal light

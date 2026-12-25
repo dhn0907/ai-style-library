@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Các lớp công cụ của người làm một mình
+>
+> **Lời tả:** Tách dây chuyền sản xuất một người thành bốn tấm kính và theo một ý tưởng đi qua từng tấm.
+>
+> **Từ khóa:** công cụ, nhà sáng tạo, quy trình, tách lớp, công nghệ
+
 # 82 · Solo Creator Tech Stack Layers
 
 An exploded assembly drawing for a studio that fits on one desk. The same three source slips become writing, frames, and two delivered formats.

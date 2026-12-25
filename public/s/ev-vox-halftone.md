@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ nổi và hạt in báo chí
+>
+> **Lời tả:** Lần theo bờ biển Vancouver từ quỹ đạo, rồi xem một tòa tháp mảnh chạm xuống mặt phố ra sao.
+>
+> **Từ khóa:** bản đồ, báo chí, thành phố, kiến trúc, Vox, 3D
+
 # Vox Documentary Editorial & Relief Map
 ## Vox 深度新闻地形图与批注画风
 

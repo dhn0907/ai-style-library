@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ hai hướng dòng tiền
+>
+> **Lời tả:** Một khoản lương chia đôi: trả góp xe hoặc mua cổ phần có thể trả cổ tức.
+>
+> **Từ khóa:** tài chính, dòng tiền, so sánh, đầu tư, tiền bạc, cổ phiếu, tiết kiệm
+
 # 63 · Paycheck Leak vs Asset Flywheel
 
 **Two routes for one paycheck** runs for 24 seconds at 30 fps. The opening composition follows the supplied thumbnail for [Rich Dad Poor Dad by Robert Kiyosaki (Detailed Summary)](https://www.youtube.com/watch?v=eDa1U9qJKxo) from Escaping Ordinary (B.C Marx). The subsequent shots use the two characters to explain a car loan, a possible dividend and reinvestment. The channel figures in `style.json` come from the supplied December 12, 2026 snapshot.

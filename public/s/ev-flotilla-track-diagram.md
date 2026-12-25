@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ đường đi của đội tàu
+>
+> **Lời tả:** Theo hai vệt trắng băng qua biển đêm và xem thứ tự sự kiện đảo ngược.
+>
+> **Từ khóa:** bản đồ, tàu thủy, hải quân, lịch sử, sơ đồ
+
 # Flotilla Track Diagram · 舰队航迹作战图解
 
 Keep the whole story on one deep-blue chart. Follow the Historigraph reference with a grass-green keyline, heavy yellow headline, full-colour ensigns and two distinct scales of silhouette. Use pale foam to separate gold decks and cyan hulls from the water. Keep the brightest white for the broken tracks. Each orange flash settles into a smaller ember.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Giao diện nhiễu sóng công nghiệp
+>
+> **Lời tả:** Khung hình vàng và đen than tương phản mạnh, chữ vát góc, bảng số đo và những cú cắt lệch màu RGB.
+>
+> **Từ khóa:** cyberpunk, nhiễu sóng, công nghệ, tương lai, giao diện
+
 # 40 · High-Voltage Cyber Yellow Glitch HUD (`cyberpunk-glitch`)
 
 ## Visual DNA & Aesthetic Intent

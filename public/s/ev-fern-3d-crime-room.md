@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hiện trường vụ án 3D góc nghiêng
+>
+> **Lời tả:** Cánh cửa thép mở ra. Theo bảy giây bước qua hầm két, rồi đọc lộ trình trên sơ đồ mặt bằng.
+>
+> **Từ khóa:** vụ án, điều tra, tội phạm, bí ẩn, sơ đồ, 3D
+
 # Seven Seconds in Room B (Director's Cut)
 
 A fictional reconstruction of a 6.60 m walk through a vault corridor. The first step, the interruption of a crimson beam and the final footprint give the viewer three points in time to compare. The closing plan shows the route from above.

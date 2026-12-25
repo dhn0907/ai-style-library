@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Câu đố 5 giây đếm ngược
+>
+> **Lời tả:** Ba lần gấp, một cái lỗ và năm giây để đoán kết quả.
+>
+> **Từ khóa:** câu đố, đếm ngược, tương tác, video ngắn, giữ chân người xem
+
 # 73 · 5-Second Brain-Teaser Quiz Reel
 
 5 秒倒计时互动竞猜短片

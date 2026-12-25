@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô Hình Bàn Làm Việc Nhựa Retro 3D
+>
+> **Lời tả:** Máy dự báo thời tiết bằng nhựa bóng màu kẹo trên bàn học, quanh là cốc mặt cười, giấy nhớ và đám mây nhỏ. Nắng ấm qua cửa sổ.
+>
+> **Từ khóa:** sản phẩm, đồ chơi, nhựa, bàn làm việc, thời tiết, dễ thương, hoài cổ, 3D
+
 # Candy Plastic Retro Desk Diorama (Mô Hình Bàn Làm Việc Nhựa Retro 3D)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`candy-plastic-retro-desk-diorama-style`)

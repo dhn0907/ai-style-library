@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bay ngang các hành tinh ngoài vũ trụ
+>
+> **Lời tả:** Theo tàu Voyager 1 đi qua các dải mây Sao Mộc và vành đai Sao Thổ, rồi vào không gian giữa các vì sao.
+>
+> **Từ khóa:** vũ trụ, hành tinh, thiên văn, khoa học, tàu vũ trụ, 3D
+
 # Astrum Deep Space Planetary Visualizer
 ## Astrum 深空行星渲染与航天科普
 

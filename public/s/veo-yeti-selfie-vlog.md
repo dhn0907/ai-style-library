@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Vlog Selfie Sinh Vật Hài Hước (Viral Shorts)
+>
+> **Lời tả:** Người tuyết lông trắng mặc áo thun cầm gậy tự quay trong rừng nắng, vừa nói vừa nhăn mặt trước ống kính.
+>
+> **Từ khóa:** vlog, tự quay, người tuyết, hài hước, rừng, video ngắn, nhân vật
+
 # Viral Creature Selfie Vlog (Vlog Selfie Sinh Vật Hài Hước (Viral Shorts))
 
 - **Tag:** `@veo-yeti-selfie-vlog`

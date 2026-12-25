@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Công trình xây dựng 3D cách điệu
+>
+> **Lời tả:** Tàu hàng tiến đến cây cầu thấp. Bốn đối trọng hạ xuống khi mặt đường nâng lên cao hơn cột buồm.
+>
+> **Từ khóa:** xây dựng, cầu, kỹ thuật, công trình, tàu, 3D
+
 # Hoog Stylized 3D Architectural Explainer
 ## Hoog 电影感纯三维模型科普重构
 

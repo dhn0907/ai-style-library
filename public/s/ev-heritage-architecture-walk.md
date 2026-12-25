@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Dạo bước qua kiến trúc di sản
+>
+> **Lời tả:** Hạ từ mái ngói xuống quảng trường La Mã, đi dưới các vòm cẩm thạch và xem mái được dựng lên từng vì kèo.
+>
+> **Từ khóa:** kiến trúc, lịch sử, di sản, La Mã, xây dựng
+
 # 111 · Heritage Architecture Walk · 古迹建筑三维漫游
 
 [Forum & Colonnade: Rebuilding Stone by Stone](demo/index.html) runs 24 seconds at 30 fps. Five camera moves follow the 4.8-second bars of `docu_drone`.

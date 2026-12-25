@@ -69,7 +69,7 @@ async function nhom(ten, w, h, phan = 0, soPhan = 1) {
   delete dang[`${ten} ${w}px phần ${phan + 1}`];
 }
 
-const viec = [nhom('Tự sáng tạo', 1300, 900), nhom('Ảnh AI', 1300, 900), nhom('Video AI', 1300, 900), ...[0, 1, 2].map((i) => nhom('Explainer 3D', 1300, 900, i, 3)), nhom('Art Motion', 1300, 900), nhom('Stickman', 1300, 900), nhom('Stickman', 390, 844), nhom('Video AI', 390, 844), nhom('Ảnh AI', 390, 844)];
+const viec = [nhom('Tự sáng tạo', 1300, 900), ...[0, 1].map((i) => nhom('Ảnh AI', 1300, 900, i, 2)), nhom('Video AI', 1300, 900), ...[0, 1, 2].map((i) => nhom('Explainer 3D', 1300, 900, i, 3)), nhom('Art Motion', 1300, 900), nhom('Stickman', 1300, 900), nhom('Stickman', 390, 844), nhom('Video AI', 390, 844), ...[0, 1, 2, 3].map((i) => nhom('Ảnh AI', 390, 844, i, 4))];
 for (const r of await Promise.allSettled(viec)) if (r.status === 'rejected') hong.push(String(r.reason));
 const ke = `${tong.man} màn hình, ${tong.the} lượt thẻ: ${tong.hinh} có hình, ${tong.chu} có dòng trạng thái, ${tong.do} hiện nhưng chưa tải xong, ${tong.trong} trống`;
 if (hong.length) console.error(`Hình chưa đạt (${ke}). Hỏng ${hong.length}:\n- ${hong.join('\n- ')}`);

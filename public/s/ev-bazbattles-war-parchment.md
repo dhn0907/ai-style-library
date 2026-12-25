@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ trận chiến giấy da và huy hiệu
+>
+> **Lời tả:** Các chân dung màu ngà và cờ hiệu mạ vàng theo dõi hai đạo quân trên bản đồ địa hình đỏ thẫm.
+>
+> **Từ khóa:** bản đồ, lịch sử, chiến tranh, trận đánh, quân sự, giấy da, 3D
+
 # BazBattles Illuminated Battle Map · 古地图兵推与纹章动画
 
 [The Battle of the Drava](demo/index.html) · [Metadata](style.json) · [BazBattles reference](https://www.youtube.com/watch?v=x2hZxIvX59M)

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thủ thuật y khoa và ca sinh 3D
+>
+> **Lời tả:** Theo dõi một ca sinh từ đường rạch đầu tiên đến mũi khâu cuối, có cận cảnh phẫu thuật và dòng thời gian bốn giai đoạn.
+>
+> **Từ khóa:** y học, y tế, phẫu thuật, sinh con, bệnh viện, 3D, sức khỏe
+
 # Clinical Procedures & Childbirth in 3D · 临床手术／分娩流程 3D
 
 Use the operating field as the setting for the entire explanation. The reference is the RMH Animations cesarean birth thumbnail. Its strongest gesture is the diagonal between two gloved hands, with one supporting the head and the other supporting the hips.

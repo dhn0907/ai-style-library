@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Danh Thiếp Kiểu Mã Code (JSON Card)
+>
+> **Lời tả:** Bàn tay cầm tấm danh thiếp trông như cửa sổ soạn mã nền tối, thông tin viết thành dòng code nhiều màu. Phía sau là văn phòng mờ.
+>
+> **Từ khóa:** danh thiếp, lập trình, mã nguồn, công nghệ, văn phòng
+
 # Code Style Business Card (Danh Thiếp Kiểu Mã Code (JSON Card))
 
 - **Tag:** `@ai-img-case-80`

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** B5 · Nhân vật dẫn chuyện
+>
+> **Lời tả:** Video giải thích về việc nhờ giúp đỡ, có người dẫn riêng biệt và các nhân vật que giàu biểu cảm.
+>
+> **Từ khóa:** người que, người dẫn, giải thích, thuyết trình
+
 # Stickman B5 — Avatar Explainer
 
 - **Source:** `doorlessai/stickman-video-director`

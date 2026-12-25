@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hoạt hình thuật toán
+>
+> **Lời tả:** Hai luồng tìm kiếm vượt dòng sông mực tím và cùng vạch ra một đường đi ngắn nhất.
+>
+> **Từ khóa:** thuật toán, toán học, lập trình, tìm đường, giáo dục
+
 # Algorithm Waves on Canvas · 算法形态渐变画布
 
 [Dijkstra vs A*: Watching Search Waves Collide](demo/index.html) · 24 seconds · 30 fps · `minimal_pad`

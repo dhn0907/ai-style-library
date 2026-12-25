@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quảng Cáo Đồ Uống Bung Nước Đa Sắc
+>
+> **Lời tả:** Chai nước cam nghiêng giữa tia nước bắn tung, sau lưng là chữ khối xanh trắng cỡ lớn trên nền cam rực.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, đồ uống, nước giải khát, thể thao, bắn nước
+
 # Multi-Color Beverage Splash Ad (Quảng Cáo Đồ Uống Bung Nước Đa Sắc)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`multi-color-beverage-splash-ad-system-style`)

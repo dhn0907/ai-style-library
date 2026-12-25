@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** B2 · Vẽ tay nhiều màu
+>
+> **Lời tả:** Người que vẽ tay nhiều màu: phòng ngủ yên tĩnh và một dòng suy nghĩ trôi theo con sông.
+>
+> **Từ khóa:** người que, vẽ tay, nhiều màu, giấc ngủ, nhẹ nhàng
+
 # Stickman B2 — Colorful Hand-Drawn
 
 - **Source:** `doorlessai/stickman-video-director`

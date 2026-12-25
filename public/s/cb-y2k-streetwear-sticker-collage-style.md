@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Cắt Dán Sticker Thời Trang Y2K
+>
+> **Lời tả:** Người bán hoa mặc áo gi lê, ủng vàng cắt dán giữa phố, quanh là sticker hoa viền trắng, bong bóng thoại và chữ đỏ xanh phồng.
+>
+> **Từ khóa:** thời trang, đường phố, nhãn dán, cắt dán, hoa, trẻ trung, quảng cáo
+
 # Y2K Streetwear Sticker Collage (Cắt Dán Sticker Thời Trang Y2K)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`y2k-streetwear-sticker-collage-style`)

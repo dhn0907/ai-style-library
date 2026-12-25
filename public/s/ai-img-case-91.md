@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản Đồ Kho Báu Cổ Trên Giấy Da
+>
+> **Lời tả:** Bản đồ vẽ tay trên giấy da ố, mép cháy xém: núi, vịnh, thuyền buồm, la bàn và dấu X đỏ cuối đường chấm.
+>
+> **Từ khóa:** bản đồ, kho báu, giấy da, cướp biển, phiêu lưu, cổ xưa
+
 # Google Maps to Ancient Treasure Map (Bản Đồ Kho Báu Cổ Trên Giấy Da)
 
 - **Tag:** `@ai-img-case-91`

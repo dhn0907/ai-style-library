@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Giao Diện Tương Lai Sci-Fi Hologram
+>
+> **Lời tả:** Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.
+>
+> **Từ khóa:** công nghệ, tương lai, hologram, giao diện, nhà thông minh, thành phố, đêm, khoa học viễn tưởng
+
 # Futuristic Hologram Home UI (Giao Diện Tương Lai Sci-Fi Hologram)
 
 - **Tag:** `@veo-scifi-hologram-ui`

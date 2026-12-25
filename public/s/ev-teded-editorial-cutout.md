@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Truyện minh họa phẳng kiểu sách thiếu nhi
+>
+> **Lời tả:** Hạt bồ công anh đeo khăn đỏ, xách vali, bay bằng chiếc dù sọc qua đồng cỏ, chim én và ốc sên. Mảng màu phẳng dịu, nét mềm.
+>
+> **Từ khóa:** minh họa phẳng, sách thiếu nhi, kể chuyện, thiên nhiên, giáo dục, trẻ em
+
 # TED-Ed Rich Editorial Cutout Animation
 ## TED-Ed 艺术感扁平插画与纸艺剧场
 

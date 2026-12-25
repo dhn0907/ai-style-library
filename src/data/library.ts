@@ -1,7 +1,12 @@
-import { STYLES as GOC, type StyleItem } from './styles.ts';
+import { STYLES as CHINH, type StyleItem } from './styles.ts';
+import { ANH_ATLAS } from './anh-atlas.ts';
+import { NHOM_CUA_MAU } from './nhom-con.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
 import { TAM_AN, phuDemo } from './demo.ts';
+
+/** Mọi mẫu gốc: styles.ts cộng các file dữ liệu riêng. Thêm file mới thì nối vào đây, mọi script kiểm đều đọc danh sách này. */
+export const GOC: StyleItem[] = [...CHINH, ...ANH_ATLAS];
 
 /** Bản gốc theo id: dùng khi xuất STYLE.md để nội dung không đổi theo bản dịch. */
 export const GOC_THEO_ID = new Map(GOC.map((s) => [s.id, s]));
@@ -14,10 +19,10 @@ export const TAT_CA: StyleItem[] = GOC.map((s) => {
     nameVi: vi?.ten || s.nameVi,
     summaryVi: vi?.moTa || s.summaryVi,
     // Bỏ số đếm viết cứng trong tên nhóm, vd "(36 Styles)"
-    subCategory: s.subCategory.replace(/\s*\(\d+ Styles\)$/, ''),
+    subCategory: NHOM_CUA_MAU[s.id] ?? s.subCategory.replace(/\s*\(\d+ Styles\)$/, ''),
     previewUrl: vi?.bangMau ? '' : vi?.hinh || s.previewUrl,
     tenAnh: vi?.tenAnh || s.nameEn,
-    tuKhoaVi: vi?.tuKhoa,
+    tuKhoaVi: vi?.tuKhoa ?? s.tuKhoaVi,
     bangMau: vi?.bangMau,
     ketQuaThu: KET_QUA_THU[s.id],
     ...phuDemo(s),

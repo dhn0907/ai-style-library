@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tổng kết cuối năm
+>
+> **Lời tả:** Dải hình khối chuyển động, đồng hồ số cuộn tới cột mốc, các điểm nổi bật xếp hạng và thẻ tính cách tổng kết.
+>
+> **Từ khóa:** tổng kết năm, số liệu, xếp hạng, cột mốc, video ngắn
+
 # 14 · Spotify-Grade Wrapped Data Showreel (`year-wrapped-recap`)
 
 ## Visual DNA & Creator Use Case

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bài giảng giải phẫu xoay 3D
+>
+> **Lời tả:** Xoay quanh phần vai đã bóc tách và lần theo từng cơ màu vàng từ xương bả vai đến cánh tay trên.
+>
+> **Từ khóa:** y học, giải phẫu, cơ bắp, xương, giáo dục, cơ thể người, 3D, y tế, sức khỏe
+
 # 3D Anatomy Orbit Tutorial · 三维解剖环绕教程
 
 The viewer follows one left shoulder from the back to the front. Keep the arm in frame as a landmark while the surrounding layers dissolve. The opening borrows the composition of AnatomyZone’s *Rotator Cuff* thumbnail, with an original shoulder emblem and procedurally modelled anatomy.

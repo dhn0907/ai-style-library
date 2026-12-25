@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ tua nhanh chiếm lĩnh thị trường
+>
+> **Lời tả:** Theo một hãng chuyển phát hư cấu từ một kho ở Portland đến sáu trung tâm đường sắt và 74% lượng bưu kiện nước Mỹ.
+>
+> **Từ khóa:** bản đồ, kinh doanh, thị trường, doanh nghiệp, giao hàng, số liệu, 3D
+
 # 70 · Market Conquest Map Timelapse / 商业版图扩张延时地图
 
 **How 1 Depot Could Win 74% of U.S. Parcels** follows Parcel West, a fictional carrier. Six four-second shots cover 2012–2026. The demo runs for 24 seconds at 30 fps with the `docu_drone` bed.

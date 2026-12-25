@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hồ sơ bí ẩn tối giản tông đen
+>
+> **Lời tả:** Bức chân dung nét mực dẫn đến một chiếu nghỉ màu đỏ và hai nhân chứng cách nhau bảy mươi lăm phút.
+>
+> **Từ khóa:** bí ẩn, điều tra, vụ án, hồ sơ, phim tài liệu, tối giản
+
 # LEMMiNO Obsidian Minimalist Dossier
 ## LEMMiNO 极简暗黑空间档案片
 

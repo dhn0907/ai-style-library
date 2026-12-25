@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Giải thích châm biếm
+>
+> **Lời tả:** Người que tự mãn làm một thay đổi bé xíu. Những câu chốt viết tay và hàng domino đổ lo phần còn lại.
+>
+> **Từ khóa:** châm biếm, hài hước, người que, video ngắn, domino
+
 # 108 · Satire Punch Explainer 高能吐槽硬核科普
 
 **Why Every 'Simple' Fix Breaks Three Things** · 24 seconds · 30 fps · `editorial_pulse`

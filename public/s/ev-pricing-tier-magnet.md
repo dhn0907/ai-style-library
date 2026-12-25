@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bảng giá phần mềm, làm nổi gói Pro
+>
+> **Lời tả:** Ba gói kính xoay quanh nút đổi kỳ thanh toán trước khi nhóm khách Pro quy ra doanh thu hằng tháng.
+>
+> **Từ khóa:** bảng giá, phần mềm, so sánh, doanh thu, bán hàng, 3D
+
 # SaaS Pricing & Pro-Tier Spotlight
 
 高转化定价页聚光灯演示 · The annual switch / 切换到年付

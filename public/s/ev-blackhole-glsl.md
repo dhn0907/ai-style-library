@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hố đen theo thuyết tương đối
+>
+> **Lời tả:** Rơi chân trước vào hố đen và lần theo ánh sáng từ phía bên kia của chiếc đĩa quanh nó.
+>
+> **Từ khóa:** vũ trụ, hố đen, vật lý, thiên văn, khoa học, 3D
+
 # 33 · Falling toward a black hole
 
 The reference is the helmet view in [ScienceClic English’s black hole thumbnail](https://www.youtube.com/watch?v=4rTv9wvvat8). The boots give the viewer a body and a sense of scale. The brightest light cuts diagonally across the upper right. A white rim separates a deep violet shadow from the disk. Keep the red recording lamp and white **REC** as the only type in the helmet shots.

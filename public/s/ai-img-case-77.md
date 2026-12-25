@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Khung Cảnh Kể Chuyện Trong Quả Cầu Pha Lê
+>
+> **Lời tả:** Quả cầu thủy tinh trên bàn gỗ chứa trăng khuyết, thỏ và các nhân vật cổ trang tí hon. Ánh vàng ấm, bụi sáng bay quanh.
+>
+> **Từ khóa:** quả cầu pha lê, kể chuyện, cổ tích, trung thu, quà tặng, 3D
+
 # Story Scene in Crystal Ball (Khung Cảnh Kể Chuyện Trong Quả Cầu Pha Lê)
 
 - **Tag:** `@ai-img-case-77`

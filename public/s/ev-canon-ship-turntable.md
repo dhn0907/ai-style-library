@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tàu vũ trụ chở hàng trên bàn xoay 3D
+>
+> **Lời tả:** Xoay quanh chiếc tàu vũ trụ chở hàng chân cao, chui xuống gầm xem chốt giữ hàng rồi đo khoảng hở vừa đủ cho thùng hàng.
+>
+> **Từ khóa:** tàu vũ trụ, phi thuyền, khoa học viễn tưởng, kỹ thuật, bàn xoay, 3D
+
 # 141 · Cinematic Ship Turntable
 
 影视舰船美学转台拆解

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt kỹ thuật tàu thuyền
+>
+> **Lời tả:** Theo con tàu ba thân từ trên cao xuống mớn nước và xem chiếc phao nhỏ dựng lại con tàu đang nghiêng thế nào.
+>
+> **Từ khóa:** tàu thủy, hàng hải, kỹ thuật, mặt cắt, sơ đồ
+
 # Nautical Engineering Cutaways · 航海工程矢量剖视图解
 
 A trimaran heels to one side. The water stays level, so the viewer can see the low float displace more water. Two equal arrows then show why the position of that force matters.

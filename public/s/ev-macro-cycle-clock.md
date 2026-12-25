@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bánh răng chu kỳ kinh tế vĩ mô
+>
+> **Lời tả:** Bộ bánh răng đồng cho thấy thay đổi lãi suất truyền qua tín dụng, chi tiêu, lạm phát và giá tài sản thế nào.
+>
+> **Từ khóa:** kinh tế, tài chính, lãi suất, lạm phát, chu kỳ, tiền bạc
+
 # 32 · Macroeconomic Gear Train
 
 *How the Credit Cycle Works* runs for 24 seconds at 30 fps. A central bank turns the first wheel. A flash crosses the teeth to credit, then spending, before the drive splits toward inflation and asset prices. The reversal illustrates one possible policy response. The wheels show connections and lag without assigning a magnitude to any effect.

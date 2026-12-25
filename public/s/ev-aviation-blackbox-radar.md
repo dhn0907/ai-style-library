@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Radar chuyến bay và dòng thời gian hộp đen
+>
+> **Lời tả:** Radar mất dấu chuyến bay 721. Máy ghi vẫn thu thêm 36 giây nữa.
+>
+> **Từ khóa:** máy bay, hàng không, tai nạn, điều tra, radar, dòng thời gian
+
 # 55 · Flight Radar & Black-Box Timeline
 
 航班雷达与黑匣子复盘 · **After the last return** · 24 seconds · 30 fps

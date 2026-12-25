@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Cảnh đêm bí ẩn 3D
+>
+> **Lời tả:** Trực thăng tìm kiếm nghiêng mình trên hồ núi. Một ánh sáng thứ hai đứng yên trên mặt nước.
+>
+> **Từ khóa:** bí ẩn, đêm, điều tra, kể chuyện, 3D
+
 # The Second Light · 第二道光
 
 A helicopter sweeps a mountain lake at 02:17. From the bank, a witness sees the water turn amber. The reverse angle reveals a second craft. When the view cuts back to the helicopter, only the search lamp is left. It goes out.

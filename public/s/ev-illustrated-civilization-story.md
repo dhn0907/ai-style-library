@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Lịch sử bằng tranh truyện nét đậm
+>
+> **Lời tả:** Nhân vật thung lũng Ấn cổ vẽ màu, viền đen đậm, trò chuyện quanh con dấu đất sét hình bò trên nền lưới tối và giấy sáng.
+>
+> **Từ khóa:** lịch sử, văn minh cổ, tranh truyện, nét đậm, kể chuyện, giáo dục, Ấn Độ
+
 # Dark-Grid Expressive Hand-Drawn History / 深色网格手绘插画与历史幽默叙事
 
 **Can You Read This Seal?** gives three illustrated characters a stamp and a deceptively easy assignment. They can name the bull. Can they read the signs above it?

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chân Dung Nghệ Thuật Đen Trắng
+>
+> **Lời tả:** Nửa khuôn mặt nép sát mép phải, phần còn lại là khoảng xám trống. Đen trắng, sáng bên mềm và bóng tối nuốt đường nét.
+>
+> **Từ khóa:** chân dung, đen trắng, nghệ thuật, tối giản, ánh sáng
+
 # Black and White Portrait Art (Chân Dung Nghệ Thuật Đen Trắng)
 
 - **Tag:** `@ai-img-case-99`

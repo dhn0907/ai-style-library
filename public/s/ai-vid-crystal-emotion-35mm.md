@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Kể Chuyện Cảm Xúc Điện Ảnh 35mm
+>
+> **Lời tả:** Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.
+>
+> **Từ khóa:** thú cưng, quà tặng, sản phẩm, chó, cảm xúc, kể chuyện, kỷ niệm
+
 # 35mm Emotional Storytelling Film (Kể Chuyện Cảm Xúc Điện Ảnh 35mm)
 
 - **Tag:** `@ai-vid-crystal-emotion-35mm`

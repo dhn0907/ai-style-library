@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ chiến tuyến chuyển động
+>
+> **Lời tả:** Theo chiến tuyến thay đổi từng ngày, từ bản đồ cả lục địa đến từng quân cờ trên bản đồ địa hình.
+>
+> **Từ khóa:** bản đồ, lịch sử, chiến tranh, quân sự, chiến tuyến, 3D
+
 # Eastory Animated Frontline War Map · Eastory 动态战线与兵团推进地图
 
 A red salient moves west across a printed atlas. At river scale the ink symbols become raised counters. On the return to the atlas, the original front is still visible behind the advance.

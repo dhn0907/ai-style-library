@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Vẽ chiến thuật thể thao 3D
+>
+> **Lời tả:** Cầu thủ chạy cánh kéo hậu vệ dạt ra. Dừng hình, vẽ đường chuyền và xem pha bóng mở ra.
+>
+> **Từ khóa:** thể thao, bóng đá, chiến thuật, phân tích, 3D
+
 # Sports telestrator · Positional Play
 
 **24 seconds · 30 fps · 1920×1080 or 1080×1920 · minimal_pad**

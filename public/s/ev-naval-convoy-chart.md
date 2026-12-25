@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hải đồ đoàn tàu hộ tống
+>
+> **Lời tả:** Theo đoàn tàu từ góc nhìn nghiêng trên không đến nét bút chì trên hải đồ thời chiến.
+>
+> **Từ khóa:** bản đồ, hải quân, chiến tranh, lịch sử, tàu thủy
+
 # 121 · Naval Convoy Chart / 海战船队航迹图
 
 **Station** 05-business-maps · Business, Money & Global Maps · 商业拆解、财富逻辑与全球地图

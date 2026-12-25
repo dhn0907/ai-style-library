@@ -2,14 +2,20 @@
 // Kiểm dữ liệu thư viện: npm run check:data (cần Node 22.18 trở lên để đọc thẳng file .ts)
 import fs from 'node:fs';
 import path from 'node:path';
-import { STYLES as GOC } from '../src/data/styles.ts';
-import { STYLES, TAT_CA } from '../src/data/library.ts';
+import { STYLES as CHINH } from '../src/data/styles.ts';
+import { GOC, STYLES, TAT_CA } from '../src/data/library.ts';
 import { CLIP_NANG, DEMO_CU, TAM_AN } from '../src/data/demo.ts';
 import { copyChoAi } from '../src/utils/copyChoAi.ts';
 import { fileCuaMau } from '../src/utils/taiMau.ts';
 import { TIENG_VIET } from '../src/data/tieng-viet.ts';
 import { KET_QUA_THU } from '../src/data/ket-qua-thu.ts';
 import { timKiem } from '../src/utils/search.ts';
+import { tinhGanGiong } from '../src/utils/ganGiong.ts';
+import { mauMoi } from '../src/utils/moiThem.ts';
+import { ANH_ATLAS } from '../src/data/anh-atlas.ts';
+import { NHOM_CON, NHOM_CUA_MAU } from '../src/data/nhom-con.ts';
+import { taoDanhMuc } from './lib/danh-muc.mjs';
+import mcp from '../api/mcp.js';
 
 const root = path.join(import.meta.dirname, '..');
 const loi = [];
@@ -122,6 +128,10 @@ const TIM = [
   ['ban do', 'bản đồ', 'ev-vox-halftone', []],
   ['so lieu', 'số liệu', 'ev-stat-chart-race', []],
   ['dong ho', 'Đồng hồ', 'art-23-dali', []],
+  ['gap giay', 'gấp giấy', 'anh-gap-giay', []],
+  ['mau nuoc', 'màu nước', 'anh-mau-nuoc-trong', []],
+  ['bao bi', 'bao bì', 'anh-gom-men-lam', []],
+  ['ban ve', 'bản vẽ', 'anh-ban-ve-ky-thuat', []],
 ];
 const ma = (q) => timKiem(STYLES, q).map((s) => s.id);
 for (const [khongDau, coDau, phaiRa, khongRa] of TIM) {
@@ -135,6 +145,59 @@ for (const [khongDau, coDau, phaiRa, khongRa] of TIM) {
   can(hang.every((h, i) => !i || hang[i - 1] <= h), `tìm "${coDau}": thứ tự không theo tên, từ khóa, lời tả (${hang.join('')})`);
 }
 can(ma('sức khoẻ').join() === ma('sức khỏe').join(), 'hai cách bỏ dấu "khoẻ" và "khỏe" ra khác nhau');
+
+// Nhóm con của Ảnh AI và Video AI: chỉ dùng các nhóm đã gom, nhóm nào cũng có mẫu
+for (const [loai, nhom] of Object.entries(NHOM_CON)) {
+  can(nhom.length >= 5 && nhom.length <= 7, `${loai}: ${nhom.length} nhóm con, cần 5-7`);
+  for (const s of TAT_CA) if (s.category === loai) can(nhom.includes(s.subCategory), `[${s.id}] nhóm con lạ "${s.subCategory}": thêm mẫu vào nhom-con.ts`);
+  for (const n of nhom) can(STYLES.some((s) => s.category === loai && s.subCategory === n), `${loai}: nhóm con "${n}" không có mẫu nào`);
+}
+for (const id of Object.keys(NHOM_CUA_MAU)) can(ids.has(id), `nhom-con.ts có id không tồn tại: ${id}`);
+
+// Mẫu ở file dữ liệu riêng phải ghi ngày thêm để bộ lọc "Mới thêm" thấy được
+const chinh = new Set(CHINH.map((s) => s.id));
+for (const s of GOC) {
+  if (!chinh.has(s.id)) can(s.ngayThem, `[${s.id}] thiếu ngayThem (YYYY-MM-DD)`);
+  if (s.ngayThem) can(/^\d{4}-\d{2}-\d{2}$/.test(s.ngayThem) && new Date(s.ngayThem).toISOString().startsWith(s.ngayThem), `[${s.id}] ngayThem sai: ${s.ngayThem}`);
+}
+const moi = mauMoi(STYLES);
+const cuoi = STYLES.map((s) => s.ngayThem ?? '').sort().at(-1);
+can(moi.size && moi.size < STYLES.length, `bộ lọc "Mới thêm" có ${moi.size} mẫu`);
+can(STYLES.every((s) => s.ngayThem !== cuoi || moi.has(s.id)), 'bộ lọc "Mới thêm" thiếu mẫu của lần bổ sung gần nhất');
+
+// Tên quen thuộc còn bản quyền chỉ được nằm trong từ khóa
+const TEN_RIENG = /pixar|disney|ghibli|marvel|lego|pop mart|polaroid|kodak|wes anderson|kar-wai|tintin|herg|zikai|gatsby|hokusai|nintendo|\bnes\b/i;
+for (const s of ANH_ATLAS) for (const f of ['nameVi', 'nameEn', 'summaryVi', 'stylePrompt', 'tag']) can(!TEN_RIENG.test(s[f]), `[${s.id}] ${f} có tên riêng: ${s[f].match(TEN_RIENG)?.[0]}`);
+
+// Mẫu gần giống: đủ 4, không lặp, không trỏ về chính nó hay mẫu đang ẩn
+const hien = new Set(STYLES.map((s) => s.id));
+for (const [id, ds] of Object.entries(tinhGanGiong(STYLES))) can(ds.length === 4 && new Set(ds).size === 4 && !ds.includes(id) && ds.every((x) => hien.has(x)), `[${id}] mẫu gần giống sai: ${ds}`);
+
+// Danh mục cho AI đọc phải khớp dữ liệu và có đủ tiếng Việt cho mọi mẫu đang hiện
+const pub = (f) => (fs.existsSync(path.join(root, 'public', f)) ? fs.readFileSync(path.join(root, 'public', f), 'utf8') : '');
+const danhMuc = taoDanhMuc();
+const cu = [...danhMuc].filter(([f, nd]) => pub(f) !== nd).map(([f]) => f);
+can(!cu.length, `${cu.length} file danh mục cho AI đã cũ (${cu.slice(0, 3).join(', ')}): chạy node scripts/generate-ai-native.mjs`);
+for (const f of fs.readdirSync(path.join(root, 'public/s'))) can(danhMuc.has(`s/${f}`), `public/s/${f} là của mẫu không còn hiện`);
+const llms = pub('llms.txt');
+const muc = new Map(JSON.parse(pub('styles-index.json') || '[]').map((s) => [s.id, s]));
+can(muc.size === STYLES.length, `styles-index.json có ${muc.size} mẫu, web có ${STYLES.length}`);
+for (const s of STYLES) {
+  const md = pub(`s/${s.id}.md`);
+  const m = muc.get(s.id);
+  can(m?.nameVi === s.nameVi && m?.summaryVi === s.summaryVi && coDauViet(m?.summaryVi ?? '') && m?.keywordsVi?.length >= 2, `[${s.id}] styles-index.json thiếu tên, lời tả hoặc từ khóa tiếng Việt`);
+  can(llms.includes(s.nameVi) && llms.includes(s.summaryVi), `[${s.id}] llms.txt thiếu tên hoặc lời tả tiếng Việt`);
+  can(md.includes(s.nameVi) && md.includes(s.summaryVi), `[${s.id}] s/${s.id}.md thiếu tên hoặc lời tả tiếng Việt`);
+}
+const goiMcp = (name, args) => {
+  let kq;
+  const res = { setHeader() {}, status: () => ({ json: (j) => (kq = j), end() {} }) };
+  mcp({ method: 'POST', body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } } }, res);
+  return kq?.result?.content?.[0]?.text ?? '';
+};
+for (const [q, id] of [['người que', 'stickman-a1'], ['nguoi que', 'stickman-a1'], ['tiền sử', 'art-01-cave'], ['bản đồ báo chí', 'ev-vox-halftone'], ['gap giay', 'anh-gap-giay'], ['vox', 'ev-vox-halftone']])
+  can(JSON.parse(goiMcp('search_styles', { query: q, limit: 20 }) || '[]').some((s) => s.id === id), `api/mcp.js tìm "${q}" không ra ${id}`);
+can(goiMcp('get_style_spec', { id: 'art-01-cave' }).includes('Tranh hang động tiền sử'), 'api/mcp.js get_style_spec thiếu tên tiếng Việt');
 
 if (loi.length) {
   console.error(`Dữ liệu có ${loi.length} lỗi:\n- ${loi.join('\n- ')}`);

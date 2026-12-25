@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Cắt Dán Du Lịch Thành Phố Kawaii
+>
+> **Lời tả:** Poster du lịch cắt dán dày đặc: chữ to trên từng ô giấy, nhân vật viền trắng, nhãn dán món ăn và vé tàu. Ảnh mẫu làm về Seoul; nguồn đặt tên theo Tokyo.
+>
+> **Từ khóa:** du lịch, cắt dán, nhãn dán, món ăn, đồ ăn, Hàn Quốc, Seoul, dễ thương, áp phích
+
 # Tokyo Kawaii Travel Collage (Cắt Dán Du Lịch Thành Phố Kawaii)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`tokyo-kawaii-travel-collage-poster-style`)

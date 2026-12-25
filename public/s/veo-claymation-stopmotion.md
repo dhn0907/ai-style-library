@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hoạt Hình Đất Sét Thủ Công (Claymation)
+>
+> **Lời tả:** Chú lùn đất sét ôm vàng trước núi tiền xu, bỗng quái vật khổng lồ trồi lên phun lửa. Hang động rực cam, bề mặt nặn tay.
+>
+> **Từ khóa:** đất sét, hoạt hình, kho báu, quái vật, hang động, thủ công, kể chuyện
+
 # Handcrafted Claymation Stop-Motion (Hoạt Hình Đất Sét Thủ Công (Claymation))
 
 - **Tag:** `@veo-claymation-stopmotion`

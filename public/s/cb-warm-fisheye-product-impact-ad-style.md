@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quảng Cáo Sản Phẩm Góc Mắt Cá Ấm Áp
+>
+> **Lời tả:** Máy ảnh nhỏ được bàn tay chộp giữa bắp rang bơ, ống kính mắt cá kéo cong khung hình. Ánh vàng cam ấm, chữ trắng nghiêng.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, máy ảnh, công nghệ, mắt cá, bắp rang
+
 # Warm Fisheye Product Impact Ad (Quảng Cáo Sản Phẩm Góc Mắt Cá Ấm Áp)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`warm-fisheye-product-impact-ad-style`)

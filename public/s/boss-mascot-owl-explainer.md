@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Cú Mascot Kiến Thức Ecom 9:16 (Độc Bản)
+>
+> **Lời tả:** Phong cách Mascot độc bản kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.
+>
+> **Từ khóa:** con cú, nhân vật, bán hàng, thương mại điện tử, giáo dục
+
 # Owl Mascot Ecommerce Explainer 9:16 (Cú Mascot Kiến Thức Ecom)
 
 ## 1. Nhận diện cốt lõi

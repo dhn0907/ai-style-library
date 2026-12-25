@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tập bản đồ phẳng tua nhanh biên giới
+>
+> **Lời tả:** Theo đường ranh giữa hai nhà nước Đức cho đến khi nó biến mất khỏi bản đồ.
+>
+> **Từ khóa:** bản đồ, lịch sử, biên giới, nước Đức, quốc gia
+
 # GeoHistory Flat Borders & Atlas Morph
 
 **GeoHistory 高精平面版图演变图** · Business, Money & Global Maps · 24 seconds · 30 fps

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So kích thước tiền với cả thành phố 3D
+>
+> **Lời tả:** Đứng cạnh khối lập phương một triệu đô la, rồi xem một nghìn khối như thế vươn lên trên thành phố.
+>
+> **Từ khóa:** so sánh, tiền bạc, tài chính, kích thước, thành phố, số liệu, 3D
+
 # How Many Million-Dollar Cubes Make a Billion?
 
 A tower of gold rises out of a slice of city above Earth. Cut to the person at its base. Each cube stands for $1 million. By the time the camera returns to orbit, the viewer has seen how to count the tower by floors.

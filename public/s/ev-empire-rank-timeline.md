@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Dòng thời gian xếp hạng các đế chế
+>
+> **Lời tả:** Theo năm đế chế trên bản đồ và xem từng đế chế vào vị trí theo diện tích lớn nhất từng đạt được.
+>
+> **Từ khóa:** bản đồ, lịch sử, đế chế, xếp hạng, so sánh, số liệu, dòng thời gian
+
 # Empire Rank Timeline · 帝国排行时间轴
 
 A 24-second, 30 fps comparison of five selected empires. The visual reference is Cottereau’s [100 Largest Empires in History](https://www.youtube.com/watch?v=sPeRba-dZj4).

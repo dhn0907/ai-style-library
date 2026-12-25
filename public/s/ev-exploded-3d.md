@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt máy tính tách lớp 3D
+>
+> **Lời tả:** Theo chất làm mát qua các lá đồng, rồi nhấc bộ tản nhiệt lên để lần dữ liệu từ bộ nhớ xếp chồng đến con chip.
+>
+> **Từ khóa:** máy tính, chip, phần cứng, tách lớp, công nghệ, kỹ thuật, 3D
+
 # 34 · 3D Compute Node Cutaway (`exploded-3d`)
 
 **Inside an AI Superchip & Liquid-Cooled Compute Node**

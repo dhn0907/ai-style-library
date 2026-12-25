@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tập bản đồ chính trị theo từng năm
+>
+> **Lời tả:** Theo đường biên giới dịch chuyển từng năm một, từ cả lục địa xuống đến một eo biển.
+>
+> **Từ khóa:** bản đồ, lịch sử, biên giới, chính trị, quốc gia
+
 # 142 · Year-by-Year Political Atlas / 版图逐年变形地图
 
 A continuous map shot in the visual language of [Ollie Bye](https://www.youtube.com/@OllieBye). The early caliphates expand from Arabia to Iberia over 90 annual ticks, from 632 to 721 CE. Keep the date and the key fixed so the viewer can follow the advancing green edge.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Đồ họa thông tin phẳng, màu mạnh
+>
+> **Lời tả:** Người môi giới mang phiếu lãi bốn đô la từ bậc thềm ngân hàng đến khu chợ đông và một lớp học.
+>
+> **Từ khóa:** đồ họa thông tin, tài chính, ngân hàng, kinh tế, đồ họa phẳng, tiền bạc
+
 # Bold Flat Character Motion Infographic
 
 高饱和粗线条矢量科普动画剧场

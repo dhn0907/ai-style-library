@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ các nền văn minh cổ
+>
+> **Lời tả:** Chân dung nét mực nhường chỗ cho tập bản đồ giấy da với các chuyến vượt biển, thành phố ven biển và gốm vẽ.
+>
+> **Từ khóa:** bản đồ, lịch sử, văn minh cổ, giấy da, hàng hải
+
 # Ancient Civilization Mapboard · 上古文明地图板
 
 **Reference** · [Epimetheus](https://www.youtube.com/@EpimetheusHistory) — *Who Were the Philistines?*

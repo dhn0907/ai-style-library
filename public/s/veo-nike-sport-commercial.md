@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Logo Biến Hình Thành Sản Phẩm
+>
+> **Lời tả:** Logo sáng vỡ vụn ráp thành giày, logo đỏ chảy xoắn thành chai nước; cảnh cuối đảo chiều, áo khoác bay lên hóa thành logo trên núi tuyết.
+>
+> **Từ khóa:** logo, biến hình, thương hiệu, quảng cáo, bán hàng, sản phẩm, thời trang, giày, áo khoác, đồ uống
+
 # Logo-to-Product Transformation (Logo Biến Hình Thành Sản Phẩm)
 
 - **Tag:** `@veo-nike-sport-commercial`

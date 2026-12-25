@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Huy Hiệu Kim Loại Chrome 3D
+>
+> **Lời tả:** Huy hiệu ngón tay cái bằng kim loại bóng như gương, gắn trên thẻ giấy xám có chữ in đậm. Ánh sáng phòng chụp dịu.
+>
+> **Từ khóa:** huy hiệu, kim loại, biểu tượng cảm xúc, sản phẩm, phụ kiện, 3D
+
 # Chrome Emoji Pin (Huy Hiệu Kim Loại Chrome 3D)
 
 - **Tag:** `@ai-img-case-89`

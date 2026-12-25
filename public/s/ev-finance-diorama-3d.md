@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tranh minh họa lịch sử tài chính kiểu phim
+>
+> **Lời tả:** Tranh vẽ tông ấm kể chuyện sàn chứng khoán Bombay năm 1992, từ sân ga, tờ biên nhận ngân hàng đến cuộc đối chất trong phòng họp.
+>
+> **Từ khóa:** tài chính, ngân hàng, chứng khoán, lịch sử, tiền bạc, tranh minh họa
+
 # Stylized Finance History Diorama
 财经历史立体微缩场景与股市叙事 · Bombay, 1992 · 一张银行回执
 

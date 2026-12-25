@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Đồ Họa Isometric Khối Màu Cơ Bản
+>
+> **Lời tả:** Bốn chậu cây hình khối xanh, vàng, đỏ, lục nối nhau theo góc nghiêng, chữ in trên mặt hộp. Nền kem, viền mảnh như bản vẽ.
+>
+> **Từ khóa:** khối nghiêng, áp phích, cây trồng, đồ họa phẳng, màu cơ bản, làm vườn
+
 # Primary Block Isometric Editorial (Đồ Họa Isometric Khối Màu Cơ Bản)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`primary-block-isometric-editorial-poster-style`)

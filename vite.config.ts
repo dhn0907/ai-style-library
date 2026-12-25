@@ -3,6 +3,8 @@ import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { STYLES } from './src/data/library'
+import { tinhGanGiong } from './src/utils/ganGiong'
 
 /** Đưa styles/<id>/STYLE.md lên web để link trong "Copy cho AI" mở được. */
 function styleMd(): Plugin {
@@ -27,6 +29,16 @@ function styleMd(): Plugin {
   }
 }
 
+/** "Mẫu gần giống" tính sẵn từ dữ liệu lúc build, trình duyệt chỉ đọc bảng kết quả. */
+function ganGiong(): Plugin {
+  const ten = 'virtual:gan-giong'
+  return {
+    name: 'gan-giong',
+    resolveId: (id) => (id === ten ? '\0' + ten : undefined),
+    load: (id) => (id === '\0' + ten ? `export default ${JSON.stringify(tinhGanGiong(STYLES))}` : undefined),
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), styleMd()],
+  plugins: [react(), tailwindcss(), styleMd(), ganGiong()],
 })

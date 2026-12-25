@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt vi mạch và chip 3D
+>
+> **Lời tả:** Đi vào bộ xử lý, từ bộ điều áp xuống đến một kênh dẫn điện duy nhất.
+>
+> **Từ khóa:** chip, vi mạch, phần cứng, máy tính, công nghệ, mặt cắt, 3D
+
 # Branch Education 3D Chip & Hardware · Branch 级芯片与计算机 3D 剖视
 
 `branch-hardware-3d` brings the viewer from the voltage regulators around a CPU socket to the conducting channel under a transistor gate. The last cut reveals where a processor fits inside a handheld computer.

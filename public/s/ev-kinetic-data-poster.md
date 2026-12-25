@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Áp phích số liệu chuyển động
+>
+> **Lời tả:** Chiếc xe điện màu đỏ lao từ sàn nhà máy đến tổng số xe giao toàn cầu, qua từng biểu đồ minh họa.
+>
+> **Từ khóa:** số liệu, biểu đồ, xe điện, thống kê, áp phích
+
 # Kinetic Data Poster · 动能数据海报
 
 Borrow the hierarchy of a Visual Capitalist cover. Set one white condensed headline above a gold subject, then lock the takeaway into a black strip. A hand-drawn red sedan, cool silver factory and rust-colored mountains share a speckled violet sky. Use hard ink shadows, narrow highlights and large planes of color.

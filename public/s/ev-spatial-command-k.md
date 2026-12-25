@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thanh tìm kiếm Command-K nổi bật
+>
+> **Lời tả:** Nền chuyển màu cực quang sau thanh tìm kiếm kính mờ, gõ phím tìm kiếm và nhịp sáng khi triển khai.
+>
+> **Từ khóa:** phần mềm, tìm kiếm, giao diện, ứng dụng, công nghệ
+
 # 03 · Spatial Command-K & Aurora Glass (`spatial-command-k`)
 
 ## Visual DNA & Medium Identity

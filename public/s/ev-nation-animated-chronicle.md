@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Biên niên sử một quốc gia bằng hoạt hình
+>
+> **Lời tả:** Các triều thần vươn tay qua bàn. Trên tấm bản đồ dưới tay họ, một đất nước biến mất.
+>
+> **Từ khóa:** lịch sử, bản đồ, quốc gia, hoạt hình, chính trị
+
 # Nation Animated Chronicle · 国家动画编年史
 
 A court comedy turns into a moving historical atlas. The staging takes its cue from the supplied [Suibhne Poland thumbnail](https://www.youtube.com/watch?v=bcYvYyQN29c). Draw the cast, costumes, scenery and map from paths. The courtiers are fictional personifications.

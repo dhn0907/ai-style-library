@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ chiến thuật trận đánh
+>
+> **Lời tả:** Từng hàng quân lần lượt biến mất trong vòng lưỡi liềm khép lại trên tấm bản đồ giấy da đắp nổi.
+>
+> **Từ khóa:** bản đồ, lịch sử, chiến tranh, quân sự, chiến thuật, trận đánh, 3D
+
 # Tactical Battle Maps · 立体战役推演地图
 
 [Cannae 216 BC: Anatomy of a Perfect Double Envelopment](demo/index.html) · [Metadata](style.json)

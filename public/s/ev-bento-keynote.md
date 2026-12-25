@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Lưới ô tính năng kiểu buổi ra mắt
+>
+> **Lời tả:** Bố cục ô vuông bento sáng như ánh ngày, máy quay lao cận cảnh vào con chip riêng và các ô hiệu năng.
+>
+> **Từ khóa:** ra mắt, sản phẩm, tính năng, công nghệ, thuyết trình, chip
+
 # 05 · Daylight Titanium Keynote Bento (`bento-keynote`)
 
 ## Visual DNA & Medium Identity

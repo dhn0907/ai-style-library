@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So sánh mã nguồn và biểu đồ hiệu năng
+>
+> **Lời tả:** Trình soạn mã nền tối gọn gàng cho thấy thuật toán được viết lại trực tiếp, bên cạnh biểu đồ độ trễ đang co lại.
+>
+> **Từ khóa:** so sánh, lập trình, mã nguồn, hiệu năng, biểu đồ, công nghệ
+
 # 32 · Cinema IDE Refactor & Flamegraph (`cinema-code-diff`)
 
 ## Visual DNA & Aesthetic Direction

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Người que nghịch trên màn hình máy tính
+>
+> **Lời tả:** Người que cướp công cụ khoanh vùng và lật ngược thế cờ với con trỏ chuột hay lấn lướt.
+>
+> **Từ khóa:** người que, hoạt hình, hài hước, máy tính
+
 # Desktop Stickman Studio · 桌面交互火柴人剧场
 
 **Cursor Rebellion: Animation vs Code** runs for 24 seconds at 30 fps. An animator’s selection box changes hands. Watch the little square in the toolbar and the argument in `select()`.

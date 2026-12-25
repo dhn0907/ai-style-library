@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Vụ trộm chia đôi dòng thời gian
+>
+> **Lời tả:** Một chiếc đồng hồ theo bóng người bên cửa sổ và chiếc xe trên phố cho đến khi hai đường gặp nhau.
+>
+> **Từ khóa:** vụ án, dòng thời gian, bí ẩn, kể chuyện, màn hình chia đôi
+
 # 26 · Split Timeline Heist
 
 **The Ten Seconds Before the Landing** · 24 seconds · 30 fps · 720 frames

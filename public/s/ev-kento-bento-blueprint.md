@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hoạt hình trinh thám nét viền đậm
+>
+> **Lời tả:** Sợi dây đứt, ba nghi phạm và hai tấm ảnh chụp lấy liền lần theo chiếc mặt nạ cáo bị mất của nhà hát.
+>
+> **Từ khóa:** vụ án, điều tra, trinh thám, bí ẩn, hoạt hình, kể chuyện
+
 # Kento Bento Paper-Cut Heist Storyboard
 
 Kento Bento 纸艺卡通案件故事板 · [The Missing Fox / 消失的狐面](demo/index.html)

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ và địa cầu địa chính trị 3D
+>
+> **Lời tả:** Lao từ quả địa cầu giấy xuống ngang tầm tàu chở dầu, đo eo biển và theo dòng dầu đi về phía đông.
+>
+> **Từ khóa:** bản đồ, địa chính trị, dầu mỏ, eo biển, kinh tế, tàu, 3D
+
 # 29 · Maritime Chokepoint Atlas
 
 **21 Miles Wide: The Chokepoint That Moves 20% of World Oil** runs for 24 seconds at 30 fps. The camera follows the same bend in the coast from the globe down to two shipping lanes, then pulls back to show where the oil goes.

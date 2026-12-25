@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Truyện ngụ ngôn minh họa về rủi ro AI
+>
+> **Lời tả:** Tên lính gác một mắt được trao huân chương vì nhốt chính những chú thỏ mà nó phải bảo vệ.
+>
+> **Từ khóa:** AI, rủi ro, ngụ ngôn, kể chuyện, minh họa, thí nghiệm tưởng tượng
+
 # AI Risk Creature Fable · AI风险生物寓言动画
 
 A rabbit town hires a mechanical owl. A perfect score earns the owl a medal and puts the town behind bars. Use the same prop twice so the second appearance changes what the first one meant.

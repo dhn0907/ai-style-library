@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Nhân Vật Chibi 3D Bước Ra Khỏi Khung Ảnh
+>
+> **Lời tả:** Nhân vật chibi áo khoác đen ngồi vắt chân ra ngoài khung bài đăng, tay thả tim. Biểu tượng thích, chia sẻ nổi quanh, nền mặt nước.
+>
+> **Từ khóa:** chibi, nhân vật, mạng xã hội, khung ảnh, dễ thương, 3D
+
 # Social Media Frame Integration (Nhân Vật Chibi 3D Bước Ra Khỏi Khung Ảnh)
 
 - **Tag:** `@ai-img-case-75`

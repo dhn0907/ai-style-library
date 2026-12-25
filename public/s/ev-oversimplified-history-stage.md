@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Lịch sử hài hước với nhân vật và bản đồ
+>
+> **Lời tả:** Hai đạo quân băng qua châu Âu vì một củ cà rốt. Một con ngựa phân xử cuộc tranh chấp.
+>
+> **Từ khóa:** lịch sử, bản đồ, hài hước, chiến tranh, hoạt hình
+
 # OverSimplified Chibi Map Comedy / OverSimplified Q版火柴人与趣味战争地图
 
 **The War of the Last Carrot · 最后一根胡萝卜之战**

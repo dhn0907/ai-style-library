@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thẻ biên chế quân đội
+>
+> **Lời tả:** Theo một xe cứu thương dã chiến từ ô trống trên thẻ tổ đội đến bảng trang bị của trung đội.
+>
+> **Từ khóa:** quân sự, biên chế, trang bị, số liệu, tổ chức, so sánh
+
 # 115 · Military TO&E Cards / 编制装备卡组图解
 
 **Why add a third truck?** A fictional medical platoon has three four-person teams and two field ambulances. Charlie has an empty vehicle slot. Filling it gives every team a truck while the roster stays at twelve.

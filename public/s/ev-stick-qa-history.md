@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hỏi đáp lịch sử với nhân vật đầu vuông
+>
+> **Lời tả:** Vì sao Pháp bán Louisiana năm 1803? Nhân vật đầu vuông tay chân que trả lời bằng bản đồ và chữ to.
+>
+> **Từ khóa:** lịch sử, người que, đầu vuông, hỏi đáp, quốc gia, giáo dục
+
 # Stick-Figure History Q&A · 火柴人一问一答史
 
 **Why did France sell Louisiana?** The American envoy brings a request small enough to fit in one hand. France replies with a map larger than he is. Hold the envoy's blank stare for a beat before his eyes widen.

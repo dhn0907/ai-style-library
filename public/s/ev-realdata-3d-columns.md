@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So chiều cao tượng đài 3D
+>
+> **Lời tả:** Đi dọc hàng tượng ven sông, rồi đọc chiều cao của chúng trên các tòa tháp cắm cờ vượt lên mây.
+>
+> **Từ khóa:** so sánh, số liệu, chiều cao, tượng đài, biểu đồ cột, 3D
+
 # 3D Monument Data Column Showcase · 三维雕像群与数据柱状对比大秀
 
 A human figure establishes scale on a tiled plaza. The camera travels along six statues beside a road, then follows the same ranking up a line of blue glass towers. Passing vehicles, changing sightlines and small flags show the size of the subjects before the numbers register.

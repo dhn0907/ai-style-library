@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô Hình Anime Đặt Trên Bàn
+>
+> **Lời tả:** Mô hình nhân vật tóc xanh bế em bé mặc đồ bò sữa, đặt trên bàn cạnh cốc và bút. Nhựa sơn mịn, nắng cửa sổ, nền mờ.
+>
+> **Từ khóa:** mô hình, anime, đồ chơi, nhân vật, bàn làm việc, 3D
+
 # Custom Anime Figure (Mô Hình Anime Đặt Trên Bàn)
 
 - **Tag:** `@ai-img-case-96`

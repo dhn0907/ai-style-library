@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bóng Mờ Sau Kính Mờ (Frosted Glass)
+>
+> **Lời tả:** Bóng người đen nhòe áp hai bàn tay lên tấm kính mờ, ánh sáng trắng hắt từ phía sau. Chỉ đôi tay là rõ nét.
+>
+> **Từ khóa:** kính mờ, bóng người, bí ẩn, đen trắng, kinh dị
+
 # Blurred Silhouette Behind Frosted Glass (Bóng Mờ Sau Kính Mờ (Frosted Glass))
 
 - **Tag:** `@ai-img-case-98`

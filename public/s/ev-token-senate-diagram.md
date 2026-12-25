@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ phiếu bầu ở viện nguyên lão
+>
+> **Lời tả:** Theo một ô vuông đi khắp sàn nghị viện và xem lá phiếu hòa cho ba con tàu khởi hành.
+>
+> **Từ khóa:** lịch sử, chính trị, bỏ phiếu, sơ đồ, nghị viện
+
 # 150 · Senate Token Diagram / 棋子议政平面图
 
 **The Grain Vote** is a fictional vote in a Roman-inspired port. The date belongs to the story. The visual reference is Historia Civilis, particularly the blue starbursts, black-edged gold type and circular engraving on the supplied thumbnail.

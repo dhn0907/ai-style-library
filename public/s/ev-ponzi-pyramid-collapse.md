@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô hình Ponzi kể bằng nhân vật tròn
+>
+> **Lời tả:** Nhân vật đầu tròn nhiều màu, viền đen, chuyền tiền qua kim tự tháp bốn tầng cho đến khi nó vỡ vụn. Nền trắng, khung đỏ.
+>
+> **Từ khóa:** tài chính, lừa đảo, đa cấp, tiền bạc, đầu tư, hoạt hình phẳng, nhân vật
+
 # 57 · 3D Ponzi Liquidity Collapse
 
 三维庞氏金字塔崩塌 · [Who Paid the First Investor?](demo/index.html) · 24 seconds · 30 fps · `docu_drone`

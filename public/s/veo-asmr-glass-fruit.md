@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** ASMR Cắt Hoa Quả Thủy Tinh (Veo 3)
+>
+> **Lời tả:** Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.
+>
+> **Từ khóa:** ASMR, thủy tinh, trái cây, thanh long, cắt, thư giãn, cận cảnh
+
 # ASMR Glass Fruit Slicing (ASMR Cắt Hoa Quả Thủy Tinh (Veo 3))
 
 - **Tag:** `@veo-asmr-glass-fruit`

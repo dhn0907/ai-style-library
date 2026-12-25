@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mô phỏng quỹ đạo và không gian
+>
+> **Lời tả:** Theo ánh sáng từ đài quan sát trên quỹ đạo đến hình ảnh bị bẻ cong của chiếc đĩa quanh hố đen.
+>
+> **Từ khóa:** vũ trụ, thiên văn, hố đen, khoa học, mô phỏng, 3D
+
 # NASA Scientific Space 3D Simulation · NASA 科学级天体与轨道三维仿真
 
 **Light Around a Black Hole** follows an orbiting telescope across the limb of Earth, cuts to a stellar outflow, then moves from a distant disk to the light that wraps around a black hole. The last two shots carry the explanation entirely through the motion of the light.

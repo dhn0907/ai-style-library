@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sản Phẩm Bông Mềm Hoạt Hình 3D
+>
+> **Lời tả:** Xe mì nhồi bông có mặt mũi phóng đi với đuôi lửa, bề mặt nỉ xù mềm. Nền kem, chữ truyện tranh đỏ vàng và nhiều nhãn nhỏ.
+>
+> **Từ khóa:** quảng cáo, sản phẩm, đồ chơi, thú bông, mì, đồ ăn, truyện tranh, dễ thương, 3D
+
 # Plush Comic Toy Product Poster (Sản Phẩm Bông Mềm Hoạt Hình 3D)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`plush-comic-toy-product-poster-style`)

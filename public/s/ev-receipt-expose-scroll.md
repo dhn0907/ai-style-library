@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hóa đơn cuộn bóc tách chi phí
+>
+> **Lời tả:** Chiếc máy cộng theo báo giá thuê nhà gỗ đến tận bước thanh toán.
+>
+> **Từ khóa:** hóa đơn, chi phí, giá cả, tài chính, bóc phốt giá, video ngắn, tiền bạc
+
 # 74 · Itemized Cost Receipt Unroll
 
 长账单逐项暴击揭秘

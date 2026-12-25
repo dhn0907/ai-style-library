@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Áp phích bản đồ kiến thức
+>
+> **Lời tả:** Theo quả táo rơi, tấm lưới cong và một hạt ánh sáng trên tấm bản đồ vật lý viết tay.
+>
+> **Từ khóa:** bản đồ, kiến thức, giáo dục, vật lý, khoa học, áp phích
+
 # Domain Knowledge Poster · 学科全景知识海报
 
 Follow three landmarks on a single illustrated sheet. An apple drops beside a tree, Earth rounds a dip in a coordinate grid, and a photon travels away from an atom. The camera returns to the whole sheet with three circled equations and a red line joining the branches.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt giải phẫu và tế bào
+>
+> **Lời tả:** Đi từ bề mặt óng ánh của cơ quan xuống các tế bào và ống dẫn bên dưới.
+>
+> **Từ khóa:** y học, sinh học, tế bào, giải phẫu, cơ thể người, y tế, sức khỏe, giáo dục
+
 # Clinical Anatomy & Cellular Cutaways
 
 **Inside the Pancreas** runs for 24 seconds at 30 fps. The camera starts outside the digestive organs, enters a cluster of secretory cells, then follows pancreatic fluid into the duodenum. The six shots share a warm key light, wet tissue highlights and a consistent orientation of the pancreatic head on screen left.

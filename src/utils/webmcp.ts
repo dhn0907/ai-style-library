@@ -1,5 +1,6 @@
 import type { StyleItem } from '../data/styles';
 import { buildHybridStyleMd } from './aiHandoff';
+import { timKiem } from './search';
 
 interface ModelContextTool {
   name: string;
@@ -42,17 +43,15 @@ export function registerWebMcpTools(
         },
       },
       execute: (input) => {
-        const q = String(input.query ?? '').toLowerCase().trim();
         const cat = String(input.category ?? '').toLowerCase().trim();
-        const limit = Math.min(20, Number(input.limit) || 8);
-        return styles
-          .filter((s) => !cat || s.category === cat)
-          .filter((s) => !q || `${s.id} ${s.tag} ${s.nameVi} ${s.nameEn} ${s.subCategory} ${s.summaryVi}`.toLowerCase().includes(q))
+        const limit = Math.max(1, Math.min(20, Number(input.limit) || 8));
+        return timKiem(styles.filter((s) => !cat || s.category === cat), String(input.query ?? ''))
           .slice(0, limit)
           .map((s) => ({
             id: s.id,
             tag: s.tag,
             nameVi: s.nameVi,
+            summaryVi: s.summaryVi,
             category: s.category,
             styleMdUrl: `${origin}/s/${s.id}.md`,
           }));

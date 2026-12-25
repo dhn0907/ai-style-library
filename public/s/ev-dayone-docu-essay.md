@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phim luận nét mực đen và đỏ thẫm
+>
+> **Lời tả:** Một cái bóng mời thêm một phút nữa. Chiếc đồng hồ đầu giường giữ lại hóa đơn.
+>
+> **Từ khóa:** kể chuyện, thời gian, thói quen, đen trắng, phim tài liệu
+
 # Monochrome Ink & Crimson Essay / 冷灰线条与单点猩红视觉随笔
 
 [Day One Films](https://www.youtube.com/@dayonefilmsofficial) · [YOUR BRAIN IS FRIED](https://www.youtube.com/watch?v=URwzQvDxKCQ)

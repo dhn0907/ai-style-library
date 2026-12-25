@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phơi Sáng Kép (Double Exposure)
+>
+> **Lời tả:** Bóng người nghiêng mặt chứa bên trong cả rừng thông, dòng suối, ngựa và núi lúc mặt trời lặn. Nền xám trơn.
+>
+> **Từ khóa:** phơi sáng kép, chân dung, phong cảnh, rừng, thiên nhiên, áp phích phim
+
 # Double Exposure (Phơi Sáng Kép (Double Exposure))
 
 - **Tag:** `@ai-img-case-86`

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Khung Chất Lỏng Xanh Điện Sản Phẩm
+>
+> **Lời tả:** Lon nước đứng giữa khung hình toàn xanh điện, bao quanh bởi các lon phóng to đọng giọt nước. Ánh sáng lạnh, chữ trắng gọn.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, đồ uống, nước giải khát, lon nước, xanh dương
+
 # Electric Blue Liquid Frame Product (Khung Chất Lỏng Xanh Điện Sản Phẩm)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`electric-blue-liquid-frame-product-poster-style`)

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Giải phẫu và dòng máu
+>
+> **Lời tả:** Theo một hồng cầu qua mạch máu, xem máu đã tách lớp và nhìn chiếc van đóng lại trong tĩnh mạch chân.
+>
+> **Từ khóa:** y học, máu, giải phẫu, sức khỏe, cơ thể người, y tế, giáo dục
+
 # Clean Clinical Anatomy & Bloodflow / 清晰解剖结构与生理过程演示
 
 Follow one red cell from a vessel cross-section to a separated blood sample. Locate a superficial vein on the lower leg, then cut through its wall to see how two leaflets prevent backflow.

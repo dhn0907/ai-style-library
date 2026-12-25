@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mạng cáp biển và vệ tinh 3D
+>
+> **Lời tả:** Theo một tín hiệu băng qua Đại Tây Dương, chui vào trong sợi cáp quang bọc thép rồi đi qua quỹ đạo thấp quanh Trái Đất.
+>
+> **Từ khóa:** bản đồ, quả địa cầu, internet, cáp quang, vệ tinh, 3D
+
 # Orbital & Subsea Globe
 
 **How a Message Crosses the Atlantic** follows one message from New York to London. The camera shows the ocean crossing, opens a cable to reveal the glass, follows the light through a repeater, then lifts above Earth to show the radio route.

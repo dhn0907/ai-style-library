@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hệ thống tàu vũ trụ giả tưởng
+>
+> **Lời tả:** Xoay quanh con tàu vũ trụ, bóc lớp giáp và theo một xung từ lõi đến ống xả.
+>
+> **Từ khóa:** tàu vũ trụ, khoa học viễn tưởng, kỹ thuật, mặt cắt, 3D
+
 # Speculative Ship Systems · 科幻舰体系统剖视
 
 Treat the Kestrel like a working courier on a test flight. The fictional Q-drive has one energy store and two identical coils. One coil draws one unit of power. Firing both at once doubles thrust and halves endurance at the same charge.

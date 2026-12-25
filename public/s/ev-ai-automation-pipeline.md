@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Dây chuyền nội dung và khách hàng tự động
+>
+> **Lời tả:** Những viên bi đá đi qua ba cổng đồng và một lăng kính thủy tinh, rồi dòng vàng tiếp quản bánh đà.
+>
+> **Từ khóa:** AI, tự động hóa, quy trình, khách hàng tiềm năng, marketing, nội dung, công nghệ
+
 # Compound Motion
 
 A four-shot study of an automatic marble machine in raking sunlight. A graphite marble is large enough to follow through three indexed brass rings. The prism hides the change of scale. Smaller gold beads arrive in quick succession at the tangent of the flywheel.

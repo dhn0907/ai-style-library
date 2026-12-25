@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sản Phẩm Dưới Nắng Biển Rực Rỡ
+>
+> **Lời tả:** Hũ gel và tuýp kem đứng giữa dừa, nha đam và cát, phía sau là biển xanh nắng gắt. Chữ trắng nét cọ và huy hiệu vàng.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, mỹ phẩm, làm đẹp, chăm sóc da, kem dưỡng, biển, mùa hè
+
 # Sunlit Coastal Product Blitz (Sản Phẩm Dưới Nắng Biển Rực Rỡ)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`sunlit-coastal-product-blitz`)

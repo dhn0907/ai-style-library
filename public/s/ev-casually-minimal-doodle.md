@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Người que tối giản, hài tỉnh bơ
+>
+> **Lời tả:** Một nét bút dạ xiêu vẹo, một cái nhìn dài đến ngượng ngùng và một biểu đồ làm lộ câu đùa.
+>
+> **Từ khóa:** người que, hài hước, vẽ tay, tối giản, biểu đồ
+
 # Casually Explained Deadpan MS-Paint Doodle
 极简涂鸦线稿与冷幽默科普卡
 

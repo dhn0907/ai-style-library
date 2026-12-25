@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ Đồ Giải Phẫu Đường Phát Sáng
+>
+> **Lời tả:** Cá mập dựng bằng lưới đường sáng xanh trên nền đen, trái tim đỏ rực ở giữa. Bên dưới là sóng nhịp và nhãn chú thích nhỏ.
+>
+> **Từ khóa:** giải phẫu, sinh học, cá mập, trái tim, sơ đồ, khoa học, giáo dục
+
 # Glowing Lines Anatomy Diagram (Sơ Đồ Giải Phẫu Đường Phát Sáng)
 
 - **Tag:** `@ai-img-case-83`

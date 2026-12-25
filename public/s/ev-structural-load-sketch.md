@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phác họa tải trọng kết cấu
+>
+> **Lời tả:** Lần theo tải trọng qua mặt cắt bê tông bằng mũi tên lực, biểu đồ uốn và mặt cắt xoay.
+>
+> **Từ khóa:** xây dựng, kỹ thuật, kết cấu, bê tông, sơ đồ, lực
+
 # 127 · Structural Load Sketches / 建筑结构受力简图课堂
 
 A retaining wall stays in section while the lecturer changes the marks on the drawing. Keep the toe on the left, retained soil on the right and the same footing datum throughout.

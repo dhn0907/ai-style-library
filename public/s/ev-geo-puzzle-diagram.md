@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Câu đố địa lý
+>
+> **Lời tả:** Tìm điểm khác nhau giữa hai bản đồ, rồi theo chiếc thuyền và một hạt phù sa đến câu trả lời.
+>
+> **Từ khóa:** bản đồ, địa lý, câu đố, so sánh, giáo dục
+
 # Geography Puzzles · 地理冷知识图解
 
 **146 · Business, Money & Global Maps**  

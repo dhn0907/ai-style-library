@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bung Linh Kiện & Lắp Ráp 3D (Exploded View)
+>
+> **Lời tả:** Các mảnh vỏ trong suốt của tay cầm chơi game bay vào, nối nhau bằng tia điện xanh rồi khép thành khối hoàn chỉnh trên nền tối.
+>
+> **Từ khóa:** quảng cáo, sản phẩm, công nghệ, tay cầm chơi game, lắp ráp, linh kiện, tia điện, 3D
+
 # 3D Exploded Product Assembly (Bung Linh Kiện & Lắp Ráp 3D (Exploded View))
 
 - **Tag:** `@veo-ps5-exploded-assembly`

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chuỗi domino tăng cấp số nhân
+>
+> **Lời tả:** Viên bi thép hất đổ quân domino năm xăng-ti-mét. Quân thứ ba mươi cao 101 mét, sừng sững trên công viên.
+>
+> **Từ khóa:** domino, tăng trưởng, vật lý, cấp số nhân, so sánh kích thước, 3D
+
 # The Thirtieth Domino
 
 A steel ball rolls through clipped grass and tips a five-centimetre domino. The camera stays with the advancing edge as the stones grow past a spectator, the lights around the park and eventually the apartment towers.

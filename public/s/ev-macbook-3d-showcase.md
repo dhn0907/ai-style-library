@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Màn ra mắt laptop titan
+>
+> **Lời tả:** Chiếc máy tính xách tay mở nắp trên bàn xoay sứ. Màn hình xanh đang chạy đưa máy quay vào phần ra mắt kho mã nguồn riêng.
+>
+> **Từ khóa:** laptop, máy tính, sản phẩm, ra mắt, công nghệ, bàn xoay, 3D
+
 # Titanium Laptop · Daylight Studio
 
 A hinged metal notebook sits on a porcelain pedestal inside a continuous studio sweep. Daylight picks out the chassis chamfer, individual keycaps and the edge of the display. The screen carries a blue folded ribbon drawn into a live 2304 × 1404 CanvasTexture.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Mặt cắt máy móc 3D
+>
+> **Lời tả:** Theo một chi tiết chuyển động từ toàn bộ cỗ máy vào mặt cắt đang hoạt động rồi trở ra.
+>
+> **Từ khóa:** máy móc, kỹ thuật, cơ khí, mặt cắt, 3D, giáo dục
+
 # 3D Machine Cutaway · 机械剖视三维拆解
 
 **Reference** — Jared Owen’s three-quarter machine views, neutral metal, black horizon, green ground markings and plain part names. The original model here is a crawler bulldozer. Its blade gives the viewer a visible reason to look inside a hydraulic cylinder.

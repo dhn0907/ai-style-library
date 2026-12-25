@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bảng ghim chứng cứ điều tra
+>
+> **Lời tả:** Theo sợi chỉ đỏ thẫm từ hộp thư dùng chung đến lệnh chuyển tiền lúc nửa đêm dưới ánh đèn sợi đốt đang di chuyển.
+>
+> **Từ khóa:** điều tra, chứng cứ, vụ án, tài chính, lừa đảo, bí ẩn, tiền bạc
+
 # 22 · Investigative Evidence Board
 
 **Inside the $3.42 Billion Midnight Ledger Trail** follows a single transfer across a cork wall. A numbered mailbox leads to a photograph of Atlas headquarters. The same building appears in the newspaper at the end. The companies, records and story in this demo are fictional.

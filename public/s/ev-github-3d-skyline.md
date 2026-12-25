@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thành phố từ lịch sử đóng góp mã nguồn
+>
+> **Lời tả:** Thành phố 3D góc nghiêng với các tòa tháp đóng góp màu ngọc lục bảo, máy quay bay thấp xuyên qua và các cột mốc phát hành.
+>
+> **Từ khóa:** lập trình, GitHub, số liệu, thành phố, công nghệ, 3D
+
 # 04 · Three.js Commit City & Repo Launch (`github-3d-skyline`)
 
 ## Visual DNA & Medium Identity

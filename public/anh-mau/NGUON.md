@@ -30,3 +30,5 @@ Thay đổi: đổi từ PNG sang JPG cho nhẹ, không sửa nội dung ảnh. 
 | `ai-img-case-99.jpg` | [Case 99](https://github.com/JimmyLv/awesome-nano-banana#cases-99) | [@ZHO_ZHO_ZHO](https://x.com/ZHO_ZHO_ZHO) |
 
 Bản nhẹ cho thẻ nằm ở `public/anh-nho/` (cùng ảnh, thu nhỏ và đổi sang WebP).
+
+Ảnh trong thư mục con `atlas/`: xem `atlas/NGUON.md` (CC BY 4.0, nguồn khác).

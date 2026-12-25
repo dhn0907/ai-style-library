@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Radar tác chiến và đường đi hải quân
+>
+> **Lời tả:** Theo hạm đội và phi đội đi qua bờ biển dưới trăng, từng điểm định vị theo giờ GMT.
+>
+> **Từ khóa:** bản đồ, radar, quân sự, hải quân, lịch sử
+
 # 113 · Operations Room Unit Tracks / 作战室单位航迹动画
 
 **Operation Watchtower: Real-Time Task Force Plot** runs for 24 seconds at 30 fps. The film follows two formations past Savo Island on a single continuous chart. The coastline, distances, clock readings and movements are illustrative. They do not reconstruct a historical movement log.

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Ma trận mạng nơ-ron 3D
+>
+> **Lời tả:** Theo bốn token qua chồng ma trận để thấy ngữ cảnh định hình từ tiếp theo ra sao.
+>
+> **Từ khóa:** AI, mô hình ngôn ngữ, toán học, mạng nơ-ron, công nghệ, 3D, giáo dục
+
 # Inside an LLM · llm-transformer-3d
 
 **24 seconds · 30 fps · 1920×1080 and 1080×1920 · editorial_pulse**

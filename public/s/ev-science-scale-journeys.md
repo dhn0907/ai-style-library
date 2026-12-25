@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hành trình tỷ lệ hàng không và vũ trụ 3D
+>
+> **Lời tả:** Theo máy bay nghiên cứu màu bạc trên mây, rồi lùi ra từ vòng lửa Mặt Trời đến vũ trụ quan sát được.
+>
+> **Từ khóa:** vũ trụ, kích thước, so sánh, khoa học, máy bay, Mặt Trời, 3D
+
 # Science Time 3D Tech & Cosmic Scale
 
 前沿科学飞跃与星际尺度三维演进 · [Beyond the Cloud Tops](demo/index.html) / 云海之上

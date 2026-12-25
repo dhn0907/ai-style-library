@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Vòng quay nội dung đa kênh
+>
+> **Lời tả:** Xem một ý tưởng nghiên cứu biến thành năm hình thức rồi nuôi số tiếp theo.
+>
+> **Từ khóa:** nội dung, marketing, đa kênh, quy trình, kinh doanh
+
 # 78 · One Asset -> Five Channels Flywheel
 
 一鱼多吃多平台分发飞轮 · AI 工作流与科技横评

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Phim Tài Liệu Điều Tra Điện Ảnh (Skia)
+>
+> **Lời tả:** Phong cách phim tài liệu điện ảnh điều tra/lịch sử dựng hoàn toàn bằng code Python + Skia, tạo chiều sâu thị giác và nhịp kể lôi cuốn không cần render video AI đắt đỏ.
+>
+> **Từ khóa:** lịch sử, điều tra, phim tài liệu, bí ẩn, kể chuyện
+
 <h1 align="center">Cinematic Skill</h1>
 
 <p align="center">Narrated cinematic films, built entirely from code, by your coding agent.</p>

@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ y khoa đường dẫn thần kinh
+>
+> **Lời tả:** Theo dopamine băng qua khớp thần kinh, rồi so một cú tăng vọt với một lần tăng từ từ.
+>
+> **Từ khóa:** y học, não bộ, dopamine, tâm lý, thần kinh, so sánh, sức khỏe, giáo dục
+
 # Dopamine Reward Pathway
 
 多巴胺奖赏通路 · 24 seconds · 30 fps · `editorial_pulse`

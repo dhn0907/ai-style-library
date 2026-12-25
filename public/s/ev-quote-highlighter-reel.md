@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tô sáng câu trích trong sách
+>
+> **Lời tả:** Cuốn sách bìa vải đang mở trở thành câu trích hai màu mà bạn có thể chia sẻ tiếp.
+>
+> **Từ khóa:** trích dẫn, sách, đọc sách, câu nói hay, video ngắn
+
 # 89 · Editorial Book Quote Highlighter
 
 精装金句荧光笔划线短片

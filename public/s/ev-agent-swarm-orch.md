@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ nhiều AI cùng làm việc
+>
+> **Lời tả:** Một bộ điều phối ở giữa chia việc cho sáu khung làm việc đang chạy, có vòng kiểm tra chất lượng tự sửa lỗi.
+>
+> **Từ khóa:** AI, agent, tự động hóa, sơ đồ, quy trình, công nghệ
+
 # 15 · Multi-Agent Swarm Command Center (`agent-swarm-orch`)
 
 ## Visual DNA & Aesthetic Direction

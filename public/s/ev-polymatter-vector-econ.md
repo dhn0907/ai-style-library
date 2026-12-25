@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Kinh tế học đồ họa màu phấn
+>
+> **Lời tả:** Theo một gói bim bim ngô từ mái cửa hàng đến bậc cửa nhà và tách riêng phần giá đội thêm khi mua trực tuyến.
+>
+> **Từ khóa:** kinh tế, giá cả, mua hàng trực tuyến, giao hàng, tài chính, đồ họa phẳng, so sánh
+
 # PolyMatter Crisp Pastel Vector Economics · 极简低饱和矢量经济图解
 
 **One bag, two prices** follows a seven-ounce bag of tortilla chips from a supermarket to a doorstep. The film measures the difference between the two displayed prices. It makes no claim about how much the driver earns or what the trip costs.

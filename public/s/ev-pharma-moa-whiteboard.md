@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bảng trắng cơ chế tác dụng của thuốc
+>
+> **Lời tả:** Theo nét bút dạ từ mặt cắt dạ dày đến thụ thể nơi famotidine tác động.
+>
+> **Từ khóa:** y học, thuốc, dược, dạ dày, bảng trắng, sức khỏe, y tế, giáo dục
+
 # 119 · Pharmacology MOA Whiteboard · 药理作用机制白板
 
 **How does famotidine work?** In 24 seconds, a felt-tip marker follows a signal from the stomach wall to a single receptor. The viewer sees the same stomach again after the receptor is occupied.

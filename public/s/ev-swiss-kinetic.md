@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chữ chuyển động lưới Thụy Sĩ
+>
+> **Lời tả:** Lộ rõ đường kẻ lưới, những mảng màu cam quốc tế và các dải chữ không chân trượt ngược chiều nhau.
+>
+> **Từ khóa:** chữ chuyển động, áp phích, thiết kế, lưới, thương hiệu
+
 # 42 · Müller-Brockmann Brutalist Type Poster (`swiss-kinetic`)
 
 ## Visual DNA & Editorial Purpose

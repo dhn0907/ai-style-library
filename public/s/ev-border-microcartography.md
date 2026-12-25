@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Bản đồ chi tiết một đường biên giới
+>
+> **Lời tả:** Theo chiếc ghim từ bản đồ thế giới đổ bóng vào từng khúc quanh của một đường biên giới.
+>
+> **Từ khóa:** bản đồ, biên giới, địa lý, quốc gia, địa chính trị, so sánh
+
 # Border Microcartography · 边界微地理图解
 
 **Visual reference** — WonderWhy’s *Fun Fact About Every Country in the World – Part 1* thumbnail. Set heavy white type on alternating crimson and black strips. Bleed each strip to the left edge and cut its right edge just past the last letter. Keep the ocean deep blue and let green, sand and snow describe the land.

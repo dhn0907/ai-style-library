@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Quảng Cáo Vật Thật + Nét Vẽ Tay
+>
+> **Lời tả:** Hạt cà phê chụp thật trên nền trắng, nét mực đen vẽ tay bay lên như làn khói. Chữ đậm căn giữa, rất nhiều khoảng trống.
+>
+> **Từ khóa:** quảng cáo, bán hàng, sản phẩm, cà phê, đồ uống, vẽ tay, tối giản
+
 # Creative Ad with Real Object and Hand-Drawn Doodle (Quảng Cáo Vật Thật + Nét Vẽ Tay)
 
 - **Tag:** `@ai-img-case-100`

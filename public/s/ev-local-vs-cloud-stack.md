@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** So AI trên đám mây và AI chạy tại máy
+>
+> **Lời tả:** Theo một câu lệnh từ cánh cổng đám mây bị bóp băng thông vào chiếc GPU được che chắn.
+>
+> **Từ khóa:** so sánh, AI, đám mây, máy tính, bảo mật, công nghệ
+
 # 81 · Cloud Lock-In vs Local Sovereign AI
 
 A packet trace in mint and oxidized red. The rack and GPU share one physical bus so the viewer can follow the same request across each cut.

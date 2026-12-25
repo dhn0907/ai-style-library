@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Chữ dậm theo nhịp trống
+>
+> **Lời tả:** Màu đảo tràn khung và chữ đập mạnh theo nhịp, dành cho đoạn giới thiệu nhanh.
+>
+> **Từ khóa:** chữ chuyển động, âm nhạc, nhịp nhanh, giới thiệu, quảng cáo
+
 # 43 · Apple Don't-Blink Percussion Type Slam (`kinetic-stomp-drums`)
 
 ## Visual DNA & Commercial Purpose

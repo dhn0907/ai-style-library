@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Sơ đồ hệ thống máy chủ trên nền trắng
+>
+> **Lời tả:** Theo một yêu cầu xem hồ sơ qua bộ chia tải, cụm máy chủ, Redis và PostgreSQL, vẽ bằng biểu tượng khối nghiêng.
+>
+> **Từ khóa:** sơ đồ, hệ thống, máy chủ, đám mây, phần mềm, công nghệ
+
 # Isometric Cloud Diagram · system-arch-iso
 
 [ByteByteGo’s system design interview guide](https://www.youtube.com/watch?v=i7twT3x5yv8) is the visual reference. Start with a complete, readable map. Follow one request through a few enlarged details, then return to the same map so the viewer can spot which work disappeared. The demo follows two reads of the same user profile.

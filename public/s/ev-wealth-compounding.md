@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tài chính và lãi kép kiểu tạp chí
+>
+> **Lời tả:** Tờ tiền rách mở ra căn hầm đồng đang vận hành. Theo một khoản gửi từ tiền lương chia đôi đến bốn thập kỷ tăng trưởng.
+>
+> **Từ khóa:** tài chính, lãi kép, tiết kiệm, đầu tư, tiền bạc, tăng trưởng
+
 # 30 · The Compounding Machine
 
 The opening asks how wealth builds. One paycheck splits in two, and the camera follows the smaller share for forty years. Every number in the film belongs to that deposit.

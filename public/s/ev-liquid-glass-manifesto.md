@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tuyên ngôn kính lỏng và chữ có chân
+>
+> **Lời tả:** Ba thấu kính xoay đưa cặp quả cầu đỏ thẫm và xanh coban lơ lửng vào rồi ra khỏi vùng nét.
+>
+> **Từ khóa:** kính, thương hiệu, tuyên ngôn, chữ, sang trọng
+
 # Clarity · An Optical Mobile
 
 Two lacquered counterweights hang from a sprung cantilever. In front of them, a convex disc and two ground annular lenses turn on separate bearings. A blue edge, a reflected window and a short retaining clip let the eye follow clear glass even when it turns almost edge-on.

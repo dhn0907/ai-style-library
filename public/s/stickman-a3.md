@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** A3 · Hang động tiền sử
+>
+> **Lời tả:** Người que trong hang động tiền sử: chuyện ngắn thời hang động có nút thắt bất ngờ.
+>
+> **Từ khóa:** người que, tiền sử, hang động, kể chuyện
+
 # Stickman A3 — Prehistoric Cave
 
 - **Source:** `doorlessai/stickman-video-director`

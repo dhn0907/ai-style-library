@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** A8 · Kiểu Studio Ghibli
+>
+> **Lời tả:** Người đưa thư đầu tròn đạp xe qua phố dốc ven biển, lá thư bay lên trời xanh mây trắng. Nền vẽ tay trong trẻo, nắng dịu.
+>
+> **Từ khóa:** người que, Ghibli, anime, Nhật Bản
+
 # Stickman A8 — Studio Ghibli
 
 - **Source:** `doorlessai/stickman-video-director`

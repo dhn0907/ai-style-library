@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Hạ tầng đô thị tách lớp
+>
+> **Lời tả:** Nhấc cả con phố lên, bóc sợi cáp ngầm dưới biển và theo một tia sáng băng qua Đại Tây Dương.
+>
+> **Từ khóa:** hạ tầng, thành phố, cáp biển, kỹ thuật, tách lớp, 3D
+
 # Civic Infrastructure Exploded · 市政基础设施爆炸分解动画
 
 Follow one white pulse from a city block into a submarine cable and back up through the street on the opposite shore. The visual reference is the supplied Exploded Works cable thumbnail. The signature composition pairs a distant, blue-rimmed Earth with a dark foreground cable, warm cut edges and tightly stacked white type.

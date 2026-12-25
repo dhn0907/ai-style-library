@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thành Phố Xếp Hình LEGO 3D
+>
+> **Lời tả:** Cảnh bến sông Thượng Hải ghép từ gạch nhựa: tháp cao phía xa, dãy nhà vàng, thuyền và xe nhỏ ở gần. Màu tươi, trời xanh.
+>
+> **Từ khóa:** xếp hình, gạch nhựa, thành phố, Thượng Hải, đồ chơi, kiến trúc, 3D
+
 # Lego Cityscape (Shanghai Bund) (Thành Phố Xếp Hình LEGO 3D)
 
 - **Tag:** `@ai-img-case-79`

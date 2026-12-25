@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Thanh trượt so sánh trước và sau
+>
+> **Lời tả:** Trang thanh toán giữ nguyên vị trí trong khi thanh kéo laser gạt bỏ các nút gây rối.
+>
+> **Từ khóa:** so sánh, trước sau, giao diện, trang thanh toán, thiết kế, ứng dụng
+
 # Interactive Before/After Wipe Showcase
 
 产品改版前后滑动对比大片 · The last click / 最后一次点击

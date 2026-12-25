@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Đòn bẩy năng suất 80/20 tối giản
+>
+> **Lời tả:** Bốn quả cân sắt, một quả cầu vàng. Xem phần nhỏ công việc có thể tạo ra phần lớn kết quả thế nào.
+>
+> **Từ khóa:** năng suất, 80/20, Pareto, kinh doanh, tối giản, so sánh
+
 # 87 · The 80/20 Asymmetric Fulcrum
 
 The hook takes its composition from the supplied thumbnail for [Better Than Yesterday’s Pareto explainer](https://www.youtube.com/watch?v=EAynHZE-lK4). Read the blue line across the top, then follow the red words down to the lifted fifth of the pie. A bright white center and shaded corners give the board depth. Let the drawing fill the frame without the black bars from the thumbnail.

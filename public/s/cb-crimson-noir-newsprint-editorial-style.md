@@ -1,3 +1,9 @@
+> **Tên tiếng Việt:** Tạp Chí Báo In Đỏ Đen Noir
+>
+> **Lời tả:** Bìa tạp chí với chân dung đen trắng trên giấy báo hạt thô, chữ có chân đỏ sẫm chạy sau đầu và cảnh đổ nát mờ ở nền.
+>
+> **Từ khóa:** tạp chí, báo in, chân dung, bìa, đỏ đen, cổ điển
+
 # Crimson Noir Newsprint Editorial (Tạp Chí Báo In Đỏ Đen Noir)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`crimson-noir-newsprint-editorial-style`)
