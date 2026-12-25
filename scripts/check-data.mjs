@@ -153,6 +153,26 @@ for (const [khongDau, coDau, phaiRa, khongRa] of TIM) {
 }
 can(ma('sức khoẻ').join() === ma('sức khỏe').join(), 'hai cách bỏ dấu "khoẻ" và "khỏe" ra khác nhau');
 
+// Gõ theo ý: khung dọc/ngang và từ cùng nghĩa (src/data/y-tim.js), có dấu hay không đều ra như nhau
+for (const [a, b] of [['video doc', 'video dọc'], ['review san pham', 'review sản phẩm'], ['ban hang', 'bán hàng'], ['cam san pham noi', 'cầm sản phẩm nói'], ['mo hop', 'mở hộp']])
+  can(ma(b).length && ma(b).every((id) => ma(a).includes(id)), `tìm "${a}" thiếu mẫu mà "${b}" có`);
+const docNgang = (q, tyLe) => {
+  const kq = timKiem(STYLES, q);
+  can(kq.every((s) => s.aspectRatio.includes(tyLe) && s.category !== 'image'), `tìm "${q}" ra mẫu không đúng khung ${tyLe}`);
+  const thieu = STYLES.filter((s) => s.category === 'video' && s.aspectRatio.includes(tyLe) && !kq.includes(s));
+  can(!thieu.length, `tìm "${q}" thiếu ${thieu.map((s) => s.id)}`);
+};
+docNgang('video dọc', '9:16');
+docNgang('video ngang', '16:9');
+const nhomBan = STYLES.filter((s) => ['Bán hàng & người thật', 'Quảng cáo & mở hộp'].includes(s.subCategory)).map((s) => s.id);
+for (const q of ['bán hàng', 'video bán hàng', 'affiliate']) can(nhomBan.every((id) => ma(q).includes(id)), `tìm "${q}" thiếu ${nhomBan.filter((id) => !ma(q).includes(id))}`);
+const nguoiThat = STYLES.filter((s) => s.subCategory === 'Bán hàng & người thật').map((s) => s.id);
+for (const q of ['review sản phẩm', 'review', 'koc']) can(nguoiThat.every((id) => ma(q).includes(id)), `tìm "${q}" thiếu ${nguoiThat.filter((id) => !ma(q).includes(id))}`);
+for (const [q, id] of [['review sản phẩm', 'bh-selfie-khoe'], ['mở hộp', 'bh-mo-hop-tu-tren'], ['thử đồ', 'bh-xoay-doi-do'], ['cận cảnh sản phẩm', 'bh-dung-hinh-giot-nuoc'], ['video dọc mỹ phẩm', 'bh-giot-serum'], ['đồ ăn', 'bh-rot-boc-hoi']])
+  can(ma(q).slice(0, 12).includes(id), `tìm "${q}": ${id} không nằm trong 12 mẫu đầu`);
+// Một chữ thì lấy trọn chữ: "son" là son môi, không ra mẫu chỉ có chữ "song"
+can(ma('son')[0] === 'bh-quet-son' && ma('son').length < 80, `tìm "son" ra ${ma('son').length} mẫu, đầu tiên là ${ma('son')[0]}`);
+
 // Nhóm con của Ảnh AI và Video AI: chỉ dùng các nhóm đã gom, nhóm nào cũng có mẫu
 for (const [loai, nhom] of Object.entries(NHOM_CON)) {
   can(nhom.length >= 5 && nhom.length <= 7, `${loai}: ${nhom.length} nhóm con, cần 5-7`);
@@ -244,7 +264,7 @@ const goiMcp = (name, args) => {
   mcp({ method: 'POST', body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } } }, res);
   return kq?.result?.content?.[0]?.text ?? '';
 };
-for (const [q, id] of [['người que', 'stickman-a1'], ['nguoi que', 'stickman-a1'], ['tiền sử', 'art-01-cave'], ['bản đồ báo chí', 'as-paper-popup-map'], ['gap giay', 'anh-gap-giay'], ['vox', 'as-paper-popup-map']])
+for (const [q, id] of [['người que', 'stickman-a1'], ['nguoi que', 'stickman-a1'], ['tiền sử', 'art-01-cave'], ['bản đồ báo chí', 'as-paper-popup-map'], ['gap giay', 'anh-gap-giay'], ['vox', 'as-paper-popup-map'], ['review sản phẩm', 'bh-selfie-khoe'], ['video doc ban hang', 'bh-selfie-khoe']])
   can(JSON.parse(goiMcp('search_styles', { query: q, limit: 20 }) || '[]').some((s) => s.id === id), `api/mcp.js tìm "${q}" không ra ${id}`);
 can(goiMcp('get_style_spec', { id: 'art-01-cave' }).includes('Tranh hang động tiền sử'), 'api/mcp.js get_style_spec thiếu tên tiếng Việt');
 

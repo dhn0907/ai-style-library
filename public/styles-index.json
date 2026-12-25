@@ -3523,6 +3523,1023 @@
     "stylePrompt": "Mobile app screen mockup: front-facing phone on white, airy interface with one big number on top, three summary chips, simple bar chart with one highlighted bar, transaction list and bottom tab bar, navy and mint accents. No watermark, no real brand logo."
   },
   {
+    "id": "bh-selfie-khoe",
+    "tag": "@arm-length-selfie-product-talk",
+    "nameVi": "Tự quay selfie khoe sản phẩm",
+    "nameEn": "Arm-Length Selfie Product Talk",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái giơ thẳng tay tự quay trong bếp nắng, tay kia cầm bình giữ nhiệt sát mặt, vừa nói vừa xoay cho thấy sản phẩm.",
+    "keywordsVi": [
+      "cầm sản phẩm nói",
+      "review sản phẩm",
+      "tự quay",
+      "selfie",
+      "người dùng thật",
+      "bán hàng",
+      "đồ gia dụng",
+      "affiliate"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Review sản phẩm kiểu người dùng thật",
+      "Video affiliate TikTok, Reels",
+      "Đồ gia dụng, đồ uống, phụ kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-selfie-khoe.md",
+    "stylePrompt": "Vertical arm-length selfie filmed on a phone front camera. One person stands in a bright lived-in kitchen, one arm reaching toward the lens and the other hand holding the product beside the face at chin height. They talk straight to camera in a casual excited tone, tilt the product so every side shows, glance at it, then back at the lens. Soft window daylight, real skin texture, slight hand shake, everything in the room in focus like a phone, no captions, no music."
+  },
+  {
+    "id": "bh-dung-thu-tay",
+    "tag": "@hold-show-and-apply-demo",
+    "nameVi": "Vừa giới thiệu vừa dùng thử lên tay",
+    "nameEn": "Hold, Show and Apply Demo",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái ngồi cạnh cửa sổ giơ lọ serum sát má, mở nắp rồi nhỏ lên mu bàn tay cho xem, máy đặt yên ngang ngực.",
+    "keywordsVi": [
+      "cầm sản phẩm nói",
+      "dùng thử",
+      "review sản phẩm",
+      "mỹ phẩm",
+      "serum",
+      "người dùng thật",
+      "bán hàng",
+      "affiliate"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm, chăm sóc da",
+      "Sản phẩm cần cho thấy cách dùng",
+      "Video affiliate TikTok, Reels"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-dung-thu-tay.md",
+    "stylePrompt": "Vertical phone video on a steady stand at chest height, one person sitting near a tall window against a pale wall. Shot 1: they hold the product up next to the cheek, smile and say one short line to camera. Shot 2: closer, they open it and apply a little on the back of the hand, turning the hand to catch the light, then look back up and nod. Plain daylight, natural skin, simple everyday clothes, calm pace, no captions."
+  },
+  {
+    "id": "bh-podcast",
+    "tag": "@podcast-studio-host-shot",
+    "nameVi": "Trò chuyện kiểu phòng thu podcast",
+    "nameEn": "Podcast Studio Host Shot",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người đàn ông đeo tai nghe nghiêng người nói vào micro cần dài, đèn bàn vàng ấm và tấm tiêu âm tối phía sau.",
+    "keywordsVi": [
+      "podcast",
+      "phòng thu",
+      "micro",
+      "chuyên gia",
+      "kể chuyện thương hiệu",
+      "bán hàng",
+      "chia sẻ kinh nghiệm"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trích đoạn chia sẻ kinh nghiệm",
+      "Giới thiệu dịch vụ, khóa học",
+      "Kể chuyện thương hiệu"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-podcast.md",
+    "stylePrompt": "Medium shot of a host at a podcast desk, microphone on a boom arm close to the mouth, headphones on, leaning in and speaking with a relaxed smile. Dark acoustic panels and one warm table lamp behind, soft key light on the face, shallow depth of field. Camera locked off slightly to the side of the microphone, the host looks just past the lens as if to a guest, small natural hand gestures."
+  },
+  {
+    "id": "bh-bep-dau-bep",
+    "tag": "@home-cooking-show-host",
+    "nameVi": "Đầu bếp dẫn chương trình nấu ăn",
+    "nameEn": "Home Cooking Show Host",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đầu bếp đeo tạp dề nói chuyện trước dãy chảo đồng, rồi cắt sang cận chảo cà chua xèo xèo trên bếp lửa.",
+    "keywordsVi": [
+      "nấu ăn",
+      "đồ ăn",
+      "đầu bếp",
+      "công thức",
+      "bếp",
+      "gia vị",
+      "chảo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ ăn, gia vị, dụng cụ bếp",
+      "Video công thức nấu nhanh",
+      "Kênh ẩm thực"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-bep-dau-bep.md",
+    "stylePrompt": "Warm home kitchen with copper pans hanging on a rail and fresh herbs on the counter. Shot 1: a cook in a navy apron faces the camera at waist height, smiles and introduces the dish with open hands. Shot 2: hard cut to a close overhead three-quarter view of a pan as they toss the ingredients in oil, steam and a lick of flame rising, loud sizzle. Shot 3: the finished plate is set down in front of the lens. Golden practical lighting, rich food colour."
+  },
+  {
+    "id": "bh-tap-mau",
+    "tag": "@coach-demonstrates-then-talks",
+    "nameVi": "Huấn luyện viên làm mẫu rồi nói",
+    "nameEn": "Coach Demonstrates Then Talks",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Huấn luyện viên tập ngang khung trong phòng gym sáng để thấy rõ tư thế, rồi cắt sang cận mặt nói thẳng với người xem.",
+    "keywordsVi": [
+      "phòng gym",
+      "tập luyện",
+      "huấn luyện viên",
+      "thể thao",
+      "hướng dẫn",
+      "sức khỏe",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ tập, dụng cụ thể thao",
+      "Khóa tập, phòng gym",
+      "Hướng dẫn động tác"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-tap-mau.md",
+    "stylePrompt": "Bright gym with a long window and dumbbell racks. Shot 1: wide locked-off side view, the coach does one slow clean repetition of the exercise in full body profile so the form is easy to read. Shot 2: straight cut to a chest-up shot, the coach a little out of breath, looks into the lens and gives one short tip with a grin. Crisp even daylight, black mats, simple dark sportswear."
+  },
+  {
+    "id": "bh-xoay-doi-do",
+    "tag": "@mirror-spin-outfit-switch",
+    "nameVi": "Xoay một vòng đổi một bộ",
+    "nameEn": "Mirror Spin Outfit Switch",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái đứng trước gương viền đèn vàng, mỗi vòng xoay là hiện ra trong một bộ đồ khác hẳn, cắt cảnh đúng nhịp xoay.",
+    "keywordsVi": [
+      "thử đồ",
+      "đổi trang phục",
+      "quần áo",
+      "trước gương",
+      "xoay người",
+      "thời trang",
+      "hóa trang",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thử nhiều bộ trong một video",
+      "Đồ hóa trang, đồ lễ hội",
+      "Shop quần áo"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xoay-doi-do.md",
+    "stylePrompt": "Vertical phone video in a cosy bedroom, a tall mirror framed with warm fairy lights behind. The person spins once on the spot; exactly at the blur of the turn a hard cut lands them facing the camera in a completely different outfit. Repeat for three outfits, each ending on a clear full-body pose and a different facial expression. Same spot, same framing, same warm light in every shot so only the clothes change."
+  },
+  {
+    "id": "bh-nguoi-mau-xoay",
+    "tag": "@seamless-studio-model-turn",
+    "nameVi": "Người mẫu xoay tròn trong phòng chụp",
+    "nameEn": "Seamless Studio Model Turn",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Người mẫu mặc áo nỉ xoay chậm đủ một vòng trên nền xám trơn, khung từ cằm tới gối nên thấy rõ mặt trước, lưng và hình in.",
+    "keywordsVi": [
+      "thử đồ",
+      "quần áo",
+      "người mẫu",
+      "xem đủ các mặt",
+      "áo nỉ",
+      "thời trang",
+      "nền trơn",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trang bán quần áo",
+      "Khoe hình in, đường may",
+      "Video sản phẩm trên sàn"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-nguoi-mau-xoay.md",
+    "stylePrompt": "A model wearing the garment stands on a plain pale seamless studio background and turns slowly on the spot: front, side, back, side, front again in one unbroken take. Framed from chin to knees so the face stays out of the way, arms relaxed so sleeves, hem and print stay visible. Camera locked at chest height, soft even light with no hard shadow, fabric texture crisp. No props, no text."
+  },
+  {
+    "id": "bh-dao-pho",
+    "tag": "@street-lookbook-walk",
+    "nameVi": "Dạo phố khoe đồ như phim thời trang",
+    "nameEn": "Street Lookbook Walk",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái khoác áo măng tô bước thẳng về ống kính trên phố lát đá buổi sớm, cắt sang góc ngang rồi cận gương mặt ngoái lại.",
+    "keywordsVi": [
+      "thử đồ",
+      "phối đồ",
+      "dạo phố",
+      "áo khoác",
+      "thời trang",
+      "lookbook",
+      "quần áo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ sưu tập quần áo mới",
+      "Phối đồ theo mùa",
+      "Thương hiệu thời trang"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-dao-pho.md",
+    "stylePrompt": "Quiet old stone-paved street in soft early light. Shot 1: wide and symmetrical, the person walks straight toward the camera, coat open, buildings framing both sides. Shot 2: low side angle tracking them mid-stride, fabric swinging, shopfronts sliding past. Shot 3: close-up as they turn over the shoulder with a slight smile. Long-lens look, gentle colour, slow confident pace, no text."
+  },
+  {
+    "id": "bh-buoi-sang",
+    "tag": "@slow-morning-routine-vlog",
+    "nameVi": "Thói quen buổi sáng nhẹ nhàng",
+    "nameEn": "Slow Morning Routine Vlog",
+    "category": "video",
+    "subCategory": "Bán hàng & người thật",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tay rót nước nóng qua phễu cà phê trong bếp tối giản, hơi nước bay lên, rồi cô gái ôm cốc nhấp ngụm đầu bên cửa sổ.",
+    "keywordsVi": [
+      "buổi sáng",
+      "cà phê",
+      "thói quen",
+      "vlog",
+      "nhẹ nhàng",
+      "đồ gia dụng",
+      "đồ uống",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồ gia dụng, cà phê, trà",
+      "Vlog một ngày của tôi",
+      "Đưa sản phẩm vào đời sống"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-buoi-sang.md",
+    "stylePrompt": "Calm minimal kitchen in low morning sun. Shot 1: only hands in frame, slowly using the product as part of a daily ritual, steam rising through the light, long soft shadows on the counter. Shot 2: the person in loose linen by the window takes the first slow sip or first use, eyes half closed, looks outside and smiles a little. Shallow depth of field, quiet pace, muted natural palette, nobody talks to camera."
+  },
+  {
+    "id": "bh-mo-hop-tu-tren",
+    "tag": "@top-down-hands-unboxing",
+    "nameVi": "Mở hộp nhìn từ trên xuống",
+    "nameEn": "Top-Down Hands Unboxing",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Hai bàn tay lật nắp hộp giấy nâu trên bàn gỗ sáng, gạt lớp giấy lụa rồi nâng sản phẩm ra khỏi hộp, xoay nhãn về ống kính.",
+    "keywordsVi": [
+      "mở hộp",
+      "đập hộp",
+      "bàn tay",
+      "hộp giấy",
+      "giao hàng",
+      "sản phẩm",
+      "mỹ phẩm",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video mở hộp cho shop",
+      "Khoe cách đóng gói",
+      "Hàng quà tặng, mỹ phẩm"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-mo-hop-tu-tren.md",
+    "stylePrompt": "Hands-only unboxing. Shot 1: straight-down view of a plain kraft box on a light wooden table in soft daylight; two hands lift the lid and fold back white tissue paper, gentle paper rustle. Shot 2: close at table height as the hands lift the product out of the box and turn it slowly until the label faces the camera. Shot 3: the product stands beside the open box, camera pushing in slightly. Clean, bright, shallow depth of field, no face."
+  },
+  {
+    "id": "bh-mo-qua-no",
+    "tag": "@ribbon-gift-reveal",
+    "nameVi": "Kéo nơ mở quà dưới đèn lễ",
+    "nameEn": "Ribbon Gift Reveal",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bàn tay kéo dải nơ đỏ, nhấc nắp hộp trắng dưới cây thông lấp lánh, sản phẩm hiện ra trên giấy lụa giữa đốm đèn vàng.",
+    "keywordsVi": [
+      "mở hộp",
+      "quà tặng",
+      "nơ đỏ",
+      "giáng sinh",
+      "lễ tết",
+      "đốm sáng",
+      "nước hoa",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Quà lễ, tết, sinh nhật",
+      "Khuyến mãi mùa lễ",
+      "Nước hoa, trang sức"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-mo-qua-no.md",
+    "stylePrompt": "Festive gift reveal. Shot 1: a white box tied with a red satin ribbon sits under a decorated tree, big round golden bokeh behind; a pair of hands pulls the ribbon loose and lifts the lid. Shot 2: looking into the open box, the product rests on crisp white tissue, label sharp, fairy lights twinkling around as the camera pushes in slowly. Warm low light, glossy reflections, tender mood."
+  },
+  {
+    "id": "bh-dung-hinh-giot-nuoc",
+    "tag": "@frozen-droplets-bullet-time",
+    "nameVi": "Đứng hình giữa giọt nước, máy quay vòng",
+    "nameEn": "Frozen Droplets Bullet Time",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Lọ serum lơ lửng giữa vòng nước bắn đang đứng im từng giọt, chỉ máy quay lượn nửa vòng rồi dừng ở mặt nhãn.",
+    "keywordsVi": [
+      "đứng hình",
+      "giọt nước",
+      "cận cảnh sản phẩm",
+      "mỹ phẩm",
+      "quay vòng",
+      "cấp nước",
+      "quảng cáo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm cấp nước",
+      "Đồ uống, nước khoáng",
+      "Cảnh mở đầu gây chú ý"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-dung-hinh-giot-nuoc.md",
+    "stylePrompt": "Bullet-time effect: the product hangs in mid-air inside a burst of clear water, every droplet and ribbon of liquid suspended and perfectly still, while only the camera moves, orbiting smoothly about half a circle and ending square on the label. Smooth blue-white gradient background, hard bright studio light giving each drop a sharp highlight, macro detail, no other motion."
+  },
+  {
+    "id": "bh-roi-xuong-nuoc",
+    "tag": "@half-submerged-product-drop",
+    "nameVi": "Thả sản phẩm xuống bể nước trong",
+    "nameEn": "Half-Submerged Product Drop",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Lọ serum rơi tõm xuống bể nước xanh, máy đặt ngang mặt nước nên thấy cả phần trên lẫn phần chìm, bọt khí tan dần.",
+    "keywordsVi": [
+      "thả xuống nước",
+      "mặt nước",
+      "bọt khí",
+      "quay chậm",
+      "cận cảnh sản phẩm",
+      "mỹ phẩm",
+      "chống nước",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Sản phẩm chống nước",
+      "Mỹ phẩm, sữa tắm",
+      "Đồ uống mát lạnh"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-roi-xuong-nuoc.md",
+    "stylePrompt": "Slow motion, camera level with the waterline of a clear glass tank so the frame is split between air above and water below. The product drops in from the top, opens a deep crown-shaped cavity, bubbles and droplets explode, then it bobs up and settles upright with the label facing the camera while ripples calm down. Flat turquoise background, bright even studio light, very clean."
+  },
+  {
+    "id": "bh-nguyen-lieu-bung",
+    "tag": "@ingredient-burst",
+    "nameVi": "Nguyên liệu bung tỏa quanh sản phẩm",
+    "nameEn": "Ingredient Burst",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cam, chanh, lá bạc hà và đá viên bắn tung quanh lon nước trên nền vàng rực, rồi rơi hết, để lại sản phẩm sạch giữa khung.",
+    "keywordsVi": [
+      "nguyên liệu",
+      "trái cây",
+      "bung tỏa",
+      "đồ uống",
+      "đồ ăn",
+      "quay chậm",
+      "quảng cáo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nước trái cây, trà, sữa chua",
+      "Thực phẩm, gia vị",
+      "Mỹ phẩm chiết xuất tự nhiên"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-nguyen-lieu-bung.md",
+    "stylePrompt": "Slow motion on a bright seamless background in the main colour of the pack. The product stands in the centre while its real ingredients burst up from below, whole slices, leaves and ice cubes tumbling around it with fine droplets catching the light. After the peak they fall out of frame and the product is left alone, clean and centred, label to camera. Saturated, crisp, high-key studio light."
+  },
+  {
+    "id": "bh-canh-hoa-roi",
+    "tag": "@petal-fall-pedestal",
+    "nameVi": "Cánh hoa rơi quanh bục đá",
+    "nameEn": "Petal Fall Pedestal",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cánh hoa hồng rơi chậm qua luồng nắng ấm quanh lọ dưỡng da đặt trên bục đá tròn, nền hồng phấn mờ, máy tiến dần tới nhãn.",
+    "keywordsVi": [
+      "cánh hoa",
+      "hoa hồng",
+      "mỹ phẩm",
+      "nhẹ nhàng",
+      "bục đá",
+      "dưỡng da",
+      "quảng cáo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mỹ phẩm, nước hoa",
+      "Quà cho phái đẹp",
+      "Hàng chiết xuất hoa"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-canh-hoa-roi.md",
+    "stylePrompt": "Soft slow-motion beauty shot. The product stands on a round pale stone pedestal against a blush background; loose petals drift down through a warm diagonal beam of light, some out of focus close to the lens, a few landing beside the base. The camera pushes in gently until the label fills the frame. Creamy bokeh, delicate highlights, romantic and quiet, no hands, no text."
+  },
+  {
+    "id": "bh-phu-suong-da",
+    "tag": "@frost-creep-on-ice",
+    "nameVi": "Phủ sương lạnh trên đá viên",
+    "nameEn": "Frost Creep on Ice",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Lon nước cắm giữa đá viên, sương trắng bò dần lên vỏ, hơi lạnh cuộn quanh và giọt nước chảy xuống dưới đèn xanh.",
+    "keywordsVi": [
+      "lạnh",
+      "đá viên",
+      "phủ sương",
+      "giọt nước",
+      "đồ uống",
+      "cận cảnh sản phẩm",
+      "giải khát",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bia, nước ngọt, nước tăng lực",
+      "Kem, đồ đông lạnh",
+      "Khuyến mãi mùa hè"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-phu-suong-da.md",
+    "stylePrompt": "The product stands half buried in crushed ice. White frost creeps up from the base across the surface, cold mist curls off it, then beads of condensation form and run slowly past the label. Dark background with cool blue backlight outlining the edges, camera in a slow push-in ending on macro detail of the droplets. Crisp, high contrast, thirst-quenching."
+  },
+  {
+    "id": "bh-rot-boc-hoi",
+    "tag": "@steaming-hot-pour",
+    "nameVi": "Rót nóng bốc hơi trên nền tối",
+    "nameEn": "Steaming Hot Pour",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Dòng cà phê sánh rót chậm vào cốc trắng, hơi nóng cuộn lên trong ánh sáng xiên trên nền đen, rồi hiện gói sản phẩm.",
+    "keywordsVi": [
+      "rót nước",
+      "bốc hơi",
+      "cà phê",
+      "đồ ăn",
+      "đồ uống",
+      "nóng hổi",
+      "nền tối",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Cà phê, trà, súp, mì",
+      "Món nóng của quán ăn",
+      "Thực phẩm đóng gói"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-rot-boc-hoi.md",
+    "stylePrompt": "Dark moody food shot. Shot 1: slow-motion side view of the hot drink or dish pouring in a glossy stream into a white cup or bowl, steam curling up through a single warm side light against black. Shot 2: the pack stands beside the steaming cup on a wooden counter with a few loose ingredients, camera pushing in to the label. Deep shadows, rich browns, close and appetising, no people."
+  },
+  {
+    "id": "bh-xep-do-tu-tren",
+    "tag": "@top-down-props-slide-in",
+    "nameVi": "Phụ kiện trượt vào quanh sản phẩm",
+    "nameEn": "Top-Down Props Slide In",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "1:1",
+    "summaryVi": "Nhìn thẳng từ trên xuống nền vải be, gói cà phê nằm giữa, cốc, hạt cà phê, lá cây và cuốn sổ lần lượt trượt vào vị trí.",
+    "keywordsVi": [
+      "nhìn từ trên xuống",
+      "bày biện",
+      "phụ kiện",
+      "gọn gàng",
+      "sản phẩm",
+      "cà phê",
+      "bộ quà",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bộ sản phẩm, combo quà",
+      "Giới thiệu những gì có trong gói",
+      "Bài đăng vuông"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xep-do-tu-tren.md",
+    "stylePrompt": "Locked straight-down view of a plain warm linen surface. The product lies still in the centre. One by one, three or four everyday items that belong with it slide in from the edges and stop neatly around it, leaving even gaps. Soft shadow from one side, flat even daylight, tidy magazine-like arrangement, smooth easing on each item, no hands visible."
+  },
+  {
+    "id": "bh-xoay-360",
+    "tag": "@clean-360-turntable",
+    "nameVi": "Xoay tròn 360 độ trên nền trắng",
+    "nameEn": "Clean 360 Turntable",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "1:1",
+    "summaryVi": "Đôi giày xoay đều đủ một vòng trên nền trắng trơn, ánh sáng phẳng, cả sản phẩm nét từ mũi tới gót.",
+    "keywordsVi": [
+      "xoay 360 độ",
+      "xem đủ các mặt",
+      "nền trắng",
+      "giày",
+      "sản phẩm",
+      "sàn thương mại",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ảnh động cho trang sản phẩm",
+      "Giày, túi, đồ điện tử",
+      "Sàn thương mại điện tử"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-xoay-360.md",
+    "stylePrompt": "The product alone in the centre of a plain near-white seamless background, rotating at constant speed through one full turn as if on an invisible turntable, ending exactly where it began so the clip loops. Camera completely still at product height, soft even light from both sides, a faint contact shadow, the whole object in sharp focus. Nothing else in frame."
+  },
+  {
+    "id": "bh-bien-quang-cao-3d",
+    "tag": "@giant-3d-billboard",
+    "nameVi": "Sản phẩm khổng lồ vọt khỏi biển LED",
+    "nameEn": "Giant 3D Billboard",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Gói cà phê to bằng tòa nhà trồi ra khỏi màn hình LED cong ở góc phố lúc chập tối, xe cộ chạy bên dưới, máy ngước lên.",
+    "keywordsVi": [
+      "biển quảng cáo",
+      "màn hình led",
+      "khổng lồ",
+      "thành phố",
+      "chập tối",
+      "quảng cáo",
+      "gây chú ý",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Ra mắt sản phẩm lớn",
+      "Video gây tò mò trên mạng",
+      "Khai trương, sự kiện"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-bien-quang-cao-3d.md",
+    "stylePrompt": "Street-level view looking up at a curved LED billboard wrapping the corner of a tall building at dusk. A giant version of the product turns on the screen, then seems to push out past the edge over the street in forced perspective, casting light on the facade. Traffic and tail lights move below for scale, camera tilts up slowly. Realistic city lighting, blue hour sky, phone-filmed feel."
+  },
+  {
+    "id": "bh-hop-den-neon",
+    "tag": "@neon-gift-stack",
+    "nameVi": "Chồng hộp đen dưới đèn neon hồng xanh",
+    "nameEn": "Neon Gift Stack",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Máy lướt lên chồng hộp quà đen thắt nơ, chai nước hoa đứng trên đỉnh giữa ống đèn neon hồng xanh, kim tuyến rơi lấp lánh.",
+    "keywordsVi": [
+      "neon",
+      "khuyến mãi",
+      "hộp quà",
+      "giảm giá",
+      "kim tuyến",
+      "nước hoa",
+      "nền tối",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Khuyến mãi lớn trong năm",
+      "Hàng công nghệ, nước hoa",
+      "Đếm ngược mở bán"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-hop-den-neon.md",
+    "stylePrompt": "Dark glossy studio set lit only by pink and blue neon tubes. Shot 1: the camera rises along a tall stack of black gift boxes tied with satin ribbon until it reaches the product standing on top. Shot 2: slow push-in on the product, neon streaks sliding across its surface, fine glitter confetti drifting down. High contrast, mirror-like reflections, premium sale-night energy."
+  },
+  {
+    "id": "bh-tia-sang-quet",
+    "tag": "@light-beam-sweep-reveal",
+    "nameVi": "Tia sáng hẹp quét qua trong bóng tối",
+    "nameEn": "Light Beam Sweep Reveal",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Màn hình tối đen, một luồng sáng vàng hẹp quét ngang làm lộ dần chai nước hoa trên bục đá đen, khói mỏng bay trong tia sáng.",
+    "keywordsVi": [
+      "tia sáng",
+      "bóng tối",
+      "bí ẩn",
+      "nước hoa",
+      "bục đá",
+      "sang trọng",
+      "cận cảnh sản phẩm",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nước hoa, rượu, đồ cao cấp",
+      "Nhá hàng trước ngày ra mắt",
+      "Mở đầu quảng cáo"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-tia-sang-quet.md",
+    "stylePrompt": "Near-total darkness. A narrow hard-edged beam of warm light, visible in thin haze, sweeps slowly across the frame and reveals the product piece by piece on a black stone pedestal, catching edges and glass. The beam passes behind it, the outline glows, then the light settles and the camera pushes in with the label centred. Deep blacks, one light source, silent and suspenseful."
+  },
+  {
+    "id": "bh-sieu-can-dong-ho",
+    "tag": "@macro-glide-to-full-reveal",
+    "nameVi": "Lướt siêu cận trên mặt sản phẩm",
+    "nameEn": "Macro Glide to Full Reveal",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "1:1",
+    "summaryVi": "Ống kính lướt sát mặt đồng hồ xanh thẫm, kim giây quét qua, ánh sáng lăn trên viền thép rồi lùi ra thấy cả chiếc.",
+    "keywordsVi": [
+      "cận cảnh sản phẩm",
+      "siêu cận",
+      "đồng hồ",
+      "chi tiết",
+      "kim loại",
+      "sang trọng",
+      "phụ kiện",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Đồng hồ, bút, đồ kim loại",
+      "Khoe chi tiết hoàn thiện",
+      "Hàng cao cấp"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-sieu-can-dong-ho.md",
+    "stylePrompt": "Extreme macro start: the lens glides slowly just above the surface of the product, showing engraved marks, brushed metal and tiny moving parts, a soft highlight rolling along the polished edge. Then it pulls back in one move to show the whole item resting on dark leather. Warm low-key light from one side, razor-thin focus, slow and precise, no text."
+  },
+  {
+    "id": "bh-lap-lanh-nhung-den",
+    "tag": "@black-velvet-sparkle",
+    "nameVi": "Xoay lấp lánh trên nhung đen",
+    "nameEn": "Black Velvet Sparkle",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "1:1",
+    "summaryVi": "Chiếc nhẫn đính đá xoay chậm trên nền nhung đen, luồng sáng nhỏ lướt qua làm mặt đá lóe từng tia.",
+    "keywordsVi": [
+      "trang sức",
+      "nhẫn",
+      "lấp lánh",
+      "nhung đen",
+      "đá quý",
+      "cận cảnh sản phẩm",
+      "quà tặng",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trang sức, đá quý",
+      "Quà cầu hôn, kỷ niệm",
+      "Phụ kiện kim loại sáng"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-lap-lanh-nhung-den.md",
+    "stylePrompt": "A small precious item stands alone on rich black velvet and turns slowly while a tight pin light moves across it, so facets fire off tiny star-shaped glints one after another. Background falls to pure black, faint dust-like texture of the fabric near the base, shallow focus. Camera almost still at object height, silent and luxurious."
+  },
+  {
+    "id": "bh-tren-tay-nang-cua-so",
+    "tag": "@worn-on-hand-window-light",
+    "nameVi": "Đeo trên tay dưới nắng cửa sổ",
+    "nameEn": "Worn on Hand, Window Light",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "1:1",
+    "summaryVi": "Bàn tay đeo nhẫn đặt trên vải lụa kem, nắng cửa sổ chiếu xiên, máy nhích dần vào để thấy độ lớn thật của món trang sức.",
+    "keywordsVi": [
+      "trang sức",
+      "đeo thử",
+      "bàn tay",
+      "nắng cửa sổ",
+      "vải lụa",
+      "nhẫn",
+      "tự nhiên",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nhẫn, vòng tay, sơn móng",
+      "Cho khách thấy cỡ thật khi đeo",
+      "Đồ thủ công nhỏ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-tren-tay-nang-cua-so.md",
+    "stylePrompt": "Close-up of a real hand wearing the item, resting relaxed on draped cream fabric. Low window sun comes in at an angle, soft folds and long gentle shadows, visible natural skin texture. The fingers move very slightly and the camera creeps in so the piece catches one small glint. Shallow depth of field, neutral warm palette, honest scale, no face."
+  },
+  {
+    "id": "bh-quet-son",
+    "tag": "@glossy-swatch-smear",
+    "nameVi": "Quệt màu son siêu cận",
+    "nameEn": "Glossy Swatch Smear",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Thỏi son miết một đường màu mận bóng trên mặt kem nhẵn, rồi máy nâng lên thấy cả thỏi vỏ vàng cạnh vệt son.",
+    "keywordsVi": [
+      "son môi",
+      "quệt màu",
+      "mỹ phẩm",
+      "làm đẹp",
+      "bảng màu",
+      "cận cảnh sản phẩm",
+      "chất son",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Son, phấn mắt, kem nền",
+      "Khoe màu thật của sản phẩm",
+      "Sơn móng, màu vẽ"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-quet-son.md",
+    "stylePrompt": "Macro beauty shot: the tip of the product presses down and glides across a smooth cream surface, leaving one thick glossy smear with visible ridges and wet highlights. The camera follows the stroke, then rises to the product standing upright beside its own swatch. Soft directional daylight with leaf-like shadows, clean neutral set, shallow focus."
+  },
+  {
+    "id": "bh-giot-serum",
+    "tag": "@serum-drop-texture",
+    "nameVi": "Giọt tinh chất rơi loang trên đá",
+    "nameEn": "Serum Drop Texture",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Một giọt tinh chất vàng óng kéo sợi rồi rơi loang tròn trên mặt đá trắng, sau đó lọ sản phẩm hiện ra bên nhánh lá.",
+    "keywordsVi": [
+      "tinh chất",
+      "serum",
+      "kết cấu",
+      "dưỡng da",
+      "mỹ phẩm",
+      "cận cảnh sản phẩm",
+      "mật ong",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Serum, dầu dưỡng, mật ong",
+      "Khoe độ sánh, độ trong",
+      "Sản phẩm thiên nhiên"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-giot-serum.md",
+    "stylePrompt": "Shot 1: extreme macro of the formula itself, one thick glossy drop stretching from above on a thin thread, landing on pale stone and spreading in slow concentric rings, light passing through it. Shot 2: the product stands on the same stone next to a sprig of its key ingredient in soft morning light, camera pushing in to the label. Creamy blurred background, very clean, no hands."
+  },
+  {
+    "id": "bh-bam-got-giay",
+    "tag": "@ankle-level-tracking-walk",
+    "nameVi": "Bám sát mặt đất theo bước chân",
+    "nameEn": "Ankle-Level Tracking Walk",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Máy chạy sát mặt đất cạnh đôi giày đang bước nhanh trên vỉa hè nắng gắt, bóng đổ dài, rồi dừng lại cận mũi giày chạm đất.",
+    "keywordsVi": [
+      "giày",
+      "bước chân",
+      "góc thấp",
+      "vỉa hè",
+      "thể thao",
+      "chuyển động",
+      "quay bám theo",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giày dép, tất",
+      "Đồ thể thao",
+      "Vali, xe đẩy, đồ có bánh"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-bam-got-giay.md",
+    "stylePrompt": "Camera at ankle height moving alongside a pair of feet walking briskly on a sunlit pavement, long hard shadows stretching across the ground, passers-by blurred behind. The background streaks while the footwear stays sharp. Then a close-up as the foot lands mid-step, a little dust lifts and the camera eases to a stop beside it. Bright contrasty daylight, energetic rhythm, no face shown."
+  },
+  {
+    "id": "bh-nen-am-cung",
+    "tag": "@cosy-evening-glide",
+    "nameVi": "Góc nhà ấm buổi tối bên ngọn nến",
+    "nameEn": "Cosy Evening Glide",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy trôi chậm tới hũ nến đang cháy trên bàn gỗ cạnh chồng sách, đèn bàn vàng và đốm sáng mờ phía sau.",
+    "keywordsVi": [
+      "ấm cúng",
+      "buổi tối",
+      "nến thơm",
+      "đèn vàng",
+      "trang trí nhà",
+      "thư giãn",
+      "quà tặng",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nến thơm, đèn, tinh dầu",
+      "Đồ trang trí phòng ngủ",
+      "Quà tân gia"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-nen-am-cung.md",
+    "stylePrompt": "Cosy evening living room. The product sits on a dark wooden side table beside a small stack of books, a real flame or small warm glow flickering on it. The camera glides slowly toward it at table height and settles with the label sharp. A shaded lamp and a few round lights melt into soft bokeh behind. Dim, amber, quiet and intimate, no people."
+  },
+  {
+    "id": "bh-goc-nha-nang",
+    "tag": "@sunlit-room-reveal",
+    "nameVi": "Lướt qua phòng khách ngập nắng",
+    "nameEn": "Sunlit Room Reveal",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Máy lướt qua tay ghế sofa và chậu cây rồi dừng ở chiếc gối thêu, bóng lá lay động trên nền vải kem sáng.",
+    "keywordsVi": [
+      "trang trí nhà",
+      "phòng khách",
+      "nội thất",
+      "bóng lá",
+      "nắng sớm",
+      "gối",
+      "sofa",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nội thất, chăn ga, rèm",
+      "Đồ trang trí nhà cửa",
+      "Căn hộ, homestay"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-goc-nha-nang.md",
+    "stylePrompt": "Calm bright living room in soft morning sun. The camera slides sideways past a blurred foreground object such as a sofa arm or a plant, and the product comes into view in its natural place in the room; the move slows and settles on it. Dappled leaf shadows sway gently over the fabric and wall. Cream and wood tones, airy, shallow depth of field, no people."
+  },
+  {
     "id": "pf-painted-set-1902",
     "tag": "@painted-set-1902",
     "nameVi": "Phim ảo thuật phông vẽ 1902",
