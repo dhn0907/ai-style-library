@@ -1,4 +1,4 @@
-# Amazon Box Room Unboxing (Mở Hộp Amazon Biến Hình Phòng (Veo 3))
+# Amazon Box Garden Unboxing (Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3))
 
 - **Tag:** `@veo-amazon-room-unboxing`
 - **Category:** video · Ecommerce & Unboxing

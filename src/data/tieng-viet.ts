@@ -58,7 +58,7 @@ export const TIENG_VIET: Record<string, BanDich> = {
   "ai-img-case-75": { tuKhoa: ["chibi", "nhân vật", "mạng xã hội", "khung ảnh", "dễ thương", "3D"] },
   // ===== Video AI =====
   "veo-asmr-glass-fruit": { tuKhoa: ["ASMR", "thủy tinh", "trái cây", "thanh long", "cắt", "thư giãn", "cận cảnh"] },
-  "veo-amazon-room-unboxing": { tuKhoa: ["quảng cáo", "bán hàng", "sản phẩm", "mở hộp", "giao hàng", "sân vườn", "nội thất", "biến hình"] },
+  "veo-amazon-room-unboxing": { tuKhoa: ["quảng cáo", "bán hàng", "sản phẩm", "mở hộp", "giao hàng", "sân vườn", "ngoài trời", "nội thất", "biến hình"] },
   "veo-ikea-room-unboxing": { tuKhoa: ["quảng cáo", "bán hàng", "sản phẩm", "mở hộp", "nội thất", "phòng ngủ", "lắp ráp", "biến hình"] },
   "veo-apple-product-commercial": { tuKhoa: ["quảng cáo", "bán hàng", "sản phẩm", "công nghệ", "tai nghe", "linh kiện", "nền đen", "tối giản"] },
   "veo-nike-sport-commercial": { tuKhoa: ["logo", "biến hình", "thương hiệu", "quảng cáo", "bán hàng", "sản phẩm", "thời trang", "giày", "áo khoác", "đồ uống"] },

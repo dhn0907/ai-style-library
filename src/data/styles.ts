@@ -1286,8 +1286,8 @@ export const STYLES: StyleItem[] = [
   {
     "id": "veo-amazon-room-unboxing",
     "tag": "@veo-amazon-room-unboxing",
-    "nameVi": "Mở Hộp Amazon Biến Hình Phòng (Veo 3)",
-    "nameEn": "Amazon Box Room Unboxing",
+    "nameVi": "Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3)",
+    "nameEn": "Amazon Box Garden Unboxing",
     "category": "video",
     "subCategory": "Ecommerce & Unboxing",
     "sourceRepo": "songguoxs/awesome-video-prompts",
@@ -1308,13 +1308,13 @@ export const STYLES: StyleItem[] = [
     ],
     "aspectRatio": "9:16 / 16:9",
     "keywords": [
-      "amazon box room unboxing",
+      "amazon box garden unboxing",
       "Veo 3.1",
       "Kling",
       "AI video prompt"
     ],
     "stylePrompt": "{\n  \"scene_description\": \"A dull backyard seen from above. An Amazon package sits in the center. It opens instantly, triggering a fast, rhythmic transformation: sofas, pergola, fire pit, table, chairs, trees, plants, and lights blop into place, turning the space into a lush, high-end garden.\",\n  \"visual_style\": \"realistic\",\n  \"camera_movement\": \"aerial descent, then slow tracking-in as the garden builds\",\n  \"main_subject\": \"Amazon box triggering the creation of a furnished modern garden\",\n  \"background_setting\": \"residential backyard\",\n  \"lighting_mood\": \"warm natural afternoon light\",\n  \"audio_cue\": \"clean blop sounds for each object; soft ambient nature background\"\n}",
-    "exampleSubject": "chiếc hộp giao hàng tự bật mở biến căn phòng trống thành góc làm việc hiện đại"
+    "exampleSubject": "chiếc hộp giao hàng tự bật mở biến bãi cỏ trống thành góc sân vườn hiện đại"
   },
   {
     "id": "veo-ikea-room-unboxing",

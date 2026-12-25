@@ -249,6 +249,9 @@ async function taiMau() {
       await p.doi(`$('.fixed [role=status]').textContent.includes('Đã tải')||$('.fixed [role=status]').textContent.includes('Không tải')`, `${id} tải xong`, 25000);
       let f;
       for (let i = 0; i < 50 && !(f = fs.readdirSync(p.tai).find((x) => !truoc.has(x) && !/crdownload|^\.|\.tmp$/.test(x))); i++) await nghi(100);
+      // Chrome tạo tên file trước khi ghi xong: chờ có nội dung và cỡ file đứng yên
+      const co = () => (f ? fs.statSync(path.join(p.tai, f)).size : 0);
+      for (let i = 0, truocDo = -1; f && i < 50 && (!co() || co() !== truocDo); i++) (truocDo = co()), await nghi(100);
       const buf = f ? fs.readFileSync(path.join(p.tai, f)) : Buffer.alloc(0);
       const d = f?.split('.').pop();
       ok(buf.length > 5000 && duoi.includes(d) && DAU_FILE[d]?.(buf), `${id} ${t}: file "${f}" ${buf.length} byte sai định dạng hoặc rỗng`);
@@ -310,6 +313,8 @@ async function giaoDien(w, h, dark) {
       ok(d.fit === 'contain' && d.trong && d.h > 150, `${ma}: ${id} bị cắt ${JSON.stringify(d)}`);
       if (id === MAU_DOC.id) ok(d.tl < 1 && d.h > 300, `${ma}: clip dọc quá nhỏ ${JSON.stringify(d)}`);
     }
+    const nhan = await p.js(`const v=$('.fixed video');return v&&{giay:v.duration,chu:[...v.parentElement.querySelectorAll('span')].map(e=>e.textContent.trim()).find(t=>/Video$/.test(t))}`);
+    if (nhan) ok(nhan.chu === (nhan.giay <= 6 ? '5s Video' : 'Video'), `${ma}: nhãn clip ${id} sai ${JSON.stringify(nhan)}`);
     await p.vua('chi tiết ' + id);
     ok(await p.js(`const m=$('.fixed .max-w-3xl');return m.scrollWidth<=m.clientWidth`), `${ma}: chi tiết ${id} tràn ngang`);
     await p.chup(`chi-tiet-${f}-${ma}.png`);

@@ -14,6 +14,8 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
   // Khung chi tiết co theo tỷ lệ thật của clip/ảnh để không cắt mất phần nào
   const [ratio, setRatio] = useState<number | null>(null);
   const [clip, setClip] = useState<'cho' | 'xong' | 'loi'>('cho');
+  // Chỉ ghi "5s" khi clip thật sự ngắn (từ 6 giây trở xuống)
+  const [ngan, setNgan] = useState(false);
   const ratioClass = tall ? (style.customDemo ? 'h-64 sm:h-80' : '') : 'aspect-[16/10]';
   const khung = !tall || style.customDemo ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
   const fitClass = tall ? 'object-contain' : 'object-cover';
@@ -45,7 +47,10 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           playsInline
           onLoadedData={() => setClip('xong')}
           onError={() => setClip('loi')}
-          onLoadedMetadata={(e) => setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight || null)}
+          onLoadedMetadata={(e) => {
+            setRatio(e.currentTarget.videoWidth / e.currentTarget.videoHeight || null);
+            setNgan(e.currentTarget.duration <= 6);
+          }}
           className={`w-full h-full ${fitClass}`}
         />
         {/* Có ảnh bìa thì ảnh bìa đã lấp chỗ trống; không có mới cần dòng chờ */}
@@ -71,7 +76,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
         <div className={`${badgePos} ${clip === 'xong' || (clip === 'cho' && style.previewUrl) ? '' : 'hidden'}`}>
           <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             <span className={`w-1.5 h-1.5 rounded-full ${playing ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'}`} />
-            5s Video
+            {ngan ? '5s Video' : 'Video'}
           </span>
         </div>
       </div>
