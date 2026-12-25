@@ -10,8 +10,21 @@ const dist = path.resolve(process.env.DIST || path.join(import.meta.dirname, '..
 export const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
 
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', jpg: 'image/jpeg', md: 'text/markdown; charset=utf-8', mp4: 'video/mp4' };
+// Chạy đúng file api/community.js như Vercel, nhưng luôn ở chế độ chưa nối cơ sở dữ liệu để bài kiểm không ghi vào số liệu thật
+delete process.env.SUPABASE_URL;
+delete process.env.SUPABASE_ANON_KEY;
+const { default: congDong } = await import('../../api/community.js');
+const goiApi = async (q, r) => {
+  let body = '';
+  for await (const x of q) body += x;
+  r.status = (ma) => ((r.statusCode = ma), r);
+  r.json = (d) => r.setHeader('content-type', 'application/json').end(JSON.stringify(d));
+  await congDong(Object.assign(q, { body, query: {} }), r);
+};
+
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
+  if (u === '/api/community') return goiApi(q, r).catch(() => r.writeHead(500).end());
   const f = path.join(dist, u === '/' ? 'index.html' : u);
   if (!f.startsWith(dist + path.sep) || !fs.existsSync(f)) return r.writeHead(404).end();
   const type = MIME[path.extname(f).slice(1)] || 'application/octet-stream';

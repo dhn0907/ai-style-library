@@ -19,11 +19,14 @@ import {
   Cpu,
   Target,
   Flame,
+  Columns3,
+  Clock,
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
-import { TAM_AN } from './data/demo';
+import { GIONG, TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
+import { xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
 import { GOAL_FILTERS, matchesGoal, type GoalFilterId } from './utils/aiHandoff';
@@ -45,25 +48,45 @@ import { StyleModal } from './components/StyleModal';
 import { AddStyleModal } from './components/AddStyleModal';
 import { ConnectAiModal } from './components/ConnectAiModal';
 import { BrandKitBar } from './components/BrandKitBar';
+import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
+import { NHOM_CON } from './data/nhom-con';
+import { mauMoi } from './utils/moiThem';
+import GAN_GIONG from 'virtual:gan-giong';
 
-type FilterTab = 'all' | 'trending' | 'fav' | StyleCategory;
+type FilterTab = 'all' | 'trending' | 'fav' | 'moi' | StyleCategory;
 const STORAGE_KEY = 'ai-style-library-custom-v1';
 const THEME_KEY = 'ai-style-library-theme-v1';
 const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 24;
 const LINK_PREFIX = '#/mau/';
+const SO_PREFIX = '#/so-sanh/';
+const MOI = mauMoi(STYLES);
 
-/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-vox-halftone hoặc ?style=ev-vox-halftone). */
+/** Mẫu đã cất vì trùng kiểu thì dùng mẫu giữ lại, để link và mục yêu thích cũ vẫn chạy. */
+const mauGiu = (id: string) => GIONG[id] ?? id;
+
+/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-bento-keynote hoặc ?style=ev-bento-keynote). */
 function idTuLink(): string | null {
   if (location.hash.startsWith(LINK_PREFIX)) {
     try {
-      return decodeURIComponent(location.hash.slice(LINK_PREFIX.length)) || null;
+      return mauGiu(decodeURIComponent(location.hash.slice(LINK_PREFIX.length))) || null;
     } catch {
       return null;
     }
   }
+  if (location.hash.startsWith(SO_PREFIX)) return null;
   const sp = new URLSearchParams(location.search);
-  return sp.get('style') || null;
+  return mauGiu(sp.get('style') ?? '') || null;
+}
+
+/** Các mẫu đang so sánh, đọc từ địa chỉ trang (vd #/so-sanh/id1,id2). */
+function soTuLink(): string[] | null {
+  if (!location.hash.startsWith(SO_PREFIX)) return null;
+  try {
+    return [...new Set(decodeURIComponent(location.hash.slice(SO_PREFIX.length)).split(',').filter(Boolean).map(mauGiu))].slice(0, TOI_DA_SO);
+  } catch {
+    return [];
+  }
 }
 
 function docSharedKitTuUrl(): { kitIds: string[] | null; initialMix: { primaryId: string; secondaryId: string; ratio: number } | null } {
@@ -83,7 +106,13 @@ function docSharedKitTuUrl(): { kitIds: string[] | null; initialMix: { primaryId
   }
   return { kitIds: null, initialMix: null };
 }
-const linkGoc = () => location.pathname + location.search;
+/** Địa chỉ của thư viện khi đã đóng chi tiết: bỏ ?style= để không tự mở lại. */
+const linkGoc = () => {
+  const sp = new URLSearchParams(location.search);
+  if (!sp.has('style')) return location.pathname + location.search;
+  sp.delete('style');
+  return location.pathname + (sp.size ? `?${sp}` : '');
+};
 
 export default function App() {
   const [tab, setTab] = useState<FilterTab>('all');
@@ -92,6 +121,9 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(idTuLink);
+  const [soIds, setSoIds] = useState<string[] | null>(soTuLink);
+  const [dangChon, setDangChon] = useState(false);
+  const [chon, setChon] = useState<string[]>([]);
   const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
@@ -113,7 +145,7 @@ export default function App() {
   const [userStyles, setUserStyles] = useState<StyleItem[]>(() =>
     docMang(STORAGE_KEY, (x): x is StyleItem => typeof (x as StyleItem | null)?.id === 'string'),
   );
-  const [favs, setFavs] = useState<Set<string>>(() => new Set(docMang(FAV_KEY, (x): x is string => typeof x === 'string')));
+  const [favs, setFavs] = useState<Set<string>>(() => new Set(docMang(FAV_KEY, (x): x is string => typeof x === 'string').map(mauGiu)));
   const [communityStats, setCommunityStats] = useState<Record<string, StyleStat>>(() => readLocalStats());
   const [communityProofs, setCommunityProofs] = useState<StyleProof[]>(() => readLocalProofs());
   const [votedIds, setVotedIds] = useState<Set<string>>(() => readVotedIds());
@@ -197,7 +229,7 @@ export default function App() {
 
   // Mỗi mẫu có link riêng. Mở thẳng từ link thì chèn trang thư viện vào trước để nút Back đóng chi tiết.
   useEffect(() => {
-    if (idTuLink() && !history.state?.moChiTiet) {
+    if ((idTuLink() || soTuLink()) && !history.state?.moChiTiet) {
       const link = location.href;
       history.replaceState(null, '', linkGoc());
       history.pushState({ moChiTiet: true }, '', link);
@@ -205,6 +237,7 @@ export default function App() {
     const dongBo = () => {
       dangDong.current = false;
       setOpenId(idTuLink());
+      setSoIds(soTuLink());
     };
     window.addEventListener('popstate', dongBo);
     window.addEventListener('hashchange', dongBo);
@@ -217,16 +250,42 @@ export default function App() {
   const openDetail = (id: string) => {
     history.pushState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
     setOpenId(id);
+    setSoIds(null);
+  };
+
+  // Từ chi tiết sang mẫu gần giống: thay địa chỉ chứ không chồng thêm, để một lần Back hoặc Đóng là về nơi đã mở
+  const doiChiTiet = (id: string) => {
+    history.replaceState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
+    setOpenId(id);
+  };
+
+  const moSoSanh = (ids: string[]) => {
+    history.pushState({ moChiTiet: true }, '', SO_PREFIX + ids.map(encodeURIComponent).join(','));
+    setSoIds(ids);
+    setOpenId(null);
+    setToastMsg(null);
+  };
+
+  const doiChon = (id: string) => {
+    if (chon.includes(id)) setChon(chon.filter((x) => x !== id));
+    else if (chon.length >= TOI_DA_SO) showToast(`So sánh tối đa ${TOI_DA_SO} mẫu`);
+    else setChon([...chon, id]);
+  };
+
+  const thoatChon = () => {
+    setDangChon(false);
+    setChon([]);
   };
 
   const closeDetail = () => {
-    if (!idTuLink() || dangDong.current) return;
+    if ((!idTuLink() && !soTuLink()) || dangDong.current) return;
     if (history.state?.moChiTiet) {
       dangDong.current = true; // back() chạy trễ, chặn bấm đóng hai lần
       history.back();
     } else {
       history.replaceState(null, '', linkGoc());
       setOpenId(null);
+      setSoIds(null);
     }
   };
 
@@ -269,9 +328,21 @@ export default function App() {
     }
   }, [openId, selectedStyle]);
 
+  const theoId = useMemo(() => new Map(allStyles.map((s) => [s.id, s])), [allStyles]);
+  const layMau = (ids: string[]) => ids.map((id) => theoId.get(id)).filter((s): s is StyleItem => Boolean(s));
+  const mauSoSanh = soIds ? layMau(soIds) : [];
+
+  useEffect(() => {
+    if (soIds && mauSoSanh.length < 2) {
+      showToast('Link so sánh không còn đủ 2 mẫu');
+      closeDetail();
+    }
+  }, [soIds, mauSoSanh.length]);
+
   const counts = useMemo(
     () => ({
       all: allStyles.length,
+      moi: allStyles.filter((s) => MOI.has(s.id)).length,
       fav: allStyles.filter((s) => favs.has(s.id)).length,
       custom: allStyles.filter((s) => s.category === 'custom').length,
       image: allStyles.filter((s) => s.category === 'image').length,
@@ -285,12 +356,13 @@ export default function App() {
 
   // Dynamic sub-categories for the currently active tab
   const subCategories = useMemo(() => {
-    if (tab === 'all' || tab === 'fav') return [];
+    if (tab === 'all' || tab === 'fav' || tab === 'moi' || tab === 'trending') return [];
     const set = new Set<string>();
     allStyles.forEach((s) => {
       if (s.category === tab) set.add(s.subCategory);
     });
-    return Array.from(set);
+    const thuTu = (NHOM_CON[tab] ?? []).filter((n) => set.has(n));
+    return [...new Set([...thuTu, ...set])];
   }, [allStyles, tab]);
 
   const activeKitStyles = useMemo(() => {
@@ -307,13 +379,13 @@ export default function App() {
     }
     const trongNhom = allStyles.filter((item) => {
       if (tab === 'fav') return favs.has(item.id);
-      if (tab !== 'all' && tab !== 'trending' && item.category !== tab) return false;
+      if (tab === 'moi' ? !MOI.has(item.id) : tab !== 'all' && tab !== 'trending' && item.category !== tab) return false;
       if (!matchesGoal(item, goalFilter)) return false;
       return subFilter === 'all' || item.subCategory === subFilter;
     });
-    const searched = timKiem(trongNhom, query);
+    if (tab === 'fav') return timKiem(trongNhom, query);
     if (tab === 'trending') {
-      return [...searched].sort((a, b) => {
+      return timKiem(trongNhom, query).sort((a, b) => {
         const sa = communityStats[a.id] || { uses: 0, upvotes: 0 };
         const sb = communityStats[b.id] || { uses: 0, upvotes: 0 };
         const scoreA = sa.upvotes * 3 + sa.uses + (a.ketQuaThu?.length ? 2 : 0) + (a.category === 'custom' ? 1 : 0);
@@ -321,8 +393,11 @@ export default function App() {
         return scoreB - scoreA;
       });
     }
-    return searched;
-  }, [allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles, communityStats]);
+    // Mẫu người dùng tự thêm luôn đứng đầu
+    const tuThem = new Set(userStyles.map((s) => s.id));
+    const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...xepXen(trongNhom.filter((s) => !tuThem.has(s.id)), tab === 'moi')];
+    return timKiem(xep, query);
+  }, [userStyles, allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles, communityStats]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
 
@@ -375,51 +450,56 @@ export default function App() {
     <div className={`min-h-screen transition-colors duration-200 ${bgCanvas}`}>
       {/* Minimal Sticky Navigation */}
       <header className={`sticky top-0 z-30 border-b backdrop-blur-xl ${headerBg}`}>
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-extrabold text-xs tracking-tight ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}>
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center font-extrabold text-xs tracking-tight ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}>
               AS
             </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-sm font-bold tracking-tight">AI Style Library</span>
-              <span className={`text-xs font-mono hidden sm:inline ${mutedText}`}>{allStyles.length} styles</span>
+            <div className="flex items-baseline gap-2.5 min-w-0 whitespace-nowrap">
+              <span className="text-sm font-bold tracking-tight truncate">AI Style Library</span>
+              <span className={`text-xs font-mono hidden md:inline ${mutedText}`}>{allStyles.length} styles</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Điện thoại: chỉ còn biểu tượng, vùng bấm 44px; nhãn nằm ở aria-label */}
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             {userStyles.length > 0 && (
               <button
                 onClick={exportUserStyles}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
+                aria-label={`Xuất JSON (${userStyles.length})`}
+                className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
               >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Xuất JSON ({userStyles.length})</span>
+                <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden md:inline">Xuất JSON ({userStyles.length})</span>
               </button>
             )}
             <button
               onClick={() => setShowConnectAi(true)}
-              className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
+              aria-label="Kết nối AI"
+              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
               title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
             >
-              <Cpu className="w-3.5 h-3.5 text-[#CC6B49]" />
-              <span>Kết nối AI</span>
+              <Cpu className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#CC6B49]" />
+              <span className="hidden sm:inline">Kết nối AI</span>
             </button>
             <button
               onClick={() => setIsDark((d) => !d)}
               aria-label="Đổi giao diện Sáng / Tối"
-              className={`w-9 h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
               title={isDark ? 'Chuyển sang nền Sáng' : 'Chuyển sang nền Tối'}
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               onClick={() => setShowAddModal(true)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+              aria-label="Thêm phong cách"
+              title="Thêm phong cách"
+              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                 isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Thêm phong cách</span>
+              <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Thêm phong cách</span>
             </button>
           </div>
         </div>
@@ -471,6 +551,7 @@ export default function App() {
           {(
             [
               { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
+              { id: 'moi', label: 'Mới thêm', count: counts.moi, icon: Clock },
               { id: 'trending', label: 'Thịnh hành', count: counts.all, icon: Flame },
               { id: 'custom', label: 'Tự sáng tạo', count: counts.custom, icon: Star },
               { id: 'image', label: 'Ảnh AI', count: counts.image, icon: ImageIcon },
@@ -501,6 +582,15 @@ export default function App() {
               </button>
             );
           })}
+          <button
+            onClick={() => (dangChon ? thoatChon() : setDangChon(true))}
+            aria-pressed={dangChon}
+            className={`px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-semibold flex items-center gap-2 transition cursor-pointer border border-dashed ${
+              dangChon ? 'bg-[#E5A93C] text-black border-transparent' : isDark ? 'border-white/30 text-zinc-300' : 'border-black/30 text-stone-700'
+            }`}
+          >
+            <Columns3 className="w-3.5 h-3.5" /> So sánh
+          </button>
         </div>
 
         {/* Goal Filter Pills (Thực chiến theo mục tiêu) */}
@@ -602,11 +692,24 @@ export default function App() {
               {displayedStyles.map((item) => (
                 <article
                   key={item.id}
-                  onClick={() => openDetail(item.id)}
-                  className={`group rounded-2xl border overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer ${cardBg}`}
+                  onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
+                  className={`group rounded-2xl border overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer ${cardBg} ${chon.includes(item.id) ? 'ring-3 ring-[#E5A93C]' : ''}`}
                 >
                   <div className="relative">
                     <StylePreview style={item} />
+                    {dangChon ? (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          doiChon(item.id);
+                        }}
+                        aria-pressed={chon.includes(item.id)}
+                        aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
+                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/40 text-transparent'}`}
+                      >
+                        <Check className="w-4 h-4" />
+                      </button>
+                    ) : (
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -618,6 +721,7 @@ export default function App() {
                     >
                       <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
                     </button>
+                    )}
                   </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col">
@@ -695,7 +799,7 @@ export default function App() {
 
       {/* Subtle Floating Copy Toast */}
       {toastMsg && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2">
+        <div className={`fixed ${dangChon && !soIds ? 'bottom-24' : 'bottom-6'} left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2`}>
           <Check className="w-3.5 h-3.5 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
@@ -715,7 +819,25 @@ export default function App() {
         proofs={openId ? communityProofs.filter((p) => p.style_id === openId) : []}
         isLiveDb={isLiveDb}
         onAddProof={handleAddProof}
+        ganGiong={openId ? layMau(GAN_GIONG[openId] ?? []) : []}
+        onMoMau={doiChiTiet}
+        onSoSanh={moSoSanh}
       />
+      {dangChon && !openId && mauSoSanh.length < 2 && (
+        <ThanhSoSanh chon={layMau(chon)} isDark={isDark} onBo={doiChon} onXem={() => moSoSanh(chon)} onThoat={thoatChon} />
+      )}
+      {mauSoSanh.length >= 2 && (
+        <KhungSoSanh
+          mau={mauSoSanh}
+          copiedId={copiedId}
+          onCopy={(e, s) => {
+            recordUse(s.id);
+            quickCopy(e, copyChoAi(s, location.origin, !laTuThem(s.id)), `prompt-${s.id}`, `cho AI: ${s.nameVi}`);
+          }}
+          onChiTiet={openDetail}
+          onClose={closeDetail}
+        />
+      )}
       <ConnectAiModal
         open={showConnectAi}
         onClose={() => setShowConnectAi(false)}

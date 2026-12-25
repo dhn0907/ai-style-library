@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Flame, Plus } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Columns3, Flame, Plus } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { StylePreview } from './StylePreview';
 import { moTaKetQua, noiDan } from '../utils/huongDan';
@@ -16,6 +16,9 @@ interface Props {
   onToggleFav: () => void;
   link: string;
   isUserStyle: boolean;
+  ganGiong: StyleItem[];
+  onMoMau: (id: string) => void;
+  onSoSanh: (ids: string[]) => void;
   stat?: StyleStat;
   hasVoted: boolean;
   onUpvote: (id: string) => void;
@@ -32,6 +35,9 @@ export function StyleModal({
   onToggleFav,
   link,
   isUserStyle,
+  ganGiong,
+  onMoMau,
+  onSoSanh,
   stat,
   hasVoted,
   onUpvote,
@@ -52,6 +58,12 @@ export function StyleModal({
   const [proofUrl, setProofUrl] = useState('');
   const [proofNote, setProofNote] = useState('');
   const [submittingProof, setSubmittingProof] = useState(false);
+
+  // Chuyển sang mẫu gần giống thì đọc lại từ đầu
+  const thanRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    thanRef.current?.scrollTo(0, 0);
+  }, [style?.id]);
 
   if (!style) return null;
 
@@ -92,7 +104,7 @@ export function StyleModal({
 
           {hasPauseControl && (
             <div className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-3 z-30 flex flex-col sm:flex-row items-center gap-2">
-              {style.demoVideoUrl && !style.demoTrangUrl && (
+              {style.demoVideoUrl && !style.khongTieng && (
                 <button
                   onClick={() => setMuted((m) => !m)}
                   className="w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
@@ -113,7 +125,7 @@ export function StyleModal({
         </div>
 
         {/* Scrollable Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-5">
+        <div ref={thanRef} className="p-4 sm:p-6 overflow-y-auto space-y-5">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 min-w-[240px]">
@@ -399,6 +411,35 @@ export function StyleModal({
               </div>
             )}
           </div>
+
+          {ganGiong.length > 0 && (
+            <div data-gan-giong className="border-t border-white/10 pt-4">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <h3 className="text-sm font-bold text-white">Mẫu gần giống</h3>
+                <button
+                  onClick={() => onSoSanh([style.id, ...ganGiong.slice(0, 2).map((s) => s.id)])}
+                  className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 border border-white/10 text-xs text-zinc-300 flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Columns3 className="w-3.5 h-3.5" /> So sánh với 2 mẫu đầu
+                </button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {ganGiong.map((s) => (
+                  <div key={s.id} className="relative group min-w-0">
+                    <div className="rounded-lg overflow-hidden border border-white/10 group-hover:border-white/40 transition">
+                      {s.biaUrl || (s.previewUrl && !s.customDemo) ? (
+                        <img src={s.biaUrl || s.previewUrl} alt="" loading="lazy" className="w-full aspect-[16/10] object-cover object-[50%_35%] bg-neutral-900" />
+                      ) : (
+                        <StylePreview style={s} playing={false} />
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs text-zinc-300 leading-snug line-clamp-2">{s.nameVi}</p>
+                    <button onClick={() => onMoMau(s.id)} aria-label={`Mở mẫu ${s.nameVi}`} className="absolute inset-0 z-20 cursor-pointer" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Góc Thành Phẩm Làm Thật (Live Community Proofs) */}
           <div className="pt-4 border-t border-white/10 space-y-3">

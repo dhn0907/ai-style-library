@@ -161,8 +161,22 @@ async function thichVaLink() {
   await p.mo(`${base}/#/mau/veo-koc-product-review`);
   ok(await p.js(`return document.body.textContent.includes('Dán vào một trong các công cụ: Veo 3.1')`), 'Video AI ghi công cụ theo dữ liệu');
   await p.js(`nut('Đóng').click();await new Promise(k=>setTimeout(k,200));nut('Thêm phong cách').click()`);
-  await p.doi(`document.body.textContent.includes('chỉ lưu trên trình duyệt này')`, 'ghi chú ở form thêm mẫu');
+  await p.doi(`document.body.textContent.includes('Lưu tạm trên máy này')&&document.body.textContent.includes('Gửi lên Kho Chung')`, 'ghi chú ở form thêm mẫu');
   ok(await p.js(`return $('meta[name=robots]').content.includes('noindex')&&(await fetch($('link[rel=icon]').href)).ok`), 'noindex và favicon');
+  p.xong();
+}
+
+/** Thịnh hành, bình chọn và thành phẩm: chạy được cả khi chưa nối cơ sở dữ liệu chung. */
+async function congDong() {
+  const p = await trang('cộng đồng', base + '/');
+  await p.js(tab('Thịnh hành'));
+  await p.doi(`$$('article').length>=24`, 'Thịnh hành có thẻ');
+  await p.mo(`${base}/#/mau/ev-bento-keynote`);
+  await p.doi(`$('.fixed h2')&&document.body.textContent.includes('Thành phẩm làm thật (0)')&&$('[data-gan-giong]')`, 'chi tiết có cả thành phẩm và mẫu gần giống');
+  await p.js(`nut('Vote').click()`);
+  await p.doi(`$$('.fixed button').some(b=>b.textContent.trim()==='Vote (1)')`, 'bình chọn cộng 1');
+  await p.js(`nut('Vote').click();await new Promise(k=>setTimeout(k,300))`);
+  ok(await p.js(`return $$('.fixed button').some(b=>b.textContent.trim()==='Vote (1)')`), 'bình chọn lần hai không cộng thêm');
   p.xong();
 }
 
@@ -458,7 +472,7 @@ const chay = async (viec) => {
 };
 // Chạy hai đợt: mở quá nhiều trang có clip cùng lúc làm máy nghẽn và bài kiểm trượt oan
 await chay([nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip]);
-await chay([nhomConVaMoi, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
+await chay([congDong, nhomConVaMoi, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
 await chay([() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)]);
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);
