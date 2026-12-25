@@ -118,6 +118,44 @@ const linkGoc = () => {
   return location.pathname + (sp.size ? `?${sp}` : '');
 };
 
+/** Chọn đúng tỷ lệ khung hình thật của từng mẫu để xếp gạch so le kiểu Pinterest / Cosmos.so */
+function getMasonryAspect(item: StyleItem): { ratioClass: string; weight: number } {
+  const ar = (item.aspectRatio || '').toLowerCase();
+  const id = item.id.toLowerCase();
+  // Mẫu dọc 9:16 (LumReels, Reels, Mascot, Sổ tay dọc...)
+  if (
+    (ar.includes('9:16') && !ar.includes('16:9')) ||
+    id.includes('lumreels') ||
+    id.includes('9x16') ||
+    id.includes('mascot') ||
+    id.includes('notebook')
+  ) {
+    return { ratioClass: 'aspect-[9/14]', weight: 1.56 };
+  }
+  // Poster / chân dung dọc 4:5 hoặc 3:4
+  if (ar.includes('4:5') || ar.includes('3:4') || ar.includes('2:3')) {
+    return { ratioClass: 'aspect-[4/5]', weight: 1.25 };
+  }
+  // Ảnh vuông 1:1
+  if (ar.includes('1:1') || item.category === 'image') {
+    return { ratioClass: 'aspect-square', weight: 1.0 };
+  }
+  // Art Motion & Stickman: tỷ lệ 4:3 cân đối
+  if (item.category === 'artmotion' || item.category === 'stickman') {
+    return { ratioClass: 'aspect-[4/3]', weight: 0.75 };
+  }
+  // Video / Explainer ngang 16:10
+  return { ratioClass: 'aspect-[16/10]', weight: 0.63 };
+}
+
+function getColumnCount(w: number): number {
+  if (w >= 1536) return 5;
+  if (w >= 1280) return 4;
+  if (w >= 1024) return 3;
+  if (w >= 480) return 2;
+  return 1;
+}
+
 export default function App() {
   const [tab, setTab] = useState<FilterTab>('all');
   const [goalFilter, setGoalFilter] = useState<GoalFilterId>('all');
@@ -134,6 +172,15 @@ export default function App() {
   const [showConnectAi, setShowConnectAi] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
+  const [colCount, setColCount] = useState<number>(() =>
+    typeof window !== 'undefined' ? getColumnCount(window.innerWidth) : 4,
+  );
+
+  useEffect(() => {
+    const onResize = () => setColCount(getColumnCount(window.innerWidth));
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
   const [{ kitIds: sharedKitIds, initialMix }, setSharedKitState] = useState(docSharedKitTuUrl);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -406,6 +453,22 @@ export default function App() {
   }, [userStyles, allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles, communityStats]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
+
+  // Chia cột Masonry kiểu Pinterest (luôn bỏ vào cột ngắn nhất -> cân đều đáy, bấm Xem thêm không nhảy vị trí!)
+  const masonryColumns = useMemo(() => {
+    const cols: { item: StyleItem; ratioClass: string }[][] = Array.from({ length: colCount }, () => []);
+    const heights = new Array<number>(colCount).fill(0);
+    for (const item of displayedStyles) {
+      let minIdx = 0;
+      for (let i = 1; i < colCount; i++) {
+        if (heights[i] < heights[minIdx]) minIdx = i;
+      }
+      const { ratioClass, weight } = getMasonryAspect(item);
+      cols[minIdx].push({ item, ratioClass });
+      heights[minIdx] += weight + 0.18;
+    }
+    return cols;
+  }, [displayedStyles, colCount]);
 
   const handleTabChange = (nextTab: FilterTab) => {
     setTab(nextTab);
@@ -742,107 +805,109 @@ export default function App() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-7">
-              {displayedStyles.map((item, idx) => {
-                const isSpotlight = !query.trim() && idx > 0 && idx % 10 === 0;
-                return (
-                <article
-                  key={item.id}
-                  onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
-                  className={`group gallery-card flex flex-col cursor-pointer ${isSpotlight ? 'sm:col-span-2' : ''}`}
-                >
-                  {/* Frameless Artwork Tile with Hover Glass Action Bar */}
-                  <div
-                    className={`relative rounded-2xl overflow-hidden ring-1 transition-all duration-300 ${
-                      chon.includes(item.id)
-                        ? 'ring-2 ring-[#E5A93C]'
-                        : isDark
-                          ? 'ring-white/[0.08] group-hover:ring-white/25 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
-                          : 'ring-black/[0.08] group-hover:ring-black/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)]'
-                    }`}
-                  >
-                    <StylePreview style={item} />
+            {/* True-Ratio Pinterest / Cosmos.so Masonry Wall */}
+            <div className="flex items-start gap-4 sm:gap-5">
+              {masonryColumns.map((col, colIdx) => (
+                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-5 sm:gap-6">
+                  {col.map(({ item, ratioClass }) => (
+                    <article
+                      key={item.id}
+                      onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
+                      className="group gallery-card flex flex-col cursor-pointer"
+                    >
+                      {/* Frameless Artwork Tile with True Aspect Ratio */}
+                      <div
+                        className={`relative rounded-2xl overflow-hidden ring-1 transition-all duration-300 ${
+                          chon.includes(item.id)
+                            ? 'ring-2 ring-[#E5A93C]'
+                            : isDark
+                              ? 'ring-white/[0.08] group-hover:ring-white/25 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
+                              : 'ring-black/[0.08] group-hover:ring-black/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)]'
+                        }`}
+                      >
+                        <StylePreview style={item} khung={ratioClass} />
 
-                    {/* Top-right Heart / Compare */}
-                    {dangChon ? (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          doiChon(item.id);
-                        }}
-                        aria-pressed={chon.includes(item.id)}
-                        aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
-                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${
-                          chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/45 text-transparent'
-                        }`}
-                      >
-                        <Check className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFav(item.id);
-                        }}
-                        aria-pressed={favs.has(item.id)}
-                        aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
-                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${
-                          favs.has(item.id)
-                            ? 'bg-black/60 text-rose-500 opacity-100'
-                            : 'bg-black/45 hover:bg-black/75 text-white opacity-0 group-hover:opacity-100 focus:opacity-100'
-                        }`}
-                      >
-                        <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
-                      </button>
-                    )}
-
-                    {/* Floating Frosted Glass Action Dock (Always visible on mobile, reveals smoothly on desktop hover) */}
-                    <div className="pointer-events-auto sm:pointer-events-none sm:group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
-                      <button
-                        onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
-                        className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
-                        title="Copy từ khóa gọi nhanh"
-                      >
-                        {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          recordUse(item.id);
-                          quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
-                        }}
-                        className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
-                          copiedId === `prompt-${item.id}`
-                            ? 'bg-emerald-500 text-white'
-                            : 'bg-white/95 hover:bg-white text-black shadow-lg'
-                        }`}
-                      >
-                        {copiedId === `prompt-${item.id}` ? (
-                          <>
-                            <Check className="w-3 h-3" /> Đã copy
-                          </>
+                        {/* Top-right Heart / Compare */}
+                        {dangChon ? (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              doiChon(item.id);
+                            }}
+                            aria-pressed={chon.includes(item.id)}
+                            aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
+                            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${
+                              chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/45 text-transparent'
+                            }`}
+                          >
+                            <Check className="w-4 h-4" />
+                          </button>
                         ) : (
-                          <>
-                            <Copy className="w-3 h-3" /> Copy cho AI
-                          </>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleFav(item.id);
+                            }}
+                            aria-pressed={favs.has(item.id)}
+                            aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
+                            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${
+                              favs.has(item.id)
+                                ? 'bg-black/60 text-rose-500 opacity-100'
+                                : 'bg-black/45 hover:bg-black/75 text-white opacity-0 group-hover:opacity-100 focus:opacity-100'
+                            }`}
+                          >
+                            <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
+                          </button>
                         )}
-                      </button>
-                    </div>
-                  </div>
 
-                  {/* Razor-Clean 1-Line Caption Below Artwork */}
-                  <div className="pt-2.5 px-1 flex items-center justify-between gap-2">
-                    <h3 className="text-[14px] font-semibold tracking-tight truncate leading-snug">
-                      {item.nameVi}
-                    </h3>
-                    <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
-                      {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
-                        ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
-                        : item.subCategory.split('·')[0].trim()}
-                    </span>
-                  </div>
-                </article>
-                );
-              })}
+                        {/* Floating Frosted Glass Action Dock */}
+                        <div className="pointer-events-auto sm:pointer-events-none sm:group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
+                          <button
+                            onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
+                            className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
+                            title="Copy từ khóa gọi nhanh"
+                          >
+                            {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              recordUse(item.id);
+                              quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
+                            }}
+                            className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
+                              copiedId === `prompt-${item.id}`
+                                ? 'bg-emerald-500 text-white'
+                                : 'bg-white/95 hover:bg-white text-black shadow-lg'
+                            }`}
+                          >
+                            {copiedId === `prompt-${item.id}` ? (
+                              <>
+                                <Check className="w-3 h-3" /> Đã copy
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" /> Copy cho AI
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Razor-Clean 1-Line Caption Below Artwork */}
+                      <div className="pt-2 px-1 flex items-center justify-between gap-2">
+                        <h3 className="text-[13px] font-semibold tracking-tight truncate leading-snug">
+                          {item.nameVi}
+                        </h3>
+                        <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
+                          {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
+                            ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
+                            : item.subCategory.split('·')[0].trim()}
+                        </span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ))}
             </div>
 
             {/* Clean Load More Pagination */}
