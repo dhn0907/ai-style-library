@@ -42,7 +42,7 @@ for (const s of TAT_CA) {
   for (const f of ['bestFor', 'compatibleTools', 'keywords'])
     can(Array.isArray(s[f]) && s[f].length && s[f].every((x) => x.trim()), `${o} ${f} rỗng`);
   can(!/^_|^\d+_|^index$/i.test(s.nameVi), `${o} tên còn là mã thô: "${s.nameVi}"`);
-  for (const u of [s.previewUrl, s.biaUrl, s.demoVideoUrl, s.clipDayDu, s.demoTrangUrl, s.fileTai?.clip, s.fileTai?.anh])
+  for (const u of [s.previewUrl, s.biaUrl, s.demoVideoUrl, s.clipDayDu, s.demoTrangUrl, s.demoMaUrl, s.fileTai?.clip, s.fileTai?.anh])
     if (u?.startsWith('/')) can(fs.existsSync(path.join(root, 'public', u)), `${o} thiếu file public${u}`);
   can(fs.existsSync(path.join(root, 'styles', s.id, 'STYLE.md')), `${o} thiếu styles/${s.id}/STYLE.md`);
   if (CAN_DICH.includes(s.category)) {
@@ -206,7 +206,9 @@ for (const ds of [dsMoi, [...dsMoi, ...loMoi]]) {
   can(cungBo(x, ds), '"Mới thêm": xếp xen làm mất hoặc lặp thẻ');
   can(dai(x, nhomThe) === 1, `"Mới thêm": ${dai(x, nhomThe)} thẻ liền nhau cùng nhóm`);
 }
-can(xepXen([...dsMoi, ...loMoi], true).slice(0, 24).filter((s) => loMoi.includes(s)).length >= 4, '"Mới thêm": lô Explainer mới bị đẩy khỏi trang đầu');
+// Đếm cả Explainer mới có thật lẫn lô ghép giả: trang đầu của "Mới thêm" phải thấy được nhóm trọng tâm này
+for (const ds of [dsMoi, [...dsMoi, ...loMoi]])
+  can(xepXen(ds, true).slice(0, 24).filter((s) => s.category === 'explainer').length >= 4, '"Mới thêm": lô Explainer mới bị đẩy khỏi trang đầu');
 
 // Danh mục cho AI đọc phải khớp dữ liệu và có đủ tiếng Việt cho mọi mẫu đang hiện
 const pub = (f) => (fs.existsSync(path.join(root, 'public', f)) ? fs.readFileSync(path.join(root, 'public', f), 'utf8') : '');

@@ -134,7 +134,7 @@ async function thichVaLink() {
   const ten = await p.js(`return $('article h3').textContent`);
   await p.js(`$('article').click()`);
   await p.doi(`$('h2')`, 'chi tiết');
-  ok(await p.js(`return $('h2').textContent===${JSON.stringify(ten)}&&location.hash.startsWith('#/mau/ev-')`), 'mở thẻ đổi địa chỉ');
+  ok(await p.js(`return $('h2').textContent===${JSON.stringify(ten)}&&/^#\\/mau\\/(ev|as|es)-/.test(location.hash)`), 'mở thẻ đổi địa chỉ');
   ok(await p.js(`return !!nut('Đã thích')`), 'chi tiết nhớ yêu thích');
   ok(await p.js(`return document.body.textContent.includes('Dán prompt vào Claude hoặc công cụ viết code, không dán vào Flow/Grok.')&&document.body.textContent.includes('Chưa thử: ')`), 'chỉ chỗ dán và ghi Chưa thử');
   await p.js(`nut('Chép link').click()`);
@@ -181,7 +181,7 @@ async function copyChoAi() {
   await p.js(`$$('.fixed button').find(b=>b.textContent.includes('Copy cho AI')).click()`);
   await p.doi(`await navigator.clipboard.readText()===${JSON.stringify(the)}`, 'chi tiết chép cùng nội dung với thẻ');
   // Mọi link trong đoạn, của mọi mẫu đang hiện: link trong app phải mở được (link ngoài do check:links kiểm)
-  const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoVideoUrl, s.clipDayDu, s.previewUrl, s.biaUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
+  const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoMaUrl, s.demoVideoUrl, s.clipDayDu, s.previewUrl, s.biaUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
   const xau = [];
   await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = noiBo.pop()); ) if (!(await fetch(base + u, { method: 'HEAD' })).ok) xau.push(u); }));
   ok(!xau.length, 'link chết: ' + xau.join(', '));

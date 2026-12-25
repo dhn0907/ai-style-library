@@ -1,0 +1,856 @@
+MÃ DEMO: Món hàng trên bục xoay phòng tối 3D
+Nguồn: https://github.com/wechaserllc-code/explainer-style-library (commit 6a5eb8caa9239144c605bf97b4e6a01f14da3835, giấy phép MIT). Viral Hub đổi lời sang tiếng Việt.
+Dựng bằng HyperFrames, GSAP, three.js 0.184.0. Ảnh hoa văn trong assets/ lấy từ kho nguồn.
+
+===== index.html =====
+<!doctype html>
+<html lang="vi" data-resolution="landscape-1440p">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #0A0B0D; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.8" data-width="2560" data-height="1440">
+      <div id="stage" data-composition-id="stage" data-composition-src="compositions/stage.html" data-start="0" data-duration="21.8"
+        data-track-index="1" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:1"></div>
+      <div id="para" data-composition-id="para" data-composition-src="compositions/para.html" data-start="5.15" data-duration="2.35"
+        data-track-index="2" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:2"></div>
+      <div id="grade-tint0" class="clip" data-start="0" data-duration="5.15" data-track-index="5" data-layout-ignore
+        style="position:absolute; left:0; top:0; width:2560px; height:1440px; z-index:4; background:rgb(5,0,1); mix-blend-mode:screen; pointer-events:none"></div>
+      <div id="grade-tint1" class="clip" data-start="7.5" data-duration="14.3" data-track-index="5" data-layout-ignore
+        style="position:absolute; left:0; top:0; width:2560px; height:1440px; z-index:4; background:rgb(5,0,1); mix-blend-mode:screen; pointer-events:none"></div>
+      <div id="grade" data-composition-id="grade" data-composition-src="compositions/grade.html" data-start="0" data-duration="21.8"
+        data-track-index="3" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:5"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="21.8"
+        data-track-index="4" data-track-kind="captions" data-width="2560" data-height="1440" style="z-index:8"></div>
+
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+
+
+===== compositions/stage.html =====
+<!doctype html>
+
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PFMed"; src: url("assets/fonts/bvp-500.woff2") format("woff2"); }
+      @font-face { font-family: "PFSemi"; src: url("assets/fonts/bvp-600.woff2") format("woff2"); }
+      #st-root { position: relative; width: 2560px; height: 1440px; overflow: hidden; background: #0A0B0D; }
+      #st-canvas { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; }
+      #st-ann { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; }
+      #st-ann svg { position: absolute; left: 0; top: 0; }
+      #st-ann line { stroke: #F2F3F4; stroke-width: 2.5; }
+      #st-ann circle { fill: #F2F3F4; }
+      .lbl { position: absolute; left: 0; top: 0; font-family: "PFMed"; font-size: 52px; line-height: 64px; height: 64px; color: #F2F3F4; white-space: nowrap; }
+      .lbl-L { text-align: right; width: 760px; }
+      .lbl-R { text-align: left; width: 760px; }
+      #st-chart { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; }
+      #ch-title { position: absolute; left: 1382px; top: 120px; font-family: "PFSemi"; font-size: 48px; line-height: 60px; color: #DDDFE2; }
+      .crow { position: absolute; left: 1382px; width: 1100px; height: 110px; }
+      .clab { position: absolute; left: 0; top: 0; font-family: "PFMed"; font-size: 40px; line-height: 48px; color: rgba(221,223,226,0.78); }
+      .cbar { position: absolute; left: 0; top: 58px; height: 40px; background: #DDDFE2; transform-origin: 0 50%; }
+      .cval { position: absolute; top: 50px; font-family: "PFSemi"; font-size: 48px; line-height: 56px; color: #F2F3F4; }
+      #ch-src { position: absolute; left: 1382px; top: 470px; font-family: "PFMed"; font-size: 37px; line-height: 46px; color: rgba(242,243,244,0.6); }
+    </style>
+  </head>
+  <body>
+    <div id="st-root" data-composition-id="stage" data-start="0" data-duration="21.8" data-width="2560" data-height="1440">
+      <canvas id="st-canvas" class="clip" data-start="0" data-duration="21.8" data-track-index="1" width="2560" height="1440"></canvas>
+      <div id="st-ann" class="clip" data-start="9.2" data-duration="3.65" data-track-index="2" data-layout-allow-overflow>
+        <svg width="2560" height="1440" viewBox="0 0 2560 1440">
+          <line id="ln-straw" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-straw" cx="-20" cy="-20" r="6" />
+          <line id="ln-lid" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-lid" cx="-20" cy="-20" r="6" />
+          <line id="ln-cup" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-cup" cx="-20" cy="-20" r="6" />
+          <line id="ln-bunTop" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-bunTop" cx="-20" cy="-20" r="6" />
+          <line id="ln-sausage" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-sausage" cx="-20" cy="-20" r="6" />
+          <line id="ln-bunBottom" x1="0" y1="0" x2="0" y2="0" /><circle id="dt-bunBottom" cx="-20" cy="-20" r="6" />
+        </svg>
+        <div id="lb-straw" class="lbl lbl-R" data-full="Ống hút"></div>
+        <div id="lb-lid" class="lbl lbl-R" data-full="Nắp cốc"></div>
+        <div id="lb-cup" class="lbl lbl-R" data-full="Cốc nước · 600 ml"></div>
+        <div id="lb-bunTop" class="lbl lbl-L" data-full="Bánh mì · nửa trên"></div>
+        <div id="lb-sausage" class="lbl lbl-L" data-full="Xúc xích bò · 110 g"></div>
+        <div id="lb-bunBottom" class="lbl lbl-L" data-full="Bánh mì · nửa dưới"></div>
+      </div>
+      <div id="st-chart" class="clip" data-start="14.45" data-duration="3.45" data-track-index="3">
+        <div id="ch-title">Một phần ăn 45.000 đồng</div>
+        <div class="crow" style="top:215px">
+          <div class="clab">Tiền nguyên liệu</div>
+          <div id="cbar0" class="cbar" style="width:300px"></div>
+          <div id="cval0" class="cval" style="left:324px">15.000đ</div>
+        </div>
+        <div class="crow" style="top:333px">
+          <div class="clab">Giá bán</div>
+          <div id="cbar1" class="cbar" style="width:900px"></div>
+          <div id="cval1" class="cval" style="left:924px">45.000đ</div>
+        </div>
+        <div id="ch-src">Số minh họa, không phải số liệu thật</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var CFG = {"shots": [{"id": "S1", "t0": 0.0, "t1": 1.45, "kind": "tt", "az0": -8, "az1": -8, "el0": -2, "el1": -2, "d0": 11.0, "rate": 0.05, "tgt": [0, 1.5, 0], "fov": 48}, {"id": "S2", "t0": 1.45, "t1": 2.7, "kind": "tt", "az0": 24, "az1": 24, "el0": 9, "el1": 9, "d0": 6.4, "rate": 0.06, "tgt": [-0.1, 1.0, 0], "fov": 30}, {"id": "S3", "t0": 2.7, "t1": 3.95, "kind": "tt", "az0": -18, "az1": -18, "el0": 7, "el1": 7, "d0": 3.9, "rate": 0.0, "tgt": [-0.85, 0.62, 0.35], "fov": 30}, {"id": "S4", "t0": 3.95, "t1": 5.15, "kind": "tt", "az0": 10, "az1": 10, "el0": 58, "el1": 46, "d0": 7.6, "rate": 0.03, "tgt": [0, 0.6, 0], "fov": 30}, {"id": "S5", "t0": 5.15, "t1": 6.3, "kind": "par"}, {"id": "S6", "t0": 6.3, "t1": 7.5, "kind": "par"}, {"id": "S7", "t0": 7.5, "t1": 9.2, "kind": "exp", "az0": -40, "az1": -6, "el0": 5, "el1": 5, "d0": 14.0, "rate": 0.025, "tgt": [0, 1.8, 0], "fov": 30}, {"id": "S8", "t0": 9.2, "t1": 12.85, "kind": "exp", "az0": -14, "az1": 28, "el0": 15, "el1": 15, "d0": 11.0, "rate": 0.0, "tgt": [-0.55, 2.35, 0], "fov": 30}, {"id": "S9", "t0": 12.85, "t1": 14.45, "kind": "tt", "az0": -60, "az1": -28, "el0": 7, "el1": 7, "d0": 6.8, "rate": 0.0, "tgt": [0, 0.9, 0], "fov": 30}, {"id": "S10", "t0": 14.45, "t1": 17.9, "kind": "chart", "az0": -10, "az1": -10, "el0": 13, "el1": 13, "d0": 11.5, "rate": 0.035, "tgt": [2.6, 2.3, 0], "fov": 30}, {"id": "S11", "t0": 17.9, "t1": 21.8, "kind": "tt", "az0": -22, "az1": -22, "el0": 10, "el1": 9, "d0": 8.6, "rate": 0.06, "tgt": [-0.3, 0.9, 0], "fov": 30}], "tt": 7.0, "explode": {"t0": 7.72, "part_dur": 0.45, "stagger": 0.15}, "parts": ["straw", "lid", "bunTop", "sausage", "bunBottom", "cup"], "labels": [["straw", "Ống hút", "R", [0.0, 0.9, 0.0]], ["lid", "Nắp cốc", "R", [0.5, 0.02, 0.0]], ["cup", "Cốc nước · 600 ml", "R", [0.47, 1.1, 0.0]], ["bunTop", "Bánh mì · nửa trên", "L", [-0.55, 0.22, 0.0]], ["sausage", "Xúc xích bò · 110 g", "L", [-0.95, 0.0, 0.0]], ["bunBottom", "Bánh mì · nửa dưới", "L", [-0.55, -0.12, 0.0]]], "labelT0": 9.3, "labShot": [9.2, 12.85], "end": 21.8, "env": {"tubeMain": 5.0, "tube": 14.0, "reflBoost": 3.0, "strip": 5.0, "stripAz": [-35, 55, 145, 235], "stripR": 4.2, "stripY": 1.55, "stripW": 0.45, "stripH": 2.9, "intensity": 1.0}, "wet": {"k": 1.3, "s0": 0.006, "s1": 0.012, "dry": 0.35, "roughWet": 0.62, "roughDry": 0.8, "tubeMirror": 16.0, "floorEnv": 0.0, "plateK": 0.7, "plateWet": 0.75, "plateS0": 0.0015, "plateS1": 0.004, "plateEnv": 0.3}, "fixtures": [[0, 5.9, -8.2, 7.5, 0], [0, 5.3, -6.6, 5.6, 0], [-6.6, 5.3, -6.0, 3.0, 0.45], [6.6, 5.3, -6.0, 3.0, -0.45]]};
+        var clock = { t: 0 };
+        var host = { cfg: CFG, clock: clock, render: null };
+        window.__stage = host;
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["stage"] = new Promise(function (resolve) { host.ready = resolve; });
+        var tl = gsap.timeline({ paused: true });
+
+        var SEG = [[0.0, 21.8]], drv = { u: 0 };
+        function seek(u) { var acc = 0; for (var i = 0; i < SEG.length; i++) { var L = SEG[i][1] - SEG[i][0]; if (u < acc + L || i === SEG.length - 1) return SEG[i][0] + Math.min(L, u - acc); acc += L; } }
+        tl.fromTo(drv, { u: 0 }, { u: 21.8, duration: 21.8, ease: "none", immediateRender: true, onUpdate: function () { clock.t = seek(drv.u); if (host.render) host.render(clock.t); } }, 0);
+
+        var g0 = 14.799999999999999, per = 0.9;
+        tl.fromTo("#ch-title", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 14.5);
+        tl.fromTo("#cbar0", { scaleX: 0 }, { scaleX: 1, duration: per, ease: "power2.out" }, g0 + 0 * per);
+        tl.fromTo("#cval0", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, g0 + 1 * per - 0.1);
+        tl.fromTo("#cbar1", { scaleX: 0 }, { scaleX: 1, duration: per, ease: "power2.out" }, g0 + 1 * per);
+        tl.fromTo("#cval1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, g0 + 2 * per - 0.1);
+        tl.fromTo("#ch-src", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 14.75);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["stage"] = tl;
+      })();
+    </script>
+    <script>(async () => {
+      const THREE = await import(new URL("/assets/three/three.module.js", document.baseURI).href);
+      const host = window.__stage;
+      const C = host.cfg;
+      const W = 2560, H = 1440;
+      const D2R = Math.PI / 180;
+      const canvas = document.getElementById("st-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0a0a0c);
+      scene.fog = new THREE.Fog(0x0a0a0c, 12, 40);
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 120);
+
+      const world = new THREE.Group(); scene.add(world);
+
+
+      const loader = new THREE.TextureLoader();
+      const TEX = ["floor.png", "wall.png", "floor_rough.png", "crust_n.png", "crust_c.png", "crumb_n.png", "sausage_n.png", "paper_n.png"];
+      const [floorTex, wallTex, roughTex, crustN, crustC, crumbN, sausN, paperN] = await Promise.all(TEX.map((f) => loader.loadAsync("assets/tex/" + f)));
+      for (const t of [floorTex, wallTex, roughTex, crustN, crustC, crumbN, sausN, paperN]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; }
+      for (const t of [floorTex, wallTex, crustC]) t.colorSpace = THREE.SRGBColorSpace;
+      floorTex.repeat.set(7, 7); roughTex.repeat.set(4, 4); wallTex.repeat.set(3, 1);
+      crumbN.repeat.set(1.6, 1.6); paperN.repeat.set(3, 3);
+      function radial(inner, outer, size = 256) {
+        const c = document.createElement("canvas"); c.width = c.height = size;
+        const g = c.getContext("2d");
+        const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        gr.addColorStop(0, inner); gr.addColorStop(1, outer);
+        g.fillStyle = gr; g.fillRect(0, 0, size, size);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const shadowTex = radial("rgba(0,0,0,0.75)", "rgba(0,0,0,0)");
+      const glowTex = radial("rgba(255,255,255,0.55)", "rgba(255,255,255,0)");
+
+
+      const key = new THREE.SpotLight(0xfff1e4, 900, 0, 0.27, 0.5, 2); key.position.set(-2.0, 9.5, 5.5); key.target.position.set(0, 0.8, 0); world.add(key, key.target);
+      const rim = new THREE.DirectionalLight(0xc8d6ff, 1.3); rim.position.set(5, 4, -7); world.add(rim, rim.target);
+      const hemi = new THREE.HemisphereLight(0x34373e, 0x070708, 0.22); world.add(hemi);
+      const KEY_I = key.intensity, HEMI_I = hemi.intensity;
+
+
+      const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, color: 0x8e8a86, roughness: C.wet.roughDry, metalness: 0.0, envMapIntensity: C.wet.floorEnv });
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), floorMat);
+      floor.rotation.x = -Math.PI / 2; world.add(floor);
+      const wallMat = new THREE.MeshBasicMaterial({ map: wallTex });
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), wallMat); back.position.set(0, 5, -10); world.add(back);
+      const front = new THREE.Mesh(new THREE.PlaneGeometry(40, 10), wallMat); front.position.set(0, 5, 20); front.rotation.y = Math.PI; world.add(front);
+      for (const s of [-1, 1]) {
+        const side = new THREE.Mesh(new THREE.PlaneGeometry(30, 10), wallMat); side.position.set(s * 13, 5, 5); side.rotation.y = -s * Math.PI / 2; world.add(side);
+      }
+      const ceil = new THREE.Mesh(new THREE.PlaneGeometry(70, 50), new THREE.MeshStandardMaterial({ color: 0x141415, roughness: 1 }));
+      ceil.rotation.x = Math.PI / 2; ceil.position.y = 10; world.add(ceil);
+
+      const propMat = new THREE.MeshStandardMaterial({ color: 0x3b3a39, roughness: 0.85 });
+      for (const y of [3.0, 3.35]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 26, 10), propMat); p.rotation.z = Math.PI / 2; p.position.set(0, y, -9.85); world.add(p); }
+      for (const x of [-6.5, 5.2]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 10, 10), propMat); p.position.set(x, 5, -9.85); world.add(p); }
+      const pallet = new THREE.Group();
+      for (let i = 0; i < 6; i++) { const sl = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.16, 0.05), propMat); sl.position.set(0, 0.15 + i * 0.36, 0); pallet.add(sl); }
+      for (const x of [-0.55, 0, 0.55]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.1, 0.14), propMat); r.position.set(x, 1.05, -0.08); pallet.add(r); }
+      pallet.position.set(-8.6, 0, -9.5); pallet.rotation.x = -0.18; world.add(pallet);
+      for (const [x, y, z, sx, sy] of [[8.4, 0.55, -8.6, 1.5, 1.1], [8.5, 1.6, -8.7, 1.3, 1.0], [10.0, 0.5, -8.2, 1.2, 1.0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 1.1), propMat); b.position.set(x, y, z); world.add(b); }
+
+
+      const tubeMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xf4f7f6, emissiveIntensity: C.env.tubeMain, fog: false });
+      const housingMat = new THREE.MeshStandardMaterial({ color: 0xb4b7b8, roughness: 0.45, metalness: 0.3 });
+      const reflMat = new THREE.MeshBasicMaterial({ color: 0x8f9394, fog: false });
+      const glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+      const fixtures = [];
+      const box = (w, h, d, m, x, y, z, parent) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); parent.add(b); return b; };
+      for (const [x, y, z, len, rot] of C.fixtures) {
+        const g = new THREE.Group(), wd = 0.6;
+        box(len + 0.2, 0.05, wd, housingMat, 0, 0.2, 0, g);
+        for (const s of [-1, 1]) { box(len + 0.2, 0.2, 0.03, housingMat, 0, 0.1, s * wd / 2, g); box(0.03, 0.2, wd, housingMat, s * (len / 2 + 0.1), 0.1, 0, g); }
+        const rp = new THREE.Mesh(new THREE.PlaneGeometry(len + 0.15, wd - 0.04), reflMat); rp.rotation.x = Math.PI / 2; rp.position.y = 0.17; g.add(rp);
+        for (const s of [-1, 1]) { const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, len, 12), tubeMat); tb.rotation.z = Math.PI / 2; tb.position.set(0, 0.08, s * 0.13); g.add(tb); }
+        const glow = new THREE.Mesh(new THREE.PlaneGeometry(len * 1.2, 0.75), glowMat.clone()); glow.position.z = 0.05; g.add(glow);
+        for (const sx of [-len / 2.6, len / 2.6]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 10 - y, 6), housingMat); rod.position.set(sx, (10 - y) / 2 + 0.2, 0); g.add(rod); }
+        g.position.set(x, y, z); g.rotation.y = rot; world.add(g); fixtures.push(glow);
+      }
+
+
+      const stand = new THREE.Group(); world.add(stand);
+      const plateMat = new THREE.MeshStandardMaterial({ map: floorTex, color: 0x5a5856, roughness: 0.45, metalness: 0.1, envMapIntensity: C.wet.plateEnv });
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.14, 0.14, 128), plateMat);
+      plate.position.y = 0.07; stand.add(plate);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(2.5, 2.58, 192), new THREE.MeshBasicMaterial({ color: 0xe6ebe8 }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.006; world.add(ring);
+      const floorShadow = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.8 }));
+      floorShadow.rotation.x = -Math.PI / 2; floorShadow.position.y = 0.003; world.add(floorShadow);
+      const top = new THREE.Group(); top.position.y = 0.14; stand.add(top);
+
+
+      const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+      const sstep = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const wob = (x, y, z) => Math.sin(3.1 * x + 1.7 * z + 0.3) * 0.5 + Math.sin(5.3 * x - 2.9 * z + 1.3 * y + 1.1) * 0.3 + Math.sin(11.7 * x + 7.1 * z - 4.3 * y + 0.7) * 0.2;
+      function smoothSeams(g) {
+        g.computeVertexNormals();
+        const p = g.attributes.position, n = g.attributes.normal, m = new Map();
+        for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(4) + "," + p.getY(i).toFixed(4) + "," + p.getZ(i).toFixed(4); if (!m.has(k)) m.set(k, []); m.get(k).push(i); }
+        for (const ids of m.values()) if (ids.length > 1) {
+          let x = 0, y = 0, z = 0; for (const i of ids) { x += n.getX(i); y += n.getY(i); z += n.getZ(i); }
+          const l = Math.hypot(x, y, z) || 1; for (const i of ids) n.setXYZ(i, x / l, y / l, z / l);
+        }
+      }
+
+
+      const crustMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, map: crustC, roughness: 0.6, normalMap: crustN, normalScale: new THREE.Vector2(0.3, 0.3),
+        clearcoat: 0.3, clearcoatRoughness: 0.3, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffd8a0) });
+      const crumbMat = new THREE.MeshStandardMaterial({ color: 0xb59c74, roughness: 0.95, normalMap: crumbN, normalScale: new THREE.Vector2(0.9, 0.9) });
+      function bunHalf(isTop) {
+        const NU = 128, NV = 40, A = 0.98, HH = isTop ? 0.30 : 0.24, WD = 0.375, sg = isTop ? 1 : -1;
+        const pos = [], uv = [], col = [], idx = [], rim0 = [], rim1 = [];
+        const dark = new THREE.Color(isTop ? 0x8e4314 : 0xa0561f), gold = new THREE.Color(0xbb7430), pale = new THREE.Color(0xdcc08e);
+        for (let i = 0; i <= NU; i++) {
+          const a = Math.PI * i / NU, X = -Math.cos(a), S = Math.sin(a);
+          for (let j = 0; j <= NV; j++) {
+            const b = Math.PI * j / NV, Y = S * Math.sin(b), Z = S * Math.cos(b);
+            const x = A * sp(X, 0.5), y = HH * sp(Y, 0.85), z = WD * sp(Z, 0.7);
+            const k = 1 + 0.014 * wob(x * 2.4, y * 2.4, z * 2.4) * Math.min(1, Y * 4);
+            pos.push(x * (1 + 0.004 * wob(z * 5, x, y)), sg * y * k, z * k);
+            uv.push(i / NU, j / NV);
+            const c = pale.clone().lerp(gold, sstep(0.18, 0.5, Y)).lerp(dark, sstep(0.55, 0.98, Y) * (0.75 + 0.25 * Math.abs(X)));
+            col.push(c.r, c.g, c.b);
+            if (j === 0) rim0.push([x, z]);
+            if (j === NV) rim1.push([x, z]);
+          }
+        }
+        for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+          const p = i * (NV + 1) + j, q = p + NV + 1;
+          if (isTop) idx.push(p, q, p + 1, q, q + 1, p + 1); else idx.push(p, p + 1, q, q, p + 1, q + 1);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+        g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+        g.setIndex(idx); smoothSeams(g);
+
+        const shape = new THREE.Shape();
+        rim0.forEach(([x, z], n) => (n ? shape.lineTo(x, z) : shape.moveTo(x, z)));
+        for (let n = rim1.length - 2; n >= 1; n--) shape.lineTo(rim1[n][0], rim1[n][1]);
+        const cg = new THREE.ShapeGeometry(shape, 1); cg.rotateX(isTop ? Math.PI / 2 : -Math.PI / 2);
+        const half = new THREE.Group();
+        half.add(new THREE.Mesh(g, crustMat), new THREE.Mesh(cg, crumbMat));
+        return half;
+      }
+
+      function sausageMesh() {
+        const g = new THREE.CapsuleGeometry(0.17, 1.86, 16, 48, 48);
+        g.rotateZ(Math.PI / 2);
+        const p = g.attributes.position, col = [];
+        const base = new THREE.Color(0x87301a), topc = new THREE.Color(0x9c4022), endc = new THREE.Color(0x5a1d0e);
+        for (let i = 0; i < p.count; i++) {
+          let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          const u = x / 1.1, ax = Math.abs(x);
+          const r = 1 + 0.03 * Math.cos(u * Math.PI / 2) - 0.07 * Math.exp(-Math.pow((ax - 1.0) / 0.045, 2)) + 0.012 * Math.sin(17 * x + 3 * Math.atan2(y, z));
+          y *= r; z *= r; z += 0.045 * (1 - u * u);
+          p.setXYZ(i, x, y, z);
+          const c = base.clone().lerp(topc, Math.max(0, y / 0.17) * 0.6).lerp(endc, sstep(0.85, 1.05, ax));
+          col.push(c.r, c.g, c.b);
+        }
+        g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+        smoothSeams(g);
+        return new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, normalMap: sausN, normalScale: new THREE.Vector2(0.12, 0.12), clearcoat: 1.0, clearcoatRoughness: 0.12 }));
+      }
+      const parts = {};
+      const hotdog = new THREE.Group(); hotdog.position.set(-0.85, 0, 0.35); hotdog.rotation.y = 0.26; top.add(hotdog);
+      parts.bunBottom = bunHalf(false); parts.bunBottom.position.y = 0.25;
+      const crumbShadow = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.55), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.6 }));
+      crumbShadow.rotation.x = -Math.PI / 2; crumbShadow.position.y = 0.002; parts.bunBottom.add(crumbShadow);
+      parts.bunTop = bunHalf(true); parts.bunTop.position.y = 0.37;
+      const sausage = new THREE.Group();
+      sausage.add(sausageMesh());
+
+      const mpts = [];
+      for (let i = 0; i <= 28; i++) {
+        const x = -0.84 + (1.68 * i) / 28, u = x / 1.1, dz = 0.065 * Math.sin(i * 1.15);
+        mpts.push(new THREE.Vector3(x, Math.sqrt(Math.max(0, 0.176 * 0.176 - dz * dz)) + 0.004, 0.045 * (1 - u * u) + dz));
+      }
+      const mg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(mpts), 220, 0.036, 10);
+      mg.translate(0, -0.175, 0); mg.scale(1, 0.6, 1); mg.translate(0, 0.175, 0);
+      sausage.add(new THREE.Mesh(mg, new THREE.MeshPhysicalMaterial({ color: 0xd9a017, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.12 })));
+      sausage.position.y = 0.33; parts.sausage = sausage;
+      for (const k of ["bunBottom", "sausage", "bunTop"]) hotdog.add(parts[k]);
+      const hdShadow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.9 }));
+      hdShadow.rotation.x = -Math.PI / 2; hdShadow.position.y = 0.004; hotdog.add(hdShadow);
+
+
+      const drink = new THREE.Group(); drink.position.set(0.9, 0, -0.25); top.add(drink);
+      const cupProf = [[0, 0.004], [0.28, 0.004], [0.302, 0.014], [0.312, 0.03]];
+      for (let k = 1; k <= 30; k++) { const u = k / 30; cupProf.push([0.312 + 0.152 * u, 0.03 + 1.548 * u]); }
+      for (let k = 0; k <= 12; k++) { const th = (-70 + (250 * k) / 12) * D2R; cupProf.push([0.47 + 0.019 * Math.cos(th), 1.594 + 0.019 * Math.sin(th)]); }
+      cupProf.push([0.45, 1.585], [0.3, 0.07], [0, 0.07]);
+      const cupG = new THREE.Group();
+      const cupMat = new THREE.MeshPhysicalMaterial({ color: 0xedebe6, roughness: 0.5, normalMap: paperN, normalScale: new THREE.Vector2(0.08, 0.08), clearcoat: 0.6, clearcoatRoughness: 0.16, side: THREE.DoubleSide });
+      const cupGeo = new THREE.LatheGeometry(cupProf.map(([x, y]) => new THREE.Vector2(x, y)), 128); smoothSeams(cupGeo);
+      cupG.add(new THREE.Mesh(cupGeo, cupMat));
+      const bandProf = [];
+      for (let k = 0; k <= 8; k++) { const y = 0.24 + (0.58 * k) / 8; bandProf.push(new THREE.Vector2(0.312 + (0.152 * (y - 0.03)) / 1.548 + 0.004, y)); }
+      const bandGeo = new THREE.LatheGeometry(bandProf, 128); smoothSeams(bandGeo);
+      cupG.add(new THREE.Mesh(bandGeo, new THREE.MeshPhysicalMaterial({ color: 0xc41d2b, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.16, side: THREE.DoubleSide })));
+      const soda = new THREE.Mesh(new THREE.CircleGeometry(0.43, 64), new THREE.MeshPhysicalMaterial({ color: 0x1e0d07, roughness: 0.06 })); soda.rotation.x = -Math.PI / 2; soda.position.y = 1.42; cupG.add(soda);
+      parts.cup = cupG;
+
+      const lidProf = [[0, 0.115], [0.12, 0.112], [0.22, 0.1], [0.27, 0.085], [0.3, 0.075], [0.34, 0.075], [0.37, 0.09], [0.41, 0.09], [0.44, 0.075], [0.47, 0.06],
+        [0.5, 0.045], [0.515, 0.025], [0.522, -0.01], [0.518, -0.05], [0.505, -0.06], [0.493, -0.035], [0.488, 0.0], [0, 0.0]].map(([x, y]) => new THREE.Vector2(x, y));
+      const lidGeo = new THREE.LatheGeometry(lidProf, 128); smoothSeams(lidGeo);
+      const lid = new THREE.Mesh(lidGeo, new THREE.MeshPhysicalMaterial({ color: 0xf2f2ef, roughness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.05, transparent: true, opacity: 0.95, side: THREE.DoubleSide }));
+      lid.position.y = 1.6; parts.lid = lid;
+      const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 2.3, 24), new THREE.MeshPhysicalMaterial({ color: 0xf3f3f1, roughness: 0.3, clearcoat: 1.0, clearcoatRoughness: 0.04 }));
+      straw.position.set(0.05, 1.62 + 0.55, 0); straw.rotation.z = -0.12; parts.straw = straw;
+      for (const k of ["cup", "lid", "straw"]) drink.add(parts[k]);
+      const cupShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.95 }));
+      cupShadow.rotation.x = -Math.PI / 2; cupShadow.position.y = 0.004; drink.add(cupShadow);
+
+
+
+      const MY = 0.14;
+      const mirrorRT = new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      const clipMirror = [new THREE.Plane(new THREE.Vector3(0, -1, 0), MY - 0.002)], noClip = [];
+      const floorK = { value: C.wet.k }, plateK = { value: C.wet.plateK };
+      function addMirror(mat, o) {
+        mat.customProgramCacheKey = () => "mirror|" + o.wet + "|" + o.s0 + "|" + o.s1 + "|" + o.dry + "|" + (o.rough || "");
+        mat.onBeforeCompile = (sh) => {
+          sh.uniforms.tMirror = { value: mirrorRT.texture };
+          sh.uniforms.uRes = { value: new THREE.Vector2(W, H) };
+          sh.uniforms.uK = o.k;
+          sh.uniforms.tWet = { value: roughTex };
+          sh.fragmentShader = sh.fragmentShader
+            .replace("#include <common>", "#include <common>\nuniform sampler2D tMirror; uniform sampler2D tWet; uniform vec2 uRes; uniform float uK;")
+            .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n" + (o.rough ? `roughnessFactor = ${o.rough};` : ""))
+            .replace("#include <opaque_fragment>", `{
+              float wet = ${o.wet};
+              vec2 suv = gl_FragCoord.xy / uRes;
+              float spread = mix(${o.s1.toFixed(4)}, ${o.s0.toFixed(4)}, wet);
+              vec3 acc = vec3(0.0); float ws = 0.0;
+              float lod = log2(max(1.0, spread * uRes.y * 0.5));
+              for (int i = -7; i <= 7; i++) { float fi = float(i); float w = exp(-fi * fi / 20.0); acc += textureLod(tMirror, suv + vec2(fi * spread * 0.1, fi * spread), lod).rgb * w; ws += w; }
+              float NoV = saturate(dot(geometryNormal, geometryViewDir));
+              float fres = 0.02 + 0.98 * pow(1.0 - NoV, 5.0);
+              outgoingLight += acc / ws * fres * mix(${o.dry.toFixed(3)}, 1.0, wet) * uK;
+            }
+            #include <opaque_fragment>`);
+        };
+      }
+
+      addMirror(floorMat, { wet: "1.0 - smoothstep(0.12, 0.5, texture2D(tWet, vMapUv * 0.6).g)", s0: C.wet.s0, s1: C.wet.s1, dry: C.wet.dry, k: floorK,
+                            rough: `mix(${C.wet.roughWet.toFixed(3)}, ${C.wet.roughDry.toFixed(3)}, smoothstep(0.12, 0.5, texture2D(tWet, vMapUv * 0.6).g))` });
+      addMirror(plateMat, { wet: C.wet.plateWet.toFixed(3), s0: C.wet.plateS0, s1: C.wet.plateS1, dry: C.wet.dry, k: plateK });
+
+
+
+      const envOnly = new THREE.Group(); world.add(envOnly);
+      const stripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(C.env.strip, C.env.strip, C.env.strip), fog: false });
+      for (const az of C.env.stripAz) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(C.env.stripW, C.env.stripH), stripMat);
+        m.position.set(C.env.stripR * Math.sin(az * D2R), C.env.stripY, C.env.stripR * Math.cos(az * D2R)); m.lookAt(0, C.env.stripY, 0); envOnly.add(m);
+      }
+      envOnly.visible = false;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      {
+        const tube0 = tubeMat.emissiveIntensity, refl0 = reflMat.color.clone();
+        top.visible = false; envOnly.visible = true; floorK.value = 0; plateK.value = 0;
+        tubeMat.emissiveIntensity = C.env.tube; reflMat.color.multiplyScalar(C.env.reflBoost);
+        scene.environment = pmrem.fromScene(scene, 0, 0.1, 80, { size: 512, position: new THREE.Vector3(0, 1.1, 0) }).texture;
+        top.visible = true; envOnly.visible = false; floorK.value = C.wet.k; plateK.value = C.wet.plateK;
+        tubeMat.emissiveIntensity = tube0; reflMat.color.copy(refl0);
+        pmrem.dispose();
+      }
+      scene.environmentIntensity = C.env.intensity;
+
+
+      const base = {};
+      for (const k of C.parts) base[k] = parts[k].position.clone();
+      const OFF = {
+        straw: new THREE.Vector3(0.16, 1.4, 0), lid: new THREE.Vector3(0.05, 0.78, 0), bunTop: new THREE.Vector3(-0.1, 1.1, 0),
+        sausage: new THREE.Vector3(-0.05, 0.58, 0), bunBottom: new THREE.Vector3(0, 0.0, 0), cup: new THREE.Vector3(0, 0, 0),
+      };
+      const easeOut = (u) => 1 - Math.pow(1 - u, 3);
+      function explodeAt(t) {
+        const E = C.explode;
+        const inExp = C.shots.some((s) => s.kind === "exp" && t >= s.t0 && t < s.t1);
+        C.parts.forEach((k, i) => {
+          let e = 0;
+          if (inExp) e = easeOut(Math.min(1, Math.max(0, (t - (E.t0 + i * E.stagger)) / E.part_dur)));
+          parts[k].position.copy(base[k]).addScaledVector(OFF[k], e);
+        });
+
+        const g = inExp ? easeOut(Math.min(1, Math.max(0, (t - E.t0) / (E.part_dur + 0.3)))) : 0;
+        hotdog.position.set(-0.85 - 0.75 * g, 0, 0.35 + 0.25 * g);
+        drink.position.set(0.9 + 0.55 * g, 0, -0.25 - 0.2 * g);
+      }
+
+
+      function shotAt(t) { for (const s of C.shots) if (t >= s.t0 && t < s.t1) return s; return C.shots[C.shots.length - 1]; }
+      function ttAngle(t) {
+
+        let paused = 0;
+        for (const s of C.shots) if (s.kind === "exp") paused += Math.max(0, Math.min(t, s.t1) - s.t0);
+        return (t - paused) * C.tt * D2R + 0.35;
+      }
+      function lightsOn(t) {
+
+        if (t < 0.06) return 0; if (t < 0.12) return 1; if (t < 0.2) return 0.12; if (t < 0.28) return 0.9; if (t < 0.34) return 0.35; return 1;
+      }
+      const v3 = new THREE.Vector3();
+      function placeCamera(s, t) {
+        const u = (t - s.t0) / (s.t1 - s.t0);
+        const az = (s.az0 + (s.az1 - s.az0) * u) * D2R + ttAngle(s.t0), el = (s.el0 + (s.el1 - s.el0) * u) * D2R;
+        const d = s.d0 / (1 + s.rate * (t - s.t0));
+        const th = ttAngle(s.t0), c0 = Math.cos(th), s0 = Math.sin(th);
+        const tx = s.tgt[0] * c0 + s.tgt[2] * s0, ty = s.tgt[1], tz = -s.tgt[0] * s0 + s.tgt[2] * c0;
+        camera.position.set(tx + d * Math.cos(el) * Math.sin(az), ty + d * Math.sin(el), tz + d * Math.cos(el) * Math.cos(az));
+        camera.fov = s.fov; camera.updateProjectionMatrix();
+        camera.lookAt(tx, ty, tz);
+        camera.updateMatrixWorld(true);
+      }
+      const ann = {};
+      for (const [p] of C.labels) ann[p] = { ln: document.getElementById("ln-" + p), dt: document.getElementById("dt-" + p), lb: document.getElementById("lb-" + p) };
+      function project(obj, local) {
+        v3.set(local[0], local[1], local[2]); obj.localToWorld(v3); v3.project(camera);
+        return [(v3.x * 0.5 + 0.5) * W, (-v3.y * 0.5 + 0.5) * H];
+      }
+      const LBL_X = { L: 0.27 * W, R: 0.765 * W };
+      let labelY = null;
+      function annotate(t) {
+        const [a0, a1] = C.labShot;
+        if (!ann[C.labels[0][0]].ln || t < a0 || t >= a1) return;
+        if (!labelY) {
+
+          const mid = (a0 + a1) / 2; const s = shotAt(mid); placeCamera(s, mid); explodeAt(mid); top.rotation.y = ttAngle(mid); scene.updateMatrixWorld(true);
+          labelY = {};
+          for (const side of ["L", "R"]) {
+            const rows = C.labels.filter((l) => l[2] === side).map(([p, , , a]) => [p, project(parts[p], a)[1]]).sort((x, y) => x[1] - y[1]);
+            for (const r of rows) r[1] = Math.min(Math.max(r[1], 170), 1150);
+            for (let i = 1; i < rows.length; i++) rows[i][1] = Math.max(rows[i][1], rows[i - 1][1] + 100);
+            const over = rows[rows.length - 1][1] - 1150;
+            if (over > 0) for (const r of rows) r[1] -= over;
+            for (const [p, y] of rows) labelY[p] = y;
+          }
+          placeCamera(shotAt(t), t); explodeAt(t); top.rotation.y = ttAngle(t); scene.updateMatrixWorld(true);
+        }
+        C.labels.forEach(([p, txt, side, a], i) => {
+          const [ax, ay] = project(parts[p], a);
+          const ly = labelY[p];
+          const lx = LBL_X[side];
+          const st = C.labelT0 + i * 0.12;
+          const pl = Math.min(1, Math.max(0, (t - st) / 0.2));
+          const nch = Math.floor(Math.max(0, (t - st - 0.15)) * 24);
+          const e = ann[p];
+          const ex = side === "L" ? lx + 14 : lx - 14;
+          e.ln.setAttribute("x1", ax.toFixed(1)); e.ln.setAttribute("y1", ay.toFixed(1));
+          e.ln.setAttribute("x2", (ax + (ex - ax) * pl).toFixed(1)); e.ln.setAttribute("y2", (ay + (ly - ay) * pl).toFixed(1));
+          e.dt.setAttribute("cx", ax.toFixed(1)); e.dt.setAttribute("cy", ay.toFixed(1));
+          e.ln.style.opacity = pl > 0 ? 1 : 0; e.dt.style.opacity = pl > 0 ? 1 : 0;
+          const full = e.lb.dataset.full;
+          e.lb.textContent = full.slice(0, Math.min(full.length, nch));
+          const bx = side === "L" ? lx - 760 - 10 : lx + 10;
+          e.lb.style.transform = `translate(${bx.toFixed(1)}px, ${(ly - 32).toFixed(1)}px)`;
+        });
+      }
+      const gp = new THREE.Vector3();
+      host.render = (t) => {
+        const s = shotAt(t);
+        if (s.kind === "par") { return; }
+        const L = lightsOn(t);
+        tubeMat.emissiveIntensity = C.env.tubeMain * L; key.intensity = KEY_I * (0.25 + 0.75 * L); hemi.intensity = HEMI_I * L;
+        scene.environmentIntensity = C.env.intensity * (0.15 + 0.85 * L);
+        top.rotation.y = ttAngle(t);
+        explodeAt(t);
+        placeCamera(s, t);
+        scene.updateMatrixWorld(true);
+        annotate(t);
+        camera.updateMatrixWorld();
+        for (const g of fixtures) {
+          gp.setFromMatrixPosition(g.matrixWorld).project(camera);
+          const inF = Math.min(1, Math.max(0, (1.08 - Math.max(Math.abs(gp.x), Math.abs(gp.y))) / 0.16));
+          g.material.opacity = gp.z < 1 ? L * inF : 0;
+        }
+
+
+        floor.visible = plate.visible = false;
+        world.scale.y = -1; world.position.y = 2 * MY; world.updateMatrixWorld(true);
+        renderer.clippingPlanes = clipMirror; tubeMat.emissiveIntensity = C.wet.tubeMirror * L;
+        renderer.setRenderTarget(mirrorRT); renderer.render(scene, camera);
+        renderer.setRenderTarget(null); renderer.clippingPlanes = noClip; tubeMat.emissiveIntensity = C.env.tubeMain * L;
+        world.scale.y = 1; world.position.y = 0; world.updateMatrixWorld(true);
+        floor.visible = plate.visible = true;
+        renderer.render(scene, camera);
+      };
+      host.render(host.clock.t);
+      host.ready();
+    })();</script>
+  </body>
+</html>
+
+
+===== compositions/grade.html =====
+<template>
+
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .gr { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; mix-blend-mode: overlay; opacity: 0; }
+    #gr0 { opacity: 0.09; }
+    #vig { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; }
+  </style>
+  <div id="root" data-composition-id="grade" data-width="2560" data-height="1440">
+    <div id="grain" class="clip" data-start="0" data-duration="21.8" data-track-index="1" data-layout-ignore>
+    <img id="gr0" class="gr" src="assets/tex/grain0.png" alt="" />
+    <img id="gr1" class="gr" src="assets/tex/grain1.png" alt="" />
+    <img id="gr2" class="gr" src="assets/tex/grain2.png" alt="" />
+    <img id="gr3" class="gr" src="assets/tex/grain3.png" alt="" />
+    <img id="gr4" class="gr" src="assets/tex/grain4.png" alt="" />
+    <img id="gr5" class="gr" src="assets/tex/grain5.png" alt="" />
+    </div>
+    <img id="vig" class="clip" src="assets/tex/vignette.png" data-start="0" data-duration="21.8" data-track-index="2" alt="" data-layout-ignore />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#gr0", { opacity: 0 }, 0.0813); tl.set("#gr1", { opacity: 0.09 }, 0.0813);
+      tl.set("#gr1", { opacity: 0 }, 0.1647); tl.set("#gr2", { opacity: 0.09 }, 0.1647);
+      tl.set("#gr2", { opacity: 0 }, 0.248); tl.set("#gr3", { opacity: 0.09 }, 0.248);
+      tl.set("#gr3", { opacity: 0 }, 0.3313); tl.set("#gr4", { opacity: 0.09 }, 0.3313);
+      tl.set("#gr4", { opacity: 0 }, 0.4147); tl.set("#gr5", { opacity: 0.09 }, 0.4147);
+      tl.set("#gr5", { opacity: 0 }, 0.498); tl.set("#gr0", { opacity: 0.09 }, 0.498);
+      tl.set("#gr0", { opacity: 0 }, 0.5813); tl.set("#gr1", { opacity: 0.09 }, 0.5813);
+      tl.set("#gr1", { opacity: 0 }, 0.6647); tl.set("#gr2", { opacity: 0.09 }, 0.6647);
+      tl.set("#gr2", { opacity: 0 }, 0.748); tl.set("#gr3", { opacity: 0.09 }, 0.748);
+      tl.set("#gr3", { opacity: 0 }, 0.8313); tl.set("#gr4", { opacity: 0.09 }, 0.8313);
+      tl.set("#gr4", { opacity: 0 }, 0.9147); tl.set("#gr5", { opacity: 0.09 }, 0.9147);
+      tl.set("#gr5", { opacity: 0 }, 0.998); tl.set("#gr0", { opacity: 0.09 }, 0.998);
+      tl.set("#gr0", { opacity: 0 }, 1.0813); tl.set("#gr1", { opacity: 0.09 }, 1.0813);
+      tl.set("#gr1", { opacity: 0 }, 1.1647); tl.set("#gr2", { opacity: 0.09 }, 1.1647);
+      tl.set("#gr2", { opacity: 0 }, 1.248); tl.set("#gr3", { opacity: 0.09 }, 1.248);
+      tl.set("#gr3", { opacity: 0 }, 1.3313); tl.set("#gr4", { opacity: 0.09 }, 1.3313);
+      tl.set("#gr4", { opacity: 0 }, 1.4147); tl.set("#gr5", { opacity: 0.09 }, 1.4147);
+      tl.set("#gr5", { opacity: 0 }, 1.498); tl.set("#gr0", { opacity: 0.09 }, 1.498);
+      tl.set("#gr0", { opacity: 0 }, 1.5813); tl.set("#gr1", { opacity: 0.09 }, 1.5813);
+      tl.set("#gr1", { opacity: 0 }, 1.6647); tl.set("#gr2", { opacity: 0.09 }, 1.6647);
+      tl.set("#gr2", { opacity: 0 }, 1.748); tl.set("#gr3", { opacity: 0.09 }, 1.748);
+      tl.set("#gr3", { opacity: 0 }, 1.8313); tl.set("#gr4", { opacity: 0.09 }, 1.8313);
+      tl.set("#gr4", { opacity: 0 }, 1.9147); tl.set("#gr5", { opacity: 0.09 }, 1.9147);
+      tl.set("#gr5", { opacity: 0 }, 1.998); tl.set("#gr0", { opacity: 0.09 }, 1.998);
+      tl.set("#gr0", { opacity: 0 }, 2.0813); tl.set("#gr1", { opacity: 0.09 }, 2.0813);
+      tl.set("#gr1", { opacity: 0 }, 2.1647); tl.set("#gr2", { opacity: 0.09 }, 2.1647);
+      tl.set("#gr2", { opacity: 0 }, 2.248); tl.set("#gr3", { opacity: 0.09 }, 2.248);
+      tl.set("#gr3", { opacity: 0 }, 2.3313); tl.set("#gr4", { opacity: 0.09 }, 2.3313);
+      tl.set("#gr4", { opacity: 0 }, 2.4147); tl.set("#gr5", { opacity: 0.09 }, 2.4147);
+      tl.set("#gr5", { opacity: 0 }, 2.498); tl.set("#gr0", { opacity: 0.09 }, 2.498);
+      tl.set("#gr0", { opacity: 0 }, 2.5813); tl.set("#gr1", { opacity: 0.09 }, 2.5813);
+      tl.set("#gr1", { opacity: 0 }, 2.6647); tl.set("#gr2", { opacity: 0.09 }, 2.6647);
+      tl.set("#gr2", { opacity: 0 }, 2.748); tl.set("#gr3", { opacity: 0.09 }, 2.748);
+      tl.set("#gr3", { opacity: 0 }, 2.8313); tl.set("#gr4", { opacity: 0.09 }, 2.8313);
+      tl.set("#gr4", { opacity: 0 }, 2.9147); tl.set("#gr5", { opacity: 0.09 }, 2.9147);
+      tl.set("#gr5", { opacity: 0 }, 2.998); tl.set("#gr0", { opacity: 0.09 }, 2.998);
+      tl.set("#gr0", { opacity: 0 }, 3.0813); tl.set("#gr1", { opacity: 0.09 }, 3.0813);
+      tl.set("#gr1", { opacity: 0 }, 3.1647); tl.set("#gr2", { opacity: 0.09 }, 3.1647);
+      tl.set("#gr2", { opacity: 0 }, 3.248); tl.set("#gr3", { opacity: 0.09 }, 3.248);
+      tl.set("#gr3", { opacity: 0 }, 3.3313); tl.set("#gr4", { opacity: 0.09 }, 3.3313);
+      tl.set("#gr4", { opacity: 0 }, 3.4147); tl.set("#gr5", { opacity: 0.09 }, 3.4147);
+      tl.set("#gr5", { opacity: 0 }, 3.498); tl.set("#gr0", { opacity: 0.09 }, 3.498);
+      tl.set("#gr0", { opacity: 0 }, 3.5813); tl.set("#gr1", { opacity: 0.09 }, 3.5813);
+      tl.set("#gr1", { opacity: 0 }, 3.6647); tl.set("#gr2", { opacity: 0.09 }, 3.6647);
+      tl.set("#gr2", { opacity: 0 }, 3.748); tl.set("#gr3", { opacity: 0.09 }, 3.748);
+      tl.set("#gr3", { opacity: 0 }, 3.8313); tl.set("#gr4", { opacity: 0.09 }, 3.8313);
+      tl.set("#gr4", { opacity: 0 }, 3.9147); tl.set("#gr5", { opacity: 0.09 }, 3.9147);
+      tl.set("#gr5", { opacity: 0 }, 3.998); tl.set("#gr0", { opacity: 0.09 }, 3.998);
+      tl.set("#gr0", { opacity: 0 }, 4.0813); tl.set("#gr1", { opacity: 0.09 }, 4.0813);
+      tl.set("#gr1", { opacity: 0 }, 4.1647); tl.set("#gr2", { opacity: 0.09 }, 4.1647);
+      tl.set("#gr2", { opacity: 0 }, 4.248); tl.set("#gr3", { opacity: 0.09 }, 4.248);
+      tl.set("#gr3", { opacity: 0 }, 4.3313); tl.set("#gr4", { opacity: 0.09 }, 4.3313);
+      tl.set("#gr4", { opacity: 0 }, 4.4147); tl.set("#gr5", { opacity: 0.09 }, 4.4147);
+      tl.set("#gr5", { opacity: 0 }, 4.498); tl.set("#gr0", { opacity: 0.09 }, 4.498);
+      tl.set("#gr0", { opacity: 0 }, 4.5813); tl.set("#gr1", { opacity: 0.09 }, 4.5813);
+      tl.set("#gr1", { opacity: 0 }, 4.6647); tl.set("#gr2", { opacity: 0.09 }, 4.6647);
+      tl.set("#gr2", { opacity: 0 }, 4.748); tl.set("#gr3", { opacity: 0.09 }, 4.748);
+      tl.set("#gr3", { opacity: 0 }, 4.8313); tl.set("#gr4", { opacity: 0.09 }, 4.8313);
+      tl.set("#gr4", { opacity: 0 }, 4.9147); tl.set("#gr5", { opacity: 0.09 }, 4.9147);
+      tl.set("#gr5", { opacity: 0 }, 4.998); tl.set("#gr0", { opacity: 0.09 }, 4.998);
+      tl.set("#gr0", { opacity: 0 }, 5.0813); tl.set("#gr1", { opacity: 0.09 }, 5.0813);
+      tl.set("#gr1", { opacity: 0 }, 5.1647); tl.set("#gr2", { opacity: 0.09 }, 5.1647);
+      tl.set("#gr2", { opacity: 0 }, 5.248); tl.set("#gr3", { opacity: 0.09 }, 5.248);
+      tl.set("#gr3", { opacity: 0 }, 5.3313); tl.set("#gr4", { opacity: 0.09 }, 5.3313);
+      tl.set("#gr4", { opacity: 0 }, 5.4147); tl.set("#gr5", { opacity: 0.09 }, 5.4147);
+      tl.set("#gr5", { opacity: 0 }, 5.498); tl.set("#gr0", { opacity: 0.09 }, 5.498);
+      tl.set("#gr0", { opacity: 0 }, 5.5813); tl.set("#gr1", { opacity: 0.09 }, 5.5813);
+      tl.set("#gr1", { opacity: 0 }, 5.6647); tl.set("#gr2", { opacity: 0.09 }, 5.6647);
+      tl.set("#gr2", { opacity: 0 }, 5.748); tl.set("#gr3", { opacity: 0.09 }, 5.748);
+      tl.set("#gr3", { opacity: 0 }, 5.8313); tl.set("#gr4", { opacity: 0.09 }, 5.8313);
+      tl.set("#gr4", { opacity: 0 }, 5.9147); tl.set("#gr5", { opacity: 0.09 }, 5.9147);
+      tl.set("#gr5", { opacity: 0 }, 5.998); tl.set("#gr0", { opacity: 0.09 }, 5.998);
+      tl.set("#gr0", { opacity: 0 }, 6.0813); tl.set("#gr1", { opacity: 0.09 }, 6.0813);
+      tl.set("#gr1", { opacity: 0 }, 6.1647); tl.set("#gr2", { opacity: 0.09 }, 6.1647);
+      tl.set("#gr2", { opacity: 0 }, 6.248); tl.set("#gr3", { opacity: 0.09 }, 6.248);
+      tl.set("#gr3", { opacity: 0 }, 6.3313); tl.set("#gr4", { opacity: 0.09 }, 6.3313);
+      tl.set("#gr4", { opacity: 0 }, 6.4147); tl.set("#gr5", { opacity: 0.09 }, 6.4147);
+      tl.set("#gr5", { opacity: 0 }, 6.498); tl.set("#gr0", { opacity: 0.09 }, 6.498);
+      tl.set("#gr0", { opacity: 0 }, 6.5813); tl.set("#gr1", { opacity: 0.09 }, 6.5813);
+      tl.set("#gr1", { opacity: 0 }, 6.6647); tl.set("#gr2", { opacity: 0.09 }, 6.6647);
+      tl.set("#gr2", { opacity: 0 }, 6.748); tl.set("#gr3", { opacity: 0.09 }, 6.748);
+      tl.set("#gr3", { opacity: 0 }, 6.8313); tl.set("#gr4", { opacity: 0.09 }, 6.8313);
+      tl.set("#gr4", { opacity: 0 }, 6.9147); tl.set("#gr5", { opacity: 0.09 }, 6.9147);
+      tl.set("#gr5", { opacity: 0 }, 6.998); tl.set("#gr0", { opacity: 0.09 }, 6.998);
+      tl.set("#gr0", { opacity: 0 }, 7.0813); tl.set("#gr1", { opacity: 0.09 }, 7.0813);
+      tl.set("#gr1", { opacity: 0 }, 7.1647); tl.set("#gr2", { opacity: 0.09 }, 7.1647);
+      tl.set("#gr2", { opacity: 0 }, 7.248); tl.set("#gr3", { opacity: 0.09 }, 7.248);
+      tl.set("#gr3", { opacity: 0 }, 7.3313); tl.set("#gr4", { opacity: 0.09 }, 7.3313);
+      tl.set("#gr4", { opacity: 0 }, 7.4147); tl.set("#gr5", { opacity: 0.09 }, 7.4147);
+      tl.set("#gr5", { opacity: 0 }, 7.498); tl.set("#gr0", { opacity: 0.09 }, 7.498);
+      tl.set("#gr0", { opacity: 0 }, 7.5813); tl.set("#gr1", { opacity: 0.09 }, 7.5813);
+      tl.set("#gr1", { opacity: 0 }, 7.6647); tl.set("#gr2", { opacity: 0.09 }, 7.6647);
+      tl.set("#gr2", { opacity: 0 }, 7.748); tl.set("#gr3", { opacity: 0.09 }, 7.748);
+      tl.set("#gr3", { opacity: 0 }, 7.8313); tl.set("#gr4", { opacity: 0.09 }, 7.8313);
+      tl.set("#gr4", { opacity: 0 }, 7.9147); tl.set("#gr5", { opacity: 0.09 }, 7.9147);
+      tl.set("#gr5", { opacity: 0 }, 7.998); tl.set("#gr0", { opacity: 0.09 }, 7.998);
+      tl.set("#gr0", { opacity: 0 }, 8.0813); tl.set("#gr1", { opacity: 0.09 }, 8.0813);
+      tl.set("#gr1", { opacity: 0 }, 8.1647); tl.set("#gr2", { opacity: 0.09 }, 8.1647);
+      tl.set("#gr2", { opacity: 0 }, 8.248); tl.set("#gr3", { opacity: 0.09 }, 8.248);
+      tl.set("#gr3", { opacity: 0 }, 8.3313); tl.set("#gr4", { opacity: 0.09 }, 8.3313);
+      tl.set("#gr4", { opacity: 0 }, 8.4147); tl.set("#gr5", { opacity: 0.09 }, 8.4147);
+      tl.set("#gr5", { opacity: 0 }, 8.498); tl.set("#gr0", { opacity: 0.09 }, 8.498);
+      tl.set("#gr0", { opacity: 0 }, 8.5813); tl.set("#gr1", { opacity: 0.09 }, 8.5813);
+      tl.set("#gr1", { opacity: 0 }, 8.6647); tl.set("#gr2", { opacity: 0.09 }, 8.6647);
+      tl.set("#gr2", { opacity: 0 }, 8.748); tl.set("#gr3", { opacity: 0.09 }, 8.748);
+      tl.set("#gr3", { opacity: 0 }, 8.8313); tl.set("#gr4", { opacity: 0.09 }, 8.8313);
+      tl.set("#gr4", { opacity: 0 }, 8.9147); tl.set("#gr5", { opacity: 0.09 }, 8.9147);
+      tl.set("#gr5", { opacity: 0 }, 8.998); tl.set("#gr0", { opacity: 0.09 }, 8.998);
+      tl.set("#gr0", { opacity: 0 }, 9.0813); tl.set("#gr1", { opacity: 0.09 }, 9.0813);
+      tl.set("#gr1", { opacity: 0 }, 9.1647); tl.set("#gr2", { opacity: 0.09 }, 9.1647);
+      tl.set("#gr2", { opacity: 0 }, 9.248); tl.set("#gr3", { opacity: 0.09 }, 9.248);
+      tl.set("#gr3", { opacity: 0 }, 9.3313); tl.set("#gr4", { opacity: 0.09 }, 9.3313);
+      tl.set("#gr4", { opacity: 0 }, 9.4147); tl.set("#gr5", { opacity: 0.09 }, 9.4147);
+      tl.set("#gr5", { opacity: 0 }, 9.498); tl.set("#gr0", { opacity: 0.09 }, 9.498);
+      tl.set("#gr0", { opacity: 0 }, 9.5813); tl.set("#gr1", { opacity: 0.09 }, 9.5813);
+      tl.set("#gr1", { opacity: 0 }, 9.6647); tl.set("#gr2", { opacity: 0.09 }, 9.6647);
+      tl.set("#gr2", { opacity: 0 }, 9.748); tl.set("#gr3", { opacity: 0.09 }, 9.748);
+      tl.set("#gr3", { opacity: 0 }, 9.8313); tl.set("#gr4", { opacity: 0.09 }, 9.8313);
+      tl.set("#gr4", { opacity: 0 }, 9.9147); tl.set("#gr5", { opacity: 0.09 }, 9.9147);
+      tl.set("#gr5", { opacity: 0 }, 9.998); tl.set("#gr0", { opacity: 0.09 }, 9.998);
+      tl.set("#gr0", { opacity: 0 }, 10.0813); tl.set("#gr1", { opacity: 0.09 }, 10.0813);
+      tl.set("#gr1", { opacity: 0 }, 10.1647); tl.set("#gr2", { opacity: 0.09 }, 10.1647);
+      tl.set("#gr2", { opacity: 0 }, 10.248); tl.set("#gr3", { opacity: 0.09 }, 10.248);
+      tl.set("#gr3", { opacity: 0 }, 10.3313); tl.set("#gr4", { opacity: 0.09 }, 10.3313);
+      tl.set("#gr4", { opacity: 0 }, 10.4147); tl.set("#gr5", { opacity: 0.09 }, 10.4147);
+      tl.set("#gr5", { opacity: 0 }, 10.498); tl.set("#gr0", { opacity: 0.09 }, 10.498);
+      tl.set("#gr0", { opacity: 0 }, 10.5813); tl.set("#gr1", { opacity: 0.09 }, 10.5813);
+      tl.set("#gr1", { opacity: 0 }, 10.6647); tl.set("#gr2", { opacity: 0.09 }, 10.6647);
+      tl.set("#gr2", { opacity: 0 }, 10.748); tl.set("#gr3", { opacity: 0.09 }, 10.748);
+      tl.set("#gr3", { opacity: 0 }, 10.8313); tl.set("#gr4", { opacity: 0.09 }, 10.8313);
+      tl.set("#gr4", { opacity: 0 }, 10.9147); tl.set("#gr5", { opacity: 0.09 }, 10.9147);
+      tl.set("#gr5", { opacity: 0 }, 10.998); tl.set("#gr0", { opacity: 0.09 }, 10.998);
+      tl.set("#gr0", { opacity: 0 }, 11.0813); tl.set("#gr1", { opacity: 0.09 }, 11.0813);
+      tl.set("#gr1", { opacity: 0 }, 11.1647); tl.set("#gr2", { opacity: 0.09 }, 11.1647);
+      tl.set("#gr2", { opacity: 0 }, 11.248); tl.set("#gr3", { opacity: 0.09 }, 11.248);
+      tl.set("#gr3", { opacity: 0 }, 11.3313); tl.set("#gr4", { opacity: 0.09 }, 11.3313);
+      tl.set("#gr4", { opacity: 0 }, 11.4147); tl.set("#gr5", { opacity: 0.09 }, 11.4147);
+      tl.set("#gr5", { opacity: 0 }, 11.498); tl.set("#gr0", { opacity: 0.09 }, 11.498);
+      tl.set("#gr0", { opacity: 0 }, 11.5813); tl.set("#gr1", { opacity: 0.09 }, 11.5813);
+      tl.set("#gr1", { opacity: 0 }, 11.6647); tl.set("#gr2", { opacity: 0.09 }, 11.6647);
+      tl.set("#gr2", { opacity: 0 }, 11.748); tl.set("#gr3", { opacity: 0.09 }, 11.748);
+      tl.set("#gr3", { opacity: 0 }, 11.8313); tl.set("#gr4", { opacity: 0.09 }, 11.8313);
+      tl.set("#gr4", { opacity: 0 }, 11.9147); tl.set("#gr5", { opacity: 0.09 }, 11.9147);
+      tl.set("#gr5", { opacity: 0 }, 11.998); tl.set("#gr0", { opacity: 0.09 }, 11.998);
+      tl.set("#gr0", { opacity: 0 }, 12.0813); tl.set("#gr1", { opacity: 0.09 }, 12.0813);
+      tl.set("#gr1", { opacity: 0 }, 12.1647); tl.set("#gr2", { opacity: 0.09 }, 12.1647);
+      tl.set("#gr2", { opacity: 0 }, 12.248); tl.set("#gr3", { opacity: 0.09 }, 12.248);
+      tl.set("#gr3", { opacity: 0 }, 12.3313); tl.set("#gr4", { opacity: 0.09 }, 12.3313);
+      tl.set("#gr4", { opacity: 0 }, 12.4147); tl.set("#gr5", { opacity: 0.09 }, 12.4147);
+      tl.set("#gr5", { opacity: 0 }, 12.498); tl.set("#gr0", { opacity: 0.09 }, 12.498);
+      tl.set("#gr0", { opacity: 0 }, 12.5813); tl.set("#gr1", { opacity: 0.09 }, 12.5813);
+      tl.set("#gr1", { opacity: 0 }, 12.6647); tl.set("#gr2", { opacity: 0.09 }, 12.6647);
+      tl.set("#gr2", { opacity: 0 }, 12.748); tl.set("#gr3", { opacity: 0.09 }, 12.748);
+      tl.set("#gr3", { opacity: 0 }, 12.8313); tl.set("#gr4", { opacity: 0.09 }, 12.8313);
+      tl.set("#gr4", { opacity: 0 }, 12.9147); tl.set("#gr5", { opacity: 0.09 }, 12.9147);
+      tl.set("#gr5", { opacity: 0 }, 12.998); tl.set("#gr0", { opacity: 0.09 }, 12.998);
+      tl.set("#gr0", { opacity: 0 }, 13.0813); tl.set("#gr1", { opacity: 0.09 }, 13.0813);
+      tl.set("#gr1", { opacity: 0 }, 13.1647); tl.set("#gr2", { opacity: 0.09 }, 13.1647);
+      tl.set("#gr2", { opacity: 0 }, 13.248); tl.set("#gr3", { opacity: 0.09 }, 13.248);
+      tl.set("#gr3", { opacity: 0 }, 13.3313); tl.set("#gr4", { opacity: 0.09 }, 13.3313);
+      tl.set("#gr4", { opacity: 0 }, 13.4147); tl.set("#gr5", { opacity: 0.09 }, 13.4147);
+      tl.set("#gr5", { opacity: 0 }, 13.498); tl.set("#gr0", { opacity: 0.09 }, 13.498);
+      tl.set("#gr0", { opacity: 0 }, 13.5813); tl.set("#gr1", { opacity: 0.09 }, 13.5813);
+      tl.set("#gr1", { opacity: 0 }, 13.6647); tl.set("#gr2", { opacity: 0.09 }, 13.6647);
+      tl.set("#gr2", { opacity: 0 }, 13.748); tl.set("#gr3", { opacity: 0.09 }, 13.748);
+      tl.set("#gr3", { opacity: 0 }, 13.8313); tl.set("#gr4", { opacity: 0.09 }, 13.8313);
+      tl.set("#gr4", { opacity: 0 }, 13.9147); tl.set("#gr5", { opacity: 0.09 }, 13.9147);
+      tl.set("#gr5", { opacity: 0 }, 13.998); tl.set("#gr0", { opacity: 0.09 }, 13.998);
+      tl.set("#gr0", { opacity: 0 }, 14.0813); tl.set("#gr1", { opacity: 0.09 }, 14.0813);
+      tl.set("#gr1", { opacity: 0 }, 14.1647); tl.set("#gr2", { opacity: 0.09 }, 14.1647);
+      tl.set("#gr2", { opacity: 0 }, 14.248); tl.set("#gr3", { opacity: 0.09 }, 14.248);
+      tl.set("#gr3", { opacity: 0 }, 14.3313); tl.set("#gr4", { opacity: 0.09 }, 14.3313);
+      tl.set("#gr4", { opacity: 0 }, 14.4147); tl.set("#gr5", { opacity: 0.09 }, 14.4147);
+      tl.set("#gr5", { opacity: 0 }, 14.498); tl.set("#gr0", { opacity: 0.09 }, 14.498);
+      tl.set("#gr0", { opacity: 0 }, 14.5813); tl.set("#gr1", { opacity: 0.09 }, 14.5813);
+      tl.set("#gr1", { opacity: 0 }, 14.6647); tl.set("#gr2", { opacity: 0.09 }, 14.6647);
+      tl.set("#gr2", { opacity: 0 }, 14.748); tl.set("#gr3", { opacity: 0.09 }, 14.748);
+      tl.set("#gr3", { opacity: 0 }, 14.8313); tl.set("#gr4", { opacity: 0.09 }, 14.8313);
+      tl.set("#gr4", { opacity: 0 }, 14.9147); tl.set("#gr5", { opacity: 0.09 }, 14.9147);
+      tl.set("#gr5", { opacity: 0 }, 14.998); tl.set("#gr0", { opacity: 0.09 }, 14.998);
+      tl.set("#gr0", { opacity: 0 }, 15.0813); tl.set("#gr1", { opacity: 0.09 }, 15.0813);
+      tl.set("#gr1", { opacity: 0 }, 15.1647); tl.set("#gr2", { opacity: 0.09 }, 15.1647);
+      tl.set("#gr2", { opacity: 0 }, 15.248); tl.set("#gr3", { opacity: 0.09 }, 15.248);
+      tl.set("#gr3", { opacity: 0 }, 15.3313); tl.set("#gr4", { opacity: 0.09 }, 15.3313);
+      tl.set("#gr4", { opacity: 0 }, 15.4147); tl.set("#gr5", { opacity: 0.09 }, 15.4147);
+      tl.set("#gr5", { opacity: 0 }, 15.498); tl.set("#gr0", { opacity: 0.09 }, 15.498);
+      tl.set("#gr0", { opacity: 0 }, 15.5813); tl.set("#gr1", { opacity: 0.09 }, 15.5813);
+      tl.set("#gr1", { opacity: 0 }, 15.6647); tl.set("#gr2", { opacity: 0.09 }, 15.6647);
+      tl.set("#gr2", { opacity: 0 }, 15.748); tl.set("#gr3", { opacity: 0.09 }, 15.748);
+      tl.set("#gr3", { opacity: 0 }, 15.8313); tl.set("#gr4", { opacity: 0.09 }, 15.8313);
+      tl.set("#gr4", { opacity: 0 }, 15.9147); tl.set("#gr5", { opacity: 0.09 }, 15.9147);
+      tl.set("#gr5", { opacity: 0 }, 15.998); tl.set("#gr0", { opacity: 0.09 }, 15.998);
+      tl.set("#gr0", { opacity: 0 }, 16.0813); tl.set("#gr1", { opacity: 0.09 }, 16.0813);
+      tl.set("#gr1", { opacity: 0 }, 16.1647); tl.set("#gr2", { opacity: 0.09 }, 16.1647);
+      tl.set("#gr2", { opacity: 0 }, 16.248); tl.set("#gr3", { opacity: 0.09 }, 16.248);
+      tl.set("#gr3", { opacity: 0 }, 16.3313); tl.set("#gr4", { opacity: 0.09 }, 16.3313);
+      tl.set("#gr4", { opacity: 0 }, 16.4147); tl.set("#gr5", { opacity: 0.09 }, 16.4147);
+      tl.set("#gr5", { opacity: 0 }, 16.498); tl.set("#gr0", { opacity: 0.09 }, 16.498);
+      tl.set("#gr0", { opacity: 0 }, 16.5813); tl.set("#gr1", { opacity: 0.09 }, 16.5813);
+      tl.set("#gr1", { opacity: 0 }, 16.6647); tl.set("#gr2", { opacity: 0.09 }, 16.6647);
+      tl.set("#gr2", { opacity: 0 }, 16.748); tl.set("#gr3", { opacity: 0.09 }, 16.748);
+      tl.set("#gr3", { opacity: 0 }, 16.8313); tl.set("#gr4", { opacity: 0.09 }, 16.8313);
+      tl.set("#gr4", { opacity: 0 }, 16.9147); tl.set("#gr5", { opacity: 0.09 }, 16.9147);
+      tl.set("#gr5", { opacity: 0 }, 16.998); tl.set("#gr0", { opacity: 0.09 }, 16.998);
+      tl.set("#gr0", { opacity: 0 }, 17.0813); tl.set("#gr1", { opacity: 0.09 }, 17.0813);
+      tl.set("#gr1", { opacity: 0 }, 17.1647); tl.set("#gr2", { opacity: 0.09 }, 17.1647);
+      tl.set("#gr2", { opacity: 0 }, 17.248); tl.set("#gr3", { opacity: 0.09 }, 17.248);
+      tl.set("#gr3", { opacity: 0 }, 17.3313); tl.set("#gr4", { opacity: 0.09 }, 17.3313);
+      tl.set("#gr4", { opacity: 0 }, 17.4147); tl.set("#gr5", { opacity: 0.09 }, 17.4147);
+      tl.set("#gr5", { opacity: 0 }, 17.498); tl.set("#gr0", { opacity: 0.09 }, 17.498);
+      tl.set("#gr0", { opacity: 0 }, 17.5813); tl.set("#gr1", { opacity: 0.09 }, 17.5813);
+      tl.set("#gr1", { opacity: 0 }, 17.6647); tl.set("#gr2", { opacity: 0.09 }, 17.6647);
+      tl.set("#gr2", { opacity: 0 }, 17.748); tl.set("#gr3", { opacity: 0.09 }, 17.748);
+      tl.set("#gr3", { opacity: 0 }, 17.8313); tl.set("#gr4", { opacity: 0.09 }, 17.8313);
+      tl.set("#gr4", { opacity: 0 }, 17.9147); tl.set("#gr5", { opacity: 0.09 }, 17.9147);
+      tl.set("#gr5", { opacity: 0 }, 17.998); tl.set("#gr0", { opacity: 0.09 }, 17.998);
+      tl.set("#gr0", { opacity: 0 }, 18.0813); tl.set("#gr1", { opacity: 0.09 }, 18.0813);
+      tl.set("#gr1", { opacity: 0 }, 18.1647); tl.set("#gr2", { opacity: 0.09 }, 18.1647);
+      tl.set("#gr2", { opacity: 0 }, 18.248); tl.set("#gr3", { opacity: 0.09 }, 18.248);
+      tl.set("#gr3", { opacity: 0 }, 18.3313); tl.set("#gr4", { opacity: 0.09 }, 18.3313);
+      tl.set("#gr4", { opacity: 0 }, 18.4147); tl.set("#gr5", { opacity: 0.09 }, 18.4147);
+      tl.set("#gr5", { opacity: 0 }, 18.498); tl.set("#gr0", { opacity: 0.09 }, 18.498);
+      tl.set("#gr0", { opacity: 0 }, 18.5813); tl.set("#gr1", { opacity: 0.09 }, 18.5813);
+      tl.set("#gr1", { opacity: 0 }, 18.6647); tl.set("#gr2", { opacity: 0.09 }, 18.6647);
+      tl.set("#gr2", { opacity: 0 }, 18.748); tl.set("#gr3", { opacity: 0.09 }, 18.748);
+      tl.set("#gr3", { opacity: 0 }, 18.8313); tl.set("#gr4", { opacity: 0.09 }, 18.8313);
+      tl.set("#gr4", { opacity: 0 }, 18.9147); tl.set("#gr5", { opacity: 0.09 }, 18.9147);
+      tl.set("#gr5", { opacity: 0 }, 18.998); tl.set("#gr0", { opacity: 0.09 }, 18.998);
+      tl.set("#gr0", { opacity: 0 }, 19.0813); tl.set("#gr1", { opacity: 0.09 }, 19.0813);
+      tl.set("#gr1", { opacity: 0 }, 19.1647); tl.set("#gr2", { opacity: 0.09 }, 19.1647);
+      tl.set("#gr2", { opacity: 0 }, 19.248); tl.set("#gr3", { opacity: 0.09 }, 19.248);
+      tl.set("#gr3", { opacity: 0 }, 19.3313); tl.set("#gr4", { opacity: 0.09 }, 19.3313);
+      tl.set("#gr4", { opacity: 0 }, 19.4147); tl.set("#gr5", { opacity: 0.09 }, 19.4147);
+      tl.set("#gr5", { opacity: 0 }, 19.498); tl.set("#gr0", { opacity: 0.09 }, 19.498);
+      tl.set("#gr0", { opacity: 0 }, 19.5813); tl.set("#gr1", { opacity: 0.09 }, 19.5813);
+      tl.set("#gr1", { opacity: 0 }, 19.6647); tl.set("#gr2", { opacity: 0.09 }, 19.6647);
+      tl.set("#gr2", { opacity: 0 }, 19.748); tl.set("#gr3", { opacity: 0.09 }, 19.748);
+      tl.set("#gr3", { opacity: 0 }, 19.8313); tl.set("#gr4", { opacity: 0.09 }, 19.8313);
+      tl.set("#gr4", { opacity: 0 }, 19.9147); tl.set("#gr5", { opacity: 0.09 }, 19.9147);
+      tl.set("#gr5", { opacity: 0 }, 19.998); tl.set("#gr0", { opacity: 0.09 }, 19.998);
+      tl.set("#gr0", { opacity: 0 }, 20.0813); tl.set("#gr1", { opacity: 0.09 }, 20.0813);
+      tl.set("#gr1", { opacity: 0 }, 20.1647); tl.set("#gr2", { opacity: 0.09 }, 20.1647);
+      tl.set("#gr2", { opacity: 0 }, 20.248); tl.set("#gr3", { opacity: 0.09 }, 20.248);
+      tl.set("#gr3", { opacity: 0 }, 20.3313); tl.set("#gr4", { opacity: 0.09 }, 20.3313);
+      tl.set("#gr4", { opacity: 0 }, 20.4147); tl.set("#gr5", { opacity: 0.09 }, 20.4147);
+      tl.set("#gr5", { opacity: 0 }, 20.498); tl.set("#gr0", { opacity: 0.09 }, 20.498);
+      tl.set("#gr0", { opacity: 0 }, 20.5813); tl.set("#gr1", { opacity: 0.09 }, 20.5813);
+      tl.set("#gr1", { opacity: 0 }, 20.6647); tl.set("#gr2", { opacity: 0.09 }, 20.6647);
+      tl.set("#gr2", { opacity: 0 }, 20.748); tl.set("#gr3", { opacity: 0.09 }, 20.748);
+      tl.set("#gr3", { opacity: 0 }, 20.8313); tl.set("#gr4", { opacity: 0.09 }, 20.8313);
+      tl.set("#gr4", { opacity: 0 }, 20.9147); tl.set("#gr5", { opacity: 0.09 }, 20.9147);
+      tl.set("#gr5", { opacity: 0 }, 20.998); tl.set("#gr0", { opacity: 0.09 }, 20.998);
+      tl.set("#gr0", { opacity: 0 }, 21.0813); tl.set("#gr1", { opacity: 0.09 }, 21.0813);
+      tl.set("#gr1", { opacity: 0 }, 21.1647); tl.set("#gr2", { opacity: 0.09 }, 21.1647);
+      tl.set("#gr2", { opacity: 0 }, 21.248); tl.set("#gr3", { opacity: 0.09 }, 21.248);
+      tl.set("#gr3", { opacity: 0 }, 21.3313); tl.set("#gr4", { opacity: 0.09 }, 21.3313);
+      tl.set("#gr4", { opacity: 0 }, 21.4147); tl.set("#gr5", { opacity: 0.09 }, 21.4147);
+      tl.set("#gr5", { opacity: 0 }, 21.498); tl.set("#gr0", { opacity: 0.09 }, 21.498);
+      tl.set("#gr0", { opacity: 0 }, 21.5813); tl.set("#gr1", { opacity: 0.09 }, 21.5813);
+      tl.set("#gr1", { opacity: 0 }, 21.6647); tl.set("#gr2", { opacity: 0.09 }, 21.6647);
+      tl.set({}, {}, 21.8);
+      window.__timelines["grade"] = tl;
+    })();
+  </script>
+</template>
+
+
+===== compositions/caps.html =====
+<template>
+
+  <style>
+    @font-face { font-family: "PFSemi"; src: url("assets/fonts/bvp-600.woff2") format("woff2"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/bvp-500.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cap { position: absolute; left: 0; width: 2560px; top: 1258px; height: 76px; text-align: center; font-family: "PFSemi"; font-size: 54px; line-height: 76px; letter-spacing: 1px; }
+    .cap span { color: #FFFFFF; -webkit-text-stroke: 4px #000000; paint-order: stroke fill; text-shadow: 0 0 14px rgba(0,0,0,0.85), 0 3px 8px rgba(0,0,0,0.7); }
+    .tag { position: absolute; right: 38px; top: 28px; height: 60px; padding: 0 22px; font-family: "PFMed"; font-size: 37px; line-height: 60px; color: rgba(255,255,255,0.92); background: rgba(0,0,0,0.6); border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="2560" data-height="1440">
+    <div id="tag-ai" class="clip tag" data-start="0" data-duration="3" data-track-index="2">Hình minh họa</div>
+    <div id="tag-demo" class="clip tag" data-start="5.15" data-duration="7.7" data-track-index="2">Hình minh họa</div>
+    <div id="cap-v1-0" class="clip cap" data-start="0.35" data-duration="2.344" data-track-index="1" data-layout-allow-caption-zone><span>Một phần xúc xích kèm nước ngọt</span></div>
+    <div id="cap-v2-0" class="clip cap" data-start="2.74" data-duration="2.416" data-track-index="1" data-layout-allow-caption-zone><span>Bán ra 45.000 đồng</span></div>
+    <div id="cap-v3-0" class="clip cap" data-start="5.2" data-duration="2.095" data-track-index="1" data-layout-allow-caption-zone><span>Ngày nào cũng có người mua</span></div>
+    <div id="cap-v4-0" class="clip cap" data-start="7.6" data-duration="0.598" data-track-index="1" data-layout-allow-caption-zone><span>Tách ra xem</span></div>
+    <div id="cap-v4-1" class="clip cap" data-start="8.198" data-duration="2.988" data-track-index="1" data-layout-allow-caption-zone><span>Hai nửa bánh mì kẹp một cây xúc xích bò</span></div>
+    <div id="cap-v4-2" class="clip cap" data-start="11.186" data-duration="1.744" data-track-index="1" data-layout-allow-caption-zone><span>Thêm một cốc nước đầy</span></div>
+    <div id="cap-v5-0" class="clip cap" data-start="12.98" data-duration="1.397" data-track-index="1" data-layout-allow-caption-zone><span>Cộng tiền nguyên liệu</span></div>
+    <div id="cap-v5-1" class="clip cap" data-start="14.377" data-duration="1.197" data-track-index="1" data-layout-allow-caption-zone><span>hết chừng 15.000 đồng</span></div>
+    <div id="cap-v5-2" class="clip cap" data-start="15.574" data-duration="2.345" data-track-index="1" data-layout-allow-caption-zone><span>bằng một phần ba giá bán</span></div>
+    <div id="cap-v6-0" class="clip cap" data-start="17.97" data-duration="1.805" data-track-index="1" data-layout-allow-caption-zone><span>Còn mặt bằng, nhân công</span></div>
+    <div id="cap-v6-1" class="clip cap" data-start="19.775" data-duration="1.153" data-track-index="1" data-layout-allow-caption-zone><span>rốt cuộc lãi bao nhiêu?</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 21.8);
+      window.__timelines["caps"] = tl;
+    })();
+  </script>
+</template>
+

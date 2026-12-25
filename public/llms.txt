@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 309 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
+> Curated registry of 322 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -122,7 +122,20 @@
 - [Giao Diện Tương Lai Sci-Fi Hologram / Futuristic Hologram Home UI (@veo-scifi-hologram-ui)](https://ai-style-library.vercel.app/s/veo-scifi-hologram-ui.md): Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.
 - [Kể Chuyện Cảm Xúc Điện Ảnh 35mm / 35mm Emotional Storytelling Film (@ai-vid-crystal-emotion-35mm)](https://ai-style-library.vercel.app/s/ai-vid-crystal-emotion-35mm.md): Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.
 
-## Explainer 3D & Motion Code (Remotion, HTML/Canvas) (133)
+## Explainer 3D & Motion Code (Remotion, HTML/Canvas) (146)
+- [Game thế giới mở đời 2000 / Early-2000s Open-World Game (@open-world-2000)](https://ai-style-library.vercel.app/s/as-open-world-2000.md): Xe cũ lao qua phố đêm ướt mưa đèn neon, xe cảnh sát đuổi sau. Có bản đồ tròn, năm ngôi sao và dòng chữ vàng báo xong nhiệm vụ.
+- [Game mô phỏng đời sống đời 2004 / 2004 Life-Sim Game (@life-sim-2004)](https://ai-style-library.vercel.app/s/as-life-sim-2004.md): Căn bếp cắt bỏ tường nhìn chéo từ trên cao, nhân vật có viên pha lê trên đầu. Máy nướng bốc cháy, các thanh nhu cầu tụt đỏ.
+- [Người đồ chơi khối tròn cạnh / Rounded Toy-Block World (@toy-blocks-world)](https://ai-style-library.vercel.app/s/as-toy-blocks-world.md): Lớp học 3D màu tươi, các bạn nhỏ tay chân khối tròn cạnh. Sàn vỡ thành dung nham, cậu mũ len vàng nhảy qua từng bàn học.
+- [3D ít khối đời máy chơi game 1990 / 1990s Low-Poly 3D Story (@low-poly-1990s)](https://ai-style-library.vercel.app/s/as-low-poly-1990s.md): Chú chó vàng ít khối ngồi đợi ở sân ga lúc chiều muộn, điểm ảnh to và cạnh rung nhẹ. Tàu chạy qua, tuyết rơi, chú vẫn ngồi đó.
+- [Xây nhà bằng khối vuông tự xếp / Self-Building Voxel House (@voxel-build)](https://ai-style-library.vercel.app/s/as-voxel-build.md): Từng khối đá, gỗ rơi xuống tự xếp thành ngôi nhà nhỏ trên đồi cỏ khối vuông. Ống khói đáp xuống, cửa sổ sáng đèn, khói bay lên.
+- [Giấy cắt dựng nổi trên bàn báo cũ / Paper Pop-Up Explainer (@paper-popup-map)](https://ai-style-library.vercel.app/s/as-paper-popup-map.md): Bản đồ giấy gấp nếp trên bàn trải báo cũ, máy bay giấy kéo đường đỏ. Núi in chấm bật dựng lên, tiêu đề được quét bút vàng.
+- [Bản đồ phố trắng 3D vẽ đường đi / White 3D City Route (@city-route-3d)](https://ai-style-library.vercel.app/s/as-city-route-3d.md): Thành phố khối trắng nhìn chéo từ trên cao. Vệt xanh dương chạy qua từng góc phố đến ghim đỏ, kèm thẻ số phút và quãng đường.
+- [Thí nghiệm "nếu… thì sao" 3D hoạt hình / 3D Cartoon What-If Explainer (@what-if-3d)](https://ai-style-library.vercel.app/s/as-what-if-3d.md): Người 3D hoạt hình mặc giáp sắt trên nền trời xanh trơn, chịu kiếm, chùy rồi tên bắn. Vòng sóng đỏ lan trên thép cho thấy lực truyền.
+- [Một đường chân trời, nhiều thế giới / One Horizon, Many Worlds (@one-horizon)](https://ai-style-library.vercel.app/s/as-one-horizon.md): Đường chân trời cong đứng yên, thế giới đổi liên tục: thảo nguyên, biển, sa mạc, băng, Mặt Trăng, Sao Hỏa. Một bóng nhỏ luôn đi tới.
+- [Nét trắng mảnh trên nền đen tuyền / White Hairline on Black (@hairline-tree)](https://ai-style-library.vercel.app/s/as-hairline-tree.md): Nền đen tuyền, một chấm trắng tách đôi mãi thành cái cây hàng trăm nhánh nét mảnh. Chỉ một dòng chữ nhỏ phía trên.
+- [Sơ đồ thẻ bài 3D quanh vòng sáng / 3D Concept Cards Around a Glowing Ring (@profit-cards-3d)](https://ai-style-library.vercel.app/s/es-profit-cards-3d.md): Các thẻ bài viền vàng nằm nghiêng quanh vòng lửa sáng trên sàn đen, nối bằng ruy băng gấp khúc. Thẻ bị gạch chéo mờ đi, thẻ chính rực lên.
+- [Khoa học con vật tròn trịa, nền màu gắt / Round Critters Science Cartoon (@round-critters)](https://ai-style-library.vercel.app/s/es-round-critters.md): Chú kiến đỏ tròn trịa không viền đứng trên tổ, rồi ngồi bập bênh với voi và chim cánh cụt. Nền xanh ngọc, vàng chanh, tím đổi theo cảnh.
+- [Món hàng trên bục xoay phòng tối 3D / Dark Showroom Product Teardown (@dark-showroom-3d)](https://ai-style-library.vercel.app/s/es-dark-showroom-3d.md): Bánh mì xúc xích và cốc nước vạch đỏ trên bục tròn viền sáng, phòng xi măng tối. Món hàng tách từng phần có nhãn, rồi hiện cột giá.
 - [Mạng cáp biển và vệ tinh 3D / 3D Subsea & Orbital Network (@3d-globe-network)](https://ai-style-library.vercel.app/s/ev-3d-globe-network.md): Theo một tín hiệu băng qua Đại Tây Dương, chui vào trong sợi cáp quang bọc thép rồi đi qua quỹ đạo thấp quanh Trái Đất.
 - [Sơ đồ nhiều AI cùng làm việc / Multi-Agent Topology (@agent-swarm-orch)](https://ai-style-library.vercel.app/s/ev-agent-swarm-orch.md): Một bộ điều phối ở giữa chia việc cho sáu khung làm việc đang chạy, có vòng kiểm tra chất lượng tự sửa lỗi.
 - [Dây chuyền nội dung và khách hàng tự động / Autonomous Content & Lead Pipeline (@ai-automation-pipeline)](https://ai-style-library.vercel.app/s/ev-ai-automation-pipeline.md): Những viên bi đá đi qua ba cổng đồng và một lăng kính thủy tinh, rồi dòng vàng tiếp quản bánh đà.

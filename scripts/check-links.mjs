@@ -6,7 +6,7 @@ import { STYLES } from '../src/data/library.ts';
 const links = STYLES.flatMap((s) => [
   ...[s.previewUrl, s.biaUrl, s.demoVideoUrl].filter((u) => u?.startsWith('http')).map((u) => [s.id, u, /^(image|video)\//]),
   // Mã demo phải là chữ thuần để công cụ tải trang của AI đọc được
-  ...(s.demoMaUrl ? [[s.id, s.demoMaUrl, /^text\/plain/]] : []),
+  ...(s.demoMaUrl?.startsWith('http') ? [[s.id, s.demoMaUrl, /^text\/plain/]] : []),
 ]);
 const nguon = [...new Set(STYLES.map((s) => s.sourceUrl.split('#')[0]).filter(Boolean))];
 links.push(...nguon.map((u) => ['nguồn', u, /^text\/html/]));

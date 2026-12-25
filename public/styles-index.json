@@ -1541,6 +1541,473 @@
     "stylePrompt": "Authentic 35mm cinema cinematography with motivated directional light and realistic light falloff, warm golden focal glow balanced against cool dim ambient shadows, natural skin texture with honest micro-expressions, subtle handheld camera weight with smooth deceleration, gentle highlight roll-off and fine organic film grain."
   },
   {
+    "id": "as-open-world-2000",
+    "tag": "@open-world-2000",
+    "nameVi": "Game thế giới mở đời 2000",
+    "nameEn": "Early-2000s Open-World Game",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Xe cũ lao qua phố đêm ướt mưa đèn neon, xe cảnh sát đuổi sau. Có bản đồ tròn, năm ngôi sao và dòng chữ vàng báo xong nhiệm vụ.",
+    "keywordsVi": [
+      "trò chơi",
+      "game",
+      "xe hơi",
+      "rượt đuổi",
+      "thành phố đêm",
+      "hoài cổ",
+      "giao hàng",
+      "hài hước",
+      "PS2",
+      "GTA"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Mở đầu gây cười cho video bán hàng",
+      "Kể chuyện giao hàng, chạy deadline",
+      "Shorts/Reels 9:16"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-open-world-2000.md",
+    "stylePrompt": "Early-2000s sixth-generation console open-world game look. Soft low-resolution 3D, low-poly people and boxy cars with painted textures, wet night street reflecting pink and purple neon, thick violet fog, faint ghosting behind fast objects and light interlace lines. Low close chase camera. Game HUD: round radar bottom-left, five wanted stars top-right, a serif yellow button prompt, then a big gold beveled title slams in at the payoff. One ordinary person doing something absurdly serious. Invent the city, shop names and characters; no real game logo, map or font."
+  },
+  {
+    "id": "as-life-sim-2004",
+    "tag": "@life-sim-2004",
+    "nameVi": "Game mô phỏng đời sống đời 2004",
+    "nameEn": "2004 Life-Sim Game",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Căn bếp cắt bỏ tường nhìn chéo từ trên cao, nhân vật có viên pha lê trên đầu. Máy nướng bốc cháy, các thanh nhu cầu tụt đỏ.",
+    "keywordsVi": [
+      "trò chơi",
+      "game",
+      "ngôi nhà",
+      "bếp",
+      "đời thường",
+      "hài hước",
+      "hoài cổ",
+      "thanh nhu cầu",
+      "nội thất",
+      "The Sims"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể nỗi khổ thường ngày của khách hàng",
+      "Video đồ gia dụng, nội thất",
+      "Shorts/Reels 9:16"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-life-sim-2004.md",
+    "stylePrompt": "2004 PC life-simulation game look. Three-quarter high camera looking into a doll-house room with the front walls cut away, thick black cut edges, striped wallpaper, red window trim, tiled floor and bright lawn outside. A slightly stiff game person with painted, slightly blurry clothes; a floating faceted crystal over the head, green when fine and red in trouble; a glowing ring at the feet. Glossy blue interface: a panel with four need bars and a pop-up message box. One small domestic disaster, one deadpan message. Original interface and characters only, no real game assets."
+  },
+  {
+    "id": "as-toy-blocks-world",
+    "tag": "@toy-blocks-world",
+    "nameVi": "Người đồ chơi khối tròn cạnh",
+    "nameEn": "Rounded Toy-Block World",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Lớp học 3D màu tươi, các bạn nhỏ tay chân khối tròn cạnh. Sàn vỡ thành dung nham, cậu mũ len vàng nhảy qua từng bàn học.",
+    "keywordsVi": [
+      "trò chơi",
+      "game",
+      "trẻ em",
+      "đồ chơi",
+      "lớp học",
+      "trường học",
+      "dung nham",
+      "màu tươi",
+      "dễ thương",
+      "Roblox"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Video cho trẻ em, phụ huynh",
+      "Đồ dùng học tập, đồ chơi",
+      "Trò đùa một câu cho Shorts"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-toy-blocks-world.md",
+    "stylePrompt": "Bright 3D toy-block game world. Children built from rounded box limbs and cylinder-like heads with simple printed faces, glossy plastic shading, soft shadows, saturated primary colors, a cheerful classroom with bunting, desks and a chalkboard. Wide lens, camera low and in front of the hero. Captions are one or two words at a time, huge white extra-bold letters with a thick black outline in the lower third; the last word slams in bigger. One silly problem, one hero, one payoff. Original characters, no real game logo or avatars."
+  },
+  {
+    "id": "as-low-poly-1990s",
+    "tag": "@low-poly-1990s",
+    "nameVi": "3D ít khối đời máy chơi game 1990",
+    "nameEn": "1990s Low-Poly 3D Story",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chú chó vàng ít khối ngồi đợi ở sân ga lúc chiều muộn, điểm ảnh to và cạnh rung nhẹ. Tàu chạy qua, tuyết rơi, chú vẫn ngồi đó.",
+    "keywordsVi": [
+      "trò chơi",
+      "game",
+      "con chó",
+      "thú cưng",
+      "nhà ga",
+      "tàu hỏa",
+      "cảm động",
+      "hoài cổ",
+      "điểm ảnh",
+      "PS1"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chuyện có thật, hơi buồn hoặc lạ",
+      "Video thú cưng",
+      "Shorts/Reels 9:16"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-low-poly-1990s.md",
+    "stylePrompt": "1990s first-generation 3D console look. Render the scene at 360x640 and enlarge three times with nearest-neighbour so pixels stay big and hard. Models made of a few boxes and cones, 16 to 64 px hand-drawn textures, dithered colors, vertices that wobble slightly as the camera moves, short fog. Warm late-afternoon light in a small wooden station. Wide lens close to the subject, slow push in. One small yellow caption about two thirds of the way down. A quiet, true, slightly sad story in two lines."
+  },
+  {
+    "id": "as-voxel-build",
+    "tag": "@voxel-build",
+    "nameVi": "Xây nhà bằng khối vuông tự xếp",
+    "nameEn": "Self-Building Voxel House",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Từng khối đá, gỗ rơi xuống tự xếp thành ngôi nhà nhỏ trên đồi cỏ khối vuông. Ống khói đáp xuống, cửa sổ sáng đèn, khói bay lên.",
+    "keywordsVi": [
+      "trò chơi",
+      "game",
+      "xây dựng",
+      "ngôi nhà",
+      "khối vuông",
+      "quá trình",
+      "từng bước",
+      "nhà đất",
+      "điểm ảnh",
+      "Minecraft"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kể quá trình làm ra sản phẩm",
+      "Bất động sản, xây dựng",
+      "Bài học tích lũy từng bước"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-voxel-build.md",
+    "stylePrompt": "Voxel block world. A small cottage builds itself block by block on a grassy cube-terrain hill: stone foundation, plank walls, dark wood roof, then the chimney drops in last, the windows light up and square smoke rises. Every texture is a 16x16 pixel image with hard edges. Clear daylight, blue sky with flat blocky clouds, square trees. Camera orbits slowly and rises slightly. Pixel-font caption in white with a hard dark drop shadow at the top; second line larger at the payoff. No real game textures, logo or characters."
+  },
+  {
+    "id": "as-paper-popup-map",
+    "tag": "@paper-popup-map",
+    "nameVi": "Giấy cắt dựng nổi trên bàn báo cũ",
+    "nameEn": "Paper Pop-Up Explainer",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bản đồ giấy gấp nếp trên bàn trải báo cũ, máy bay giấy kéo đường đỏ. Núi in chấm bật dựng lên, tiêu đề được quét bút vàng.",
+    "keywordsVi": [
+      "bản đồ",
+      "giấy",
+      "cắt dán",
+      "địa lý",
+      "du lịch",
+      "máy bay",
+      "báo chí",
+      "bút dạ quang",
+      "giải thích",
+      "Vox"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Trả lời câu hỏi vì sao",
+      "Địa lý, tuyến đường, nguồn gốc sản phẩm",
+      "Shorts/Reels 9:16"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-paper-popup-map.md",
+    "stylePrompt": "Tactile paper-craft explainer on a real desk. A folded paper relief map lies over old newsprint and graph paper; a black-and-white halftone paper airplane drags a red route line across it. At the reveal, halftone paper mountains pop up like a pop-up book in front of a flat yellow circle, a cream paper headline card stands up and a yellow highlighter swipes the key words, then a yellow number label slaps on. Warm lamp from the left, real paper shadows, shallow depth of field, animation stepped on twos. Yellow is the only loud color, red only for lines. No logo."
+  },
+  {
+    "id": "as-city-route-3d",
+    "tag": "@city-route-3d",
+    "nameVi": "Bản đồ phố trắng 3D vẽ đường đi",
+    "nameEn": "White 3D City Route",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Thành phố khối trắng nhìn chéo từ trên cao. Vệt xanh dương chạy qua từng góc phố đến ghim đỏ, kèm thẻ số phút và quãng đường.",
+    "keywordsVi": [
+      "bản đồ",
+      "chỉ đường",
+      "giao hàng",
+      "vận chuyển",
+      "thành phố",
+      "địa chỉ cửa hàng",
+      "quãng đường",
+      "kho hàng",
+      "tối giản"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Chỉ đường tới cửa hàng",
+      "Kể hành trình giao hàng",
+      "Bất động sản, địa điểm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-city-route-3d.md",
+    "stylePrompt": "Clean 3D navigation map. A city of plain white boxes with soft gray shadows seen from a high three-quarter angle, pale gray streets, a light blue river with bridges and small green parks with round trees. A thick rounded blue route line draws itself block by block behind a moving blue dot; camera follows, then pulls back when a glossy red pin drops at the destination. White rounded cards show minutes left and distance in a simple sans-serif. Calm, one route, one pin, no extra arrows, no real map brand."
+  },
+  {
+    "id": "as-what-if-3d",
+    "tag": "@what-if-3d",
+    "nameVi": "Thí nghiệm \"nếu… thì sao\" 3D hoạt hình",
+    "nameEn": "3D Cartoon What-If Explainer",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "9:16",
+    "summaryVi": "Người 3D hoạt hình mặc giáp sắt trên nền trời xanh trơn, chịu kiếm, chùy rồi tên bắn. Vòng sóng đỏ lan trên thép cho thấy lực truyền.",
+    "keywordsVi": [
+      "thí nghiệm",
+      "giả sử",
+      "khoa học",
+      "vật lý",
+      "lịch sử",
+      "áo giáp",
+      "kiểm tra độ bền",
+      "quay chậm",
+      "kiến thức",
+      "Zack D. Films"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Thử độ bền sản phẩm bằng hình 3D",
+      "Kiến thức \"nếu… thì sao\"",
+      "Shorts/Reels 9:16"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-what-if-3d.md",
+    "stylePrompt": "3D cartoon what-if explainer. Simple smooth cartoon people with big expressive faces and separate rounded limbs, realistic brushed metal props, plain bright blue studio sky fading to a pale floor, soft daylight shadows, gentle depth of field. Show a question, a test, a surprising 'but', and the mechanism: on impact use slow motion, sparks, a short camera shake and glowing red concentric ripples spreading across the surface to visualize force. Fast hard cuts every two to three seconds. Captions of one to three words, white bold sans-serif, lower third. No blood, no gore."
+  },
+  {
+    "id": "as-one-horizon",
+    "tag": "@one-horizon",
+    "nameVi": "Một đường chân trời, nhiều thế giới",
+    "nameEn": "One Horizon, Many Worlds",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Đường chân trời cong đứng yên, thế giới đổi liên tục: thảo nguyên, biển, sa mạc, băng, Mặt Trăng, Sao Hỏa. Một bóng nhỏ luôn đi tới.",
+    "keywordsVi": [
+      "hành trình",
+      "du hành",
+      "thiên nhiên",
+      "sa mạc",
+      "mặt trăng",
+      "truyền cảm hứng",
+      "ra mắt sản phẩm",
+      "điện ảnh",
+      "thương hiệu",
+      "Anthropic"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Phim ra mắt thương hiệu",
+      "Mở đầu truyền cảm hứng",
+      "Kể chặng đường phát triển"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-one-horizon.md",
+    "stylePrompt": "Quiet cinematic launch film built on match cuts. One gently curved horizon stays locked at mid-frame for the whole film; the camera never moves. A tiny near-silhouette traveler, about 100 px tall, keeps walking at the same place and speed while the world hard-cuts around it: golden savanna, starry steppe, evening sea, orange dune, blue-white ice, Earth orbit at night, gray moon, red Mars. Cuts speed up toward the last world, which holds. Warm next to cold, bright next to black, haze at the horizon, light film grain, gentle vignette. One small white serif title at the end. No logo."
+  },
+  {
+    "id": "as-hairline-tree",
+    "tag": "@hairline-tree",
+    "nameVi": "Nét trắng mảnh trên nền đen tuyền",
+    "nameEn": "White Hairline on Black",
+    "category": "explainer",
+    "subCategory": "YouTube Editorial & Motion",
+    "aspectRatio": "9:16",
+    "summaryVi": "Nền đen tuyền, một chấm trắng tách đôi mãi thành cái cây hàng trăm nhánh nét mảnh. Chỉ một dòng chữ nhỏ phía trên.",
+    "keywordsVi": [
+      "tối giản",
+      "đen trắng",
+      "lựa chọn",
+      "thói quen",
+      "lãi kép",
+      "tư duy",
+      "cái cây",
+      "nét vẽ",
+      "phát triển bản thân",
+      "Dan Koe"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bài học tư duy, thói quen",
+      "Trích dẫn ngắn",
+      "Nói về tích lũy, lãi kép"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "GSAP / SVG"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/as-hairline-tree.md",
+    "stylePrompt": "Ultra-minimal line animation. Pure black background, hairline white strokes and small solid white dots, nothing else. One dot at the bottom grows a stem, splits in two, and keeps splitting until it becomes a wide tree with hundreds of fine tips; a few dots drift off like sparks. One quiet line of lowercase white sans-serif text near the top, replaced once at the payoff. No color, no bold, no texture, no camera shake, lots of empty space."
+  },
+  {
+    "id": "es-profit-cards-3d",
+    "tag": "@profit-cards-3d",
+    "nameVi": "Sơ đồ thẻ bài 3D quanh vòng sáng",
+    "nameEn": "3D Concept Cards Around a Glowing Ring",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Các thẻ bài viền vàng nằm nghiêng quanh vòng lửa sáng trên sàn đen, nối bằng ruy băng gấp khúc. Thẻ bị gạch chéo mờ đi, thẻ chính rực lên.",
+    "keywordsVi": [
+      "tài chính",
+      "lợi nhuận",
+      "doanh thu",
+      "chi phí",
+      "kinh doanh",
+      "bán hàng",
+      "sơ đồ",
+      "thẻ bài",
+      "dòng tiền",
+      "hội viên"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Giải thích lãi lỗ một cửa hàng",
+      "Mô hình kinh doanh",
+      "Video kiến thức 16:9"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/es-profit-cards-3d.md",
+    "stylePrompt": "Premium dark 3D concept map. On a black floor with faint concentric red-gold lines, tilted trading-card tiles in teal, plum, navy and green with thin gold borders and gold-gradient titles stand around a glowing fiery ring that holds the main result. Folded ribbons in yellow-to-magenta connect cards to the ring; thin cream arrows carry small boxed labels. Telephoto near-isometric camera, slow rotation and push. Cards flip in one by one, rejected cards turn gray with a wide X, then the key card lifts and lights up while a green arc sweeps around the ring to show its share. White bold slanted captions with dark outline at the bottom."
+  },
+  {
+    "id": "es-round-critters",
+    "tag": "@round-critters",
+    "nameVi": "Khoa học con vật tròn trịa, nền màu gắt",
+    "nameEn": "Round Critters Science Cartoon",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú kiến đỏ tròn trịa không viền đứng trên tổ, rồi ngồi bập bênh với voi và chim cánh cụt. Nền xanh ngọc, vàng chanh, tím đổi theo cảnh.",
+    "keywordsVi": [
+      "khoa học",
+      "con kiến",
+      "động vật",
+      "so sánh",
+      "cân nặng",
+      "thiên nhiên",
+      "giáo dục",
+      "số liệu",
+      "dễ thương",
+      "Kurzgesagt"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Kiến thức tự nhiên",
+      "So sánh to nhỏ, nặng nhẹ",
+      "Video giáo dục 16:9"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/es-round-critters.md",
+    "stylePrompt": "Friendly flat-vector science cartoon. Plump round animals and objects with no outlines, each shaded in three flat tones with small highlights and dot eyes. Every scene uses one loud flat background family: aqua garden, lemon-yellow stage, or a vertical purple-to-violet gradient. Explain a number by physical comparison: a seesaw with a pile of ants against an elephant and penguin, then cylinders of different heights. Values sit in magenta or orange hexagon tags with rolling digits. Things pop in within 0.25 seconds with a slight overshoot; the camera stays nearly still. Rounded bold white captions on a translucent dark pill. Clean, no grain, no brand characters."
+  },
+  {
+    "id": "es-dark-showroom-3d",
+    "tag": "@dark-showroom-3d",
+    "nameVi": "Món hàng trên bục xoay phòng tối 3D",
+    "nameEn": "Dark Showroom Product Teardown",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bánh mì xúc xích và cốc nước vạch đỏ trên bục tròn viền sáng, phòng xi măng tối. Món hàng tách từng phần có nhãn, rồi hiện cột giá.",
+    "keywordsVi": [
+      "sản phẩm",
+      "món hàng",
+      "bán hàng",
+      "quảng cáo",
+      "đồ ăn",
+      "xúc xích",
+      "giá vốn",
+      "bóc tách",
+      "bục xoay",
+      "phòng tối"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Bóc tách giá vốn một món",
+      "Giới thiệu sản phẩm",
+      "Video kiến thức bán hàng 16:9"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Antigravity",
+      "Cursor",
+      "Three.js / Canvas"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/es-dark-showroom-3d.md",
+    "stylePrompt": "Dark cinematic 3D product showroom. An empty charcoal concrete hall with softly wet reflective floor, long industrial tube lights, light fog, and one round turntable with a glowing white ring. The product is the only colorful thing, with realistic materials and long highlight strips; everything else is desaturated gray. Fast hard cuts between low wide shot, hero close-up and a slow push. Then the product separates vertically into its parts, each with a thin white leader line and a typed label. End with a small two-bar price chart beside the product. White captions with thin black outline, film grain, subtle vignette. No brand names."
+  },
+  {
     "id": "ev-3d-globe-network",
     "tag": "@3d-globe-network",
     "nameVi": "Mạng cáp biển và vệ tinh 3D",
