@@ -1,8 +1,8 @@
 import type { StyleItem } from './styles.ts';
 
 /**
- * 30 mẫu Video AI bán hàng `bh-*`: cầm sản phẩm nói, thử đồ, mở hộp, cận cảnh sản phẩm, đồ ăn thức uống.
- * Clip của RefVid (CC BY 4.0) và coleam00/ai-content-factory (MIT): giữ dòng ghi công ở STYLE.md và public/demos/ban-hang/NGUON.md.
+ * 31 mẫu Video AI bán hàng `bh-*`: cầm sản phẩm nói, thử đồ, mở hộp, cận cảnh sản phẩm, đồ ăn thức uống.
+ * Clip của RefVid (CC BY 4.0), coleam00/ai-content-factory (MIT) và Viral Hub tự tạo: giữ dòng ghi công ở STYLE.md và public/demos/ban-hang/NGUON.md.
  */
 export const MAU_BAN_HANG: StyleItem[] = [
   {
@@ -442,6 +442,54 @@ export const MAU_BAN_HANG: StyleItem[] = [
     ],
     "stylePrompt": "Calm minimal kitchen in low morning sun. Shot 1: only hands in frame, slowly using the product as part of a daily ritual, steam rising through the light, long soft shadows on the counter. Shot 2: the person in loose linen by the window takes the first slow sip or first use, eyes half closed, looks outside and smiles a little. Shallow depth of field, quiet pace, muted natural palette, nobody talks to camera.",
     "exampleSubject": "Bộ pha cà phê thủ công tại nhà"
+  },
+  {
+    "id": "bh-truoc-sau-lau",
+    "ngayThem": "2026-12-25",
+    "tag": "@locked-camera-before-and-after-wipe",
+    "nameVi": "Lau tới đâu sạch tới đó, thấy rõ trước và sau",
+    "nameEn": "Locked-Camera Before and After Wipe",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "sourceRepo": "Viral Hub tự tạo",
+    "sourceUrl": "https://github.com/dhn0907/ai-style-library/tree/main/public/demos/ban-hang",
+    "previewUrl": "/demos/bh-truoc-sau-lau.webp",
+    "demoVideoUrl": "/demos/bh-truoc-sau-lau.mp4",
+    "fileTai": {
+      "anh": "/demos/bh-truoc-sau-lau.jpg"
+    },
+    "isAnimatedDemo": true,
+    "summaryVi": "Tay đeo găng vàng lau dần từ trái sang phải mặt bếp kính bám dầu: bên trái đã sạch bóng, bên phải còn bẩn, máy đứng yên từ đầu tới cuối.",
+    "tuKhoaVi": [
+      "trước sau",
+      "trước và sau",
+      "lau sạch",
+      "tẩy rửa",
+      "nhà bếp",
+      "đồ gia dụng",
+      "vết bẩn",
+      "bán hàng"
+    ],
+    "bestFor": [
+      "Nước tẩy rửa, khăn lau",
+      "Chăm sóc giày, xe, đồ da",
+      "Sản phẩm thấy kết quả ngay"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "aspectRatio": "9:16",
+    "keywords": [
+      "before and after",
+      "cleaning demo",
+      "satisfying wipe",
+      "locked camera"
+    ],
+    "stylePrompt": "Before-and-after demo in one unbroken take, camera completely locked. The whole surface starts dull and covered with the problem; a hand places the product or cloth at the left edge. It works steadily across from left to right: behind it the surface turns spotless and bright, ahead of it the problem is still there, so a sharp vertical line divides before and after across the frame. The hand leaves on the right and the finished surface shines for a full second. Same framing and same soft daylight from start to finish so the only change is the result. Real phone-video look, everything in focus, satisfying wiping sound, no text.",
+    "exampleSubject": "Kem lau giày trắng bị ố vàng"
   },
   {
     "id": "bh-mo-hop-tu-tren",

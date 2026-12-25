@@ -3827,6 +3827,40 @@
     "stylePrompt": "Calm minimal kitchen in low morning sun. Shot 1: only hands in frame, slowly using the product as part of a daily ritual, steam rising through the light, long soft shadows on the counter. Shot 2: the person in loose linen by the window takes the first slow sip or first use, eyes half closed, looks outside and smiles a little. Shallow depth of field, quiet pace, muted natural palette, nobody talks to camera."
   },
   {
+    "id": "bh-truoc-sau-lau",
+    "tag": "@locked-camera-before-and-after-wipe",
+    "nameVi": "Lau tới đâu sạch tới đó, thấy rõ trước và sau",
+    "nameEn": "Locked-Camera Before and After Wipe",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Tay đeo găng vàng lau dần từ trái sang phải mặt bếp kính bám dầu: bên trái đã sạch bóng, bên phải còn bẩn, máy đứng yên từ đầu tới cuối.",
+    "keywordsVi": [
+      "trước sau",
+      "trước và sau",
+      "lau sạch",
+      "tẩy rửa",
+      "nhà bếp",
+      "đồ gia dụng",
+      "vết bẩn",
+      "bán hàng"
+    ],
+    "addedAt": "2026-12-25",
+    "bestFor": [
+      "Nước tẩy rửa, khăn lau",
+      "Chăm sóc giày, xe, đồ da",
+      "Sản phẩm thấy kết quả ngay"
+    ],
+    "compatibleTools": [
+      "Google Flow",
+      "Grok",
+      "Kling",
+      "Claude Code"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/bh-truoc-sau-lau.md",
+    "stylePrompt": "Before-and-after demo in one unbroken take, camera completely locked. The whole surface starts dull and covered with the problem; a hand places the product or cloth at the left edge. It works steadily across from left to right: behind it the surface turns spotless and bright, ahead of it the problem is still there, so a sharp vertical line divides before and after across the frame. The hand leaves on the right and the finished surface shines for a full second. Same framing and same soft daylight from start to finish so the only change is the result. Real phone-video look, everything in focus, satisfying wiping sound, no text."
+  },
+  {
     "id": "bh-mo-hop-tu-tren",
     "tag": "@top-down-hands-unboxing",
     "nameVi": "Mở hộp nhìn từ trên xuống",

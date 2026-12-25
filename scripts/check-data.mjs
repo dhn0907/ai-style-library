@@ -168,7 +168,7 @@ const nhomBan = STYLES.filter((s) => ['Bán hàng & người thật', 'Quảng c
 for (const q of ['bán hàng', 'video bán hàng', 'affiliate']) can(nhomBan.every((id) => ma(q).includes(id)), `tìm "${q}" thiếu ${nhomBan.filter((id) => !ma(q).includes(id))}`);
 const nguoiThat = STYLES.filter((s) => s.subCategory === 'Bán hàng & người thật').map((s) => s.id);
 for (const q of ['review sản phẩm', 'review', 'koc']) can(nguoiThat.every((id) => ma(q).includes(id)), `tìm "${q}" thiếu ${nguoiThat.filter((id) => !ma(q).includes(id))}`);
-for (const [q, id] of [['review sản phẩm', 'bh-selfie-khoe'], ['mở hộp', 'bh-mo-hop-tu-tren'], ['thử đồ', 'bh-xoay-doi-do'], ['cận cảnh sản phẩm', 'bh-dung-hinh-giot-nuoc'], ['video dọc mỹ phẩm', 'bh-giot-serum'], ['đồ ăn', 'bh-rot-boc-hoi']])
+for (const [q, id] of [['review sản phẩm', 'bh-selfie-khoe'], ['trước sau', 'bh-truoc-sau-lau'], ['trước/sau', 'bh-truoc-sau-lau'], ['mở hộp', 'bh-mo-hop-tu-tren'], ['thử đồ', 'bh-xoay-doi-do'], ['cận cảnh sản phẩm', 'bh-dung-hinh-giot-nuoc'], ['video dọc mỹ phẩm', 'bh-giot-serum'], ['đồ ăn', 'bh-rot-boc-hoi']])
   can(ma(q).slice(0, 12).includes(id), `tìm "${q}": ${id} không nằm trong 12 mẫu đầu`);
 // Một chữ thì lấy trọn chữ: "son" là son môi, không ra mẫu chỉ có chữ "song"
 can(ma('son')[0] === 'bh-quet-son' && ma('son').length < 80, `tìm "son" ra ${ma('son').length} mẫu, đầu tiên là ${ma('son')[0]}`);

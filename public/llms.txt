@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 543 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
+> Curated registry of 544 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -155,7 +155,7 @@
 - [Sơ Đồ Căn Phòng Vẽ Tay / Illustrated Floor-Plan Map (@anh-so-do-mat-bang)](https://ai-style-library.vercel.app/s/anh-so-do-mat-bang.md): Nhìn thẳng từ trên xuống mặt bằng phòng, đồ đạc vẽ đủ, lối đi nét đứt có dấu chân mèo và la bàn ở góc.
 - [Bộ Chín Biểu Tượng Cùng Nét / 3x3 Icon Set (@anh-bo-bieu-tuong)](https://ai-style-library.vercel.app/s/anh-bo-bieu-tuong.md): Lưới 3 x 3 trên nền kem: người, sách, mèo, cây, cửa sổ, mặt trời, gối, cốc, đèn cùng độ dày viền.
 
-## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (75)
+## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (76)
 - [Quay Tay Điện Thoại UGC 9:16 (Affiliate) / Raw Handheld Smartphone UGC 9:16 (@ai-vid-ugc-handheld-9x16)](https://ai-style-library.vercel.app/s/ai-vid-ugc-handheld-9x16.md): Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.
 - [ASMR Cắt Hoa Quả Thủy Tinh (Veo 3) / ASMR Glass Fruit Slicing (@veo-asmr-glass-fruit)](https://ai-style-library.vercel.app/s/veo-asmr-glass-fruit.md): Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.
 - [Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3) / Amazon Box Garden Unboxing (@veo-amazon-room-unboxing)](https://ai-style-library.vercel.app/s/veo-amazon-room-unboxing.md): Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.
@@ -178,6 +178,7 @@
 - [Người mẫu xoay tròn trong phòng chụp / Seamless Studio Model Turn (@seamless-studio-model-turn)](https://ai-style-library.vercel.app/s/bh-nguoi-mau-xoay.md): Người mẫu mặc áo nỉ xoay chậm đủ một vòng trên nền xám trơn, khung từ cằm tới gối nên thấy rõ mặt trước, lưng và hình in.
 - [Dạo phố khoe đồ như phim thời trang / Street Lookbook Walk (@street-lookbook-walk)](https://ai-style-library.vercel.app/s/bh-dao-pho.md): Cô gái khoác áo măng tô bước thẳng về ống kính trên phố lát đá buổi sớm, cắt sang góc ngang rồi cận gương mặt ngoái lại.
 - [Thói quen buổi sáng nhẹ nhàng / Slow Morning Routine Vlog (@slow-morning-routine-vlog)](https://ai-style-library.vercel.app/s/bh-buoi-sang.md): Tay rót nước nóng qua phễu cà phê trong bếp tối giản, hơi nước bay lên, rồi cô gái ôm cốc nhấp ngụm đầu bên cửa sổ.
+- [Lau tới đâu sạch tới đó, thấy rõ trước và sau / Locked-Camera Before and After Wipe (@locked-camera-before-and-after-wipe)](https://ai-style-library.vercel.app/s/bh-truoc-sau-lau.md): Tay đeo găng vàng lau dần từ trái sang phải mặt bếp kính bám dầu: bên trái đã sạch bóng, bên phải còn bẩn, máy đứng yên từ đầu tới cuối.
 - [Mở hộp nhìn từ trên xuống / Top-Down Hands Unboxing (@top-down-hands-unboxing)](https://ai-style-library.vercel.app/s/bh-mo-hop-tu-tren.md): Hai bàn tay lật nắp hộp giấy nâu trên bàn gỗ sáng, gạt lớp giấy lụa rồi nâng sản phẩm ra khỏi hộp, xoay nhãn về ống kính.
 - [Kéo nơ mở quà dưới đèn lễ / Ribbon Gift Reveal (@ribbon-gift-reveal)](https://ai-style-library.vercel.app/s/bh-mo-qua-no.md): Bàn tay kéo dải nơ đỏ, nhấc nắp hộp trắng dưới cây thông lấp lánh, sản phẩm hiện ra trên giấy lụa giữa đốm đèn vàng.
 - [Đứng hình giữa giọt nước, máy quay vòng / Frozen Droplets Bullet Time (@frozen-droplets-bullet-time)](https://ai-style-library.vercel.app/s/bh-dung-hinh-giot-nuoc.md): Lọ serum lơ lửng giữa vòng nước bắn đang đứng im từng giọt, chỉ máy quay lượn nửa vòng rồi dừng ở mặt nhãn.

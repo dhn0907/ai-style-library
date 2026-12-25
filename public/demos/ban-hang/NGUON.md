@@ -38,6 +38,12 @@ Clip © RefVid ([refvid.com](https://refvid.com)), [kho nguồn](https://github.
 | bh-nen-am-cung | [Candle at Home](https://refvid.com/candle-product-video) | Kling 4 |
 | bh-goc-nha-nang | [Home Decor in the Sun](https://refvid.com/home-decor-video) | Kling 4 |
 
+## Viral Hub tự tạo
+
+| Mẫu | Tạo bằng |
+|---|---|
+| bh-truoc-sau-lau | Veo 3.1 Fast |
+
 ## coleam00/ai-content-factory
 
 Commit `3c6edf6d73f1d54f636c55f07b8f2a7d12e47afb`. Viral Hub đã cắt ngắn và đổi cỡ.
