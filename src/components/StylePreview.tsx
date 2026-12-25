@@ -187,20 +187,21 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
     );
   }
 
-  // 3. CHƯA CÓ HÌNH MẪU: thẻ chữ và bảng màu lấy từ repo nguồn
-  if (style.bangMau) {
-    const [nen] = style.bangMau;
+  // 3. CHƯA CÓ HÌNH MẪU: thẻ chữ, kèm bảng màu nếu nguồn có
+  if (!style.previewUrl) {
     return (
-      <div className={`relative w-full ${ratioClass} overflow-hidden flex flex-col`} style={{ ...khung, backgroundColor: nen }}>
+      <div className={`relative w-full ${ratioClass} overflow-hidden flex flex-col bg-neutral-800`} style={{ ...khung, backgroundColor: style.bangMau?.[0] }}>
         <div className="flex-1 flex flex-col justify-center px-6 sm:px-8 bg-black/45 text-white">
           <div className="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">{style.nameVi}</div>
-          <div className="mt-2 text-xs font-medium text-white/85">Chưa có hình mẫu · bảng màu lấy từ nguồn</div>
+          <div className="mt-2 text-xs font-medium text-white/85">Chưa có hình mẫu{style.bangMau && ' · bảng màu lấy từ nguồn'}</div>
         </div>
-        <div className="flex h-1/4 shrink-0">
-          {style.bangMau.map((mau) => (
-            <span key={mau} className="flex-1" style={{ backgroundColor: mau }} title={mau} />
-          ))}
-        </div>
+        {style.bangMau && (
+          <div className="flex h-1/4 shrink-0">
+            {style.bangMau.map((mau) => (
+              <span key={mau} className="flex-1" style={{ backgroundColor: mau }} title={mau} />
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -218,19 +219,13 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
 
   return (
     <div className={`relative w-full ${ratioClass} overflow-hidden bg-neutral-900 ${pauseClass}`} style={khung}>
-      {style.previewUrl ? (
-        <img
-          src={style.previewUrl}
-          alt={style.nameVi}
-          loading="lazy"
-          onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null)}
-          className={`w-full h-full ${fitClass} ${motionClass}`}
-        />
-      ) : (
-        <div className="w-full h-full flex items-center justify-center bg-neutral-900 text-neutral-400 font-mono text-xs">
-          {style.tag}
-        </div>
-      )}
+      <img
+        src={style.previewUrl}
+        alt={style.nameVi}
+        loading="lazy"
+        onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null)}
+        className={`w-full h-full ${fitClass} ${motionClass}`}
+      />
 
       {style.category === 'video' && style.motionType === 'lightsweep' && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">

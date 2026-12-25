@@ -25,7 +25,7 @@ export function StyleModal({ style, onClose, isFav, onToggleFav, link, isUserSty
 
   const combinedPrompt = buildCombinedPrompt(style, subject);
   const styleMd = buildStyleMd(style);
-  const hasPauseControl = Boolean(style.demoVideoUrl) || style.motionType === 'lightsweep' || Boolean(style.customDemo);
+  const hasPauseControl = Boolean(style.demoVideoUrl) || (style.motionType === 'lightsweep' && Boolean(style.previewUrl)) || Boolean(style.customDemo);
 
   const handleCopy = async (text: string, key: string) => {
     try {

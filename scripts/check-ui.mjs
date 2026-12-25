@@ -150,6 +150,8 @@ async function nhomVaTim() {
     const r = await p.js(tenThe);
     ok(r.includes(can), `tìm "${q}" không ra "${can}"`);
   }
+  await p.go('');
+  ok(await p.js(`return !$$('article').some(a=>a.textContent.includes('Chưa thử')||a.textContent.includes('Editorial Halftone'))`), 'thẻ gọn, không nhãn Chưa thử');
   await p.go('zzzz');
   ok(await p.js(`return document.body.textContent.includes('Không tìm thấy')`), 'báo khi không có kết quả');
   p.xong();
@@ -204,20 +206,21 @@ async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
   const p = await trang(ma, base + '/', { w, h, dark });
   await p.vua('trang đầu');
-  for (const [t, f] of [['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
+  for (const [t, f] of [['Video AI', 'video'], ['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
     await p.js(tab(t) + `scrollTo(0,${w < 500 ? 520 : 330})`);
-    await p.doi(`$$('article img').slice(0,3).every(i=>i.complete&&i.naturalWidth)`, `hình nhóm ${t}`, 12000);
+    // Ảnh động nặng: chỉ cần đã hiện, không chờ tải hết mọi khung
+    await p.doi(`$$('article img').slice(0,2).every(i=>i.naturalWidth)`, `hình nhóm ${t}`, 20000);
     await p.vua('nhóm ' + t);
     await p.chup(`luoi-${f}-${ma}.png`);
   }
   await p.js(tab('Art Motion') + hetThe + `$$('article').find(a=>a.textContent.includes('Piero')).scrollIntoView({block:'center'})`);
-  ok(await p.js(`return $$('article').filter(a=>a.textContent.includes('Chưa có hình mẫu')).length`) === STYLES.filter((s) => s.bangMau).length, `${ma}: thẻ chưa có hình`);
+  ok(await p.js(`return $$('article').filter(a=>a.textContent.includes('Chưa có hình mẫu')).length`) === STYLES.filter((s) => s.category === 'artmotion' && !s.previewUrl).length, `${ma}: thẻ chưa có hình`);
   await p.chup(`the-chu-${ma}.png`);
-  for (const [id, f] of [[DOC, 'doc'], ['ai-vid-crystal-emotion-35mm', 'clip-2'], ['ev-vox-halftone', 'ngang'], ['ai-img-case-99', 'anh'], ['art-49-chagall', 'the-chu']]) {
+  for (const [id, f] of [[DOC, 'doc'], ['ai-vid-crystal-emotion-35mm', 'clip-2'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh'], ['art-49-chagall', 'the-chu']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const M = `$('.fixed video, .fixed .overflow-hidden img')`;
     if (f !== 'the-chu') {
-      await p.doi(`(${M}).videoWidth||(${M}).naturalWidth`, `media ${id}`, 12000);
+      await p.doi(`(${M}).readyState>=2||(${M}).naturalWidth`, `media ${id}`, 12000);
       await nghi(150);
       const d = await p.js(`const m=${M},r=m.getBoundingClientRect(),k=m.parentElement.getBoundingClientRect();return{fit:getComputedStyle(m).objectFit,tl:(m.videoWidth||m.naturalWidth)/(m.videoHeight||m.naturalHeight),trong:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height<=k.height+1,h:r.height}`);
       ok(d.fit === 'contain' && d.trong && d.h > 150, `${ma}: ${id} bị cắt ${JSON.stringify(d)}`);

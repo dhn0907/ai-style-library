@@ -21,6 +21,7 @@ npm run dev
 ```bash
 npm run build        # kiểm kiểu và build
 npm run check:data   # id/tag trùng, thiếu tiếng Việt, hình dùng chung (cần Node 22.18+)
+npm run check:links  # link hình và clip ngoài còn sống
 npm run check:ui     # mở bản build bằng Chrome headless và bấm thử như người dùng
 ```
 

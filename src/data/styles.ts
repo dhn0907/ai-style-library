@@ -1646,7 +1646,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Quảng Cáo Sản Phẩm Slow-Motion Macro",
     "nameEn": "Luxury Macro Product Commercial",
     "subCategory": "Ecommerce & Quảng cáo",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-QCdSAN2IyigyHVVplpXGL.png",
+    "previewUrl": "",
     "motionType": "lightsweep",
     "summaryVi": "Cận cảnh chậm mượt quanh sản phẩm, dải đèn studio quét qua bề mặt kim loại/kính tạo cảm giác cao cấp.",
     "bestFor": [
@@ -1670,7 +1670,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ai-vid-crystal-emotion-35mm",
@@ -1678,7 +1678,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Kể Chuyện Cảm Xúc Điện Ảnh 35mm",
     "nameEn": "35mm Emotional Storytelling Film",
     "subCategory": "Cảm xúc & Quà tặng",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-tcPJYJqWhSiLBt-KMnuyD.png",
+    "previewUrl": "",
     "demoVideoUrl": "/demos/ai-vid-crystal-emotion-35mm.mp4",
     "motionType": "kenburns",
     "summaryVi": "Ánh sáng ấm–lạnh tương phản giàu cảm xúc, chuyển động máy chậm rãi có nhịp nghỉ 0.5s trước cao trào.",
@@ -1710,7 +1710,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Quảng Cáo Vật Thật + Nét Vẽ Chuyển Động",
     "nameEn": "Mixed-Media Real Object + Animated Doodle",
     "subCategory": "Sáng tạo & Viral Reels",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-Bt055iW47OUqRDOh-K0gZ.png",
+    "previewUrl": "",
     "motionType": "stopmotion",
     "summaryVi": "Kết hợp sản phẩm thật với các nét vẽ tay hoạt hình chuyển động vui mắt — giữ chân 3 giây đầu cực tốt.",
     "bestFor": [
@@ -1733,7 +1733,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ai-vid-knitted-cozy-stopmotion",
@@ -1741,7 +1741,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Stop-Motion Len & Đất Sét Ấm Áp",
     "nameEn": "Cozy Knitted & Felt Stop-Motion",
     "subCategory": "Hoạt hình Thủ công",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-FpVTUFWK2dhd1GSysOFdh.png",
+    "previewUrl": "",
     "motionType": "stopmotion",
     "summaryVi": "Thế giới thu nhỏ bằng len đan và vải nỉ chuyển động 12fps cực dễ thương, chạm mắt là muốn xem hết.",
     "bestFor": [
@@ -1764,7 +1764,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ai-vid-noir-frosted-mystery",
@@ -1772,7 +1772,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Tối Giản Kính Mờ & Noir Bí Ẩn",
     "nameEn": "Monochrome Frosted Noir Mystery",
     "subCategory": "Tài liệu & Điện ảnh",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-pDsaB4o_oiNIjud_j5ypp.png",
+    "previewUrl": "",
     "motionType": "kenburns",
     "summaryVi": "Bóng dáng mờ ảo sau lớp kính mờ đen trắng, nhịp máy tiến chậm đầy tò mò — cực hợp cho mở đầu bí ẩn.",
     "bestFor": [
@@ -1796,7 +1796,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ai-vid-3d-isometric-world",
@@ -1804,7 +1804,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Thế Giới Thu Nhỏ 3D Isometric Sống Động",
     "nameEn": "Living 3D Isometric Diorama",
     "subCategory": "3D & Giải thích trực quan",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-xl9zEu7r3VDXO_OZGM1a7.png",
+    "previewUrl": "",
     "motionType": "kenburns",
     "summaryVi": "Mô hình thành phố / cửa hàng thu nhỏ 3D góc nhìn 45° có xe cộ, mây và ánh sáng chuyển động sống động.",
     "bestFor": [
@@ -1827,7 +1827,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ai-vid-anime-desktop-figure",
@@ -1835,7 +1835,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Mô Hình 3D / Anime Tương Tác Đời Thực",
     "nameEn": "Hyper-Real Desktop Figure Motion",
     "subCategory": "3D & Viral Sáng tạo",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-qVK6fm-fP8a4-LxpaN7Ji.png",
+    "previewUrl": "",
     "motionType": "handheld",
     "summaryVi": "Nhân vật 3D / Anime thu nhỏ sống động đặt ngay trên bàn làm việc thật — cực dễ lên xu hướng TikTok.",
     "bestFor": [
@@ -1858,7 +1858,7 @@ export const STYLES: StyleItem[] = [
     "category": "video",
     "sourceRepo": "Curated AI Video (Omni / Veo / Kling)",
     "sourceUrl": "https://github.com/ai-boost/awesome-image-video-prompts",
-    "isAnimatedDemo": true
+    "isAnimatedDemo": false
   },
   {
     "id": "ev-3d-globe-network",
@@ -8561,7 +8561,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Phim Tài Liệu & Lịch Sử",
     "sourceRepo": "Moh4696/cinematic-skill",
     "sourceUrl": "https://github.com/Moh4696/cinematic-skill",
-    "previewUrl": "https://doorlessai.github.io/explainer-video/cards/lemmino-noir-dossier.webp",
+    "previewUrl": "https://raw.githubusercontent.com/Moh4696/cinematic-skill/main/examples/film-cold-open.webp",
     "isAnimatedDemo": true,
     "summaryVi": "Phong cách phim tài liệu điện ảnh điều tra/lịch sử dựng hoàn toàn bằng code Python + Skia, tạo chiều sâu thị giác và nhịp kể lôi cuốn không cần render video AI đắt đỏ.",
     "bestFor": [
@@ -8594,8 +8594,8 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Skill Tách Nhỏ · iart-ai",
     "sourceRepo": "iart-ai/explainer-video-skills",
     "sourceUrl": "https://github.com/iart-ai/explainer-video-skills/tree/main/skills/whiteboard-animation",
-    "previewUrl": "https://raw.githubusercontent.com/iart-ai/explainer-video-skills/main/showcase.gif",
-    "isAnimatedDemo": true,
+    "previewUrl": "",
+    "isAnimatedDemo": false,
     "summaryVi": "Giải thích khái niệm bằng nét vẽ bảng trắng mượt mà, dễ hiểu.",
     "bestFor": [
       "Video giải thích quy trình",
@@ -8626,8 +8626,8 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Skill Tách Nhỏ · iart-ai",
     "sourceRepo": "iart-ai/explainer-video-skills",
     "sourceUrl": "https://github.com/iart-ai/explainer-video-skills/tree/main/skills/isometric-animation",
-    "previewUrl": "https://raw.githubusercontent.com/iart-ai/explainer-video-skills/main/showcase.gif",
-    "isAnimatedDemo": true,
+    "previewUrl": "",
+    "isAnimatedDemo": false,
     "summaryVi": "Minh họa hệ thống, quy trình và sản phẩm bằng khối 2.5D Isometric sắc nét.",
     "bestFor": [
       "Video giải thích quy trình",
@@ -8658,8 +8658,8 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Skill Tách Nhỏ · iart-ai",
     "sourceRepo": "iart-ai/explainer-video-skills",
     "sourceUrl": "https://github.com/iart-ai/explainer-video-skills/tree/main/skills/diagram-animation",
-    "previewUrl": "https://raw.githubusercontent.com/iart-ai/explainer-video-skills/main/showcase.gif",
-    "isAnimatedDemo": true,
+    "previewUrl": "",
+    "isAnimatedDemo": false,
     "summaryVi": "Sơ đồ luồng dữ liệu, kiến trúc hệ thống và mô hình kinh doanh chuyển động từng bước.",
     "bestFor": [
       "Video giải thích quy trình",
@@ -8690,8 +8690,8 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Skill Tách Nhỏ · iart-ai",
     "sourceRepo": "iart-ai/explainer-video-skills",
     "sourceUrl": "https://github.com/iart-ai/explainer-video-skills/tree/main/skills/repo-launch-video",
-    "previewUrl": "https://raw.githubusercontent.com/iart-ai/explainer-video-skills/main/showcase.gif",
-    "isAnimatedDemo": true,
+    "previewUrl": "",
+    "isAnimatedDemo": false,
     "summaryVi": "Giới thiệu dự án GitHub, công cụ AI hoặc tính năng mới với nhịp nhanh hiện đại.",
     "bestFor": [
       "Video giải thích quy trình",

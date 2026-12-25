@@ -428,7 +428,7 @@ export default function App() {
                       }}
                       aria-pressed={favs.has(item.id)}
                       aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
-                      className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer"
+                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/30 hover:bg-black/60 text-white flex items-center justify-center transition cursor-pointer"
                     >
                       <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
                     </button>
@@ -451,16 +451,15 @@ export default function App() {
                     <h3 className="text-[16px] font-bold tracking-tight leading-snug">
                       {item.nameVi}
                     </h3>
-                    <div className={`mt-1 flex items-center justify-between gap-2 text-[11px] ${mutedText}`}>
-                      <span className="truncate">{item.tenAnh && item.tenAnh !== item.nameVi ? item.tenAnh : ''}</span>
-                      <span className={`shrink-0 px-1.5 py-0.5 rounded border ${subtleBg}`}>{item.ketQuaThu?.length ? 'Đã thử' : 'Chưa thử'}</span>
-                    </div>
                     <p className={`text-[13px] mt-1.5 leading-relaxed line-clamp-2 flex-1 ${mutedText}`}>
                       {item.summaryVi}
                     </p>
 
                     <div className={`mt-4 pt-3.5 border-t flex items-center justify-between gap-2 ${isDark ? 'border-white/[0.07]' : 'border-black/[0.06]'}`}>
-                      <span className={`text-[11px] font-mono truncate ${mutedText}`}>{item.sourceRepo}</span>
+                      <span className={`text-[11px] font-mono truncate ${mutedText}`}>
+                        {item.ketQuaThu?.length ? 'Đã thử · ' : ''}
+                        {item.sourceRepo}
+                      </span>
                       <button
                         onClick={(e) => quickCopy(e, item.stylePrompt, `prompt-${item.id}`, `Prompt ${item.nameVi}`)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${

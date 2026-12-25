@@ -13,7 +13,6 @@ const loi = [];
 const can = (dung, thongBao) => dung || loi.push(thongBao);
 const NHOM = ['custom', 'image', 'video', 'explainer', 'artmotion', 'stickman'];
 const CAN_DICH = ['explainer', 'artmotion', 'stickman'];
-const TOI_DA_CHUNG_HINH = 4;
 const coDauViet = (s) => /[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]/i.test(s);
 
 for (const truong of ['id', 'tag', 'nameVi']) {
@@ -32,7 +31,6 @@ for (const s of STYLES) {
   for (const f of ['bestFor', 'compatibleTools', 'keywords'])
     can(Array.isArray(s[f]) && s[f].length && s[f].every((x) => x.trim()), `${o} ${f} rỗng`);
   can(!/^_|^\d+_|^index$/i.test(s.nameVi), `${o} tên còn là mã thô: "${s.nameVi}"`);
-  can(s.previewUrl || s.demoVideoUrl || s.customDemo || s.bangMau?.length, `${o} không có hình, clip hay bảng màu`);
   for (const u of [s.previewUrl, s.demoVideoUrl])
     if (u?.startsWith('/')) can(fs.existsSync(path.join(root, 'public', u)), `${o} thiếu file public${u}`);
   can(fs.existsSync(path.join(root, 'styles', s.id, 'STYLE.md')), `${o} thiếu styles/${s.id}/STYLE.md`);
@@ -43,12 +41,10 @@ for (const s of STYLES) {
   }
 }
 
+// Mỗi hình/clip chỉ thuộc về một mẫu. Chưa có hình thật thì để trống, web tự hiện thẻ chữ.
 const theoHinh = new Map();
-for (const s of STYLES) if (s.previewUrl) theoHinh.set(s.previewUrl, [...(theoHinh.get(s.previewUrl) ?? []), s]);
-for (const [u, ds] of theoHinh) {
-  can(ds.length <= TOI_DA_CHUNG_HINH, `${ds.length} mẫu dùng chung một hình: ${u}`);
-  can(ds.length === 1 || !ds.some((s) => s.category === 'artmotion'), `Art Motion dùng chung hình: ${ds.map((s) => s.id)}`);
-}
+for (const s of STYLES) for (const u of [s.previewUrl, s.demoVideoUrl]) if (u) theoHinh.set(u, [...(theoHinh.get(u) ?? []), s.id]);
+for (const [u, ds] of theoHinh) can(ds.length === 1, `hình/clip dùng chung bởi ${ds.join(', ')}: ${u}`);
 
 const ids = new Set(GOC.map((s) => s.id));
 for (const id of Object.keys(TIENG_VIET)) can(ids.has(id), `tieng-viet.ts có id không tồn tại: ${id}`);
@@ -70,6 +66,6 @@ if (loi.length) {
   process.exit(1);
 }
 const dem = (c) => STYLES.filter((s) => s.category === c).length;
-const art = STYLES.filter((s) => s.category === 'artmotion');
+const chua = STYLES.filter((s) => !s.previewUrl && !s.demoVideoUrl && !s.customDemo);
 console.log(`Dữ liệu đạt: ${STYLES.length} mẫu (${NHOM.map((c) => `${c} ${dem(c)}`).join(', ')}).`);
-console.log(`Art Motion: ${art.filter((s) => s.previewUrl).length} có hình, ${art.filter((s) => s.bangMau).length} chưa có hình.`);
+console.log(`Chưa có hình mẫu (${chua.length}): ${chua.map((s) => s.id).join(', ')}.`);
