@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { X, Upload, ShieldCheck, AlertTriangle, CheckCircle2, Film, ExternalLink } from 'lucide-react';
+import { X, Upload, Link2, ShieldCheck, AlertTriangle, CheckCircle2, Film, ExternalLink } from 'lucide-react';
 import type { StyleCategory, StyleItem } from '../data/styles';
 import { timKiem } from '../utils/search';
 
@@ -14,6 +14,8 @@ interface Props {
 const MAX_MB = 15;
 
 export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onToast }: Props) {
+  const [mode, setMode] = useState<'link' | 'file'>('link');
+  const [linkUrl, setLinkUrl] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const [title, setTitle] = useState('');
@@ -25,7 +27,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Cổng kiểm tra trùng lặp 0 đồng: đối chiếu tên + mô tả với toàn bộ 248+ mẫu trong kho
+  // Cổng kiểm tra trùng lặp 0 đồng: đối chiếu tên + mô tả với toàn bộ mẫu trong kho
   const similarStyles = useMemo(() => {
     const q = `${title} ${description}`.trim();
     if (q.length < 2) return [];
@@ -34,6 +36,13 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
   }, [allStyles, title, description]);
 
   if (!open) return null;
+
+  const isValidLink = /^https?:\/\/.+/i.test(linkUrl.trim());
+  const canSubmit =
+    !uploading &&
+    title.trim().length > 0 &&
+    (mode === 'link' ? isValidLink : Boolean(file)) &&
+    (similarStyles.length === 0 || checkedDup);
 
   const handleFileChange = (f: File | null) => {
     setErrorMsg(null);
@@ -48,55 +57,54 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
       return;
     }
     if (f.size > MAX_MB * 1024 * 1024) {
-      setErrorMsg(`Video nặng hơn ${MAX_MB} MB. Hãy cắt ngắn khoảng 5–15 giây trước khi gửi.`);
+      setErrorMsg(`Video nặng hơn ${MAX_MB} MB. Hãy cắt ngắn 5–15 giây hoặc chuyển sang tab "Dán link video".`);
       return;
     }
     setFile(f);
     setPreviewUrl(URL.createObjectURL(f));
   };
 
-  const handleUpload = async () => {
-    if (!file || !title.trim()) return;
+  const handleSubmit = async () => {
+    if (!canSubmit) return;
     setUploading(true);
     setErrorMsg(null);
     try {
-      // 1. Xin địa chỉ tải trực tiếp lên Supabase Storage (không nghẽn Vercel 4.5MB body limit!)
-      const prepRes = await fetch('/api/submit-video', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'prepare',
-          fileName: file.name,
-          contentType: file.type || 'video/mp4',
-        }),
-      });
-      const prep = await prepRes.json();
-      if (!prepRes.ok || !prep?.live) {
-        setErrorMsg(
-          prep?.error ||
-            'Kho nhận video chưa được kết nối Supabase trên Vercel. Hãy báo quản trị viên gắn SUPABASE_URL & SUPABASE_ANON_KEY.',
-        );
-        setUploading(false);
-        return;
+      let finalVideoUrl = linkUrl.trim();
+      let fileSizeKb = 0;
+
+      if (mode === 'file' && file) {
+        const prepRes = await fetch('/api/submit-video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'prepare',
+            fileName: file.name,
+            contentType: file.type || 'video/mp4',
+          }),
+        });
+        const prep = await prepRes.json();
+        if (!prepRes.ok || !prep?.live) {
+          throw new Error(prep?.error || 'Kho nhận video chưa kết nối Supabase.');
+        }
+
+        const putRes = await fetch(prep.uploadUrl, {
+          method: 'POST',
+          headers: {
+            apikey: prep.anonKey,
+            Authorization: `Bearer ${prep.anonKey}`,
+            'Content-Type': file.type || 'video/mp4',
+            'x-upsert': 'false',
+          },
+          body: file,
+        });
+        if (!putRes.ok) {
+          const txt = await putRes.text();
+          throw new Error(`Tải video lên kho thất bại (${putRes.status}): ${txt.slice(0, 120)}`);
+        }
+        finalVideoUrl = prep.publicUrl;
+        fileSizeKb = Math.round(file.size / 1024);
       }
 
-      // 2. Đẩy file video thẳng lên Supabase Storage
-      const putRes = await fetch(prep.uploadUrl, {
-        method: 'POST',
-        headers: {
-          apikey: prep.anonKey,
-          Authorization: `Bearer ${prep.anonKey}`,
-          'Content-Type': file.type || 'video/mp4',
-          'x-upsert': 'false',
-        },
-        body: file,
-      });
-      if (!putRes.ok) {
-        const txt = await putRes.text();
-        throw new Error(`Tải video lên kho thất bại (${putRes.status}): ${txt.slice(0, 120)}`);
-      }
-
-      // 3. Lưu thông tin phiếu vào bảng style_submissions để Boss xem & tải về
       const saveRes = await fetch('/api/submit-video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -106,8 +114,8 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
           category,
           contributor: contributor.trim() || 'Thành viên',
           description: description.trim(),
-          videoUrl: prep.publicUrl,
-          fileSizeKb: Math.round(file.size / 1024),
+          videoUrl: finalVideoUrl,
+          fileSizeKb,
           duplicateCheckNote:
             similarStyles.length > 0
               ? `Có ${similarStyles.length} mẫu gần giống: ${similarStyles.map((s) => s.tag).join(', ')} (người gửi xác nhận khác)`
@@ -116,19 +124,20 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
       });
       const saved = await saveRes.json();
       if (!saveRes.ok || !saved?.ok) {
-        throw new Error(saved?.error || 'Không lưu được thông tin video vào hàng chờ.');
+        throw new Error(saved?.error || 'Không lưu được phiếu vào kho duyệt.');
       }
 
-      setResultUrl(prep.publicUrl);
-      onToast('Đã gửi video qua cổng trùng và chuyển thẳng về kho quản trị!');
+      setResultUrl(finalVideoUrl);
+      onToast(mode === 'link' ? 'Đã gửi link video qua cổng trùng về kho duyệt!' : 'Đã gửi file video về kho duyệt!');
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Có lỗi khi gửi video.');
+      setErrorMsg(err instanceof Error ? err.message : 'Có lỗi khi gửi.');
     } finally {
       setUploading(false);
     }
   };
 
   const resetAll = () => {
+    setLinkUrl('');
     setFile(null);
     setPreviewUrl('');
     setTitle('');
@@ -155,7 +164,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
             </div>
             <div>
               <h2 className="text-base font-bold">Gửi Video Phong Cách Mới</h2>
-              <p className="text-xs text-zinc-400">Tự kiểm tra trùng lặp → chuyển thẳng video về kho duyệt (tối đa {MAX_MB}MB)</p>
+              <p className="text-xs text-zinc-400">Dán link (TikTok, Reels, YouTube, X) hoặc tải file MP4 → tự kiểm trùng</p>
             </div>
           </div>
           <button
@@ -172,7 +181,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
             <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
             <div className="text-base font-bold text-white">Đã nhận video thành công!</div>
             <p className="text-xs text-zinc-300">
-              Video của bạn đã qua cổng lọc trùng và được lưu thẳng vào kho quản trị để duyệt đưa lên thư viện.
+              Video đã qua cổng lọc trùng và nằm gọn trong kho quản trị để duyệt đưa lên thư viện.
             </p>
             <div className="flex justify-center gap-2 pt-2">
               <a
@@ -193,31 +202,75 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
           </div>
         ) : (
           <div className="space-y-4 text-sm">
-            {/* 1. Chọn file video */}
-            <label className="block rounded-xl border-2 border-dashed border-white/15 hover:border-[#E5A93C]/60 bg-[#0B0C0F] p-4 text-center cursor-pointer transition">
-              <input
-                type="file"
-                accept="video/mp4,video/webm,video/quicktime"
-                className="hidden"
-                onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
-              />
-              {previewUrl ? (
-                <div className="space-y-2">
-                  <video src={previewUrl} controls muted className="w-full max-h-44 rounded-lg bg-black mx-auto" />
-                  <div className="text-xs text-zinc-400 font-mono">
-                    {file?.name} · {file ? (file.size / 1024 / 1024).toFixed(2) : 0} MB (bấm để đổi file)
-                  </div>
-                </div>
-              ) : (
-                <div className="py-4 space-y-1.5">
-                  <Film className="w-7 h-7 text-[#F5C563] mx-auto" />
-                  <div className="text-xs font-bold text-white">Bấm để chọn video mẫu (MP4 / MOV / WebM)</div>
-                  <div className="text-[11px] text-zinc-400">Nên cắt gọn 5–15 giây · tối đa {MAX_MB} MB</div>
-                </div>
-              )}
-            </label>
+            {/* Chuyển nhanh giữa Dán Link (mặc định, 2 giây) và Tải File MP4 */}
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#0B0C0F] border border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('link');
+                  setErrorMsg(null);
+                }}
+                className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  mode === 'link' ? 'bg-[#E5A93C] text-black' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                <Link2 className="w-3.5 h-3.5" />
+                <span>Dán link video (Nhanh nhất)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('file');
+                  setErrorMsg(null);
+                }}
+                className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                  mode === 'file' ? 'bg-[#E5A93C] text-black' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Tải file MP4 từ máy</span>
+              </button>
+            </div>
 
-            {/* 2. Thông tin để Cổng Trùng đối chiếu */}
+            {mode === 'link' ? (
+              <div>
+                <label className="block text-xs text-zinc-400 mb-1">
+                  Link video (TikTok, Facebook Reels, YouTube Shorts, X, Instagram, Drive...) *
+                </label>
+                <input
+                  type="url"
+                  value={linkUrl}
+                  onChange={(e) => setLinkUrl(e.target.value)}
+                  placeholder="https://www.tiktok.com/... hoặc https://x.com/..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
+                />
+              </div>
+            ) : (
+              <label className="block rounded-xl border-2 border-dashed border-white/15 hover:border-[#E5A93C]/60 bg-[#0B0C0F] p-4 text-center cursor-pointer transition">
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  className="hidden"
+                  onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
+                />
+                {previewUrl ? (
+                  <div className="space-y-2">
+                    <video src={previewUrl} controls muted className="w-full max-h-44 rounded-lg bg-black mx-auto" />
+                    <div className="text-xs text-zinc-400 font-mono">
+                      {file?.name} · {file ? (file.size / 1024 / 1024).toFixed(2) : 0} MB (bấm để đổi file)
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-4 space-y-1.5">
+                    <Film className="w-7 h-7 text-[#F5C563] mx-auto" />
+                    <div className="text-xs font-bold text-white">Bấm để chọn video mẫu (MP4 / MOV / WebM)</div>
+                    <div className="text-[11px] text-zinc-400">Nên cắt gọn 5–15 giây · tối đa {MAX_MB} MB</div>
+                  </div>
+                )}
+              </label>
+            )}
+
+            {/* Thông tin để Cổng Trùng đối chiếu */}
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs text-zinc-400 mb-1">Tên / kiểu phong cách *</label>
@@ -242,6 +295,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
                   <option value="explainer">Explainer 3D &amp; Motion</option>
                   <option value="artmotion">Art Motion</option>
                   <option value="stickman">Stickman</option>
+                  <option value="image">Ảnh AI</option>
                   <option value="custom">Tự sáng tạo</option>
                 </select>
               </div>
@@ -271,7 +325,7 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
               </div>
             </div>
 
-            {/* 3. CỔNG KIỂM TRA TRÙNG LẶP (0 ĐỒNG TOKEN) */}
+            {/* CỔNG KIỂM TRA TRÙNG LẶP (0 ĐỒNG TOKEN) */}
             {title.trim().length >= 2 && (
               <div
                 className={`rounded-xl border p-3.5 space-y-2.5 ${
@@ -346,12 +400,16 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
               </button>
               <button
                 type="button"
-                onClick={handleUpload}
-                disabled={uploading || !file || !title.trim() || (similarStyles.length > 0 && !checkedDup)}
+                onClick={handleSubmit}
+                disabled={!canSubmit}
                 className="px-4 py-2 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] disabled:opacity-40 text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5" />
-                {uploading ? 'Đang đẩy video về kho...' : 'Gửi video về kho duyệt'}
+                {mode === 'link' ? <Link2 className="w-3.5 h-3.5" /> : <Upload className="w-3.5 h-3.5" />}
+                {uploading
+                  ? 'Đang gửi về kho...'
+                  : mode === 'link'
+                    ? 'Gửi link về kho duyệt'
+                    : 'Gửi video về kho duyệt'}
               </button>
             </div>
           </div>
