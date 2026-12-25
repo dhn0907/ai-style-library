@@ -796,8 +796,8 @@ export default function App() {
                       </button>
                     )}
 
-                    {/* Floating Frosted Glass Hover Dock (Pure Visual at Rest!) */}
-                    <div className="pointer-events-none group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
+                    {/* Floating Frosted Glass Action Dock (Always visible on mobile, reveals smoothly on desktop hover) */}
+                    <div className="pointer-events-auto sm:pointer-events-none sm:group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
                       <button
                         onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
                         className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
