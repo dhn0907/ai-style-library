@@ -52,75 +52,74 @@ export function CinematicHero({
         isDark ? 'bg-[#070708] border-white/[0.07]' : 'bg-[#F7F5F0] border-black/[0.07]'
       }`}
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 py-8 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 py-4 sm:py-6 lg:py-9">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* LEFT: 100% Clean Editorial Typography (Zero text-over-video clash!) */}
-          <div className="lg:col-span-6 space-y-4">
+          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
             <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono uppercase tracking-[0.18em] ${
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold ${
                 isDark
                   ? 'bg-white/[0.05] border-white/10 text-[#F5C563]'
                   : 'bg-black/[0.04] border-black/10 text-[#9A4225]'
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#E5A93C] animate-pulse" />
-              <span>AI-Native Visual Archive · {allStyles.length} Styles</span>
+              <span>Kho {allStyles.length} phong cách AI chuẩn mẫu</span>
             </div>
 
-            <h1 className="text-3xl sm:text-[46px] xl:text-[54px] font-bold tracking-[-0.03em] leading-[1.08]">
+            <h1 className="text-2xl sm:text-[42px] xl:text-[52px] font-bold tracking-[-0.03em] leading-[1.1]">
               Chọn một{' '}
               <span
-                className={`font-editorial italic font-normal text-[1.12em] tracking-normal ${
+                className={`font-editorial italic font-normal text-[1.1em] tracking-normal ${
                   isDark ? 'text-[#F5C563]' : 'text-[#CC6B49]'
                 }`}
               >
                 thế giới
               </span>
-              ,<br />
-              để AI dựng tác phẩm.
+              , để AI dựng tác phẩm.
             </h1>
 
-            <p className={`text-sm leading-relaxed max-w-lg ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI &amp; Motion 3D — xem demo sống, tạo ảnh thật ngay tại chỗ (0đ) hoặc cắm thẳng vào Claude, ChatGPT, Flow &amp; Grok.
+            <p className={`text-xs sm:text-sm leading-relaxed max-w-lg ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
+              Xem demo sống cho Ảnh AI, Video AI &amp; Motion 3D — bấm <strong>Copy cho AI</strong>, tạo ảnh thật ngay tại chỗ (0đ) hoặc gửi video mẫu để máy tự kiểm trùng bằng hình ảnh.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <button
                 onClick={() => onOpenStyle(current.id)}
-                className={`px-4 py-2.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                   isDark
                     ? 'bg-white text-black hover:bg-zinc-200'
                     : 'bg-[#141413] text-white hover:bg-stone-800'
                 }`}
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Xem mẫu đang chiếu</span>
+                <span>Xem mẫu nổi bật</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={onOpenVideoSubmit}
-                className={`px-4 py-2.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   isDark
                     ? 'bg-white/[0.05] hover:bg-white/[0.1] border-white/12 text-white'
                     : 'bg-white hover:bg-black/[0.03] border-black/12 text-[#141413]'
                 }`}
               >
                 <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
-                <span>Gửi video · Soi trùng CLIP</span>
+                <span>Gửi video · Kiểm trùng hình</span>
               </button>
               <button
                 onClick={onOpenConnectAi}
-                className={`px-3.5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`hidden sm:inline-flex px-3 py-2 rounded-full text-xs font-semibold items-center gap-1.5 transition cursor-pointer ${
                   isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-600 hover:text-black'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
-                <span>MCP · skills.sh</span>
+                <span>Kết nối AI tự động</span>
               </button>
             </div>
 
-            {/* Clean 5-Pill Showreel Switcher */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2">
+            {/* Clean 5-Pill Showreel Switcher (Desktop only so mobile jumps straight to gallery!) */}
+            <div className="hidden lg:flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2">
               {featured.map((item, idx) => {
                 const active = idx === activeIdx;
                 return (
@@ -145,8 +144,8 @@ export function CinematicHero({
             </div>
           </div>
 
-          {/* RIGHT: Crisp Framed Cinema Showreel Window with Soft Ambient Halo */}
-          <div className="lg:col-span-6 relative">
+          {/* RIGHT: Crisp Framed Cinema Showreel Window (Desktop only -> mobile sees gallery immediately!) */}
+          <div className="hidden lg:block lg:col-span-6 relative">
             {isDark && (
               <div
                 className="pointer-events-none absolute -inset-4 rounded-3xl opacity-55 blur-2xl"

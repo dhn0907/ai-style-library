@@ -68,7 +68,18 @@ export function StyleModal({
 
   if (!style) return null;
 
-  const combinedPrompt = buildPlatformPrompt(style, subject, platform, location.origin, isUserStyle);
+  // Mẫu dựng bằng code (Explainer / Stickman / Tự sáng tạo) chỉ dùng cho Claude/Agent, không hiện Flow/Grok gây mâu thuẫn
+  const isCodeCategory = style.category === 'explainer' || style.category === 'stickman' || style.category === 'custom';
+  const availablePlatforms = isCodeCategory
+    ? AI_PLATFORMS.filter((p) => p.id === 'claude')
+    : style.category === 'image'
+      ? AI_PLATFORMS.filter((p) => p.id === 'claude' || p.id === 'midjourney')
+      : AI_PLATFORMS;
+  const effectivePlatform: AiPlatformId = availablePlatforms.some((p) => p.id === platform)
+    ? platform
+    : availablePlatforms[0].id;
+
+  const combinedPrompt = buildPlatformPrompt(style, subject, effectivePlatform, location.origin, isUserStyle);
   const styleMd = buildStyleMd(style);
   const directSpecUrl = `${location.origin}/s/${style.id}.md`;
   const hasPauseControl = Boolean(style.demoVideoUrl) || (style.motionType === 'lightsweep' && Boolean(style.previewUrl)) || Boolean(style.customDemo);
@@ -192,8 +203,8 @@ export function StyleModal({
           </div>
 
           {/* Hai việc chính: đưa AI đọc demo, và tải mẫu cho Flow/Grok */}
-          <div className="grid sm:grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+            <div className="min-w-0">
               <button
                 onClick={() => {
                   handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai');
@@ -308,21 +319,23 @@ export function StyleModal({
 
             {activeTab === 'builder' && (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {AI_PLATFORMS.map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => setPlatform(p.id)}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                        platform === p.id
-                          ? 'bg-[#E5A93C] text-black'
-                          : 'bg-white/[0.05] text-zinc-300 hover:bg-white/10'
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
+                {availablePlatforms.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {availablePlatforms.map((p) => (
+                      <button
+                        key={p.id}
+                        onClick={() => setPlatform(p.id)}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                          effectivePlatform === p.id
+                            ? 'bg-[#E5A93C] text-black'
+                            : 'bg-white/[0.05] text-zinc-300 hover:bg-white/10'
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div>
                   <label className="block text-xs text-zinc-400 mb-1.5">
                     Nhập sản phẩm hoặc chủ đề muốn tạo (để trống sẽ dùng ví dụ mẫu):

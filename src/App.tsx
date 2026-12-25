@@ -118,10 +118,15 @@ const linkGoc = () => {
   return location.pathname + (sp.size ? `?${sp}` : '');
 };
 
-/** Chọn đúng tỷ lệ khung hình thật của từng mẫu để xếp gạch so le kiểu Pinterest / Cosmos.so */
+/** Chọn đúng tỷ lệ khung hình thật của từng mẫu để xếp gạch so le kiểu Pinterest / Cosmos.so (không ép ảnh ngang vào khung vuông!) */
 function getMasonryAspect(item: StyleItem): { ratioClass: string; weight: number } {
   const ar = (item.aspectRatio || '').toLowerCase();
   const id = item.id.toLowerCase();
+  const url = (item.biaUrl || item.previewUrl || '').toLowerCase();
+  // Ảnh/clip có chữ 16x9 rõ ràng trong URL -> luôn giữ khung ngang 16:10 (tránh dải mờ trên dưới!)
+  if (url.includes('16x9') || url.includes('16-9')) {
+    return { ratioClass: 'aspect-[16/10]', weight: 0.63 };
+  }
   // Mẫu dọc 9:16 (LumReels, Reels, Mascot, Sổ tay dọc...)
   if (
     (ar.includes('9:16') && !ar.includes('16:9')) ||
@@ -133,18 +138,18 @@ function getMasonryAspect(item: StyleItem): { ratioClass: string; weight: number
     return { ratioClass: 'aspect-[9/14]', weight: 1.56 };
   }
   // Poster / chân dung dọc 4:5 hoặc 3:4
-  if (ar.includes('4:5') || ar.includes('3:4') || ar.includes('2:3')) {
+  if ((ar.includes('4:5') || ar.includes('3:4') || ar.includes('2:3')) && !ar.includes('16:9')) {
     return { ratioClass: 'aspect-[4/5]', weight: 1.25 };
   }
-  // Ảnh vuông 1:1
-  if (ar.includes('1:1') || item.category === 'image') {
+  // Chỉ dùng khung vuông khi mẫu thực sự là 1:1 (không ép tất cả category image vào vuông!)
+  if (ar.includes('1:1') && !ar.includes('16:9')) {
     return { ratioClass: 'aspect-square', weight: 1.0 };
   }
   // Art Motion & Stickman: tỷ lệ 4:3 cân đối
   if (item.category === 'artmotion' || item.category === 'stickman') {
     return { ratioClass: 'aspect-[4/3]', weight: 0.75 };
   }
-  // Video / Explainer ngang 16:10
+  // Video / Explainer / Ảnh ngang 16:10
   return { ratioClass: 'aspect-[16/10]', weight: 0.63 };
 }
 
@@ -528,11 +533,11 @@ export default function App() {
         />
       )}
 
-      {/* Floating Glass Header (Cosmos.so / Apple Spotlight style) */}
+      {/* Floating Glass Header (Zero overflow on 390px mobile!) */}
       <header className={`sticky top-0 z-30 border-b backdrop-blur-2xl ${headerBg}`}>
-        <div className="max-w-[1680px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
+        <div className="max-w-[1680px] mx-auto px-3 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
           {/* Brand */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-[11px] tracking-tight ${
                 isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'
@@ -540,15 +545,15 @@ export default function App() {
             >
               AS
             </div>
-            <div className="hidden sm:flex items-baseline gap-2">
+            <div className="hidden md:flex items-baseline gap-2">
               <span className="text-sm font-bold tracking-tight">AI Style Library</span>
               <span className={`text-[11px] font-mono ${mutedText}`}>{allStyles.length}</span>
             </div>
           </div>
 
           {/* Centered Spotlight Search */}
-          <div className="relative flex-1 max-w-md">
-            <Search className={`w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 ${mutedText}`} />
+          <div className="relative flex-1 min-w-0 max-w-md">
+            <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${mutedText}`} />
             <input
               ref={searchInputRef}
               type="text"
@@ -557,13 +562,13 @@ export default function App() {
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder={`Tìm trong ${allStyles.length} phong cách...`}
-              className={`w-full pl-9 pr-14 py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
+              placeholder={`Tìm ${allStyles.length} mẫu...`}
+              className={`w-full pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
             />
             {query ? (
               <button
                 onClick={() => setQuery('')}
-                className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
+                className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -574,13 +579,13 @@ export default function App() {
             )}
           </div>
 
-          {/* Minimal Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Minimal Action Controls (Fits cleanly on 390px mobile without clipping!) */}
+          <div className="flex items-center gap-1.5 shrink-0">
             {userStyles.length > 0 && (
               <button
                 onClick={exportUserStyles}
                 aria-label={`Xuất JSON (${userStyles.length})`}
-                className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+                className={`hidden sm:flex w-9 h-9 rounded-full border items-center justify-center transition cursor-pointer ${subtleBg}`}
                 title={`Xuất ${userStyles.length} mẫu tự thêm (JSON)`}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -589,8 +594,8 @@ export default function App() {
             <button
               onClick={() => setShowConnectAi(true)}
               aria-label="Kết nối AI"
-              className={`h-9 px-3 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
-              title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
+              className={`hidden sm:flex h-9 px-3 rounded-full border text-xs font-semibold items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
+              title="Kết nối AI tự động"
             >
               <Cpu className="w-3.5 h-3.5 text-[#E5A93C]" />
               <span className="hidden md:inline">Kết nối AI</span>
@@ -598,8 +603,8 @@ export default function App() {
             <button
               onClick={() => setIsDark((d) => !d)}
               aria-label="Đổi giao diện Sáng / Tối"
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
-              title={isDark ? 'Chuyển sang Bảo tàng Sáng' : 'Chuyển sang Rạp Đen Obsidian'}
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              title={isDark ? 'Chuyển sang nền Sáng' : 'Chuyển sang nền Tối'}
             >
               {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -607,19 +612,19 @@ export default function App() {
               onClick={() => setShowAddModal(true)}
               aria-label="Thêm phong cách bằng prompt"
               title="Thêm phong cách bằng prompt"
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              className={`hidden sm:flex w-9 h-9 rounded-full border items-center justify-center transition cursor-pointer ${subtleBg}`}
             >
               <Plus className="w-4 h-4" />
             </button>
             <button
               onClick={() => setShowVideoSubmit(true)}
               aria-label="Gửi video phong cách mới"
-              title="Dán link hoặc up video (AI nhìn hình soi trùng 0đ)"
-              className={`h-9 px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              title="Dán link hoặc up video (tự kiểm trùng bằng hình)"
+              className={`h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                 isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
-              <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
+              <Upload className="w-3.5 h-3.5 text-[#CC6B49] shrink-0" />
               <span>Gửi video</span>
             </button>
           </div>
@@ -893,12 +898,12 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Razor-Clean 1-Line Caption Below Artwork */}
-                      <div className="pt-2 px-1 flex items-center justify-between gap-2">
-                        <h3 className="text-[13px] font-semibold tracking-tight truncate leading-snug">
+                      {/* Clean 2-Line Caption Below Artwork (No awkward "..." cut-off!) */}
+                      <div className="pt-2 px-1 flex items-start justify-between gap-2">
+                        <h3 className="text-[13px] font-semibold tracking-tight line-clamp-2 leading-snug">
                           {item.nameVi}
                         </h3>
-                        <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
+                        <span className={`text-[10px] font-mono shrink-0 pt-0.5 ${mutedText}`}>
                           {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
                             ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
                             : item.subCategory.split('·')[0].trim()}

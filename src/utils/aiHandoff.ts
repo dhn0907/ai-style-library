@@ -49,7 +49,7 @@ export function buildPlatformPrompt(
     const refLine = isUserStyle
       ? `Mô tả phong cách:\n${style.stylePrompt}`
       : `Trước khi làm, hãy mở và đọc trọn bộ đặc tả phong cách tại:\n${specUrl}`;
-    return `Hãy tạo nội dung về chủ đề: "${topic}" theo đúng phong cách "${style.nameVi}" (${ten}).\n\n${refLine}\n\nGiữ đúng bảng màu, bố cục, kiểu chữ và nhịp chuyển động của mẫu gốc; chỉ thay nội dung bằng chủ đề của tôi.`;
+    return `Hãy tạo nội dung về chủ đề: "${topic}" theo đúng phong cách "${style.nameVi}" (${ten}).\n\n${refLine}\n\nGiữ đúng bố cục, ánh sáng, nét hình, kiểu chữ và nhịp chuyển động của mẫu gốc (màu sắc có thể linh hoạt theo chủ đề); chỉ thay nội dung bằng chủ đề của tôi.`;
   }
 
   if (platform === 'flow') {

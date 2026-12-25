@@ -18,15 +18,10 @@ export default async function handler(req, res) {
   const base = SUPABASE_URL.replace(/\/$/, '');
 
   if (req.method === 'GET') {
-    try {
-      const r = await fetch(`${base}/rest/v1/style_submissions?order=created_at.desc&limit=50`, {
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-      });
-      const rows = await r.json();
-      return res.status(200).json({ live: true, submissions: Array.isArray(rows) ? rows : [] });
-    } catch (err) {
-      return res.status(500).json({ live: false, error: err instanceof Error ? err.message : 'Error' });
-    }
+    return res.status(403).json({
+      live: true,
+      error: 'Danh sách video gửi lên được bảo mật — chỉ chủ kho xem trong trang quản trị Supabase.',
+    });
   }
 
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
