@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Người tí hon leo bậc tiền xu</title>
+<script type="module">
+// Bộ dựng cảnh 3D của AI Style Library. Mỗi khung là trung bình của nhiều lượt vẽ, mỗi lượt đổi nhẹ hướng đèn và máy quay
+// nên bóng đổ mềm, viền mịn và nền xa hơi nhòe như ảnh chụp mô hình thật.
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const em = (x) => { x = kep(x); return x * x * (3 - 2 * x); };
+const nay = (x) => { x = kep(x); return x === 0 ? 0 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
+const ngau = (hat) => () => { hat = (hat * 1664525 + 1013904223) >>> 0; return hat / 4294967296; };
+
+function dung({ nen = '#efe6da', coSan = true, bong = 0.5, troi = '#ffffff', dat = '#d8c8b8', luot = 28, den = [6, 10, 5], mauDen = '#fff1de', manhDen = 2.0, manhTroi = 1.15, denMem = 1.1, tam = [0, 1, 0], may = [7, 5, 9], goc = 30, nhoe = 0.05, vung = 9, phoi = 1, suong = 0 }) {
+  const W = innerWidth, H = innerHeight;
+  const ve = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  ve.setSize(W, H, false); ve.shadowMap.enabled = true; ve.shadowMap.type = THREE.PCFShadowMap; ve.toneMapping = THREE.NoToneMapping;
+  Object.assign(ve.domElement.style, { width: '100vw', height: '100vh', display: 'block' }); document.body.style.margin = 0; document.body.append(ve.domElement);
+  const canh = new THREE.Scene(); canh.background = new THREE.Color(nen); if (suong) canh.fog = new THREE.Fog(nen, suong, suong * 2.4);
+  const mayQuay = new THREE.PerspectiveCamera(goc, W / H, 0.1, 200), nhin = new THREE.Vector3(...tam), cho = new THREE.Vector3(...may);
+  const taoDen = (mau) => { const d = new THREE.DirectionalLight(mau, 1); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -vung, right: vung, top: vung, bottom: -vung, near: 0.5, far: 60 }); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.03; canh.add(d, d.target); return d; };
+  const chinh = taoDen(mauDen), vom = taoDen(troi), nenSang = new THREE.HemisphereLight(troi, dat, 0.42); canh.add(nenSang);
+  chinh.intensity = manhDen; vom.intensity = manhTroi;
+  // Hộp phản chiếu đơn giản để kim loại và kính có ánh sáng thật
+  const phong = new THREE.Scene(); phong.background = new THREE.Color(nen).lerp(new THREE.Color('#ffffff'), 0.25);
+  for (const [x, y, z, w, h, s] of [[0, 9, 0, 9, 9, 5], [-9, 4, 3, 6, 5, 4], [9, 3, -2, 3, 8, 3], [0, 2, 10, 3, 4, 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(s, s, s), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); phong.add(m); }
+  canh.environment = new THREE.PMREMGenerator(ve).fromScene(phong, 0.03).texture; canh.environmentIntensity = 0.42;
+  if (coSan) { const s = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ color: new THREE.Color(nen).multiplyScalar(0.12), opacity: bong })); s.rotation.x = -Math.PI / 2; s.receiveShadow = true; canh.add(s); }
+  const kieu = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, samples: 0 };
+  const khung = new THREE.WebGLRenderTarget(W, H, kieu), gop = new THREE.WebGLRenderTarget(W, H, { ...kieu, type: THREE.FloatType, depthBuffer: false });
+  const tam2 = new THREE.PlaneGeometry(2, 2), mayPhang = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  const cong = new THREE.ShaderMaterial({ uniforms: { t: { value: khung.texture }, k: { value: 1 } }, vertexShader: vs, fragmentShader: 'varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(t,v).rgb,vec3(6.))*k,1.);}', blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false });
+  const xuat = new THREE.ShaderMaterial({ uniforms: { t: { value: gop.texture }, p: { value: phoi } }, vertexShader: vs, fragmentShader: 'varying vec2 v;uniform sampler2D t;uniform float p;void main(){vec3 c=texture2D(t,v).rgb*p;c=mix(c,1.-exp(-(c-.72)/.28)*.28-.0+vec3(0.),step(.72,c));c=pow(max(c,0.),vec3(1./2.2));vec2 q=v-.5;c*=1.-dot(q,q)*.22;gl_FragColor=vec4(c,1.);}', depthTest: false });
+  const c1 = new THREE.Scene(), c2 = new THREE.Scene(); c1.add(new THREE.Mesh(tam2, cong)); c2.add(new THREE.Mesh(tam2, xuat)); cong.uniforms.k.value = 1 / luot;
+  const p = new THREE.Vector3(...den), ph = new THREE.Vector3(), tr = new THREE.Vector3(), up = new THREE.Vector3(), xa = p.length();
+  function veKhung() {
+    ve.setRenderTarget(gop); ve.setClearColor(0, 1); ve.clear(); ve.autoClear = false;
+    for (let i = 0; i < luot; i++) {
+      const a = halton(i + 1, 2), b = halton(i + 1, 3), c = halton(i + 1, 5), d = halton(i + 1, 7), g = a * Math.PI * 2, r = Math.sqrt(b);
+      chinh.position.copy(p).add(ph.set((c - 0.5) * 2 * denMem, (a - 0.5) * denMem, (d - 0.5) * 2 * denMem)).setLength(xa).add(nhin); chinh.target.position.copy(nhin);
+      const cz = Math.sqrt(1 - b * 0.94), sz = Math.sqrt(1 - cz * cz); vom.position.set(Math.cos(g) * sz * 22, cz * 22, Math.sin(g) * sz * 22).add(nhin); vom.target.position.copy(nhin);
+      mayQuay.position.copy(cho); mayQuay.lookAt(nhin); mayQuay.updateMatrixWorld(); tr.setFromMatrixColumn(mayQuay.matrixWorld, 0); up.setFromMatrixColumn(mayQuay.matrixWorld, 1);
+      const g2 = c * Math.PI * 2, r2 = Math.sqrt(d) * nhoe; mayQuay.position.addScaledVector(tr, Math.cos(g2) * r2).addScaledVector(up, Math.sin(g2) * r2); mayQuay.lookAt(nhin);
+      mayQuay.setViewOffset(W, H, a - 0.5, halton(i + 1, 11) - 0.5, W, H);
+      ve.setRenderTarget(khung); ve.autoClear = true; ve.render(canh, mayQuay); ve.autoClear = false; ve.setRenderTarget(gop); ve.render(c1, mayPhang);
+    }
+    ve.setRenderTarget(null); ve.render(c2, mayPhang); ve.autoClear = true;
+  }
+  const chat = (mau, o = {}) => new THREE.MeshPhysicalMaterial({ color: mau, roughness: 0.62, ...o });
+  const them = (hinh, vl, vt = [0, 0, 0], cha = canh) => { const m = new THREE.Mesh(hinh, typeof vl === 'string' ? chat(vl) : vl); m.position.set(...vt); m.castShadow = m.receiveShadow = true; cha.add(m); return m; };
+  const chay = (f) => { const vong = (ms) => { f((ms / 1000) % 60); veKhung(); requestAnimationFrame(vong); }; requestAnimationFrame(vong); };
+  return { THREE, canh, may: cho, nhin, chat, them, chay, mayQuay, chinh };
+}
+// Hộp bo cạnh
+function hopTron(w, h, d, r = 0.08, k = 4) { const s = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r; s.absarc(x, y, r, 0, Math.PI / 2); s.absarc(-x, y, r, Math.PI / 2, Math.PI); s.absarc(-x, -y, r, Math.PI, 1.5 * Math.PI); s.absarc(x, -y, r, 1.5 * Math.PI, 2 * Math.PI); const e = Math.min(r * 0.9, d / 2 - 0.001); const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * e, bevelSize: e, bevelThickness: e, bevelOffset: -e, bevelSegments: k, curveSegments: k * 2 }); g.translate(0, 0, -(d - 2 * e) / 2); return g; }
+// Nhiễu mượt cho địa hình
+function nhieu(x, y) { const h = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }, i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; }
+const doi = (x, y, n = 4) => { let a = 0.5, s = 0; while (n--) { s += a * nhieu(x, y); x = x * 2.03 + 11; y = y * 2.03 + 7; a /= 2; } return s; };
+
+// ===== Cảnh =====
+const { canh, them, chat, chay } = dung({ nen: '#d5e3d0', may: [-4.8, 5.6, 16.4], tam: [0.45, 2.45, 0], den: [-5, 10, 7], goc: 28, nhoe: 0.12, denMem: 1.3 });
+const xu = chat('#f0b93a', { metalness: 0.55, roughness: 0.3, clearcoat: 0.4 }), xu2 = chat('#dca02a', { metalness: 0.55, roughness: 0.35 }), r = ngau(5), BAC = 0.62, X = (i) => -3.6 + i * 1.32, D = 0.155, inst = (g, m, n) => { const o = new THREE.InstancedMesh(g, m, n); o.castShadow = o.receiveShadow = true; canh.add(o); return o; };
+const tong = Array.from({ length: 7 }, (_, i) => (i + 1) * 4 - 2).reduce((a, b) => a + b, 0), A = inst(new THREE.CylinderGeometry(0.72, 0.72, D * 0.9, 72), xu, tong), B = inst(new THREE.TorusGeometry(0.6, 0.032, 10, 64), xu2, tong), C = inst(new THREE.CylinderGeometry(0.3, 0.3, D * 0.98, 5), xu2, tong), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), S = new THREE.Vector3(1, 1, 1); let k = 0; const dinh = [];
+for (let i = 0; i < 7; i++) { const n = (i + 1) * 4 - 2; for (let j = 0; j < n; j++) { const p = new THREE.Vector3(X(i) + (r() - 0.5) * 0.07, D * (j + 0.5), (r() - 0.5) * 0.07); A.setMatrixAt(k, m.compose(p, q.setFromEuler(e.set(0, r() * 6, 0)), S)); C.setMatrixAt(k, m.compose(p, q, S)); B.setMatrixAt(k, m.compose(p.clone().setY(p.y + D * 0.42), q.setFromEuler(e.set(Math.PI / 2, 0, 0)), S)); k++; } dinh.push(D * n + 0.02); }
+for (let i = 0; i < 9; i++) { const c = them(new THREE.CylinderGeometry(0.72, 0.72, D * 0.9, 64), xu, [-5.6 + r() * 3.2 + (i > 5 ? 8.2 : 0), 0.07, 1.7 + r() * 2]); c.rotation.z = (r() - 0.5) * 0.05; }
+const AO = ['#e4572e', '#2e86ab', '#f2f2f2', '#6a4c93', '#17b890'], nguoi = AO.map((c, i) => { const g = new THREE.Group(); canh.add(g); const th = them(new THREE.CapsuleGeometry(0.13, 0.24, 8, 18), c, [0, 0.5, 0], g); them(new THREE.SphereGeometry(0.115, 24, 18), '#f1c9a5', [0, 0.84, 0], g); const toc = them(new THREE.SphereGeometry(0.122, 24, 18, 0, 6.3, 0, 1.5), ['#3b2a20', '#6b4423', '#22222a'][i % 3], [-0.01, 0.86, 0], g); const ch = [-0.065, 0.065].map((z) => { const h = new THREE.Group(); h.position.set(0, 0.34, z); g.add(h); them(new THREE.CapsuleGeometry(0.05, 0.24, 6, 12), '#33415c', [0, -0.17, 0], h); return h; }), t = [-0.17, 0.17].map((z) => { const h = new THREE.Group(); h.position.set(0, 0.62, z); g.add(h); them(new THREE.CapsuleGeometry(0.04, 0.22, 6, 12), c, [0, -0.13, 0], h); return h; }); g.scale.setScalar(1.12); return { g, ch, t }; });
+const co = new THREE.Group(); co.position.set(X(6) + 0.45, dinh[6], -0.2); canh.add(co); them(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 12), '#ffffff', [0, 0.75, 0], co); const la = them(new THREE.PlaneGeometry(0.75, 0.46, 16, 4), chat('#e4572e', { side: 2 }), [0.39, 1.22, 0], co), lp = la.geometry.attributes.position, l0 = Float32Array.from(lp.array);
+const cao = (i) => (i < 0 ? 0 : dinh[Math.min(6, i)]); chay((T) => { nguoi.forEach((o, i) => { const u = ((T / 1.25 + i * 1.6) % 8) - 1, b = Math.floor(u), f = u - b, s = em(kep((f - 0.25) / 0.6)), a = cao(b), c = cao(b + 1), x = X(b) + (X(b + 1) - X(b)) * s; o.g.position.set(b >= 6 ? X(6) : x, b >= 6 ? dinh[6] : a + (c - a) * em(kep(s * 1.25)) + Math.sin(s * Math.PI) * 0.34, 0.05); const w = b >= 6 ? 0 : Math.sin(s * Math.PI) * 1.0; o.ch[0].rotation.z = w; o.ch[1].rotation.z = -w * 0.7; o.t[0].rotation.z = b >= 6 ? 2.7 + 0.3 * Math.sin(T * 15) : -w; o.t[1].rotation.z = b >= 6 ? 2.7 - 0.3 * Math.sin(T * 15) : w; o.g.scale.setScalar(1.12 * kep(Math.min((u + 1) * 4, (7 - u) * 6), 0.001, 1)); }); for (let i = 0; i < lp.count; i++) lp.setZ(i, 0.09 * (l0[i * 3] + 0.375) * 2 * Math.sin(l0[i * 3] * 7 - T * 10.05)); lp.needsUpdate = true; la.geometry.computeVertexNormals(); });
+</script>
+</html>

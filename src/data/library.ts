@@ -8,6 +8,7 @@ import { MAU_DO_HOA_NHO } from './mau-do-hoa-nho.ts';
 import { MAU_ANH_GPT } from './mau-anh-gpt.ts';
 import { MAU_DUNG_LAI } from './mau-dung-lai.ts';
 import { MAU_PHIM_CO } from './mau-phim-co.ts';
+import { MAU_3D } from './mau-3d.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
@@ -22,6 +23,7 @@ export const GOC: StyleItem[] = [
   ...MAU_PHIM_CO,
   ...MAU_QUAY_THAT,
   // Explainer mới đứng đầu nhóm Explainer để không nằm khuất ở trang cuối
+  ...MAU_3D,
   ...MAU_DUNG_LAI,
   ...MAU_LUMREELS,
   ...MAU_DO_HOA_NHO,

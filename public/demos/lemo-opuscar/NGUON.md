@@ -45,3 +45,8 @@ Clip và ảnh: "Lemo-Opuscar" của Lemomo (LemoLab), https://github.com/lemomo
 | lo-thermal | thermal-camera | |
 | lo-torn-collage | vintage-collage | Tem bưu chính Mỹ 1918, ảnh Harris & Ewing và hình khắc cũ, đều thuộc phạm vi công cộng. |
 | lo-projection-city | white-model | Mô hình nhà: 3DBAG của TU Delft và 3DGI, CC BY 4.0; dữ liệu BAG và BGT, CC0. |
+| lo-popup-story | paper-popup |  |
+| lo-pastel-town | memphis-diorama | Phong cách và demo do Eian (YIAN6557) đóng góp cho kho gốc. |
+| lo-hologram-scan | hologram-hud |  |
+| lo-dark-glass | glass-product |  |
+| lo-tilt-shift-town | tilt-shift |  |

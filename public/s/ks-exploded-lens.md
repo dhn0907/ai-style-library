@@ -1,0 +1,43 @@
+> **Tên tiếng Việt:** Ống kính tách từng vòng dọc trục
+>
+> **Lời tả:** Ống kính máy ảnh viền cam trên nền kem tách thành từng vòng thép và mặt kính nằm thẳng hàng, rồi khép lại làm một.
+>
+> **Từ khóa:** ống kính, tách rời, cấu tạo, máy ảnh, linh kiện
+
+# Ống kính tách từng vòng dọc trục (`ks-exploded-lens`)
+
+**Lens Exploded Along Its Axis** · 16:9 · clip mẫu 5 giây, không tiếng
+
+## Demo cho thấy gì
+
+Ống kính máy ảnh viền cam trên nền kem tách thành từng vòng thép và mặt kính nằm thẳng hàng, rồi khép lại làm một.
+
+## Prompt ngắn
+
+Dùng cho Google Flow, Grok hoặc Claude. Thêm chủ đề của bạn vào đầu. Màu là gợi ý, có thể đổi.
+
+```text
+Clean product anatomy: a camera lens separates along its optical axis into metal rings, glass elements and iris blades floating in a straight line, then slides back together, warm cream background, one bright orange accent, crisp engraved details, soft floor shadow.
+```
+
+Ví dụ chủ đề: chiếc bút máy tách rời từng khúc.
+
+## Hợp với
+
+- Giới thiệu cấu tạo sản phẩm
+- Đồng hồ, tai nghe, máy ảnh
+- Trang giới thiệu
+
+## Dựng lại bằng code
+
+1. Xem clip mẫu: `https://ai-style-library.vercel.app/demos/ks-exploded-lens.mp4`.
+2. Đọc file gốc: https://raw.githubusercontent.com/kiselas/every-frame-is-code/11dde8528072f202ec44cb401bec6de6b85fa191/examples/anatomy/film.html
+3. Thay chữ, hình và nhân vật theo chủ đề mới; không chép nguyên nội dung mẫu.
+4. Chụp vài khung, xem hình có bị cắt mép hay che nhau không, rồi mới xuất cả clip.
+
+Không dựng bằng code thì đưa ảnh `https://ai-style-library.vercel.app/demos/ks-exploded-lens.jpg` cho Google Flow hoặc Grok làm ảnh tham khảo, dán prompt ở trên kèm chủ đề mới.
+
+## Nguồn
+
+- Mã: [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code), giấy phép [MIT](https://github.com/kiselas/every-frame-is-code/blob/11dde8528072f202ec44cb401bec6de6b85fa191/LICENSE), [thư mục gốc](https://github.com/kiselas/every-frame-is-code/tree/11dde8528072f202ec44cb401bec6de6b85fa191/examples/anatomy).
+- Viral Hub tự chạy phim gốc rồi quay 5 giây không tiếng. Tên, mô tả và prompt do Viral Hub tự viết.
