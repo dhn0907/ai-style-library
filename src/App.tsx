@@ -22,6 +22,7 @@ import {
   Columns3,
   Clock,
   Upload,
+  SlidersHorizontal,
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -130,6 +131,7 @@ export default function App() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
   const [{ kitIds: sharedKitIds, initialMix }, setSharedKitState] = useState(docSharedKitTuUrl);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -139,9 +141,9 @@ export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      return saved ? saved === 'dark' : false; // Default calm editorial light gallery
+      return saved ? saved === 'dark' : true; // Default Velvety Obsidian Cinema Gallery (Midjourney / Apple Pro aesthetic)
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -435,102 +437,54 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
-  // Theme tokens (Apple HIG >= 4.5:1 contrast in both Light Editorial Gallery & Dark Studio)
-  const bgCanvas = isDark ? 'bg-[#0B0C0F] text-[#F4F4F5]' : 'bg-[#FAF9F6] text-[#141413]';
+  // Luxury Gallery Theme Tokens (Obsidian Cinema Dark / Museum Alabaster Light)
+  const bgCanvas = isDark ? 'bg-[#070708] text-[#F5F5F7]' : 'bg-[#F7F5F0] text-[#141413]';
   const headerBg = isDark
-    ? 'bg-[#0B0C0F]/85 border-white/[0.08]'
-    : 'bg-[#FAF9F6]/85 border-black/[0.07]';
-  const cardBg = isDark
-    ? 'bg-[#12141A] border-white/[0.08] hover:border-white/25'
-    : 'bg-white border-black/[0.08] hover:border-black/25 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.07)]';
+    ? 'bg-[#070708]/75 border-white/[0.06]'
+    : 'bg-[#F7F5F0]/80 border-black/[0.06]';
   const mutedText = isDark ? 'text-zinc-400' : 'text-stone-500';
-  const subtleBg = isDark ? 'bg-white/[0.05] text-zinc-300 border-white/[0.08]' : 'bg-black/[0.04] text-stone-700 border-black/[0.07]';
+  const subtleBg = isDark
+    ? 'bg-white/[0.05] text-zinc-300 border-white/[0.08] hover:bg-white/[0.09]'
+    : 'bg-black/[0.04] text-stone-700 border-black/[0.07] hover:bg-black/[0.07]';
   const inputBg = isDark
-    ? 'bg-[#12141A] border-white/12 text-white placeholder:text-zinc-500 focus:border-white/40'
-    : 'bg-white border-black/12 text-[#141413] placeholder:text-stone-400 focus:border-black/40';
+    ? 'bg-white/[0.05] border-white/[0.09] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25'
+    : 'bg-white/90 border-black/[0.09] text-[#141413] placeholder:text-stone-400 focus:bg-white focus:border-black/30';
+  const activeFilterCount = (goalFilter !== 'all' ? 1 : 0) + (subFilter !== 'all' ? 1 : 0);
 
   return (
-    <div className={`min-h-screen transition-colors duration-200 ${bgCanvas}`}>
-      {/* Minimal Sticky Navigation */}
-      <header className={`sticky top-0 z-30 border-b backdrop-blur-xl ${headerBg}`}>
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center font-extrabold text-xs tracking-tight ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}>
-              AS
-            </div>
-            <div className="flex items-baseline gap-2.5 min-w-0 whitespace-nowrap">
-              <span className="text-xs sm:text-sm font-bold tracking-tight truncate">AI Style Library</span>
-              <span className={`text-xs font-mono hidden md:inline ${mutedText}`}>{allStyles.length} styles</span>
-            </div>
-          </div>
+    <div className={`min-h-screen transition-colors duration-300 relative ${bgCanvas}`}>
+      {/* Subtle Ambient Cinema Light (Top Glow) */}
+      {isDark && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-0 h-[420px] opacity-60"
+          style={{
+            background:
+              'radial-gradient(ellipse 65% 50% at 50% -10%, rgba(229, 169, 60, 0.14), rgba(204, 107, 73, 0.04) 45%, transparent 75%)',
+          }}
+        />
+      )}
 
-          {/* Điện thoại: mỗi nút một biểu tượng, riêng "Gửi video" chỉ còn chữ để đủ chỗ cho tên trang; vùng bấm 44px */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0 whitespace-nowrap">
-            {userStyles.length > 0 && (
-              <button
-                onClick={exportUserStyles}
-                aria-label={`Xuất JSON (${userStyles.length})`}
-                className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
-              >
-                <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                <span className="hidden md:inline">Xuất JSON ({userStyles.length})</span>
-              </button>
-            )}
-            <button
-              onClick={() => setShowConnectAi(true)}
-              aria-label="Kết nối AI"
-              className={`h-11 min-w-11 sm:h-9 justify-center sm:px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg} hover:opacity-90`}
-              title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
-            >
-              <Cpu className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#CC6B49]" />
-              <span className="hidden sm:inline">Kết nối AI</span>
-            </button>
-            <button
-              onClick={() => setIsDark((d) => !d)}
-              aria-label="Đổi giao diện Sáng / Tối"
-              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
-              title={isDark ? 'Chuyển sang nền Sáng' : 'Chuyển sang nền Tối'}
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
-              onClick={() => setShowAddModal(true)}
-              aria-label="Thêm phong cách bằng prompt"
-              title="Thêm phong cách bằng prompt"
-              className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setShowVideoSubmit(true)}
-              aria-label="Gửi video phong cách mới"
-              title="Up video phong cách mới (qua cổng kiểm trùng → gửi thẳng về kho duyệt)"
-              className={`h-11 sm:h-9 px-2 sm:px-3.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
+      {/* Floating Glass Header (Cosmos.so / Apple Spotlight style) */}
+      <header className={`sticky top-0 z-30 border-b backdrop-blur-2xl ${headerBg}`}>
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
+          {/* Brand */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div
+              className={`w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-[11px] tracking-tight ${
+                isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'
               }`}
             >
-              <Upload className="hidden sm:block w-3.5 h-3.5 text-[#CC6B49]" />
-              <span>Gửi video</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Focused Compact Editorial Hero */}
-      <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-6 pb-4">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <h1 className="text-2xl sm:text-[34px] font-extrabold tracking-[-0.03em] leading-[1.15]">
-              Chọn đúng phong cách AI, đưa AI làm theo.
-            </h1>
-            <p className={`text-xs sm:text-sm mt-2 leading-relaxed ${mutedText}`}>
-              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI, Explainer 3D, Hội họa và Stickman — bấm Copy cho AI hoặc mở thẻ để tải mẫu và lấy file <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">STYLE.md</code>.
-            </p>
+              AS
+            </div>
+            <div className="hidden sm:flex items-baseline gap-2">
+              <span className="text-sm font-bold tracking-tight">AI Style Library</span>
+              <span className={`text-[11px] font-mono ${mutedText}`}>{allStyles.length}</span>
+            </div>
           </div>
 
-          {/* Search with Keyboard Hint */}
-          <div className="relative w-full lg:w-80 shrink-0">
-            <Search className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${mutedText}`} />
+          {/* Centered Spotlight Search */}
+          <div className="relative flex-1 max-w-md">
+            <Search className={`w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 ${mutedText}`} />
             <input
               ref={searchInputRef}
               type="text"
@@ -539,134 +493,228 @@ export default function App() {
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="Tìm bản đồ, số liệu, quảng cáo..."
-              className={`w-full pl-10 pr-14 py-2.5 rounded-xl border text-sm focus:outline-none transition ${inputBg}`}
+              placeholder={`Tìm trong ${allStyles.length} phong cách...`}
+              className={`w-full pl-9 pr-14 py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
             />
             {query ? (
               <button
                 onClick={() => setQuery('')}
-                className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-black/10 cursor-pointer ${mutedText}`}
+                className={`absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <kbd className={`hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded border ${subtleBg}`}>
+              <kbd className={`hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded-full border ${subtleBg}`}>
                 Ctrl K
               </kbd>
             )}
           </div>
-        </div>
 
-        {/* Category Filter Tabs */}
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          {(
-            [
-              { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
-              { id: 'moi', label: 'Mới thêm', count: counts.moi, icon: Clock },
-              { id: 'trending', label: 'Thịnh hành', count: counts.all, icon: Flame },
-              { id: 'custom', label: 'Tự sáng tạo', count: counts.custom, icon: Star },
-              { id: 'image', label: 'Ảnh AI', count: counts.image, icon: ImageIcon },
-              { id: 'video', label: 'Video AI', count: counts.video, icon: Film },
-              { id: 'explainer', label: 'Explainer 3D', count: counts.explainer, icon: Code2 },
-              { id: 'artmotion', label: 'Art Motion', count: counts.artmotion, icon: Palette },
-              { id: 'stickman', label: 'Stickman', count: counts.stickman, icon: Sparkles },
-              { id: 'fav', label: 'Yêu thích', count: counts.fav, icon: Heart },
-            ] as const
-          ).map((item) => {
-            const Icon = item.icon;
-            const active = tab === item.id;
-            return (
+          {/* Minimal Action Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {userStyles.length > 0 && (
               <button
-                key={item.id}
-                onClick={() => handleTabChange(item.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                  active
-                    ? isDark
-                      ? 'bg-white text-black'
-                      : 'bg-[#141413] text-white'
-                    : `border ${subtleBg} hover:opacity-90`
-                }`}
+                onClick={exportUserStyles}
+                aria-label={`Xuất JSON (${userStyles.length})`}
+                className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+                title={`Xuất ${userStyles.length} mẫu tự thêm (JSON)`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{item.label}</span>
-                <span className={`text-[11px] font-mono ${active ? 'opacity-70' : 'opacity-60'}`}>{item.count}</span>
+                <Download className="w-3.5 h-3.5" />
               </button>
-            );
-          })}
-          <button
-            onClick={() => (dangChon ? thoatChon() : setDangChon(true))}
-            aria-pressed={dangChon}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer border border-dashed ${
-              dangChon ? 'bg-[#E5A93C] text-black border-transparent' : isDark ? 'border-white/30 text-zinc-300' : 'border-black/30 text-stone-700'
-            }`}
-          >
-            <Columns3 className="w-3.5 h-3.5" /> So sánh
-          </button>
-        </div>
-
-        {/* Goal Filter Pills (Thực chiến theo mục tiêu) */}
-        {!sharedKitIds && tab !== 'fav' && (
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
-              <Target className="w-3 h-3" /> Mục tiêu:
-            </span>
-            {GOAL_FILTERS.map((g) => (
-              <button
-                key={g.id}
-                onClick={() => {
-                  setGoalFilter(g.id);
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
-                  goalFilter === g.id
-                    ? isDark
-                      ? 'bg-[#CC6B49]/25 text-[#F5C563] font-semibold'
-                      : 'bg-[#CC6B49]/15 text-[#9A4225] font-semibold'
-                    : mutedText
-                }`}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Optional Sub-category Filter Pills */}
-        {subCategories.length > 1 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            )}
             <button
-              onClick={() => setSubFilter('all')}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
-                subFilter === 'all'
-                  ? isDark
-                    ? 'bg-amber-400/20 text-amber-300'
-                    : 'bg-amber-500/15 text-amber-900 font-semibold'
-                  : mutedText
+              onClick={() => setShowConnectAi(true)}
+              aria-label="Kết nối AI"
+              className={`h-9 px-3 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${subtleBg}`}
+              title="Kết nối AI-Native: skills.sh, Remote MCP, WebMCP, /llms.txt"
+            >
+              <Cpu className="w-3.5 h-3.5 text-[#E5A93C]" />
+              <span className="hidden md:inline">Kết nối AI</span>
+            </button>
+            <button
+              onClick={() => setIsDark((d) => !d)}
+              aria-label="Đổi giao diện Sáng / Tối"
+              className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              title={isDark ? 'Chuyển sang Bảo tàng Sáng' : 'Chuyển sang Rạp Đen Obsidian'}
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+            <button
+              onClick={() => setShowAddModal(true)}
+              aria-label="Thêm phong cách bằng prompt"
+              title="Thêm phong cách bằng prompt"
+              className={`w-9 h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setShowVideoSubmit(true)}
+              aria-label="Gửi video phong cách mới"
+              title="Dán link hoặc up video (AI nhìn hình soi trùng 0đ)"
+              className={`h-9 px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
-              Tất cả nhóm con
+              <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
+              <span>Gửi video</span>
             </button>
-            {subCategories.map((sub) => (
-              <button
-                key={sub}
-                onClick={() => setSubFilter(sub)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer ${
-                  subFilter === sub
-                    ? isDark
-                      ? 'bg-amber-400/20 text-amber-300'
-                      : 'bg-amber-500/15 text-amber-900 font-semibold'
-                    : mutedText
-                }`}
-              >
-                {sub}
-              </button>
-            ))}
+          </div>
+        </div>
+      </header>
+
+      {/* Editorial Museum Hero (Minimal, Cinematic, Breathable) */}
+      <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pt-8 pb-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div className={`text-[11px] font-mono uppercase tracking-[0.22em] mb-2 ${isDark ? 'text-[#E5A93C]/85' : 'text-[#CC6B49]'}`}>
+              Curated Visual Archive · {allStyles.length} Styles
+            </div>
+            <h1 className="text-3xl sm:text-[44px] font-bold tracking-[-0.03em] leading-[1.08]">
+              Chọn đúng{' '}
+              <span className="font-editorial italic font-normal text-[1.14em] tracking-normal">
+                phong cách
+              </span>
+              , để AI tạo tác phẩm.
+            </h1>
+          </div>
+          <p className={`text-xs sm:text-[13px] max-w-md leading-relaxed ${mutedText}`}>
+            Thư viện thị giác cho Ảnh AI, Video AI, Explainer 3D &amp; Motion — bấm vào bất kỳ khung hình nào để copy lệnh chuẩn, tạo ảnh thật tại chỗ hoặc kết nối trực tiếp AI Agent.
+          </p>
+        </div>
+
+        {/* Single Whisper-Quiet Navigation Strip (Zero stacked dashboard clutter) */}
+        <div className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${isDark ? 'border-white/[0.07]' : 'border-black/[0.07]'}`}>
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            {(
+              [
+                { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
+                { id: 'moi', label: 'Mới thêm', count: counts.moi, icon: Clock },
+                { id: 'trending', label: 'Thịnh hành', count: counts.all, icon: Flame },
+                { id: 'custom', label: 'Độc bản', count: counts.custom, icon: Star },
+                { id: 'image', label: 'Ảnh AI', count: counts.image, icon: ImageIcon },
+                { id: 'video', label: 'Video AI', count: counts.video, icon: Film },
+                { id: 'explainer', label: 'Explainer 3D', count: counts.explainer, icon: Code2 },
+                { id: 'artmotion', label: 'Art Motion', count: counts.artmotion, icon: Palette },
+                { id: 'stickman', label: 'Stickman', count: counts.stickman, icon: Sparkles },
+                { id: 'fav', label: 'Yêu thích', count: counts.fav, icon: Heart },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon;
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleTabChange(item.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? isDark
+                        ? 'bg-white text-black'
+                        : 'bg-[#141413] text-white'
+                      : `${mutedText} ${isDark ? 'hover:text-white hover:bg-white/[0.06]' : 'hover:text-black hover:bg-black/[0.05]'}`
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{item.label}</span>
+                  <span className={`text-[10px] font-mono ${active ? 'opacity-65' : 'opacity-50'}`}>{item.count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={() => setShowFilters((v) => !v)}
+              aria-expanded={showFilters}
+              className={`px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                showFilters || activeFilterCount > 0
+                  ? isDark
+                    ? 'bg-[#E5A93C]/20 border-[#E5A93C]/40 text-[#F5C563]'
+                    : 'bg-[#CC6B49]/15 border-[#CC6B49]/30 text-[#9A4225]'
+                  : subtleBg
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Bộ lọc</span>
+              {activeFilterCount > 0 && <span className="font-mono text-[10px]">({activeFilterCount})</span>}
+            </button>
+            <button
+              onClick={() => (dangChon ? thoatChon() : setDangChon(true))}
+              aria-pressed={dangChon}
+              className={`px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                dangChon
+                  ? 'bg-[#E5A93C] text-black border-transparent'
+                  : subtleBg
+              }`}
+            >
+              <Columns3 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">So sánh</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Collapsible Secondary Filters (Only shown when clicked or active!) */}
+        {(showFilters || activeFilterCount > 0) && !sharedKitIds && tab !== 'fav' && (
+          <div className={`mt-3 p-3.5 rounded-2xl border space-y-2.5 ${isDark ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-white/80 border-black/[0.07]'}`}>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
+                <Target className="w-3 h-3" /> Mục tiêu:
+              </span>
+              {GOAL_FILTERS.map((g) => (
+                <button
+                  key={g.id}
+                  onClick={() => {
+                    setGoalFilter(g.id);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                    goalFilter === g.id
+                      ? isDark
+                        ? 'bg-[#E5A93C]/25 text-[#F5C563] font-semibold'
+                        : 'bg-[#CC6B49]/15 text-[#9A4225] font-semibold'
+                      : mutedText
+                  }`}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+            {subCategories.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.06]">
+                <button
+                  onClick={() => setSubFilter('all')}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                    subFilter === 'all'
+                      ? isDark
+                        ? 'bg-white/15 text-white font-semibold'
+                        : 'bg-black/10 text-black font-semibold'
+                      : mutedText
+                  }`}
+                >
+                  Tất cả nhóm con
+                </button>
+                {subCategories.map((sub) => (
+                  <button
+                    key={sub}
+                    onClick={() => setSubFilter(sub)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                      subFilter === sub
+                        ? isDark
+                          ? 'bg-white/15 text-white font-semibold'
+                          : 'bg-black/10 text-black font-semibold'
+                        : mutedText
+                    }`}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </section>
 
-      {/* Clean Gallery Grid (Zero card-in-card clutter) */}
-      <main className="max-w-[1360px] mx-auto px-5 sm:px-8 pb-20">
+      {/* Pure Visual Museum Gallery Grid (Cosmos.so / Midjourney Explore aesthetic — 4 columns edge-to-edge) */}
+      <main className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pb-24">
         {(tab === 'fav' || Boolean(sharedKitIds)) && activeKitStyles.length > 0 && (
           <BrandKitBar
             kitStyles={activeKitStyles}
@@ -690,24 +738,36 @@ export default function App() {
             <button
               onClick={() => {
                 setQuery('');
+                setGoalFilter('all');
                 handleTabChange('all');
               }}
-              className={`mt-4 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}
+              className={`mt-4 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}
             >
               Xem lại tất cả {allStyles.length} phong cách
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-7">
               {displayedStyles.map((item) => (
                 <article
                   key={item.id}
                   onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
-                  className={`group rounded-2xl border overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 cursor-pointer ${cardBg} ${chon.includes(item.id) ? 'ring-3 ring-[#E5A93C]' : ''}`}
+                  className="group gallery-card flex flex-col cursor-pointer"
                 >
-                  <div className="relative">
+                  {/* Frameless Artwork Tile with Hover Glass Action Bar */}
+                  <div
+                    className={`relative rounded-2xl overflow-hidden ring-1 transition-all duration-300 ${
+                      chon.includes(item.id)
+                        ? 'ring-2 ring-[#E5A93C]'
+                        : isDark
+                          ? 'ring-white/[0.08] group-hover:ring-white/25 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
+                          : 'ring-black/[0.08] group-hover:ring-black/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)]'
+                    }`}
+                  >
                     <StylePreview style={item} />
+
+                    {/* Top-right Heart / Compare */}
                     {dangChon ? (
                       <button
                         onClick={(e) => {
@@ -716,78 +776,73 @@ export default function App() {
                         }}
                         aria-pressed={chon.includes(item.id)}
                         aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
-                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/40 text-transparent'}`}
+                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${
+                          chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/45 text-transparent'
+                        }`}
                       >
                         <Check className="w-4 h-4" />
                       </button>
                     ) : (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleFav(item.id);
-                      }}
-                      aria-pressed={favs.has(item.id)}
-                      aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
-                      className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/30 hover:bg-black/60 text-white flex items-center justify-center transition cursor-pointer"
-                    >
-                      <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
-                    </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleFav(item.id);
+                        }}
+                        aria-pressed={favs.has(item.id)}
+                        aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
+                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${
+                          favs.has(item.id)
+                            ? 'bg-black/60 text-rose-500 opacity-100'
+                            : 'bg-black/45 hover:bg-black/75 text-white opacity-0 group-hover:opacity-100 focus:opacity-100'
+                        }`}
+                      >
+                        <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
+                      </button>
                     )}
-                  </div>
 
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className={`text-[11px] font-medium truncate ${mutedText}`}>{item.subCategory}</span>
+                    {/* Floating Frosted Glass Hover Dock (Pure Visual at Rest!) */}
+                    <div className="pointer-events-none group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
                       <button
                         onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
-                        className={`font-mono text-[11px] shrink-0 transition cursor-pointer ${
-                          isDark ? 'text-amber-300 hover:text-white' : 'text-amber-700 hover:text-black'
-                        }`}
+                        className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
                         title="Copy từ khóa gọi nhanh"
                       >
                         {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
                       </button>
-                    </div>
-
-                    <h3 className="text-[16px] font-bold tracking-tight leading-snug">
-                      {item.nameVi}
-                    </h3>
-                    <p className={`text-[13px] mt-1.5 leading-relaxed line-clamp-2 flex-1 ${mutedText}`}>
-                      {item.summaryVi}
-                    </p>
-
-                    <div className={`mt-4 pt-3.5 border-t flex items-center justify-between gap-2 ${isDark ? 'border-white/[0.07]' : 'border-black/[0.06]'}`}>
-                      <span className={`text-[11px] font-mono truncate ${mutedText}`}>
-                        {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
-                          ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)} · `
-                          : ''}
-                        {item.ketQuaThu?.length ? 'Đã thử · ' : ''}
-                        {item.sourceRepo}
-                      </span>
                       <button
                         onClick={(e) => {
                           recordUse(item.id);
                           quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
                           copiedId === `prompt-${item.id}`
-                            ? 'bg-emerald-600 text-white'
-                            : isDark
-                              ? 'bg-white/[0.08] hover:bg-white hover:text-black text-white'
-                              : 'bg-black/[0.05] hover:bg-[#141413] hover:text-white text-[#141413]'
+                            ? 'bg-emerald-500 text-white'
+                            : 'bg-white/95 hover:bg-white text-black shadow-lg'
                         }`}
                       >
                         {copiedId === `prompt-${item.id}` ? (
                           <>
-                            <Check className="w-3.5 h-3.5" /> Đã copy
+                            <Check className="w-3 h-3" /> Đã copy
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" /> Copy cho AI
+                            <Copy className="w-3 h-3" /> Copy cho AI
                           </>
                         )}
                       </button>
                     </div>
+                  </div>
+
+                  {/* Razor-Clean 1-Line Caption Below Artwork */}
+                  <div className="pt-2.5 px-1 flex items-center justify-between gap-2">
+                    <h3 className="text-[14px] font-semibold tracking-tight truncate leading-snug">
+                      {item.nameVi}
+                    </h3>
+                    <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
+                      {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
+                        ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
+                        : item.subCategory.split('·')[0].trim()}
+                    </span>
                   </div>
                 </article>
               ))}
