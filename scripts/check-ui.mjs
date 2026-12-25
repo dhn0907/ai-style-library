@@ -149,7 +149,7 @@ async function thichVaLink() {
   await p.js(tab('Yêu thích'));
   ok(await p.js(`return $$('article').length===1`), 'yêu thích còn sau khi tải lại');
   await p.js('history.back()');
-  await p.doi(`!$('h2')&&$('article')`, 'thư viện khi Back từ link mở thẳng');
+  await p.doi(`!$('.fixed h2')&&$('article')`, 'thư viện khi Back từ link mở thẳng');
   await p.js(`nut('Bỏ thích').click()`);
   await p.doi(`document.body.textContent.includes('Chưa có mẫu yêu thích')`, 'lời nhắn khi chưa thích mẫu nào');
   await p.mo(base + '/#/mau/khong-co');

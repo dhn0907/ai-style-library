@@ -802,6 +802,28 @@
     "stylePrompt": "Create a stylized 3D chibi character based on the attached photo, accurately preserving the subject’s facial features and clothing details. The character is making a finger heart with the left hand (with a red heart element above the fingers) and playfully sitting on the edge of a giant Instagram frame, with both legs hanging outside the frame. The top of the frame displays the username “Beauty,” and various social media icons (like, comment, share) float around the scene."
   },
   {
+    "id": "ai-vid-ugc-handheld-9x16",
+    "tag": "@ai-vid-ugc-handheld-9x16",
+    "nameVi": "Quay Tay Điện Thoại UGC 9:16 (Affiliate)",
+    "nameEn": "Raw Handheld Smartphone UGC 9:16",
+    "category": "video",
+    "subCategory": "Affiliate & TikTok/Reels",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.",
+    "bestFor": [
+      "Video Affiliate Amazon Mỹ",
+      "TikTok / Facebook Reels 15s"
+    ],
+    "compatibleTools": [
+      "Google Flow / Omni 1.2",
+      "Muse Video 2",
+      "Kling 4.0",
+      "Grok Imagine Video"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-vid-ugc-handheld-9x16.md",
+    "stylePrompt": "9:16 vertical raw authentic 30fps handheld midrange-phone video with natural ungraded home-video grain, standard wide phone lens, deep focus keeping subject and background sharp, directional natural window light with real shadows, unretouched real skin with fine pores, realistic gravity and follow-through motion on hair and clothing, natural camera breathing and gentle deceleration, zero on-screen text."
+  },
+  {
     "id": "veo-asmr-glass-fruit",
     "tag": "@veo-asmr-glass-fruit",
     "nameVi": "ASMR Cắt Hoa Quả Thủy Tinh (Veo 3)",
@@ -1065,6 +1087,27 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/veo-scifi-hologram-ui.md",
     "stylePrompt": "{\n  \"shot\": {\n    \"composition\": \"wide establishing shots transitioning to medium orbit and macro close-up\",\n    \"lens\": \"24mm for wide interior, 50mm for orbit, 90mm macro for device\",\n    \"frame_rate\": \"30fps standard with subtle ramping during gesture moments\",\n    \"camera_movement\": \"smooth orbital tracking around subject, gentle push-in for close-up\"\n  },\n\n  \"subject\": {\n    \"description\": \"androgynous individual interacting with futuristic home interface\",\n    \"wardrobe\": \"monochromatic high-tech loungewear with subtle metallic textures\",\n    \"props\": \"transparent ripple-reactive interfaces, glass-like control device\"\n  },\n\n  \"scene\": {\n    \"location\": \"suspended apartment overlooking neon cyberpunk cityscape\",\n    \"time_of_day\": \"twilight\",\n    \"environment\": \"minimalist architecture with panoramic windows, glowing neon haze outside\"\n  },\n\n  \"visual_details\": {\n    \"action\": \"gestures in air controlling environment, responsive lighting, final close-up of device\",\n    \"special_effects\": \"holographic UI, liquid ripple transitions, adaptive lighting\",\n    \"hair_clothing_motion\": \"minimal motion, soft fabric flow with elegant gesturing\"\n  },\n\n  \"cinematography\": {\n    \"lighting\": \"ambient interior glow with reactive accents, neon reflections\",\n    \"color_palette\": \"cool cyans, deep purples, soft whites with glass highlights\",\n    \"tone\": \"elevated, futuristic, serene\"\n  },\n\n  \"audio\": {\n    \"music\": \"ambient synthwave with digital chimes and subtle builds\",\n    \"ambient\": \"soft city hum, electronic interface whispers\",\n    \"sound_effects\": \"gesture-triggered whooshes, soft chime on logo\",\n    \"mix_level\": \"refined spatial mix with immersive clarity\"\n  },\n\n  \"dialogue\": {\n    \"character\": \"\",\n    \"line\": \"\",\n    \"subtitles\": false\n  }\n}"
+  },
+  {
+    "id": "ai-vid-crystal-emotion-35mm",
+    "tag": "@ai-vid-crystal-emotion-35mm",
+    "nameVi": "Kể Chuyện Cảm Xúc Điện Ảnh 35mm",
+    "nameEn": "35mm Emotional Storytelling Film",
+    "category": "video",
+    "subCategory": "Cảm xúc & Quà tặng",
+    "aspectRatio": "9:16 / 16:9",
+    "summaryVi": "Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.",
+    "bestFor": [
+      "Video quà tặng gia đình",
+      "Brand Storytelling"
+    ],
+    "compatibleTools": [
+      "Google Flow / Omni 1.2",
+      "Veo 3.1",
+      "Kling 4.0"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/ai-vid-crystal-emotion-35mm.md",
+    "stylePrompt": "Authentic 35mm cinema cinematography with motivated directional light and realistic light falloff, warm golden focal glow balanced against cool dim ambient shadows, natural skin texture with honest micro-expressions, subtle handheld camera weight with smooth deceleration, gentle highlight roll-off and fine organic film grain."
   },
   {
     "id": "ev-3d-globe-network",

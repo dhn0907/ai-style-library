@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 248 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs.
+> Curated registry of 250 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -47,7 +47,8 @@
 - [Khung Cảnh Kể Chuyện Trong Quả Cầu Pha Lê (@ai-img-case-77)](https://ai-style-library.vercel.app/s/ai-img-case-77.md): Quả cầu thủy tinh trên bàn gỗ chứa trăng khuyết, thỏ và các nhân vật cổ trang tí hon. Ánh vàng ấm, bụi sáng bay quanh.
 - [Nhân Vật Chibi 3D Bước Ra Khỏi Khung Ảnh (@ai-img-case-75)](https://ai-style-library.vercel.app/s/ai-img-case-75.md): Nhân vật chibi áo khoác đen ngồi vắt chân ra ngoài khung bài đăng, tay thả tim. Biểu tượng thích, chia sẻ nổi quanh, nền mặt nước.
 
-## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (12)
+## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (14)
+- [Quay Tay Điện Thoại UGC 9:16 (Affiliate) (@ai-vid-ugc-handheld-9x16)](https://ai-style-library.vercel.app/s/ai-vid-ugc-handheld-9x16.md): Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.
 - [ASMR Cắt Hoa Quả Thủy Tinh (Veo 3) (@veo-asmr-glass-fruit)](https://ai-style-library.vercel.app/s/veo-asmr-glass-fruit.md): Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.
 - [Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3) (@veo-amazon-room-unboxing)](https://ai-style-library.vercel.app/s/veo-amazon-room-unboxing.md): Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.
 - [Mở Hộp Nội Thất Tự Lắp Ráp (IKEA Style) (@veo-ikea-room-unboxing)](https://ai-style-library.vercel.app/s/veo-ikea-room-unboxing.md): Thùng giấy rung giữa căn phòng trống rồi nổ tung, giường, kệ và ghế bay vào đúng chỗ. Máy đặt cố định, nắng xiên cửa sổ.
@@ -60,6 +61,7 @@
 - [Vlog Selfie Sinh Vật Hài Hước (Viral Shorts) (@veo-yeti-selfie-vlog)](https://ai-style-library.vercel.app/s/veo-yeti-selfie-vlog.md): Người tuyết lông trắng mặc áo thun cầm gậy tự quay trong rừng nắng, vừa nói vừa nhăn mặt trước ống kính.
 - [Thế Giới Lego Thu Nhỏ Phiêu Lưu (@veo-lego-miniature-world)](https://ai-style-library.vercel.app/s/veo-lego-miniature-world.md): Người gạch nhựa đi từ phố xá xuống đáy biển, lên trạm vũ trụ rồi tới núi lửa phun trào. Chuyển cảnh nhanh, màu rực.
 - [Giao Diện Tương Lai Sci-Fi Hologram (@veo-scifi-hologram-ui)](https://ai-style-library.vercel.app/s/veo-scifi-hologram-ui.md): Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.
+- [Kể Chuyện Cảm Xúc Điện Ảnh 35mm (@ai-vid-crystal-emotion-35mm)](https://ai-style-library.vercel.app/s/ai-vid-crystal-emotion-35mm.md): Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.
 
 ## Explainer 3D & Motion Code (Remotion, HTML/Canvas) (133)
 - [3D Subsea & Orbital Network (@3d-globe-network)](https://ai-style-library.vercel.app/s/ev-3d-globe-network.md): Trace a signal across the Atlantic, inside an armored fiber cable and through low Earth orbit.
