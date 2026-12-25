@@ -26,6 +26,14 @@ export function copyChoAi(s: StyleItem, goc: string, coStyleMd: boolean): string
     : '';
   // Mẫu tự thêm không có STYLE.md trên web nên kèm luôn prompt
   const prompt = coStyleMd ? '' : `Mô tả phong cách:\n${s.stylePrompt}`;
+  // Demo thường là khổ ngang và không có chữ, nên dặn sẵn ba chỗ AI hay phải đoán
+  const coNhip = Boolean(s.demoMaUrl || s.demoTrangUrl || s.clipDayDu || s.demoVideoUrl || s.fileTai?.clip || s.isAnimatedDemo);
+  const dan = [
+    'Chỗ demo không nói rõ thì làm thế này:',
+    '- Nếu cần chữ trên hình mà demo không có chữ: dùng một phông không chân, nét đậm, đủ dấu tiếng Việt, đọc được trên điện thoại, không đè lên hình chính.',
+    '- Nếu làm khổ dọc 9:16 mà demo khổ ngang: xếp lại cảnh theo chiều dọc và lùi góc nhìn để thấy đủ hình, đừng cắt hai bên. Chừa trống mép trên và mép dưới vì nút của ứng dụng sẽ che.',
+    ...(coNhip ? [`- Nhịp: lấy số giây và độ nhanh chậm từ ${s.demoMaUrl && !s.demoMaUrl.endsWith('.md') ? 'mã demo' : 'demo'}. Giữ hình cuối đủ lâu để người xem kịp đọc.`] : []),
+  ].join('\n');
   const cuoi = `${link.length ? 'Làm theo bố cục, nét hình, kiểu chữ và nhịp chuyển động của demo' : 'Làm theo đúng mô tả trên'}, chỉ thay nội dung bằng chủ đề của tôi.${link.length ? ' Link nào không mở được thì báo tôi, đừng đoán.' : ''}`;
-  return [dau, doc, prompt, cuoi].filter(Boolean).join('\n\n');
+  return [dau, doc, prompt, cuoi, dan].filter(Boolean).join('\n\n');
 }

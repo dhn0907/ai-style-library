@@ -707,6 +707,7 @@ export const MAU_3D: StyleItem[] = [
     "sourceUrl": "https://github.com/kiselas/every-frame-is-code/tree/11dde8528072f202ec44cb401bec6de6b85fa191/examples/anatomy",
     "previewUrl": "/demos/ks-exploded-lens.webp",
     "demoVideoUrl": "/demos/ks-exploded-lens.mp4",
+    "clipDayDu": "/demos/ks-exploded-lens-day-du.mp4",
     "fileTai": {
       "anh": "/demos/ks-exploded-lens.jpg"
     },

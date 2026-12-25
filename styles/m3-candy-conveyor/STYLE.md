@@ -6,6 +6,8 @@
 
 Hộp giấy đi qua máy cam thành quả bóng vàng, qua máy tím thành hộp quà thắt nơ, băng tải dừng rồi chạy theo nhịp.
 
+Nhịp: mỗi 1,25 giây một bước, băng chạy khoảng 0,8 giây rồi dừng cho hai máy ép xuống. Vật đổi hình đúng lúc tấm ép chạm xuống. Thùng mới hạ từ trên cao, hộp quà nhảy xuống bục tròn ở cuối băng.
+
 ## Prompt ngắn
 
 Dùng cho Google Flow, Grok hoặc Claude. Thêm chủ đề của bạn vào đầu. Màu là gợi ý, có thể đổi.
