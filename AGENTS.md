@@ -24,5 +24,7 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 ## 4. Bổ sung: tiếng Việt, kết quả thử và script kiểm
 - `src/data/tieng-viet.ts`: tên, mô tả, từ khóa tiếng Việt (và hình riêng) cho `explainer`, `artmotion`, `stickman`. Thêm mẫu thuộc ba nhóm này thì thêm một dòng ở đây; prompt gốc và `STYLE.md` giữ nguyên.
 - `src/data/ket-qua-thu.ts`: chỉ ghi kết quả đã thử thật (công cụ, ngày, điểm).
-- Mẫu chưa có hình thật của chính nó thì để trống `previewUrl`; web tự hiện thẻ chữ "Chưa có hình mẫu".
+- `src/data/demo.ts`: mẫu chưa có demo đúng thì đưa id vào `TAM_AN` (dữ liệu giữ nguyên, xóa dòng là hiện lại). File này cũng ghi demo cũ tự lưu, link mã demo cho AI đọc và file tải của mẫu dựng bằng code.
+- `src/utils/copyChoAi.ts`: nội dung nút "Copy cho AI". `src/utils/taiMau.ts`: nút "Tải mẫu"; hình nên tự lưu trong kho hoặc nằm ở máy chủ cho phép tải (CORS), kèm ghi công trong `NGUON.md`.
+- `styles/<id>/STYLE.md` được đưa lên web ở `/styles/<id>/STYLE.md` khi build.
 - Trước khi mở PR, sau `npm run build` chạy thêm `npm run check:data` (id/tag/hình trùng, thiếu tiếng Việt), `npm run check:links` (link hình và clip còn sống) và `npm run check:ui` (bấm thử bằng Chrome headless).

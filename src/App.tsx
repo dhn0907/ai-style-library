@@ -19,8 +19,10 @@ import {
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
+import { TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
 import { docMang, ghi } from './utils/storage';
+import { copyChoAi } from './utils/copyChoAi';
 import { StylePreview } from './components/StylePreview';
 import { StyleModal } from './components/StyleModal';
 import { AddStyleModal } from './components/AddStyleModal';
@@ -145,11 +147,13 @@ export default function App() {
     return [...userStyles, ...STYLES].filter((s) => !seen.has(s.id) && seen.add(s.id));
   }, [userStyles]);
 
+  const laTuThem = (id: string) => userStyles.some((s) => s.id === id);
+
   const selectedStyle = useMemo(() => allStyles.find((s) => s.id === openId) ?? null, [allStyles, openId]);
 
   useEffect(() => {
     if (openId && !selectedStyle) {
-      showToast('Không tìm thấy mẫu trong link này');
+      showToast(openId in TAM_AN ? 'Mẫu này đang tạm ẩn, chờ có demo đúng' : 'Không tìm thấy mẫu trong link này');
       closeDetail();
     }
   }, [openId, selectedStyle]);
@@ -285,10 +289,10 @@ export default function App() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.12]">
-              Chọn đúng phong cách AI,<br className="hidden sm:inline" /> copy prompt dùng ngay.
+              Chọn đúng phong cách AI,<br className="hidden sm:inline" /> đưa AI làm theo.
             </h1>
             <p className={`text-sm sm:text-[15px] mt-3 leading-relaxed ${mutedText}`}>
-              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI (demo 5s), Explainer 3D, Hội họa chuyển động và Stickman — bấm vào bất kỳ thẻ nào để ghép chủ thể hoặc lấy file <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">STYLE.md</code>.
+              Kho lưu trữ <strong>{allStyles.length} phong cách</strong> Ảnh AI, Video AI (demo 5s), Explainer 3D, Hội họa chuyển động và Stickman — bấm Copy cho AI rồi dán vào Claude, hoặc mở thẻ để tải mẫu, ghép prompt và lấy file <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">STYLE.md</code>.
             </p>
           </div>
 
@@ -461,7 +465,7 @@ export default function App() {
                         {item.sourceRepo}
                       </span>
                       <button
-                        onClick={(e) => quickCopy(e, item.stylePrompt, `prompt-${item.id}`, `Prompt ${item.nameVi}`)}
+                        onClick={(e) => quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
                           copiedId === `prompt-${item.id}`
                             ? 'bg-emerald-600 text-white'
@@ -476,7 +480,7 @@ export default function App() {
                           </>
                         ) : (
                           <>
-                            <Copy className="w-3.5 h-3.5" /> Copy
+                            <Copy className="w-3.5 h-3.5" /> Copy cho AI
                           </>
                         )}
                       </button>
@@ -515,7 +519,7 @@ export default function App() {
         isFav={openId !== null && favs.has(openId)}
         onToggleFav={() => openId && toggleFav(openId)}
         link={location.origin + linkGoc() + LINK_PREFIX + encodeURIComponent(openId ?? '')}
-        isUserStyle={userStyles.some((s) => s.id === openId)}
+        isUserStyle={openId !== null && laTuThem(openId)}
       />
       <AddStyleModal
         open={showAddModal}

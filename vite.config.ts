@@ -1,7 +1,32 @@
-import { defineConfig } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+/** Đưa styles/<id>/STYLE.md lên web để link trong "Copy cho AI" mở được. */
+function styleMd(): Plugin {
+  const goc = path.resolve(__dirname, 'styles')
+  return {
+    name: 'style-md',
+    configureServer(server) {
+      server.middlewares.use('/styles', (req, res, next) => {
+        const id = /^\/([a-z0-9-]+)\/STYLE\.md$/.exec((req.url ?? '').split('?')[0])?.[1]
+        const f = id && path.join(goc, id, 'STYLE.md')
+        if (!f || !fs.existsSync(f)) return next()
+        res.setHeader('content-type', 'text/markdown; charset=utf-8')
+        res.end(fs.readFileSync(f))
+      })
+    },
+    generateBundle() {
+      for (const id of fs.readdirSync(goc)) {
+        const f = path.join(goc, id, 'STYLE.md')
+        if (fs.existsSync(f)) this.emitFile({ type: 'asset', fileName: `styles/${id}/STYLE.md`, source: fs.readFileSync(f) })
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), styleMd()],
 })

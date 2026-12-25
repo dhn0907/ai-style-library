@@ -1,4 +1,4 @@
-# Tokyo Kawaii Travel Collage (Cắt Dán Du Lịch Tokyo Kawaii)
+# Tokyo Kawaii Travel Collage (Cắt Dán Du Lịch Thành Phố Kawaii)
 
 Source: `VigoZhao/AI-Visual-Prompt-Cookbook` (`tokyo-kawaii-travel-collage-poster-style`)
 Compatible: **GPT Image 2 · Midjourney · Nano Banana Pro · Flux**

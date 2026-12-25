@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste } from 'lucide-react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { StylePreview } from './StylePreview';
 import { moTaKetQua, noiDan } from '../utils/huongDan';
+import { copyChoAi } from '../utils/copyChoAi';
+import { TaiMau } from './TaiMau';
 import { buildCombinedPrompt, buildStyleMd } from '../utils/styleMarkdown';
 
 interface Props {
@@ -59,7 +61,7 @@ export function StyleModal({ style, onClose, isFav, onToggleFav, link, isUserSty
 
           {hasPauseControl && (
             <div className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-3 z-30 flex flex-col sm:flex-row items-center gap-2">
-              {style.demoVideoUrl && (
+              {style.demoVideoUrl && !style.demoTrangUrl && (
                 <button
                   onClick={() => setMuted((m) => !m)}
                   className="w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
@@ -129,6 +131,31 @@ export function StyleModal({ style, onClose, isFav, onToggleFav, link, isUserSty
             </a>
             )}
             </div>
+          </div>
+
+          {/* Hai việc chính: đưa AI đọc demo, và tải mẫu cho Flow/Grok */}
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <button
+                onClick={() => handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai')}
+                className="w-full px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
+              </button>
+              <p className="mt-1.5 text-xs text-zinc-400">
+                Dán vào Claude rồi thay [CHỦ ĐỀ CỦA BẠN].
+                {style.demoTrangUrl && (
+                  <>
+                    {' '}
+                    <a href={style.demoTrangUrl} target="_blank" rel="noreferrer" className="text-[#F5C563] underline">
+                      Mở demo đầy đủ
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+            <TaiMau key={style.id} style={style} />
           </div>
 
           {/* Nơi dán prompt và kết quả thử */}

@@ -7,13 +7,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { STYLES } from '../src/data/library.ts';
+import { TAM_AN } from '../src/data/demo.ts';
 
 const dist = path.join(import.meta.dirname, '..', 'dist');
 const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
 const anh = path.resolve(process.argv[2] || tmp('asl-anh-'));
 fs.mkdirSync(anh, { recursive: true });
 
-const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', mp4: 'video/mp4' };
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', jpg: 'image/jpeg', md: 'text/markdown; charset=utf-8', mp4: 'video/mp4' };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   const f = path.join(dist, u === '/' ? 'index.html' : u);
@@ -70,6 +71,8 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '' } = 
   const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
   const c = (m, p) => cmd(m, p, sessionId);
   await cmd('Browser.grantPermissions', { origin: base, browserContextId, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] });
+  const tai = tmp('asl-tai-');
+  await cmd('Browser.setDownloadBehavior', { behavior: 'allow', browserContextId, downloadPath: tai });
   const loi = [];
   nghe.push((m) => {
     if (m.sessionId !== sessionId) return;
@@ -120,7 +123,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '' } = 
   const vua = async (o) => ok(await js('return document.documentElement.scrollWidth<=innerWidth'), `${ten}: tràn ngang ở ${o}`);
   const xong = () => ok(!loi.length, `${ten}: lỗi console: ${loi.join(' | ')}`);
   await mo(url);
-  return { js, doi, mo, go, phim, chup, vua, xong };
+  return { js, doi, mo, go, phim, chup, vua, xong, tai };
 }
 
 const TABS = { 'Tự sáng tạo': 'custom', 'Ảnh AI': 'image', 'Video AI': 'video', 'Explainer 3D': 'explainer', 'Art Motion': 'artmotion', Stickman: 'stickman' };
@@ -165,7 +168,7 @@ async function thichVaLink() {
   await p.doi(`$('h2')`, 'chi tiết');
   ok(await p.js(`return $('h2').textContent===${JSON.stringify(ten)}&&location.hash.startsWith('#/mau/ev-')`), 'mở thẻ đổi địa chỉ');
   ok(await p.js(`return !!nut('Đã thích')`), 'chi tiết nhớ yêu thích');
-  ok(await p.js(`return document.body.textContent.includes('Dán vào Claude hoặc công cụ viết code, không dán vào Flow/Grok.')&&document.body.textContent.includes('Chưa thử: ')`), 'chỉ chỗ dán và ghi Chưa thử');
+  ok(await p.js(`return document.body.textContent.includes('Dán prompt vào Claude hoặc công cụ viết code, không dán vào Flow/Grok.')&&document.body.textContent.includes('Chưa thử: ')`), 'chỉ chỗ dán và ghi Chưa thử');
   await p.js(`nut('Chép link').click()`);
   await nghi(150);
   const link = await p.js(`return navigator.clipboard.readText()`);
@@ -195,6 +198,55 @@ async function thichVaLink() {
   p.xong();
 }
 
+async function copyChoAi() {
+  const p = await trang('Copy cho AI', base + '/');
+  await p.js(tab('Explainer 3D'));
+  await p.go('Frosted CLI');
+  await p.js(`nut('Copy cho AI').click()`);
+  await nghi(150);
+  const the = await p.js(`return navigator.clipboard.readText()`);
+  ok(the.startsWith('Claude, ') && the.includes('[CHỦ ĐỀ CỦA BẠN]') && the.includes('Frosted CLI Walkthrough') && !(await p.js(`return location.hash`)), 'thẻ chép đoạn cho AI: ' + the);
+  await p.mo(base + '/#/mau/ev-cli-terminal-launch');
+  await p.js(`nut('Copy cho AI').click()`);
+  await p.js(`$('.fixed').querySelectorAll('button').forEach(b=>b.textContent.includes('Copy cho AI')&&b.click())`);
+  await nghi(150);
+  ok((await p.js(`return navigator.clipboard.readText()`)) === the, 'chi tiết chép cùng nội dung với thẻ');
+  // Mọi link trong đoạn, của mọi mẫu đang hiện: link trong app phải mở được (link ngoài do check:links kiểm)
+  const noiBo = STYLES.flatMap((s) => [s.demoTrangUrl, s.demoVideoUrl, s.previewUrl, s.fileTai?.clip, s.fileTai?.anh, `/styles/${s.id}/STYLE.md`]).filter((u) => u?.startsWith('/'));
+  const xau = [];
+  await Promise.all(Array.from({ length: 8 }, async () => { for (let u; (u = noiBo.pop()); ) if (!(await fetch(base + u)).ok) xau.push(u); }));
+  ok(!xau.length, 'link chết: ' + xau.join(', '));
+  await p.mo(`${base}/#/mau/${Object.keys(TAM_AN)[0]}`);
+  await p.doi(`!$('h2')&&!location.hash&&$('article')&&document.body.textContent.includes('đang tạm ẩn')`, 'lời báo mẫu tạm ẩn');
+  p.xong();
+}
+
+const DAU_FILE = { mp4: (b) => b.subarray(4, 8).toString() === 'ftyp', jpg: (b) => b[0] === 0xff && b[1] === 0xd8, png: (b) => b.subarray(1, 4).toString() === 'PNG', gif: (b) => b.subarray(0, 4).toString() === 'GIF8', webp: (b) => b.subarray(8, 12).toString() === 'WEBP' };
+/** Bấm tải thật một mẫu ở mỗi nhóm rồi đọc file tải về. */
+async function taiMau() {
+  const p = await trang('tải mẫu', base + '/');
+  for (const [id, duoi] of [['boss-notebook-cream-grid', 'mp4 jpg'], ['ai-img-case-81', 'jpg'], ['cb-tokyo-kawaii-travel-collage-poster-style', 'jpg'], ['ai-vid-ugc-handheld-9x16', 'mp4 jpg'], ['ev-bento-keynote', 'mp4 jpg'], ['ev-vox-halftone', 'webp jpg'], ['art-01-cave', 'jpg'], ['stickman-a1', 'gif jpg']]) {
+    await p.mo(`${base}/#/mau/${id}`);
+    const nutTai = await p.js(`return $$('.fixed button').map(b=>b.textContent).filter(t=>/^Tải (clip|ảnh) mẫu/.test(t))`);
+    ok(nutTai.length === duoi.split(' ').length, `${id}: nút tải ${nutTai}`);
+    for (const t of nutTai) {
+      const truoc = new Set(fs.readdirSync(p.tai));
+      await p.js(`$$('.fixed button').find(b=>b.textContent===${JSON.stringify(t)}).click()`);
+      await p.doi(`$('.fixed [role=status]').textContent.includes('Đã tải')||$('.fixed [role=status]').textContent.includes('Không tải')`, `${id} tải xong`, 25000);
+      let f;
+      for (let i = 0; i < 50 && !(f = fs.readdirSync(p.tai).find((x) => !truoc.has(x) && !/crdownload|^\.|\.tmp$/.test(x))); i++) await nghi(100);
+      const buf = f ? fs.readFileSync(path.join(p.tai, f)) : Buffer.alloc(0);
+      const d = f?.split('.').pop();
+      ok(buf.length > 5000 && duoi.includes(d) && DAU_FILE[d]?.(buf), `${id} ${t}: file "${f}" ${buf.length} byte sai định dạng hoặc rỗng`);
+      if (f) console.log(`Tải thử ${id}: ${f} (${Math.round(buf.length / 1024)} KB)`);
+    }
+  }
+  await p.mo(base + '/#/mau/veo-asmr-glass-fruit');
+  ok(await p.js(`return !!$('[data-chan-tai] a')&&!$$('.fixed button').some(b=>b.textContent.startsWith('Tải '))`), 'mẫu bị chặn tải: có lời báo, không có nút hỏng');
+  p.xong();
+  console.log('File tải thử:', p.tai);
+}
+
 async function chanLuuTru() {
   const p = await trang('chặn localStorage', base + '/', { init: `Object.defineProperty(window,'localStorage',{get(){throw new DOMException('chặn','SecurityError')}});` });
   await p.js(`nut('Yêu thích ').click();` + tab('Yêu thích'));
@@ -213,13 +265,11 @@ async function giaoDien(w, h, dark) {
     await p.vua('nhóm ' + t);
     await p.chup(`luoi-${f}-${ma}.png`);
   }
-  await p.js(tab('Art Motion') + hetThe + `$$('article').find(a=>a.textContent.includes('Piero')).scrollIntoView({block:'center'})`);
-  ok(await p.js(`return $$('article').filter(a=>a.textContent.includes('Chưa có hình mẫu')).length`) === STYLES.filter((s) => s.category === 'artmotion' && !s.previewUrl).length, `${ma}: thẻ chưa có hình`);
-  await p.chup(`the-chu-${ma}.png`);
-  for (const [id, f] of [[DOC, 'doc'], ['ai-vid-crystal-emotion-35mm', 'clip-2'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh'], ['art-49-chagall', 'the-chu']]) {
+  ok(await p.js(tab('Tất cả') + hetThe + `return !document.body.textContent.includes('Chưa có hình mẫu')`), `${ma}: còn thẻ chưa có hình`);
+  for (const [id, f] of [[DOC, 'doc'], ['ev-bento-keynote', 'demo-cu'], ['ev-vox-halftone', 'ngang'], ['veo-asmr-glass-fruit', 'veo'], ['ai-img-case-99', 'anh']]) {
     await p.mo(`${base}/#/mau/${id}`);
     const M = `$('.fixed video, .fixed .overflow-hidden img')`;
-    if (f !== 'the-chu') {
+    {
       await p.doi(`(${M}).readyState>=2||(${M}).naturalWidth`, `media ${id}`, 12000);
       await nghi(150);
       const d = await p.js(`const m=${M},r=m.getBoundingClientRect(),k=m.parentElement.getBoundingClientRect();return{fit:getComputedStyle(m).objectFit,tl:(m.videoWidth||m.naturalWidth)/(m.videoHeight||m.naturalHeight),trong:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height<=k.height+1,h:r.height}`);
@@ -233,7 +283,8 @@ async function giaoDien(w, h, dark) {
   p.xong();
 }
 
-const viec = [nhomVaTim(), thichVaLink(), chanLuuTru(), giaoDien(1300, 900, false), giaoDien(1300, 900, true), giaoDien(390, 844, false), giaoDien(390, 844, true)];
+// Hai bài dùng bảng nhớ tạm chung của máy nên phải chạy lần lượt
+const viec = [nhomVaTim(), thichVaLink().finally(copyChoAi), chanLuuTru(), taiMau(), giaoDien(1300, 900, false), giaoDien(1300, 900, true), giaoDien(390, 844, false), giaoDien(390, 844, true)];
 for (const r of await Promise.allSettled(viec)) if (r.status === 'rejected') hong.push(String(r.reason));
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);

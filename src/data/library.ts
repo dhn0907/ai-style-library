@@ -1,12 +1,13 @@
 import { STYLES as GOC, type StyleItem } from './styles.ts';
 import { TIENG_VIET } from './tieng-viet.ts';
 import { KET_QUA_THU } from './ket-qua-thu.ts';
+import { TAM_AN, phuDemo } from './demo.ts';
 
 /** Bản gốc theo id: dùng khi xuất STYLE.md để nội dung không đổi theo bản dịch. */
 export const GOC_THEO_ID = new Map(GOC.map((s) => [s.id, s]));
 
-/** Dữ liệu cho giao diện: bản gốc phủ thêm tiếng Việt, hình riêng và kết quả thử. */
-export const STYLES: StyleItem[] = GOC.map((s) => {
+/** Mọi mẫu, kể cả mẫu tạm ẩn: bản gốc phủ thêm tiếng Việt, hình riêng, demo và kết quả thử. */
+export const TAT_CA: StyleItem[] = GOC.map((s) => {
   const vi = TIENG_VIET[s.id];
   return {
     ...s,
@@ -19,5 +20,9 @@ export const STYLES: StyleItem[] = GOC.map((s) => {
     tuKhoaVi: vi?.tuKhoa,
     bangMau: vi?.bangMau,
     ketQuaThu: KET_QUA_THU[s.id],
+    ...phuDemo(s),
   };
 });
+
+/** Mẫu đang hiện trên web: số đếm, tìm kiếm và bộ lọc đều tính từ đây. */
+export const STYLES: StyleItem[] = TAT_CA.filter((s) => !(s.id in TAM_AN));

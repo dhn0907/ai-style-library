@@ -40,6 +40,12 @@ export interface StyleItem {
   /** Bảng màu cho thẻ chữ khi chưa có hình mẫu. */
   bangMau?: string[];
   ketQuaThu?: KetQuaThu[];
+  /** Trang demo chạy được, tự lưu trong kho (xem demo.ts). */
+  demoTrangUrl?: string;
+  /** Mã nguồn demo dạng chữ thuần để AI đọc thẳng. */
+  demoMaUrl?: string;
+  /** File cho nút "Tải mẫu" khi mẫu không có previewUrl/demoVideoUrl. */
+  fileTai?: { clip: string; anh: string };
 }
 
 export const STYLES: StyleItem[] = [
@@ -158,7 +164,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-Bt055iW47OUqRDOh-K0gZ.png",
+    "previewUrl": "/anh-mau/ai-img-case-100.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Creative Ad with Real Object and Hand-Drawn Doodle) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -190,7 +196,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Creative",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/giant-visitors",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/giant-visitors/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/giant-visitors/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Giant Hand-Drawn Visitor on Real Street) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -225,7 +231,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/quiet-luxury-furniture-nameplate-poster-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/quiet-luxury-furniture-nameplate-poster-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/quiet-luxury-furniture-nameplate-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Quiet Luxury Furniture Nameplate) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -260,7 +266,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Thủ công",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/candy-plastic-retro-desk-diorama-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/candy-plastic-retro-desk-diorama-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/candy-plastic-retro-desk-diorama-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Candy Plastic Retro Desk Diorama) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -295,7 +301,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/warm-fisheye-product-impact-ad-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/warm-fisheye-product-impact-ad-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/warm-fisheye-product-impact-ad-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Warm Fisheye Product Impact Ad) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -330,7 +336,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/multi-color-beverage-splash-ad-system-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/multi-color-beverage-splash-ad-system-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/multi-color-beverage-splash-ad-system-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Multi-Color Beverage Splash Ad) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -365,7 +371,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/electric-blue-liquid-frame-product-poster-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/electric-blue-liquid-frame-product-poster-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/electric-blue-liquid-frame-product-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Electric Blue Liquid Frame Product) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -400,7 +406,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Thủ công",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/plush-comic-toy-product-poster-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/plush-comic-toy-product-poster-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/plush-comic-toy-product-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Plush Comic Toy Product Poster) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -429,15 +435,15 @@ export const STYLES: StyleItem[] = [
   {
     "id": "cb-tokyo-kawaii-travel-collage-poster-style",
     "tag": "@tokyo-kawaii-travel-collage-poster-style",
-    "nameVi": "Cắt Dán Du Lịch Tokyo Kawaii",
+    "nameVi": "Cắt Dán Du Lịch Thành Phố Kawaii",
     "nameEn": "Tokyo Kawaii Travel Collage",
     "category": "image",
     "subCategory": "Nghệ thuật & Editorial",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/tokyo-kawaii-travel-collage-poster-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/tokyo-kawaii-travel-collage-poster-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/tokyo-kawaii-travel-collage-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
-    "summaryVi": "Phong cách ảnh đa nền tảng (Tokyo Kawaii Travel Collage) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
+    "summaryVi": "Poster du lịch cắt dán dày đặc: chữ to trên từng ô giấy, nhân vật viền trắng, nhãn dán món ăn và vé tàu. Ảnh mẫu làm về Seoul; nguồn đặt tên theo Tokyo.",
     "bestFor": [
       "Nghệ thuật & Editorial",
       "Poster quảng cáo / Social Media",
@@ -458,7 +464,7 @@ export const STYLES: StyleItem[] = [
       "style.json"
     ],
     "stylePrompt": "{\n  \"style_name\": \"Tokyo Kawaii Travel Collage Poster\",\n  \"style_slug\": \"tokyo-kawaii-travel-collage-poster-style\",\n  \"style_version\": \"1.0.0\",\n  \"style_summary\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n  \"category\": \"Travel + City\",\n  \"environment_variables\": {\n    \"SUBJECT\": \"main cutout person, character, model, traveler, idol, or fashion figure\",\n    \"SUBJECT_ACTION\": \"gesture or pose toward the viewer\",\n    \"PRODUCT_OR_PROP\": \"object, product, prop, or visual anchor\",\n    \"LOCATION\": \"environment or setting\",\n    \"BACKGROUND_ELEMENTS\": \"secondary scene details and visual texture\",\n    \"MAIN_TEXT\": \"large destination headline\",\n    \"SECONDARY_TEXT\": \"small slogan, greeting, or travel phrase\",\n    \"ACCENT_SYMBOL\": \"separator, sticker, symbol, or decorative mark\",\n    \"WARDROBE_STYLE\": \"styling, clothing, character, or visual treatment\",\n    \"ASPECT_RATIO\": \"9:16 vertical poster or 16:9 horizontal banner\"\n  },\n  \"style_fidelity_anchors\": [\n    \"Preserve the core visual identity: A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use a maximalist Japanese travel scrapbook collage layout.\",\n    \"Place the cutout subject large in the center with a sticker-like white edge.\",\n    \"Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping.\",\n \n...",
-    "fullStyleMd": "# Tokyo Kawaii Travel Collage (Cắt Dán Du Lịch Tokyo Kawaii)\n\nSource: `VigoZhao/AI-Visual-Prompt-Cookbook` (`tokyo-kawaii-travel-collage-poster-style`)\nCompatible: **GPT Image 2 · Midjourney · Nano Banana Pro · Flux**\n\n## style.json\n```json\n{\n  \"style_name\": \"Tokyo Kawaii Travel Collage Poster\",\n  \"style_slug\": \"tokyo-kawaii-travel-collage-poster-style\",\n  \"style_version\": \"1.0.0\",\n  \"style_summary\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n  \"category\": \"Travel + City\",\n  \"environment_variables\": {\n    \"SUBJECT\": \"main cutout person, character, model, traveler, idol, or fashion figure\",\n    \"SUBJECT_ACTION\": \"gesture or pose toward the viewer\",\n    \"PRODUCT_OR_PROP\": \"object, product, prop, or visual anchor\",\n    \"LOCATION\": \"environment or setting\",\n    \"BACKGROUND_ELEMENTS\": \"secondary scene details and visual texture\",\n    \"MAIN_TEXT\": \"large destination headline\",\n    \"SECONDARY_TEXT\": \"small slogan, greeting, or travel phrase\",\n    \"ACCENT_SYMBOL\": \"separator, sticker, symbol, or decorative mark\",\n    \"WARDROBE_STYLE\": \"styling, clothing, character, or visual treatment\",\n    \"ASPECT_RATIO\": \"9:16 vertical poster or 16:9 horizontal banner\"\n  },\n  \"style_fidelity_anchors\": [\n    \"Preserve the core visual identity: A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use a maximalist Japanese travel scrapbook collage layout.\",\n    \"Place the cutout subject large in the center with a sticker-like white edge.\",\n    \"Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping.\",\n    \"Use yellow letter fill, green tile blocks, red accents, cream paper textures, and black ink details.\",\n    \"Layer the background with black-and-white or sepia city photography, crowd scenes, buildings, street signs, and halftone print texture.\",\n    \"Add manga speech bubbles, handwritten notes, tiny captions, food icons, ticket stubs, barcode graphics, mini photo panels, sticker stars, arrows, and travel labels.\",\n    \"Add a dense yellow bottom information bar with small photos, captions, travel snippets, barcode, and bold label typography.\",\n    \"Mix in watercolor or pressed-flower botanical elements near the lower area.\"\n  ],\n  \"source_content_to_avoid\": [\n    \"minimal layout\",\n    \"plain background\",\n    \"luxury travel advertisement\",\n    \"clean corporate grid\",\n    \"single typeface\",\n    \"low sticker density\",\n    \"empty negative space\",\n    \"realistic seamless photo composite\",\n    \"muted palette\",\n    \"sterile digital polish\",\n    \"unreadable main headline\"\n  ],\n  \"visual_deconstruction\": {\n    \"style_category\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"composition_logic\": \"A reusable poster/image system where the subject, prop, location, text, and accent variables change while the layout grammar remains fixed.\",\n    \"subject_treatment\": \"The subject is driven by SUBJECT and SUBJECT_ACTION, with wardrobe or visual treatment supplied by WARDROBE_STYLE.\",\n    \"background_system\": \"LOCATION and BACKGROUND_ELEMENTS provide the scene, texture, spatial cues, and secondary details without changing the style family.\",\n    \"type_and_graphics\": \"MAIN_TEXT, SECONDARY_TEXT, and ACCENT_SYMBOL control readable text, microcopy, stickers, marks, arrows, bursts, or other graphic accents.\",\n    \"content_boundary\": \"The negative prompt and source_content_to_avoid list prevent direct recreation of source subjects, marks, brands, watermarks, and story premises.\"\n  },\n  \"image_treatment\": {\n    \"rendering_mode\": \"print-textured poster illustration/collage\",\n    \"finish\": \"finished AI-image prompt output, not a wireframe, SVG, HTML mockup, or raw storyboard note\",\n    \"texture\": \"preserve the material, paper, grain, marker, photographic, or print texture described by the style summary and prompt_template\",\n    \"lighting\": \"keep the lighting behavior implied by the reference style rather than replacing it with a generic cinematic look\"\n  },\n  \"composition\": {\n    \"layout\": \"Keep the subject hierarchy, crop behavior, framing, and density described by the prompt_template.\",\n    \"subject\": \"Use SUBJECT and SUBJECT_ACTION as the primary visual anchor, scaled and positioned according to the style identity.\",\n    \"scene\": \"Use LOCATION and BACKGROUND_ELEMENTS for setting detail without changing the visual genre.\",\n    \"text\": \"Place MAIN_TEXT and SECONDARY_TEXT as designed graphic elements, not as long paragraphs.\"\n  },\n  \"typography\": {\n    \"main_text\": \"MAIN_TEXT should be short, legible, and visually integrated with the poster or image system.\",\n    \"secondary_text\": \"SECONDARY_TEXT should read as small caption, label, route note, slogan, or microcopy.\",\n    \"style\": \"Match the typography behavior described by the style summary and prompt_template, including scale, distortion, texture, and placement.\"\n  },\n  \"color_palette\": {\n    \"palette_behavior\": \"Use the dominant colors, contrast rhythm, and accent-color logic implied by the style summary.\",\n    \"background\": \"Keep the background color family consistent with the reference style.\",\n    \"accents\": \"Use ACCENT_SYMBOL and graphic marks to carry small high-contrast color moments.\"\n  },\n  \"design_rules\": [\n    \"Use SUBJECT as the main visual focus.\",\n    \"Use SUBJECT_ACTION to define the visible pose, action, or emotional beat.\",\n    \"Use PRODUCT_OR_PROP as the featured prop, food, sticker object, or travel cue.\",\n    \"Use LOCATION as the destination, district, or travel setting.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use SECONDARY_TEXT as the speech-bubble note or supporting travel caption.\",\n    \"Use ACCENT_SYMBOL for travel stickers, sparkles, arrows, and cute graphic accents.\"\n  ],\n  \"do\": [\n    \"Replace subjects, props, locations, text, and story details through examples.values.\",\n    \"Keep prompt_template placeholders declared in environment_variables.\",\n    \"Preserve the style_fidelity_anchors when adapting the JSON to a new image request.\",\n    \"Use short, readable text values for MAIN_TEXT and SECONDARY_TEXT.\"\n  ],\n  \"avoid\": [\n    \"minimal layout\",\n    \"plain background\",\n    \"luxury travel advertisement\",\n    \"clean corporate grid\",\n    \"single typeface\",\n    \"low sticker density\",\n    \"empty negative space\",\n    \"realistic seamless photo composite\"\n  ],\n  \"prompt_template\": \"Create a {ASPECT_RATIO} poster in the \\\"Tokyo Kawaii Travel Collage Poster\\\" style.\\n\\nMain subject: {SUBJECT}.\\nAction or pose: {SUBJECT_ACTION}.\\nFeatured prop, food, or sticker object: {PRODUCT_OR_PROP}.\\nDestination or location: {LOCATION}.\\nCity background and botanical elements: {BACKGROUND_ELEMENTS}.\\nMain headline text: \\\"{MAIN_TEXT}\\\".\\nSecondary or speech-bubble text: \\\"{SECONDARY_TEXT}\\\".\\nTravel stickers and accent symbols: {ACCENT_SYMBOL}.\\nWardrobe and cutout styling: {WARDROBE_STYLE}.\\n\\nUse a maximalist Japanese travel scrapbook collage layout. Place the cutout subject large in the center with a sticker-like white edge. Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping. Use yellow letter fill, green tile blocks, red accents, cream paper textures, and black ink details.\\n\\nLayer the background with black-and-white or sepia city photography, crowd scenes, buildings, street signs, and halftone print texture. Add manga speech bubbles, handwritten notes, tiny captions, food icons, ticket stubs, barcode graphics, mini photo panels, sticker stars, arrows, and travel labels.\\n\\nAdd a dense yellow bottom information bar with small photos, captions, travel snippets, barcode, and bold label typography. Mix in watercolor or pressed-flower botanical elements near the lower area. The finish should feel like scanned paper, teen magazine collage, souvenir zine, sticker album, and cute travel advertisement.\\n\\nAvoid minimalism, clean corporate design, luxury travel style, plain backgrounds, low density, and overly polished digital graphics.\",\n  \"negative_prompt\": \"Avoid minimal layout, plain background, luxury travel advertisement, clean corporate grid, single typeface, low sticker density, empty negative space, realistic seamless photo composite, muted palette, sterile digital polish, and unreadable main headline.\",\n  \"examples\": [\n    {\n      \"case_name\": \"Seoul Street Food\",\n      \"values\": {\n        \"SUBJECT\": \"a cutout fashion traveler holding a paper skewer tray\",\n        \"SUBJECT_ACTION\": \"posing with one hand toward the viewer\",\n        \"PRODUCT_OR_PROP\": \"tteokbokki cup, fishcake skewer, and cute food stickers\",\n        \"LOCATION\": \"Seoul night market street\",\n        \"BACKGROUND_ELEMENTS\": \"black-and-white market crowd photos, neon shop signs, botanical scraps, ticket stubs, halftone texture, and mini photo panels\",\n        \"MAIN_TEXT\": \"SEOUL POP\",\n        \"SECONDARY_TEXT\": \"late snack tour\",\n        \"ACCENT_SYMBOL\": \"speech bubble, barcode strip, red star sticker, and arrow labels\",\n        \"WARDROBE_STYLE\": \"bright streetwear cutout with white sticker edge, layered jacket, and playful accessories\"\n      }\n    },\n    {\n      \"case_name\": \"Taipei Night Market\",\n      \"values\": {\n        \"SUBJECT\": \"a smiling traveler with a bubble tea cup\",\n        \"SUBJECT_ACTION\": \"leaning into a dense sticker collage\",\n        \"PRODUCT_OR_PROP\": \"bubble tea, scallion pancake sticker, and ticket stub\",\n        \"LOCATION\": \"Taipei night market lane\",\n        \"BACKGROUND_ELEMENTS\": \"sepia city photo panels, food signs, botanical paper, tiny captions, manga bubbles, and yellow info bar\",\n        \"MAIN_TEXT\": \"TAIPEI MIX\",\n        \"SECONDARY_TEXT\": \"hello night\",\n        \"ACCENT_SYMBOL\": \"green tile letters, red arrows, and cream paper labels\",\n        \"WARDROBE_STYLE\": \"cute casual outfit with oversized cardigan, shoulder bag, and sticker-cutout border\"\n      }\n    },\n    {\n      \"case_name\": \"Osaka Arcade Date\",\n      \"values\": {\n        \"SUBJECT\": \"a stylish couple as overlapping photo cutouts\",\n        \"SUBJECT_ACTION\": \"pointing toward a game arcade sign\",\n        \"PRODUCT_OR_PROP\": \"takoyaki box and arcade token stickers\",\n        \"LOCATION\": \"Osaka covered shopping arcade\",\n        \"BACKGROUND_ELEMENTS\": \"halftone storefront photos, manga speech balloons, travel labels, food icons, pressed flowers, and mini snapshots\",\n        \"MAIN_TEXT\": \"OSAKA GO\",\n        \"SECONDARY_TEXT\": \"arcade date\",\n        \"ACCENT_SYMBOL\": \"yellow stars, barcode, and green paper tiles\",\n        \"WARDROBE_STYLE\": \"coordinated kawaii streetwear with sticker-like white outlines and rotated photo edges\"\n      }\n    },\n    {\n      \"case_name\": \"Bangkok Flower Trip\",\n      \"values\": {\n        \"SUBJECT\": \"a cutout traveler holding a flower bundle\",\n        \"SUBJECT_ACTION\": \"waving from a dense souvenir collage\",\n        \"PRODUCT_OR_PROP\": \"flower garland, iced tea sticker, and travel ticket\",\n        \"LOCATION\": \"Bangkok flower market morning\",\n        \"BACKGROUND_ELEMENTS\": \"sepia street photography, botanical watercolor pieces, food stickers, tiny captions, manga bubbles, and yellow bottom info bar\",\n        \"MAIN_TEXT\": \"BANGKOK BLOOM\",\n        \"SECONDARY_TEXT\": \"fresh morning\",\n        \"ACCENT_SYMBOL\": \"red flower sticker, green tile blocks, and black ink arrows\",\n        \"WARDROBE_STYLE\": \"bright summer outfit with tote bag, white cutout edge, and playful magazine styling\"\n      }\n    }\n  ]\n}\n```\n",
+    "fullStyleMd": "# Tokyo Kawaii Travel Collage (Cắt Dán Du Lịch Thành Phố Kawaii)\n\nSource: `VigoZhao/AI-Visual-Prompt-Cookbook` (`tokyo-kawaii-travel-collage-poster-style`)\nCompatible: **GPT Image 2 · Midjourney · Nano Banana Pro · Flux**\n\n## style.json\n```json\n{\n  \"style_name\": \"Tokyo Kawaii Travel Collage Poster\",\n  \"style_slug\": \"tokyo-kawaii-travel-collage-poster-style\",\n  \"style_version\": \"1.0.0\",\n  \"style_summary\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n  \"category\": \"Travel + City\",\n  \"environment_variables\": {\n    \"SUBJECT\": \"main cutout person, character, model, traveler, idol, or fashion figure\",\n    \"SUBJECT_ACTION\": \"gesture or pose toward the viewer\",\n    \"PRODUCT_OR_PROP\": \"object, product, prop, or visual anchor\",\n    \"LOCATION\": \"environment or setting\",\n    \"BACKGROUND_ELEMENTS\": \"secondary scene details and visual texture\",\n    \"MAIN_TEXT\": \"large destination headline\",\n    \"SECONDARY_TEXT\": \"small slogan, greeting, or travel phrase\",\n    \"ACCENT_SYMBOL\": \"separator, sticker, symbol, or decorative mark\",\n    \"WARDROBE_STYLE\": \"styling, clothing, character, or visual treatment\",\n    \"ASPECT_RATIO\": \"9:16 vertical poster or 16:9 horizontal banner\"\n  },\n  \"style_fidelity_anchors\": [\n    \"Preserve the core visual identity: A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use a maximalist Japanese travel scrapbook collage layout.\",\n    \"Place the cutout subject large in the center with a sticker-like white edge.\",\n    \"Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping.\",\n    \"Use yellow letter fill, green tile blocks, red accents, cream paper textures, and black ink details.\",\n    \"Layer the background with black-and-white or sepia city photography, crowd scenes, buildings, street signs, and halftone print texture.\",\n    \"Add manga speech bubbles, handwritten notes, tiny captions, food icons, ticket stubs, barcode graphics, mini photo panels, sticker stars, arrows, and travel labels.\",\n    \"Add a dense yellow bottom information bar with small photos, captions, travel snippets, barcode, and bold label typography.\",\n    \"Mix in watercolor or pressed-flower botanical elements near the lower area.\"\n  ],\n  \"source_content_to_avoid\": [\n    \"minimal layout\",\n    \"plain background\",\n    \"luxury travel advertisement\",\n    \"clean corporate grid\",\n    \"single typeface\",\n    \"low sticker density\",\n    \"empty negative space\",\n    \"realistic seamless photo composite\",\n    \"muted palette\",\n    \"sterile digital polish\",\n    \"unreadable main headline\"\n  ],\n  \"visual_deconstruction\": {\n    \"style_category\": \"A maximalist Japanese city-travel collage style with bold destination typography, cute sticker elements, manga speech bubbles, cutout fashion photography, halftone urban backgrounds, and scrapbook editorial layout.\",\n    \"composition_logic\": \"A reusable poster/image system where the subject, prop, location, text, and accent variables change while the layout grammar remains fixed.\",\n    \"subject_treatment\": \"The subject is driven by SUBJECT and SUBJECT_ACTION, with wardrobe or visual treatment supplied by WARDROBE_STYLE.\",\n    \"background_system\": \"LOCATION and BACKGROUND_ELEMENTS provide the scene, texture, spatial cues, and secondary details without changing the style family.\",\n    \"type_and_graphics\": \"MAIN_TEXT, SECONDARY_TEXT, and ACCENT_SYMBOL control readable text, microcopy, stickers, marks, arrows, bursts, or other graphic accents.\",\n    \"content_boundary\": \"The negative prompt and source_content_to_avoid list prevent direct recreation of source subjects, marks, brands, watermarks, and story premises.\"\n  },\n  \"image_treatment\": {\n    \"rendering_mode\": \"print-textured poster illustration/collage\",\n    \"finish\": \"finished AI-image prompt output, not a wireframe, SVG, HTML mockup, or raw storyboard note\",\n    \"texture\": \"preserve the material, paper, grain, marker, photographic, or print texture described by the style summary and prompt_template\",\n    \"lighting\": \"keep the lighting behavior implied by the reference style rather than replacing it with a generic cinematic look\"\n  },\n  \"composition\": {\n    \"layout\": \"Keep the subject hierarchy, crop behavior, framing, and density described by the prompt_template.\",\n    \"subject\": \"Use SUBJECT and SUBJECT_ACTION as the primary visual anchor, scaled and positioned according to the style identity.\",\n    \"scene\": \"Use LOCATION and BACKGROUND_ELEMENTS for setting detail without changing the visual genre.\",\n    \"text\": \"Place MAIN_TEXT and SECONDARY_TEXT as designed graphic elements, not as long paragraphs.\"\n  },\n  \"typography\": {\n    \"main_text\": \"MAIN_TEXT should be short, legible, and visually integrated with the poster or image system.\",\n    \"secondary_text\": \"SECONDARY_TEXT should read as small caption, label, route note, slogan, or microcopy.\",\n    \"style\": \"Match the typography behavior described by the style summary and prompt_template, including scale, distortion, texture, and placement.\"\n  },\n  \"color_palette\": {\n    \"palette_behavior\": \"Use the dominant colors, contrast rhythm, and accent-color logic implied by the style summary.\",\n    \"background\": \"Keep the background color family consistent with the reference style.\",\n    \"accents\": \"Use ACCENT_SYMBOL and graphic marks to carry small high-contrast color moments.\"\n  },\n  \"design_rules\": [\n    \"Use SUBJECT as the main visual focus.\",\n    \"Use SUBJECT_ACTION to define the visible pose, action, or emotional beat.\",\n    \"Use PRODUCT_OR_PROP as the featured prop, food, sticker object, or travel cue.\",\n    \"Use LOCATION as the destination, district, or travel setting.\",\n    \"Use BACKGROUND_ELEMENTS for city background, botanical details, signage, texture, and travel-collage context.\",\n    \"Use SECONDARY_TEXT as the speech-bubble note or supporting travel caption.\",\n    \"Use ACCENT_SYMBOL for travel stickers, sparkles, arrows, and cute graphic accents.\"\n  ],\n  \"do\": [\n    \"Replace subjects, props, locations, text, and story details through examples.values.\",\n    \"Keep prompt_template placeholders declared in environment_variables.\",\n    \"Preserve the style_fidelity_anchors when adapting the JSON to a new image request.\",\n    \"Use short, readable text values for MAIN_TEXT and SECONDARY_TEXT.\"\n  ],\n  \"avoid\": [\n    \"minimal layout\",\n    \"plain background\",\n    \"luxury travel advertisement\",\n    \"clean corporate grid\",\n    \"single typeface\",\n    \"low sticker density\",\n    \"empty negative space\",\n    \"realistic seamless photo composite\"\n  ],\n  \"prompt_template\": \"Create a {ASPECT_RATIO} poster in the \\\"Tokyo Kawaii Travel Collage Poster\\\" style.\\n\\nMain subject: {SUBJECT}.\\nAction or pose: {SUBJECT_ACTION}.\\nFeatured prop, food, or sticker object: {PRODUCT_OR_PROP}.\\nDestination or location: {LOCATION}.\\nCity background and botanical elements: {BACKGROUND_ELEMENTS}.\\nMain headline text: \\\"{MAIN_TEXT}\\\".\\nSecondary or speech-bubble text: \\\"{SECONDARY_TEXT}\\\".\\nTravel stickers and accent symbols: {ACCENT_SYMBOL}.\\nWardrobe and cutout styling: {WARDROBE_STYLE}.\\n\\nUse a maximalist Japanese travel scrapbook collage layout. Place the cutout subject large in the center with a sticker-like white edge. Put huge playful rounded block letters across the top, each letter on a separate bright paper tile, slightly rotated and overlapping. Use yellow letter fill, green tile blocks, red accents, cream paper textures, and black ink details.\\n\\nLayer the background with black-and-white or sepia city photography, crowd scenes, buildings, street signs, and halftone print texture. Add manga speech bubbles, handwritten notes, tiny captions, food icons, ticket stubs, barcode graphics, mini photo panels, sticker stars, arrows, and travel labels.\\n\\nAdd a dense yellow bottom information bar with small photos, captions, travel snippets, barcode, and bold label typography. Mix in watercolor or pressed-flower botanical elements near the lower area. The finish should feel like scanned paper, teen magazine collage, souvenir zine, sticker album, and cute travel advertisement.\\n\\nAvoid minimalism, clean corporate design, luxury travel style, plain backgrounds, low density, and overly polished digital graphics.\",\n  \"negative_prompt\": \"Avoid minimal layout, plain background, luxury travel advertisement, clean corporate grid, single typeface, low sticker density, empty negative space, realistic seamless photo composite, muted palette, sterile digital polish, and unreadable main headline.\",\n  \"examples\": [\n    {\n      \"case_name\": \"Seoul Street Food\",\n      \"values\": {\n        \"SUBJECT\": \"a cutout fashion traveler holding a paper skewer tray\",\n        \"SUBJECT_ACTION\": \"posing with one hand toward the viewer\",\n        \"PRODUCT_OR_PROP\": \"tteokbokki cup, fishcake skewer, and cute food stickers\",\n        \"LOCATION\": \"Seoul night market street\",\n        \"BACKGROUND_ELEMENTS\": \"black-and-white market crowd photos, neon shop signs, botanical scraps, ticket stubs, halftone texture, and mini photo panels\",\n        \"MAIN_TEXT\": \"SEOUL POP\",\n        \"SECONDARY_TEXT\": \"late snack tour\",\n        \"ACCENT_SYMBOL\": \"speech bubble, barcode strip, red star sticker, and arrow labels\",\n        \"WARDROBE_STYLE\": \"bright streetwear cutout with white sticker edge, layered jacket, and playful accessories\"\n      }\n    },\n    {\n      \"case_name\": \"Taipei Night Market\",\n      \"values\": {\n        \"SUBJECT\": \"a smiling traveler with a bubble tea cup\",\n        \"SUBJECT_ACTION\": \"leaning into a dense sticker collage\",\n        \"PRODUCT_OR_PROP\": \"bubble tea, scallion pancake sticker, and ticket stub\",\n        \"LOCATION\": \"Taipei night market lane\",\n        \"BACKGROUND_ELEMENTS\": \"sepia city photo panels, food signs, botanical paper, tiny captions, manga bubbles, and yellow info bar\",\n        \"MAIN_TEXT\": \"TAIPEI MIX\",\n        \"SECONDARY_TEXT\": \"hello night\",\n        \"ACCENT_SYMBOL\": \"green tile letters, red arrows, and cream paper labels\",\n        \"WARDROBE_STYLE\": \"cute casual outfit with oversized cardigan, shoulder bag, and sticker-cutout border\"\n      }\n    },\n    {\n      \"case_name\": \"Osaka Arcade Date\",\n      \"values\": {\n        \"SUBJECT\": \"a stylish couple as overlapping photo cutouts\",\n        \"SUBJECT_ACTION\": \"pointing toward a game arcade sign\",\n        \"PRODUCT_OR_PROP\": \"takoyaki box and arcade token stickers\",\n        \"LOCATION\": \"Osaka covered shopping arcade\",\n        \"BACKGROUND_ELEMENTS\": \"halftone storefront photos, manga speech balloons, travel labels, food icons, pressed flowers, and mini snapshots\",\n        \"MAIN_TEXT\": \"OSAKA GO\",\n        \"SECONDARY_TEXT\": \"arcade date\",\n        \"ACCENT_SYMBOL\": \"yellow stars, barcode, and green paper tiles\",\n        \"WARDROBE_STYLE\": \"coordinated kawaii streetwear with sticker-like white outlines and rotated photo edges\"\n      }\n    },\n    {\n      \"case_name\": \"Bangkok Flower Trip\",\n      \"values\": {\n        \"SUBJECT\": \"a cutout traveler holding a flower bundle\",\n        \"SUBJECT_ACTION\": \"waving from a dense souvenir collage\",\n        \"PRODUCT_OR_PROP\": \"flower garland, iced tea sticker, and travel ticket\",\n        \"LOCATION\": \"Bangkok flower market morning\",\n        \"BACKGROUND_ELEMENTS\": \"sepia street photography, botanical watercolor pieces, food stickers, tiny captions, manga bubbles, and yellow bottom info bar\",\n        \"MAIN_TEXT\": \"BANGKOK BLOOM\",\n        \"SECONDARY_TEXT\": \"fresh morning\",\n        \"ACCENT_SYMBOL\": \"red flower sticker, green tile blocks, and black ink arrows\",\n        \"WARDROBE_STYLE\": \"bright summer outfit with tote bag, white cutout edge, and playful magazine styling\"\n      }\n    }\n  ]\n}\n```\n",
     "exampleSubject": "a minimalist matte-black wireless coffee grinder"
   },
   {
@@ -470,7 +476,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Nghệ thuật & Editorial",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/crimson-noir-newsprint-editorial-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/crimson-noir-newsprint-editorial-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/crimson-noir-newsprint-editorial-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Crimson Noir Newsprint Editorial) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -505,7 +511,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Thủ công",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/primary-block-isometric-editorial-poster-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/primary-block-isometric-editorial-poster-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/primary-block-isometric-editorial-poster-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Primary Block Isometric Editorial) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -540,7 +546,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quảng cáo & Ecommerce",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/sunlit-coastal-product-blitz",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/sunlit-coastal-product-blitz/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/sunlit-coastal-product-blitz/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Sunlit Coastal Product Blitz) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -575,7 +581,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Chân dung & Tạp chí",
     "sourceRepo": "VigoZhao/AI-Visual-Prompt-Cookbook",
     "sourceUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook/tree/main/styles/y2k-streetwear-sticker-collage-style",
-    "previewUrl": "https://raw.githubusercontent.com/VigoZhao/AI-Visual-Prompt-Cookbook/main/styles/y2k-streetwear-sticker-collage-style/preview-16x9.jpg",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/VigoZhao/AI-Visual-Prompt-Cookbook@e315c95df45d56ade321ee8723629a8fe387f60c/styles/y2k-streetwear-sticker-collage-style/preview-16x9.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Phong cách ảnh đa nền tảng (Y2K Streetwear Sticker Collage) kèm đầy đủ cấu trúc style.json dùng chung cho GPT Image 2, Midjourney và Nano Banana Pro.",
     "bestFor": [
@@ -610,7 +616,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Chân dung & Tạp chí",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-ameZsuCqj7Px_1-NLwLhj.png",
+    "previewUrl": "/anh-mau/ai-img-case-99.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Black and White Portrait Art) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -642,7 +648,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Nghệ thuật & Minimal",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-pDsaB4o_oiNIjud_j5ypp.png",
+    "previewUrl": "/anh-mau/ai-img-case-98.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Blurred Silhouette Behind Frosted Glass) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -674,7 +680,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Thủ công",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-FpVTUFWK2dhd1GSysOFdh.png",
+    "previewUrl": "/anh-mau/ai-img-case-97.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Cute and Cozy Knitted Doll) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -706,7 +712,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Anime & Figure",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-qVK6fm-fP8a4-LxpaN7Ji.png",
+    "previewUrl": "/anh-mau/ai-img-case-96.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Custom Anime Figure) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -738,7 +744,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Sản phẩm & 3D",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-QCdSAN2IyigyHVVplpXGL.png",
+    "previewUrl": "/anh-mau/ai-img-case-93.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Glass Retexturing) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -770,7 +776,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Social & Viral",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-ZwX4XJBz5BqMcvOXYcen0.png",
+    "previewUrl": "/anh-mau/ai-img-case-92.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Perspective 3D Pop-Out Effect) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -802,7 +808,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Minh họa & Sáng tạo",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-jPX65pFLBMTvzVaCgSjlz.png",
+    "previewUrl": "/anh-mau/ai-img-case-91.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Google Maps to Ancient Treasure Map) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -834,7 +840,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Công nghệ",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-q-57zaITSb7d5Y21Ya6Rk.png",
+    "previewUrl": "/anh-mau/ai-img-case-90.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Branded Mechanical Keycaps) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -866,7 +872,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Icon & Branding",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry--QWzIYAtO7KC3HthhsjH0.png",
+    "previewUrl": "/anh-mau/ai-img-case-89.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Chrome Emoji Pin) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -898,7 +904,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Typography & Poster",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-dk3V0sLLTD9fQW0DM9pxn.png",
+    "previewUrl": "/anh-mau/ai-img-case-87.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Integrating Word Meaning into Letters) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -930,7 +936,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Nghệ thuật & Điện ảnh",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-uWAtByJ544cdR5nBjMM3H.png",
+    "previewUrl": "/anh-mau/ai-img-case-86.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Double Exposure) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -962,7 +968,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Minh họa & Sáng tạo",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-nvAEqaxvslDn-p2hCKbHN.png",
+    "previewUrl": "/anh-mau/ai-img-case-85.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Surreal Interaction Scene) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -994,7 +1000,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Khoa học & Tech",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-ukn_aztzA4yTNGNF1QCTl.png",
+    "previewUrl": "/anh-mau/ai-img-case-83.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Glowing Lines Anatomy Diagram) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1026,7 +1032,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D Isometric",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-xl9zEu7r3VDXO_OZGM1a7.png",
+    "previewUrl": "/anh-mau/ai-img-case-82.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Signature City Weather Forecast) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1058,7 +1064,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Glass",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-_aDii7pr31c7nBC30esLt.png",
+    "previewUrl": "/anh-mau/ai-img-case-81.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (3D Translucent Glass Transformation) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1090,7 +1096,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Tech & Branding",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-Y5nxZct49r5jpDJgeziht.png",
+    "previewUrl": "/anh-mau/ai-img-case-80.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Code Style Business Card) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1122,7 +1128,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Sáng tạo",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-retry-Nc-vAhaIHqHisicziRUQ5.png",
+    "previewUrl": "/anh-mau/ai-img-case-79.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Lego Cityscape (Shanghai Bund)) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1154,7 +1160,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Quà tặng & Cảm xúc",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-tcPJYJqWhSiLBt-KMnuyD.png",
+    "previewUrl": "/anh-mau/ai-img-case-77.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Story Scene in Crystal Ball) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1186,7 +1192,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "3D & Mascot",
     "sourceRepo": "JimmyLv/awesome-nano-banana",
     "sourceUrl": "https://github.com/JimmyLv/awesome-nano-banana",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-8kfas56Jc3-f15O89pzKN.png",
+    "previewUrl": "/anh-mau/ai-img-case-75.jpg",
     "isAnimatedDemo": false,
     "summaryVi": "Ảnh tạo thật bằng AI (Social Media Frame Integration) — chỉ cần thay chủ thể trong dấu ngoặc là AI giữ đúng phong cách.",
     "bestFor": [
@@ -1215,7 +1221,7 @@ export const STYLES: StyleItem[] = [
     "nameVi": "Quay Tay Điện Thoại UGC 9:16 (Affiliate)",
     "nameEn": "Raw Handheld Smartphone UGC 9:16",
     "subCategory": "Affiliate & TikTok/Reels",
-    "previewUrl": "https://bibigpt-apps.chatvid.ai/chatimg/gemini-yAd6PqQMt86VX6Nh1QFCl.png",
+    "previewUrl": "/demos/ai-vid-ugc-handheld-9x16.webp",
     "demoVideoUrl": "/demos/ai-vid-ugc-handheld-9x16.mp4",
     "motionType": "handheld",
     "summaryVi": "Chuẩn vàng Video Affiliate 13–15s: quay tay rung nhẹ tự nhiên, nét sâu rõ sản phẩm, da thật có lỗ chân lông và quán tính vật lý.",
@@ -8561,7 +8567,7 @@ export const STYLES: StyleItem[] = [
     "subCategory": "Phim Tài Liệu & Lịch Sử",
     "sourceRepo": "Moh4696/cinematic-skill",
     "sourceUrl": "https://github.com/Moh4696/cinematic-skill",
-    "previewUrl": "https://raw.githubusercontent.com/Moh4696/cinematic-skill/main/examples/film-cold-open.webp",
+    "previewUrl": "https://cdn.jsdelivr.net/gh/Moh4696/cinematic-skill@bf435561c6203f90f971300efe952b68b5ec3417/examples/film-cold-open.webp",
     "isAnimatedDemo": true,
     "summaryVi": "Phong cách phim tài liệu điện ảnh điều tra/lịch sử dựng hoàn toàn bằng code Python + Skia, tạo chiều sâu thị giác và nhịp kể lôi cuốn không cần render video AI đắt đỏ.",
     "bestFor": [
