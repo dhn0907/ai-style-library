@@ -63,7 +63,7 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
     return (
       <div className={`relative w-full ${ratioClass} overflow-hidden ${pauseClass}`}>
         <div
-          className="w-full h-full flex flex-col justify-between p-4 relative overflow-hidden"
+          className="w-full h-full flex flex-col justify-between p-4 pt-11 relative overflow-hidden"
           style={{ backgroundColor: '#F2EDE3' }}
         >
           {/* Top semantic pills + real-data card */}

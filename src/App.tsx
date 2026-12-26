@@ -23,6 +23,7 @@ import {
   Clock,
   Upload,
   SlidersHorizontal,
+  ChevronRight,
 } from 'lucide-react';
 import type { StyleCategory, StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -190,6 +191,23 @@ export default function App() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const tabsScrollRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
+
+  useEffect(() => {
+    const el = tabsScrollRef.current;
+    if (!el) return;
+    const check = () => {
+      setCanScrollTabsRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    };
+    check();
+    el.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      el.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, []);
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -559,8 +577,12 @@ export default function App() {
               type="text"
               value={query}
               onChange={(e) => {
-                setQuery(e.target.value);
+                const val = e.target.value;
+                setQuery(val);
                 setVisibleCount(PAGE_SIZE);
+                if (val.trim() && window.scrollY > 120) {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
               }}
               placeholder={`Tìm ${allStyles.length} mẫu...`}
               className={`w-full pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
@@ -645,8 +667,9 @@ export default function App() {
       {/* Navigation & Filter Bar */}
       <section className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pt-6 pb-5">
         {/* Single Whisper-Quiet Navigation Strip (Zero stacked dashboard clutter) */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="relative flex-1 min-w-0">
+            <div ref={tabsScrollRef} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pr-8">
             {(
               [
                 { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
@@ -681,6 +704,25 @@ export default function App() {
                 </button>
               );
             })}
+            </div>
+            {canScrollTabsRight && (
+              <div
+                className={`pointer-events-none absolute inset-y-0 right-0 w-12 flex items-center justify-end ${
+                  isDark
+                    ? 'bg-gradient-to-l from-[#070708] via-[#070708]/85 to-transparent'
+                    : 'bg-gradient-to-l from-[#F7F5F0] via-[#F7F5F0]/85 to-transparent'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-label="Cuộn xem thêm danh mục"
+                  onClick={() => tabsScrollRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                  className={`pointer-events-auto w-7 h-7 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">

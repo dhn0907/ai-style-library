@@ -40,17 +40,17 @@ export function TaiMau({ style }: { style: StyleItem }) {
   };
 
   return (
-    <div>
-      <div className="flex gap-2">
+    <div className="min-w-0">
+      <div className="flex flex-wrap gap-2">
         {ds.map((f) => (
           <button
             key={f.loai}
             onClick={() => bam(f)}
             disabled={dang !== null}
-            className="flex-1 px-3 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60 whitespace-nowrap"
+            className="flex-1 min-w-[112px] px-2.5 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-60 whitespace-nowrap"
           >
-            {dang === f.loai ? <LoaderCircle className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-            {NHAN[f.loai]}
+            {dang === f.loai ? <LoaderCircle className="w-3.5 h-3.5 animate-spin shrink-0" /> : <Download className="w-3.5 h-3.5 shrink-0" />}
+            <span>{NHAN[f.loai]}</span>
           </button>
         ))}
       </div>

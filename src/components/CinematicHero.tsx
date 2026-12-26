@@ -55,7 +55,7 @@ export function CinematicHero({
       <div className="max-w-[1680px] mx-auto px-4 sm:px-8 py-4 sm:py-6 lg:py-9">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* LEFT: 100% Clean Editorial Typography (Zero text-over-video clash!) */}
-          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
+          <div className="lg:col-span-6 min-w-0 space-y-3 sm:space-y-4">
             <div
               className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold ${
                 isDark
@@ -118,15 +118,15 @@ export function CinematicHero({
               </button>
             </div>
 
-            {/* Clean 5-Pill Showreel Switcher (Desktop only so mobile jumps straight to gallery!) */}
-            <div className="hidden lg:flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2">
+            {/* Clean 5-Pill Showreel Switcher (Desktop only, wraps cleanly so 04 & 05 are never clipped!) */}
+            <div className="hidden lg:flex flex-wrap items-center gap-1.5 pt-2">
               {featured.map((item, idx) => {
                 const active = idx === activeIdx;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setActiveIdx(idx)}
-                    className={`px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                       active
                         ? isDark
                           ? 'bg-white/15 text-white ring-1 ring-white/25'
@@ -137,7 +137,7 @@ export function CinematicHero({
                     }`}
                   >
                     <span className="font-mono text-[10px] text-[#E5A93C]">0{idx + 1}</span>
-                    <span className="max-w-[130px] truncate">{item.nameVi}</span>
+                    <span className="max-w-[118px] truncate">{item.nameVi}</span>
                   </button>
                 );
               })}

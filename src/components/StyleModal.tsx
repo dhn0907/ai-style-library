@@ -100,11 +100,14 @@ export function StyleModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-6xl bg-[#0C0D10] border border-white/12 rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] grid grid-cols-1 lg:grid-cols-12"
+        role="dialog"
+        aria-modal="true"
+        aria-label={style.nameVi}
+        className="w-full max-w-6xl bg-[#0C0D10] border border-white/12 rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-y-auto lg:overflow-hidden my-auto max-h-[92vh] grid grid-cols-1 lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Cinematic Preview Stage */}
-        <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[260px] lg:min-h-[560px]">
+        <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[210px] lg:min-h-[560px]">
           <div className="w-full">
             <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
           </div>
@@ -138,8 +141,8 @@ export function StyleModal({
           )}
         </div>
 
-        {/* Right: Scrollable Studio Console */}
-        <div ref={thanRef} className="lg:col-span-6 p-4 sm:p-6 overflow-y-auto max-h-[60vh] lg:max-h-[92vh] space-y-5">
+        {/* Right: Scrollable Studio Console (natural single scroll on mobile, independent scroll on desktop) */}
+        <div ref={thanRef} className="lg:col-span-6 p-4 sm:p-6 lg:overflow-y-auto lg:max-h-[92vh] space-y-5 min-w-0">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 min-w-[240px]">
@@ -279,41 +282,41 @@ export function StyleModal({
             <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 pb-2.5 mb-3.5">
               <button
                 onClick={() => setActiveTab('builder')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'builder' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <Wand2 className="w-3.5 h-3.5" />
-                Ghép Prompt nhanh
+                Ghép Prompt
               </button>
               <button
                 onClick={() => setActiveTab('studio')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'studio'
                     ? 'bg-[#E5A93C] text-black'
                     : 'bg-[#E5A93C]/15 text-[#F5C563] hover:bg-[#E5A93C]/25 border border-[#E5A93C]/30'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                Tạo ảnh thật ngay
+                Tạo ảnh ngay
               </button>
               <button
                 onClick={() => setActiveTab('prompt')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'prompt' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                Prompt gốc & Từ khóa
+                Prompt gốc
               </button>
               <button
                 onClick={() => setActiveTab('md')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold flex items-center gap-1.5 transition cursor-pointer ${
                   activeTab === 'md' ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <FileCode2 className="w-3.5 h-3.5" />
-                STYLE.md (Cho Claude / Agent)
+                STYLE.md
               </button>
             </div>
 
