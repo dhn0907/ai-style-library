@@ -9,11 +9,12 @@ interface Props {
   muted?: boolean;
   khung?: string;
   vuaKhung?: boolean;
+  phong?: { phu: boolean; tai: boolean };
 }
 
-export function StylePreview({ style, tall = false, playing = true, muted = true, khung, vuaKhung }: Props) {
+export function StylePreview({ style, tall = false, playing = true, muted = true, khung, vuaKhung, phong }: Props) {
   // 1. CLIP HOẶC ẢNH THẬT
-  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} khung={khung} vuaKhung={vuaKhung} />;
+  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} khung={khung} vuaKhung={vuaKhung} phong={phong} />;
 
   const ratioClass = khung ?? (tall ? (style.customDemo ? 'h-64 sm:h-80' : 'aspect-video max-h-[50vh]') : 'aspect-[16/10]');
   const badgePos = tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3';

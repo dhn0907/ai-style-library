@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import {
   Search,
   Copy,
@@ -29,6 +29,7 @@ import {
   Map as MapIcon,
   ArrowUp,
   ScanSearch,
+  GalleryVertical,
 } from 'lucide-react';
 import type { StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -39,7 +40,7 @@ import { timKiem } from './utils/search';
 import { xepMuc, xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
-import { chuyenChiTiet, ghiNoiMo, hienLanLuot, kieuCuon } from './utils/chuyenDong';
+import { chuyenChiTiet, dongPhong, ghiNoiMo, hienLanLuot, kieuCuon } from './utils/chuyenDong';
 import { registerWebMcpTools } from './utils/webmcp';
 import {
   fetchCommunityState,
@@ -61,9 +62,19 @@ import { BrandKitBar } from './components/BrandKitBar';
 import { VideoSubmitModal } from './components/VideoSubmitModal';
 import { VisualLensModal } from './components/VisualLensModal';
 import { CinematicHero } from './components/CinematicHero';
+import { DungLuoi } from './components/HinhMau';
+import type { PhongChieuProps } from './components/PhongChieu';
 import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
 import { NHOM_NHU_CAU, nhomNhuCau, tenNhomNhuCau, type NhomNhuCau } from './data/nhom-nhu-cau';
 import GAN_GIONG from 'virtual:gan-giong';
+
+/** Phòng chiếu tải riêng khi cần. Tải hỏng (mất mạng, web vừa cập nhật) thì báo rồi đóng, không làm sập trang. */
+const taiPhong = () => import('./components/PhongChieu');
+function PhongHong({ onLoi }: PhongChieuProps) {
+  useEffect(onLoi, []);
+  return null;
+}
+const PhongChieu = lazy<ComponentType<PhongChieuProps>>(() => taiPhong().catch(() => ({ default: PhongHong })));
 
 type FilterTab = 'all' | 'fav' | NhomNhuCau;
 type DangLoc = 'all' | 'video' | 'anh';
@@ -101,6 +112,7 @@ const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 30;
 const LINK_PREFIX = '#/mau/';
 const SO_PREFIX = '#/so-sanh/';
+const PHONG = '#/phong-chieu';
 
 /** Mẫu đã cất vì trùng kiểu thì dùng mẫu giữ lại, để link và mục yêu thích cũ vẫn chạy. */
 const mauGiu = (id: string) => GIONG[id] ?? id;
@@ -114,7 +126,7 @@ function idTuLink(): string | null {
       return null;
     }
   }
-  if (location.hash.startsWith(SO_PREFIX)) return null;
+  if (location.hash.startsWith(SO_PREFIX) || location.hash.startsWith(PHONG)) return null;
   const sp = new URLSearchParams(location.search);
   return mauGiu(sp.get('style') ?? '') || null;
 }
@@ -128,6 +140,18 @@ function soTuLink(): string[] | null {
     return [];
   }
 }
+
+/** Phòng chiếu đang mở ở mẫu nào (vd #/phong-chieu/id1). Chỉ #/phong-chieu thì trả về chuỗi trống: từ mẫu đầu. */
+function phongTuLink(): string | null {
+  const [, id] = new RegExp(`^${PHONG}(?:/(.*))?$`).exec(location.hash) ?? [null, null];
+  if (id === null) return null;
+  try {
+    return mauGiu(decodeURIComponent(id ?? ''));
+  } catch {
+    return '';
+  }
+}
+const coTrangMo = () => Boolean(idTuLink() || soTuLink()) || phongTuLink() !== null;
 
 function docSharedKitTuUrl(): { kitIds: string[] | null; initialMix: { primaryId: string; secondaryId: string; ratio: number } | null } {
   const sp = new URLSearchParams(location.search);
@@ -184,10 +208,13 @@ export default function App() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(idTuLink);
   const [soIds, setSoIds] = useState<string[] | null>(soTuLink);
+  const [phong, setPhong] = useState<string | null>(phongTuLink);
+  // Mở từ link hoặc từ chi tiết thì Phòng chiếu hiện luôn, không mờ dần từ lưới thẻ
+  const phongNgay = useRef(phong !== null);
   const [dangChon, setDangChon] = useState(false);
   const [chon, setChon] = useState<string[]>([]);
   const dangDong = useRef(false);
-  const dangMo = useRef({ open: openId, so: soIds });
+  const dangMo = useRef<{ open: string | null; so: string[] | null; phong: string | null }>({ open: openId, so: soIds, phong });
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
   const [showVisualLens, setShowVisualLens] = useState(false);
@@ -339,19 +366,19 @@ export default function App() {
 
   // Mỗi mẫu có link riêng. Mở thẳng từ link thì chèn trang thư viện vào trước để nút Back đóng chi tiết.
   useEffect(() => {
-    if ((idTuLink() || soTuLink()) && !history.state?.moChiTiet) {
+    if (coTrangMo() && !history.state?.moChiTiet) {
       const link = location.href;
       history.replaceState(null, '', linkGoc());
-      history.pushState({ moChiTiet: true }, '', link);
+      themTrang(link);
     }
     const dongBo = () => {
       dangDong.current = false;
       const cu = dangMo.current;
-      const [open, so] = [idTuLink(), soTuLink()];
+      const moi = { open: idTuLink(), so: soTuLink(), phong: phongTuLink() };
       // Một lần Back phát cả popstate lẫn hashchange: chỉ chuyển cảnh cho lần đầu
-      if (open === cu.open && so?.join() === cu.so?.join()) return;
-      const dong = !open && !so;
-      doiTrang(dong ? 'dong' : 'mo', dong ? cu.open : null, open, so);
+      if (moi.open === cu.open && moi.so?.join() === cu.so?.join() && moi.phong === cu.phong) return;
+      const dong = !moi.open && !moi.so && moi.phong === null;
+      doiTrang(dong ? 'dong' : 'mo', dong ? cu.open : null, moi);
     };
     window.addEventListener('popstate', dongBo);
     window.addEventListener('hashchange', dongBo);
@@ -361,33 +388,64 @@ export default function App() {
     };
   }, []);
 
-  /** Đổi giữa thư viện, chi tiết và so sánh. Ghi ngay `dangMo` vì state chỉ đổi sau khi chuyển cảnh bắt đầu, trong lúc đó người dùng có thể đã bấm Esc. */
-  const doiTrang = (kieu: 'mo' | 'dong', hinhCua: string | null, open: string | null, so: string[] | null) => {
-    dangMo.current = { open, so };
-    chuyenChiTiet(kieu, hinhCua, () => {
+  /** Mở thêm một lớp. `sau` là số lần Back để về thư viện. */
+  const themTrang = (link: string) => history.pushState({ moChiTiet: true, sau: (history.state?.sau ?? 0) + 1 }, '', link);
+
+  /** Đổi giữa thư viện, chi tiết, so sánh và Phòng chiếu. Ghi ngay `dangMo` vì state chỉ đổi sau khi chuyển cảnh bắt đầu, trong lúc đó người dùng có thể đã bấm Esc. */
+  const doiTrang = (kieu: 'mo' | 'dong', hinhCua: string | null, moi: { open?: string | null; so?: string[] | null; phong?: string | null }) => {
+    const { open = null, so = null, phong = null } = moi;
+    const cu = dangMo.current;
+    dangMo.current = { open, so, phong };
+    const doi = () => {
       setOpenId(open);
       setSoIds(so);
-    });
+      setPhong(phong);
+    };
+    if (phong !== null) {
+      phongNgay.current = cu.open !== null;
+      doi();
+    } else if (cu.phong !== null && kieu === 'dong') dongPhong(doi);
+    else chuyenChiTiet(kieu, hinhCua, doi);
   };
 
   /** `tu`: hình vừa bấm, để nó phóng thành hình trong trang chi tiết. */
   const openDetail = (id: string, tu?: HTMLElement | null) => {
-    history.pushState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
+    themTrang(LINK_PREFIX + encodeURIComponent(id));
     ghiNoiMo(id, tu ?? null);
-    doiTrang('mo', tu ? id : null, id, null);
+    doiTrang('mo', tu ? id : null, { open: id });
   };
 
   // Từ chi tiết sang mẫu gần giống: thay địa chỉ chứ không chồng thêm, để một lần Back hoặc Đóng là về nơi đã mở
   const doiChiTiet = (id: string) => {
-    history.replaceState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
-    dangMo.current = { open: id, so: null };
+    history.replaceState(history.state, '', LINK_PREFIX + encodeURIComponent(id));
+    dangMo.current = { open: id, so: null, phong: null };
     setOpenId(id);
   };
 
   const moSoSanh = (ids: string[]) => {
-    history.pushState({ moChiTiet: true }, '', SO_PREFIX + ids.map(encodeURIComponent).join(','));
-    doiTrang('mo', null, null, ids);
+    themTrang(SO_PREFIX + ids.map(encodeURIComponent).join(','));
+    doiTrang('mo', null, { so: ids });
     setToastMsg(null);
+  };
+
+  /** Mở Phòng chiếu ở mẫu `id`, không ghi thì từ mẫu đầu danh sách đang xem. */
+  const moPhongChieu = (id = '') => {
+    themTrang(PHONG + (id && '/' + encodeURIComponent(id)));
+    doiTrang('mo', null, { phong: id });
+  };
+
+  // Lướt sang mẫu khác chỉ thay địa chỉ, để một lần Back là ra khỏi Phòng chiếu
+  const doiMauPhong = (id: string) => {
+    if (dangMo.current.phong === null || dangDong.current) return;
+    history.replaceState(history.state, '', `${PHONG}/${encodeURIComponent(id)}`);
+    dangMo.current.phong = id;
+  };
+
+  const veThuVien = () => {
+    const sau = history.state?.sau ?? 0;
+    if (sau < 2 || dangDong.current) return closeDetail();
+    dangDong.current = true;
+    history.go(-sau);
   };
 
   const doiChon = (id: string) => {
@@ -402,20 +460,21 @@ export default function App() {
   };
 
   const closeDetail = () => {
-    if ((!idTuLink() && !soTuLink()) || dangDong.current) return;
+    if (!coTrangMo() || dangDong.current) return;
     if (history.state?.moChiTiet) {
       dangDong.current = true; // back() chạy trễ, chặn bấm đóng hai lần
       history.back();
     } else {
       history.replaceState(null, '', linkGoc());
-      doiTrang('dong', dangMo.current.open, null, null);
+      doiTrang('dong', dangMo.current.open, {});
     }
   };
 
   // Keyboard shortcut: "/" or Cmd/Ctrl+K focuses search
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA')) {
+      // Phòng chiếu che kín trang: không đưa tiêu điểm vào ô tìm phía sau
+      if (dangMo.current.phong === null && ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA'))) {
         e.preventDefault();
         searchInputRef.current?.focus();
       }
@@ -450,6 +509,19 @@ export default function App() {
       closeDetail();
     }
   }, [openId, selectedStyle]);
+
+  useEffect(() => {
+    if (phong && !allStyles.some((s) => s.id === phong)) {
+      showToast(phong in TAM_AN ? 'Mẫu này đang tạm ẩn, chờ có demo đúng' : 'Không tìm thấy mẫu trong link này');
+      closeDetail();
+    }
+  }, [phong]);
+
+  // Trang rảnh thì tải sẵn mã Phòng chiếu, để bấm là mở ngay
+  useEffect(() => {
+    const hen = setTimeout(() => void taiPhong().catch(() => {}), 4000);
+    return () => clearTimeout(hen);
+  }, []);
 
   const theoId = useMemo(() => new Map(allStyles.map((s) => [s.id, s])), [allStyles]);
   const layMau = (ids: string[]) => ids.map((id) => theoId.get(id)).filter((s): s is StyleItem => Boolean(s));
@@ -500,6 +572,14 @@ export default function App() {
     }
     return timKiem(xep, queryLuoi);
   }, [userStyles, allStyles, tab, dangFilter, khungFilter, queryLuoi, favs, sharedKitIds, activeKitStyles]);
+
+  // Danh sách đang xem lúc mở một mẫu: giữ nguyên tới khi về thư viện, để bỏ tim hay đổi gì đó không làm nhảy thứ tự
+  const dsXem = useRef(filteredStyles);
+  if (!openId && !soIds && phong === null) dsXem.current = filteredStyles;
+  const dsPhong = useMemo(() => {
+    const mau = phong ? theoId.get(phong) : undefined;
+    return mau && !dsXem.current.includes(mau) ? [mau, ...dsXem.current] : dsXem.current;
+  }, [phong, theoId]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
   const hasMoreStyles = filteredStyles.length > visibleCount;
@@ -579,6 +659,11 @@ export default function App() {
     } catch {
       showToast('Trình duyệt chặn copy, hãy mở mẫu rồi chép tay');
     }
+  };
+
+  const copyMau = (e: React.MouseEvent, s: StyleItem) => {
+    recordUse(s.id);
+    quickCopy(e, copyChoAi(s, location.origin, !laTuThem(s.id)), `prompt-${s.id}`, `cho AI: ${s.nameVi}`);
   };
 
   const exportUserStyles = () => {
@@ -676,10 +761,7 @@ export default function App() {
                       {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
                     </button>
                     <button
-                      onClick={(e) => {
-                        recordUse(item.id);
-                        quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
-                      }}
+                      onClick={(e) => copyMau(e, item)}
                       className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
                         copiedId === `prompt-${item.id}`
                           ? 'nut-xong bg-emerald-700 text-white'
@@ -856,7 +938,7 @@ export default function App() {
         <CinematicHero
           allStyles={allStyles}
           isDark={isDark}
-          tamDung={Boolean(openId || soIds || showAddModal || showVideoSubmit || showVisualLens || showConnectAi)}
+          tamDung={Boolean(openId || soIds || phong !== null || showAddModal || showVideoSubmit || showVisualLens || showConnectAi)}
           onOpenStyle={openDetail}
           onOpenVisualLens={() => setShowVisualLens(true)}
           onOpenVideoSubmit={() => setShowVideoSubmit(true)}
@@ -921,6 +1003,18 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              data-mo-phong
+              onClick={() => moPhongChieu()}
+              onPointerEnter={() => void taiPhong().catch(() => {})}
+              disabled={!filteredStyles.length}
+              title="Xem toàn màn hình, lướt từng mẫu"
+              className={`hidden sm:flex px-3.5 py-1.5 rounded-full text-xs font-semibold items-center gap-1.5 whitespace-nowrap transition cursor-pointer disabled:opacity-40 disabled:cursor-default ${
+                isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
+              }`}
+            >
+              <GalleryVertical className="w-3.5 h-3.5" /> Phòng chiếu
+            </button>
             <button
               onClick={() => setShowFilters((v) => !v)}
               aria-expanded={showFilters}
@@ -1028,7 +1122,7 @@ export default function App() {
         ) : (
           <>
             {/* True-Ratio Pinterest / Cosmos.so Masonry Wall */}
-            {luoi}
+            <DungLuoi.Provider value={phong !== null}>{luoi}</DungLuoi.Provider>
 
             {/* Pinterest-style Infinite Scroll Sentinel */}
             {hasMoreStyles ? (
@@ -1062,7 +1156,7 @@ export default function App() {
       </main>
 
       {/* Floating Back-to-Top button while endless-scrolling */}
-      {showBackToTop && !openId && !soIds && (
+      {showBackToTop && !openId && !soIds && phong === null && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: kieuCuon() })}
           aria-label="Lên đầu trang"
@@ -1077,9 +1171,22 @@ export default function App() {
         </button>
       )}
 
+      {/* Điện thoại: lối vào Phòng chiếu luôn trong tầm ngón cái */}
+      {!dangChon && !openId && !soIds && phong === null && filteredStyles.length > 0 && (
+        <button
+          data-mo-phong
+          onClick={() => moPhongChieu()}
+          className={`sm:hidden fixed z-30 left-1/2 -translate-x-1/2 bottom-[max(1.25rem,env(safe-area-inset-bottom))] h-11 px-5 rounded-full text-[13px] font-semibold flex items-center gap-2 whitespace-nowrap shadow-xl cursor-pointer ${
+            isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'
+          }`}
+        >
+          <GalleryVertical className="w-4 h-4" /> Phòng chiếu
+        </button>
+      )}
+
       {/* Subtle Floating Copy Toast */}
       {toastMsg && (
-        <div className={`fixed ${dangChon && !soIds ? 'bottom-24' : 'bottom-6'} left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2`}>
+        <div className={`fixed ${phong !== null ? 'top-[calc(env(safe-area-inset-top)+4.25rem)]' : dangChon && !soIds ? 'bottom-24' : 'bottom-20 sm:bottom-6'} left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#141413] text-white text-xs font-semibold shadow-2xl border border-white/15 flex items-center gap-2`}>
           <Check className="w-3.5 h-3.5 text-emerald-400" />
           <span>{toastMsg}</span>
         </div>
@@ -1102,6 +1209,7 @@ export default function App() {
         ganGiong={openId ? layMau(GAN_GIONG[openId] ?? []) : []}
         onMoMau={doiChiTiet}
         onSoSanh={moSoSanh}
+        onPhongChieu={moPhongChieu}
       />
       {dangChon && !openId && mauSoSanh.length < 2 && (
         <ThanhSoSanh chon={layMau(chon)} isDark={isDark} onBo={doiChon} onXem={() => moSoSanh(chon)} onThoat={thoatChon} />
@@ -1110,13 +1218,32 @@ export default function App() {
         <KhungSoSanh
           mau={mauSoSanh}
           copiedId={copiedId}
-          onCopy={(e, s) => {
-            recordUse(s.id);
-            quickCopy(e, copyChoAi(s, location.origin, !laTuThem(s.id)), `prompt-${s.id}`, `cho AI: ${s.nameVi}`);
-          }}
+          onCopy={copyMau}
           onChiTiet={openDetail}
           onClose={closeDetail}
         />
+      )}
+      {phong !== null && dsPhong.length > 0 && (
+        <Suspense fallback={phongNgay.current ? <div className="fixed inset-0 z-50 bg-[#09090B]" /> : null}>
+          <PhongChieu
+            key={phong}
+            ds={dsPhong}
+            batDau={phong}
+            hienNgay={phongNgay.current}
+            favs={favs}
+            copiedId={copiedId}
+            onTim={toggleFav}
+            onCopy={copyMau}
+            onChiTiet={openDetail}
+            onDoi={doiMauPhong}
+            onDong={closeDetail}
+            onVeThuVien={veThuVien}
+            onLoi={() => {
+              showToast('Chưa tải được Phòng chiếu, hãy tải lại trang');
+              closeDetail();
+            }}
+          />
+        </Suspense>
       )}
       <VisualLensModal
         open={showVisualLens}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Columns3, Flame, Plus } from 'lucide-react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Columns3, GalleryVertical, Flame, Plus } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { tenNhomNhuCau } from '../data/nhom-nhu-cau';
 import { StylePreview } from './StylePreview';
@@ -21,6 +21,7 @@ interface Props {
   ganGiong: StyleItem[];
   onMoMau: (id: string) => void;
   onSoSanh: (ids: string[]) => void;
+  onPhongChieu: (id: string) => void;
   stat?: StyleStat;
   hasVoted: boolean;
   onUpvote: (id: string) => void;
@@ -40,6 +41,7 @@ export function StyleModal({
   ganGiong,
   onMoMau,
   onSoSanh,
+  onPhongChieu,
   stat,
   hasVoted,
   onUpvote,
@@ -130,6 +132,14 @@ export function StyleModal({
             <X className="w-4 h-4" />
           </button>
 
+          <button
+            onClick={() => onPhongChieu(style.id)}
+            aria-label="Xem trong Phòng chiếu"
+            className="absolute bottom-2 left-1.5 sm:bottom-3 sm:left-3 z-30 w-9 h-9 sm:w-auto sm:h-auto justify-center sm:px-3 sm:py-1.5 rounded-full sm:rounded-lg bg-black/80 hover:bg-black text-white text-xs font-semibold border border-white/20 flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <GalleryVertical className="w-3.5 h-3.5" />
+            <span className="sr-only sm:not-sr-only">Phòng chiếu</span>
+          </button>
           {hasPauseControl && (
             <div className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-3 z-30 flex flex-col sm:flex-row items-center gap-2">
               {style.demoVideoUrl && !style.khongTieng && (

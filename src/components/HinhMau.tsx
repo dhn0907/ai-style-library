@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { ExternalLink, LoaderCircle, Play, RotateCw } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { TI_LE } from '../data/ti-le-hinh';
@@ -12,7 +12,12 @@ interface Props {
   khung?: string;
   /** Khung thẻ đã đúng tỉ lệ hình (xem ti-le-hinh.ts): hình lấp đầy khung, không cần nền mờ. */
   vuaKhung?: boolean;
+  /** Trong Phòng chiếu: lấp đầy khung bao ngoài, không nền, không nhãn; `phu` là phủ kín, `tai` là được tải clip. */
+  phong?: { phu: boolean; tai: boolean };
 }
+
+/** Phòng chiếu đang che kín trang: mọi clip trên lưới thẻ dừng lại. */
+export const DungLuoi = createContext(false);
 
 type TrangThai = 'cho' | 'xong' | 'loi';
 
@@ -47,13 +52,14 @@ function useViTri(luonXem: boolean) {
 }
 
 /** Ảnh bìa nhẹ hiện trước, clip hoặc ảnh lớn chồng lên khi đã tải; luôn có dòng trạng thái khi chưa có hình. */
-export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung = false }: Props) {
-  const { ref, gan, trong } = useViTri(tall);
+export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung = false, phong }: Props) {
+  const { ref, gan, trong } = useViTri(tall || Boolean(phong));
+  const dungLuoi = useContext(DungLuoi);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const biaRef = useRef<HTMLImageElement | null>(null);
-  const clipUrl = (tall && style.clipDayDu) || style.demoVideoUrl || '';
+  const clipUrl = ((tall || phong) && style.clipDayDu) || style.demoVideoUrl || '';
   const biaUrl = style.biaUrl || style.previewUrl;
-  const anhLon = tall && !clipUrl && style.previewUrl !== biaUrl ? style.previewUrl : '';
+  const anhLon = (tall || phong) && !clipUrl && style.previewUrl !== biaUrl ? style.previewUrl : '';
 
   const [bia, setBia] = useState<TrangThai>('cho');
   const [chinh, setChinh] = useState<TrangThai>('cho');
@@ -67,7 +73,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   }, []);
 
   // Bìa xong (hoặc hỏng) mới tải clip, để mọi thẻ có hình trước. Rời xa thì gỡ clip cho nhẹ máy và mạng.
-  const taiClip = Boolean(clipUrl) && gan && (!biaUrl || bia !== 'cho');
+  const taiClip = Boolean(clipUrl) && gan && (!phong || phong.tai) && (!biaUrl || bia !== 'cho');
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !taiClip) return;
@@ -83,9 +89,15 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
     const v = videoRef.current;
     if (!v || !taiClip) return;
     v.muted = muted;
-    if (playing && trong) v.play().catch(() => {});
-    else v.pause();
-  }, [taiClip, playing, muted, trong, lan]);
+    if (playing && trong && !dungLuoi) {
+      v.play().catch((e: DOMException) => {
+        // Trình duyệt không cho tự phát có tiếng: phát không tiếng, còn hơn đứng hình
+        if (e.name !== 'NotAllowedError' || v.muted) return;
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    } else v.pause();
+  }, [taiClip, playing, muted, trong, lan, dungLuoi]);
 
   const thuLai = (e: MouseEvent) => {
     e.stopPropagation();
@@ -104,11 +116,11 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   const tiLe = ratio ?? 16 / 9;
   const khung = tall ? { aspectRatio: tiLe, width: `min(100%, calc(${tiLe < 1 ? 56 : 50}vh * ${tiLe}))`, marginInline: 'auto' } : undefined;
   // Hình dọc trên thẻ ngang: hiện trọn khung trên nền bìa làm mờ để không cắt mất đầu người
-  const docTrenThe = !tall && !vuaKhung && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
-  const fit = !vuaKhung && (tall || khungSo || docTrenThe) ? 'object-contain' : 'object-cover';
+  const docTrenThe = !tall && !phong && !vuaKhung && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
+  const fit = phong ? (phong.phu ? 'object-cover' : 'object-contain') : !vuaKhung && (tall || khungSo || docTrenThe) ? 'object-contain' : 'object-cover';
   const lop = `hinh-vao absolute inset-0 w-full h-full ${fit}`;
   const motion =
-    tall || clipUrl
+    tall || phong || clipUrl
       ? ''
       : style.category === 'video'
         ? { handheld: 'anim-handheld', stopmotion: 'anim-stopmotion', kenburns: 'anim-kenburns', lightsweep: 'anim-kenburns' }[style.motionType ?? 'kenburns']
@@ -129,7 +141,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   );
 
   return (
-    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${khungSo ?? (tall ? '' : 'aspect-[16/10]')} overflow-hidden bg-neutral-900 ${playing ? '' : 'anim-paused'}`} style={khung}>
+    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${phong ? 'h-full' : `${khungSo ?? (tall ? '' : 'aspect-[16/10]')} bg-neutral-900`} overflow-hidden ${playing ? '' : 'anim-paused'}`} style={khung}>
       {docTrenThe && bia === 'xong' && <img src={biaUrl} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60" />}
       {biaUrl && (
         <img
@@ -138,7 +150,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
           ref={biaRef}
           src={biaUrl}
           alt={style.nameVi}
-          loading={tall ? 'eager' : 'lazy'}
+          loading={tall || phong ? 'eager' : 'lazy'}
           onLoad={(e) => {
             setBia('xong');
             const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
@@ -170,31 +182,31 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
         />
       )}
 
-      {style.category === 'video' && style.motionType === 'lightsweep' && !clipUrl && coHinh && (
+      {style.category === 'video' && style.motionType === 'lightsweep' && !clipUrl && coHinh && !phong && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent anim-lightsweep" />
         </div>
       )}
 
       {trangThai === 'cho' && (
-        <div role="status" className="absolute inset-0 flex items-center justify-center gap-2 bg-neutral-900 text-xs font-medium text-white/80 pointer-events-none">
+        <div role="status" className={`absolute inset-0 flex items-center justify-center gap-2 ${phong ? '' : 'bg-neutral-900'} text-xs font-medium text-white/80 pointer-events-none`}>
           <LoaderCircle className="w-4 h-4 animate-spin" /> Đang tải demo
         </div>
       )}
       {trangThai === 'loi' && (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-neutral-900 text-xs text-white/85">
+        <div role="status" className={`absolute inset-0 flex flex-col items-center justify-center gap-2.5 ${phong ? '' : 'bg-neutral-900'} text-xs text-white/85`}>
           <span className="font-medium">Không tải được demo</span>
           <span className="flex flex-wrap justify-center gap-2 px-3">{hanhDong}</span>
         </div>
       )}
       {/* Còn bìa mà clip hoặc ảnh lớn hỏng: báo gọn, không che hình */}
       {trangThai === 'xong' && chinh === 'loi' && (
-        <div role="status" className={`absolute z-10 ${tall ? 'top-14' : 'bottom-2'} inset-x-2 mx-auto w-fit max-w-[calc(100%-1rem)] flex flex-wrap items-center justify-center gap-1.5 p-1 pl-2.5 rounded-xl bg-black/80 text-[11px] text-white`}>
+        <div role="status" className={`absolute z-10 ${tall || phong ? 'top-14' : 'bottom-2'} inset-x-2 mx-auto w-fit max-w-[calc(100%-1rem)] flex flex-wrap items-center justify-center gap-1.5 p-1 pl-2.5 rounded-xl bg-black/80 text-[11px] text-white`}>
           Không tải được {clipUrl ? 'clip' : 'ảnh lớn'} {hanhDong}
         </div>
       )}
 
-      {coHinh && (clipUrl || style.isAnimatedDemo) && (
+      {coHinh && !phong && (clipUrl || style.isAnimatedDemo) && (
         <div className={tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3'}>
           <span data-nhan className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             {clipUrl && chinh === 'xong' ? (

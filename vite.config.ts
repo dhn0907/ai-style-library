@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { STYLES } from './src/data/library'
 import { tinhGanGiong } from './src/utils/ganGiong'
+import { fileBia, lanLuot, mauChinh } from './scripts/lib/hinh-bia.mjs'
 
 /** Đưa styles/<id>/STYLE.md lên web để link trong "Copy cho AI" mở được. */
 function styleMd(): Plugin {
@@ -39,6 +40,23 @@ function ganGiong(): Plugin {
   }
 }
 
+/** Màu chính của từng mẫu, lấy từ ảnh bìa trong kho: 3 chữ số hex mỗi mẫu, nối liền theo thứ tự STYLES. Không đọc được thì để "---". */
+function mauHinh(): Plugin {
+  const ten = 'virtual:mau-hinh'
+  return {
+    name: 'mau-hinh',
+    resolveId: (id) => (id === ten ? '\0' + ten : undefined),
+    async load(id) {
+      if (id !== '\0' + ten) return
+      const mau = await lanLuot(STYLES, async (s) => {
+        const f = fileBia(s)
+        return f ? (await mauChinh(f)).map((x) => Math.round(x / 17).toString(16)).join('') : '---'
+      })
+      return `export default ${JSON.stringify(mau.join(''))}`
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), styleMd(), ganGiong()],
+  plugins: [react(), tailwindcss(), styleMd(), ganGiong(), mauHinh()],
 })

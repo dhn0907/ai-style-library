@@ -14,7 +14,7 @@ import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 const anh = path.resolve(process.argv[2] || tmp('asl-anh-'));
 fs.mkdirSync(anh, { recursive: true });
 // Mỗi đợt kiểm có 70 giây
-gioiHan(70 * (process.env.DOT?.split(',').length ?? 5));
+gioiHan(70 * (process.env.DOT?.split(',').length ?? 6));
 
 let dat = 0;
 const hong = [];
@@ -79,7 +79,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
     await nghi(40);
   };
   const phim = async (key) => {
-    for (const type of ['keyDown', 'keyUp']) await c('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: 27 });
+    for (const type of ['keyDown', 'keyUp']) await c('Input.dispatchKeyEvent', { type, key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: { Escape: 27, Tab: 9, ' ': 32, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39 }[key] });
     await nghi(150);
   };
   const chup = async (f) => {
@@ -600,6 +600,161 @@ async function giamChuyenDong() {
   p.xong();
 }
 
+/** Phòng chiếu: mở, lướt bằng ngón tay, con lăn, phím; một clip chạy, tối đa 3 mẫu được dựng; tim, copy, Back, hết danh sách. */
+const PHONG = `$('[data-phong-mau]:not([inert])')`;
+const MAU_PHONG = `${PHONG}?.dataset.phongMau`;
+async function phongChieu(w, h, dark) {
+  const p = await trang(`phòng chiếu ${w}`, base + '/', { w, h, dark });
+  const dt = w < 500;
+  const dsNhom = xepMuc(mauNhom('Bán hàng')).map((s) => s.id);
+  const o = async (i, ten) => p.doi(`${MAU_PHONG}===${JSON.stringify(dsNhom[i])}`, `mẫu thứ ${i + 1} (${ten})`, 2500);
+  const vuot = async (dx, dy) => {
+    const [x, y] = [w / 2, h / 2];
+    await p.c('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 6; i++) await p.c('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * i) / 6, y: y + (dy * i) / 6 }] }), await nghi(16);
+    await p.c('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const lan = (deltaY) => p.c('Input.dispatchMouseEvent', { type: 'mouseWheel', x: w / 2, y: h / 2, deltaX: 0, deltaY });
+  const nhip = async (ten) => {
+    const d = await p.js(`return{mau:$$('[data-phong-mau]').length,chay:$$('video').filter(v=>!v.paused).length,src:$$('[data-phong-chieu] video[src]').length}`);
+    ok(d.mau <= 3 && d.chay <= 1 && d.src <= 2, `phòng chiếu ${w}: ${ten} ${JSON.stringify(d)}`);
+  };
+  await p.js(tab('Bán hàng') + `scrollTo(0,500);$$('[data-mo-phong]').find(b=>b.offsetWidth).click()`);
+  await o(0, 'mở từ trang đầu');
+  await p.doi(`location.hash==='#/phong-chieu/${dsNhom[0]}'`, 'địa chỉ ghi mẫu đang xem');
+  ok(await p.js(`return $('[data-phong-chieu]').contains(document.activeElement)&&$('[data-goi-y]').textContent.includes(${dt} ? 'Vuốt lên' : 'Lăn chuột')&&$('[data-phong-so]').textContent==='1 / ${dsNhom.length}'`), `phòng chiếu ${w}: tiêu điểm, gợi ý, số thứ tự lúc mở`);
+  await nhip('vừa mở');
+  await p.chup(`phong-chieu-${w}-${dark ? 'toi' : 'sang'}.png`);
+  if (dt) {
+    await vuot(0, -60 * 5);
+    await o(1, 'vuốt lên');
+    await vuot(0, -10);
+    await vuot(-200, 20);
+    await nghi(450);
+    await o(1, 'chạm nhẹ hay vuốt ngang thì đứng yên');
+    await vuot(0, 300);
+    await o(0, 'vuốt xuống');
+    await vuot(0, 300);
+    await nghi(450);
+    await o(0, 'mẫu đầu không lùi được nữa');
+    ok(await p.js(`const r=${PHONG}.getBoundingClientRect();return Math.abs(r.top)<1&&Math.abs(r.height-innerHeight)<1`), `phòng chiếu ${w}: mẫu dính đúng một màn hình`);
+  } else {
+    // Bàn di: một cú vuốt kèm đuôi quán tính nhỏ dần chỉ sang một mẫu
+    for (const d of [4, 18, 60, 110, 140, 120, 100, 84, 70, 60, 52, 45, 40, 40, 34, 30, 26, 22, 19, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 2, 1, 1]) await lan(d), await nghi(22);
+    await o(1, 'một cú vuốt bàn di');
+    await nghi(300);
+    await lan(120);
+    await o(2, 'một nấc con lăn');
+    await nghi(600);
+    await lan(-120);
+    await o(1, 'lăn ngược');
+    await p.phim('ArrowUp');
+    await o(0, 'phím lên');
+    await nghi(300);
+  }
+  ok(await p.js(`return !$('[data-goi-y]')`), `phòng chiếu ${w}: gợi ý mất sau lần lướt đầu`);
+  // Hai chục lượt phím: luôn tối đa 3 mẫu, một clip
+  for (let i = 1; i <= 12; i++) {
+    await p.phim('ArrowDown');
+    await o(i, 'phím xuống');
+    await nhip(`mẫu ${i + 1}`);
+  }
+  const clip = dsNhom.findIndex((id, i) => i > 12 && STYLES.find((s) => s.id === id).demoVideoUrl && !STYLES.find((s) => s.id === id).khongTieng);
+  for (let i = 13; i <= clip; i++) await p.phim('ArrowDown'), await o(i, 'phím xuống');
+  const V = `${PHONG}.querySelector('video')`;
+  await p.doi(`!${V}.paused&&${V}.currentTime>0&&${V}.muted`, 'clip đang xem tự chạy, chưa có tiếng');
+  await p.js(`document.activeElement.blur()`);
+  await p.phim(' ');
+  await p.doi(`${V}.paused&&nut('Chạy clip')`, 'phím cách dừng clip');
+  await p.phim(' ');
+  await p.doi(`!${V}.paused`, 'phím cách chạy tiếp');
+  await p.js(`${PHONG}.querySelector('[aria-label="Bật tiếng"]').click()`);
+  await p.doi(`!${V}.muted`, 'bật tiếng');
+  const tieng2 = dsNhom.findIndex((id, i) => i > clip && STYLES.find((s) => s.id === id).demoVideoUrl);
+  for (let i = clip + 1; i <= tieng2; i++) await p.phim('ArrowDown'), await o(i, 'phím xuống');
+  await p.doi(`!${V}.muted&&!${V}.paused`, 'mẫu sau vẫn giữ tiếng');
+  const id = dsNhom[tieng2];
+  await p.js(`${PHONG}.querySelector('[aria-label^="Yêu thích"]').click()`);
+  await p.doi(`JSON.parse(localStorage.getItem('ai-style-library-favorites-v1')).includes('${id}')&&${PHONG}.querySelector('[aria-label^="Bỏ thích"]')`, 'tim vào chung mục Yêu thích');
+  // Trình đọc màn hình và phím Tab không ra khỏi khung
+  for (let i = 0; i < 9; i++) await p.phim('Tab');
+  ok(await p.js(`const a=document.activeElement;return a.matches('button')&&$('[data-phong-chieu]').contains(a)&&!a.closest('[inert]')`), `phòng chiếu ${w}: Tab ra khỏi khung`);
+  // Mở chi tiết rồi Back: về đúng mẫu đang xem. Back lần nữa: về lưới, đúng chỗ cũ
+  await p.js(`${PHONG}.querySelector('[aria-label^="Mở chi tiết"]').click()`);
+  await p.doi(`location.hash==='#/mau/${id}'&&$('[data-chi-tiet] h2')&&!$('[data-phong-chieu]')`, 'mở chi tiết từ Phòng chiếu');
+  await p.js('history.back()');
+  await o(tieng2, 'Back từ chi tiết');
+  await p.js('history.back()');
+  await p.doi(`!$('[data-phong-chieu]')&&!location.hash&&$('[data-nhom="ban-hang"]').ariaPressed==='true'&&scrollY>300`, 'một lần Back là về lưới, đúng nhóm, đúng chỗ');
+  await p.doi(`!$$('[data-phong-chieu] video').length`, 'đóng rồi không còn clip nào của Phòng chiếu');
+  // Từ chi tiết vào Phòng chiếu ở đúng mẫu đó; hết danh sách; về thẳng thư viện qua hai lớp
+  await p.go('serum');
+  const tim = await p.js(`return $$('article').map(a=>a.dataset.id)`);
+  ok(tim.length > 1 && tim.length < 30, `phòng chiếu: từ khóa thử ra ${tim.length} mẫu`);
+  await p.js(`$$('article').at(-1).click()`);
+  await p.doi(`nut('Xem trong Phòng chiếu')`, 'nút Phòng chiếu trong chi tiết');
+  await p.js(`nut('Xem trong Phòng chiếu').click()`);
+  const cuoi = await p.js(`return $$('article').at(-1).dataset.id`);
+  await p.doi(`${MAU_PHONG}==='${cuoi}'&&$('[data-phong-so]').textContent.endsWith('/ ${tim.length}')`, 'vào đúng mẫu, đúng danh sách đang tìm');
+  for (let i = 0; i < tim.length && !(await p.js(`return !${PHONG}`)); i++) await p.phim('ArrowDown'), await nghi(250);
+  await p.doi(`$('[data-phong-het]:not([inert])')?.textContent.includes('xem hết ${tim.length} mẫu')`, 'màn cuối');
+  await p.chup(`phong-chieu-het-${w}.png`);
+  await p.js(`nut('Xem lại từ đầu').click()`);
+  await p.doi(`$('[data-phong-so]').textContent==='1 / ${tim.length}'`, 'xem lại từ đầu');
+  for (let i = 0; i < tim.length; i++) await p.phim('ArrowDown'), await nghi(250);
+  await p.js(`nut('Về thư viện').click()`);
+  await p.doi(`!$('[data-phong-chieu]')&&!$('[data-chi-tiet]')&&!location.hash&&$('article')`, 'về thẳng thư viện');
+  // Link riêng, link mẫu đã cất, link sai
+  await p.mo(`${base}/#/phong-chieu/${dsNhom[5]}`);
+  await o(5, 'link riêng');
+  await p.phim('Escape');
+  await p.doi(`!$('[data-phong-chieu]')&&!location.hash&&$('article')`, 'Esc thoát, kể cả khi vào từ link');
+  await p.mo(`${base}/#/phong-chieu/khong-co`);
+  await p.doi(`!$('[data-phong-chieu]')&&!location.hash&&document.body.textContent.includes('Không tìm thấy mẫu')`, 'báo link Phòng chiếu sai');
+  await p.vua('sau Phòng chiếu');
+  p.xong();
+}
+
+/** Lướt liền 30 mẫu trên mạng giả lập 10 Mbps, trễ 120 ms: bìa có ngay, clip cũ dừng hẳn, bộ nhớ không phình. */
+async function phongChieuDai() {
+  const p = await trang('phòng chiếu 30 mẫu', `${base}/#/phong-chieu`, { w: 390, h: 844 });
+  await p.doi(MAU_PHONG, 'mẫu đầu');
+  await p.c('Network.enable');
+  await p.c('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: 1.25e6, uploadThroughput: 1.25e6 });
+  await p.c('Performance.enable');
+  const nho = async () => {
+    await p.c('HeapProfiler.collectGarbage');
+    const m = Object.fromEntries((await p.c('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+    return { heap: m.JSHeapUsedSize / 1e6, nut: m.Nodes };
+  };
+  await nghi(1000);
+  const cho = [];
+  const moc = [];
+  for (let i = 1; i <= 30; i++) {
+    cho.push(await p.js(`const cu=${MAU_PHONG},t=performance.now();dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown'}));for(;performance.now()-t<3000;await new Promise(requestAnimationFrame)){const m=${PHONG},b=m?.querySelector('[data-bia]');if(m?.dataset.phongMau!==cu&&(!b||b.complete&&b.naturalWidth&&!b.classList.contains('opacity-0')))break}return Math.round(performance.now()-t)`));
+    await nghi(500);
+    const d = await p.js(`const v=$$('video').filter(v=>!v.paused);return{chay:v.length,cu:v.filter(x=>x.closest('[inert]')||!x.closest('[data-phong-chieu]')).length,src:$$('[data-phong-chieu] video[src]').length,mau:$$('[data-phong-mau]').length}`);
+    ok(d.chay <= 1 && !d.cu && d.src <= 2 && d.mau <= 3, `30 mẫu, mẫu ${i + 1}: còn clip cũ ${JSON.stringify(d)}`);
+    if (i % 10 === 0) moc.push(await nho());
+  }
+  const lau = Math.max(...cho);
+  ok(lau < 300, `30 mẫu: có mẫu chờ bìa ${lau} ms: ${cho}`);
+  ok(moc[2].heap - moc[0].heap < 5 && moc[2].nut < moc[0].nut * 1.15, `30 mẫu: bộ nhớ tăng ${JSON.stringify(moc)}`);
+  console.log(`Phòng chiếu 30 mẫu: bìa chậm nhất ${lau} ms, giữa ${cho.sort((a, b) => a - b)[15]} ms; bộ nhớ sau 10, 20, 30 mẫu ${moc.map((m) => m.heap.toFixed(1) + ' MB/' + m.nut + ' nút').join(', ')}`);
+  p.xong();
+}
+
+async function phongChieuGiam() {
+  const p = await trang('phòng chiếu giảm chuyển động', `${base}/#/phong-chieu/bh-nguyen-lieu-bung`, { giam: true });
+  await p.doi(`${PHONG}?.querySelector('[data-bia]').naturalWidth&&nut('Chạy clip')`, 'bìa và nút chạy');
+  await nghi(700);
+  ok(await p.js(`return $$('[data-phong-chieu] video').every(v=>v.paused)`), 'giảm chuyển động: clip không tự chạy');
+  await p.js(`nut('Chạy clip').click()`);
+  await p.doi(`!${PHONG}.querySelector('video').paused`, 'bấm thì clip chạy');
+  ok(await p.js(`const cu=${MAU_PHONG};dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown'}));await new Promise(k=>setTimeout(k,40));const m=${PHONG};return m.dataset.phongMau!==cu&&Math.abs(m.getBoundingClientRect().top)<1&&!document.getAnimations().some(a=>a.effect.target?.closest('[data-phong-chieu]'))`), 'giảm chuyển động: sang mẫu tức thì');
+  p.xong();
+}
+
 async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
   const p = await trang(ma, base + '/', { w, h, dark });
@@ -644,6 +799,7 @@ const DOT = [
   [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
   [() => khungVuaHinh(1300, 900), () => khungVuaHinh(390, 844), docDuoc, () => noiBat(1440, 900), () => noiBat(390, 844), () => noiBat(360, 740), () => dienThoai(390, 844), () => dienThoai(360, 740)],
   [() => hieuUng(1440, 900, true).finally(() => hieuUng(390, 844, true)).finally(() => hieuUng(1440, 900, false)), vachTienDo, giamChuyenDong],
+  [() => phongChieu(1440, 900, true), () => phongChieu(390, 844, false), phongChieuGiam, phongChieuDai],
 ];
 const chonDot = process.env.DOT?.split(',').map(Number);
 for (const [i, viec] of DOT.entries()) if (!chonDot || chonDot.includes(i + 1)) await chay(viec);

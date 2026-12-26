@@ -87,3 +87,14 @@ export function hienLanLuot(the: HTMLElement[], cungLuc = false) {
       }),
     );
 }
+
+/** Phòng chiếu hiện dần khi mở, mờ đi khi đóng. */
+const buocPhong = [{ opacity: 0 }, { opacity: 1 }];
+export function moPhong(el: HTMLElement) {
+  if (!itChuyenDong()) el.animate(buocPhong, { duration: 240, easing: 'ease-out' });
+}
+export function dongPhong(doi: () => void) {
+  const el = document.querySelector<HTMLElement>('[data-phong-chieu]');
+  if (!el || itChuyenDong()) return doi();
+  el.animate([...buocPhong].reverse(), { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(doi, doi);
+}

@@ -33,6 +33,8 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 - `src/data/trang-dau.ts`: 5 mẫu nổi bật ở đầu trang và 12 thẻ đầu của "Tất cả" khi chưa lọc. Đổi mẫu nổi bật thì tạo thêm bìa ở `public/noi-bat/` (lệnh ghi trong file). Không chọn mẫu có logo hãng thật.
 - `src/data/ti-le-hinh.ts`: tỉ lệ thật của hình trên thẻ, do `node scripts/tao-ti-le.mjs` sinh ra. Thêm mẫu hoặc đổi hình xong phải chạy lại; `check:data` báo nếu quên.
 - `src/utils/chuyenDong.ts`: hiệu ứng của web (hình phóng từ thẻ vào chi tiết, thẻ hiện lần lượt). Chỉ dùng transform và opacity, 180 đến 420 ms; máy đặt giảm chuyển động thì tắt hết. `check:ui` kiểm cả hai; đang sửa thì chạy một đợt bằng `DOT=5 npm run check:ui`.
+- Phòng chiếu (`src/components/PhongChieu.tsx`): xem mẫu toàn màn hình, link dạng `#/phong-chieu/<id>`, mã tải riêng khi mở. Chỉ dựng mẫu đang xem và hai mẫu kề, chỉ một clip chạy; `check:ui` đợt 6 kiểm việc này.
+- Màu nền theo mẫu (`src/utils/mauNen.ts`): tính từ ảnh bìa trong kho lúc build (`scripts/lib/hinh-bia.mjs`, dùng `sharp`), không phải ghi tay.
 - So sánh mẫu (`src/components/SoSanh.tsx`): link dạng `#/so-sanh/<id1>,<id2>,<id3>`.
 - Không chạy `scripts/export-style-mds.mjs`: nó xóa cả thư mục `styles/` và chỉ biết mẫu trong `styles.ts`.
 - `src/utils/search.ts`: gõ có dấu khớp đúng dấu trước; kết quả xếp theo tên, từ khóa, lời tả, rồi phần còn lại. Từ khóa tiếng Việt chỉ gắn khi demo thực sự hợp.
