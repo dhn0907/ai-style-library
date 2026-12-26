@@ -581,6 +581,13 @@ export default function App() {
     return mau && !dsXem.current.includes(mau) ? [mau, ...dsXem.current] : dsXem.current;
   }, [phong, theoId]);
 
+  // Mẫu gần giống có thể nằm ngoài danh sách: khi đó trước/sau tính từ mẫu trong danh sách xem gần nhất
+  const neo = useRef(-1);
+  const oDay = openId ? dsXem.current.findIndex((s) => s.id === openId) : -1;
+  if (!openId) neo.current = -1;
+  else if (oDay >= 0) neo.current = oDay;
+  const ke = (h: number) => (neo.current < 0 ? undefined : dsXem.current[oDay < 0 && h < 0 ? neo.current : neo.current + h]);
+
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
   const hasMoreStyles = filteredStyles.length > visibleCount;
 
@@ -1210,6 +1217,8 @@ export default function App() {
         onMoMau={doiChiTiet}
         onSoSanh={moSoSanh}
         onPhongChieu={moPhongChieu}
+        truoc={ke(-1)}
+        sau={ke(1)}
       />
       {dangChon && !openId && mauSoSanh.length < 2 && (
         <ThanhSoSanh chon={layMau(chon)} isDark={isDark} onBo={doiChon} onXem={() => moSoSanh(chon)} onThoat={thoatChon} />

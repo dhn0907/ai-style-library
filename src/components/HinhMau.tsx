@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { ExternalLink, LoaderCircle, Play, RotateCw } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { TI_LE } from '../data/ti-le-hinh';
@@ -112,9 +112,9 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   const trangThai: TrangThai = coHinh ? 'xong' : coLoi && (chinh === 'loi' || !clipUrl) ? 'loi' : 'cho';
   const linkGoc = style.sourceUrl || clipUrl || style.previewUrl;
 
-  // Chi tiết: khung ôm sát hình, dọc cao 56vh, ngang cao tối đa 50vh, luôn vừa bề ngang
+  // Chi tiết: khung ôm sát hình. Màn hẹp: dọc cao 56vh, ngang tối đa 50vh. Màn rộng: đầy cột (index.css)
   const tiLe = ratio ?? 16 / 9;
-  const khung = tall ? { aspectRatio: tiLe, width: `min(100%, calc(${tiLe < 1 ? 56 : 50}vh * ${tiLe}))`, marginInline: 'auto' } : undefined;
+  const khung = tall ? ({ aspectRatio: tiLe, '--rong': `calc(${tiLe < 1 ? 56 : 50}vh * ${tiLe})` } as CSSProperties) : undefined;
   // Hình dọc trên thẻ ngang: hiện trọn khung trên nền bìa làm mờ để không cắt mất đầu người
   const docTrenThe = !tall && !phong && !vuaKhung && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
   const fit = phong ? (phong.phu ? 'object-cover' : 'object-contain') : !vuaKhung && (tall || khungSo || docTrenThe) ? 'object-contain' : 'object-cover';
@@ -141,7 +141,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   );
 
   return (
-    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${phong ? 'h-full' : `${khungSo ?? (tall ? '' : 'aspect-[16/10]')} bg-neutral-900`} overflow-hidden ${playing ? '' : 'anim-paused'}`} style={khung}>
+    <div ref={ref} data-hinh={trangThai} className={`relative w-full ${phong ? 'h-full' : `${khungSo ?? (tall ? 'hinh-lon' : 'aspect-[16/10]')} bg-neutral-900`} overflow-hidden ${playing ? '' : 'anim-paused'}`} style={khung}>
       {docTrenThe && bia === 'xong' && <img src={biaUrl} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60" />}
       {biaUrl && (
         <img

@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Columns3, GalleryVertical, Flame, Plus } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, ChevronLeft, ChevronRight, Columns3, GalleryVertical, Flame, Plus } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { tenNhomNhuCau } from '../data/nhom-nhu-cau';
+import { TI_LE } from '../data/ti-le-hinh';
+import { sangMau } from '../utils/chuyenDong';
+import { mauNen } from '../utils/mauNen';
 import { StylePreview } from './StylePreview';
 import { moTaKetQua, noiDan } from '../utils/huongDan';
 import { copyChoAi } from '../utils/copyChoAi';
@@ -22,6 +25,9 @@ interface Props {
   onMoMau: (id: string) => void;
   onSoSanh: (ids: string[]) => void;
   onPhongChieu: (id: string) => void;
+  /** Mẫu liền trước và liền sau trong danh sách đang xem. */
+  truoc?: StyleItem;
+  sau?: StyleItem;
   stat?: StyleStat;
   hasVoted: boolean;
   onUpvote: (id: string) => void;
@@ -42,6 +48,8 @@ export function StyleModal({
   onMoMau,
   onSoSanh,
   onPhongChieu,
+  truoc,
+  sau,
   stat,
   hasVoted,
   onUpvote,
@@ -69,7 +77,63 @@ export function StyleModal({
   useEffect(() => {
     thanRef.current?.scrollTo(0, 0);
     cuonRef.current?.scrollTo(0, 0);
+    // Bìa của hai mẫu kề tải trước để sang mẫu là có hình ngay
+    for (const s of [truoc, sau]) if (s?.biaUrl || s?.previewUrl) new Image().src = s.biaUrl || s.previewUrl;
   }, [style?.id]);
+
+  // Chủ đề và công cụ đã chọn giữ nguyên khi sang mẫu khác; đóng trang chi tiết thì về mặc định
+  const dangMo = Boolean(style);
+  useEffect(() => {
+    if (dangMo) return;
+    setSubject('');
+    setPlatform('claude');
+  }, [dangMo]);
+
+  // Sang mẫu trước (-1) hoặc sau (1), hình mới trượt vào từ phía đó
+  const sanRef = useRef<HTMLDivElement | null>(null);
+  const huong = useRef(0);
+  const sang = (h: number) => {
+    const moi = h < 0 ? truoc : sau;
+    if (!moi) return;
+    huong.current = h;
+    onMoMau(moi.id);
+  };
+  useEffect(() => {
+    if (sanRef.current && huong.current) sangMau(sanRef.current, huong.current);
+    huong.current = 0;
+  }, [style?.id]);
+
+  const sangMoi = useRef(sang);
+  sangMoi.current = sang;
+  useEffect(() => {
+    if (!dangMo) return;
+    const phim = (e: KeyboardEvent) => {
+      if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if ((e.target as HTMLElement | null)?.closest?.('input,textarea,select,[contenteditable]')) return;
+      e.preventDefault();
+      sangMoi.current(e.key === 'ArrowLeft' ? -1 : 1);
+    };
+    addEventListener('keydown', phim);
+    return () => removeEventListener('keydown', phim);
+  }, [dangMo]);
+
+  // Điện thoại: vuốt ngang trên vùng hình. Cuộn dọc vẫn do trình duyệt lo (touch-action: pan-y)
+  const keo = useRef<{ x: number; y: number } | null>(null);
+  const di = (e: PointerEvent) => {
+    const k = keo.current;
+    if (!k || !e.isPrimary || !sanRef.current) return;
+    const dx = e.clientX - k.x;
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - k.y)) return;
+    sanRef.current.style.transform = `translateX(${(dx < 0 ? sau : truoc) ? dx : dx / 4}px)`;
+  };
+  const tha = (e: PointerEvent) => {
+    const k = keo.current;
+    if (!k || !e.isPrimary) return;
+    keo.current = null;
+    if (sanRef.current) sanRef.current.style.transform = '';
+    const dx = e.clientX - k.x;
+    if (e.type === 'pointerup' && Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - k.y)) sang(dx < 0 ? 1 : -1);
+  };
 
   if (!style) return null;
 
@@ -85,6 +149,13 @@ export function StyleModal({
     : availablePlatforms[0].id;
 
   const combinedPrompt = buildPlatformPrompt(style, subject, effectivePlatform, location.origin, isUserStyle);
+  // Đúng đoạn mà nút "Copy cho AI" chép: chưa gõ, chưa chọn công cụ khác thì y như nút trên thẻ
+  const chuDe = subject.trim();
+  const doanCopy =
+    effectivePlatform === 'claude'
+      ? copyChoAi(style, location.origin, !isUserStyle).replace('[CHỦ ĐỀ CỦA BẠN]', () => chuDe || '[CHỦ ĐỀ CỦA BẠN]')
+      : combinedPrompt;
+  const tenCongCu = AI_PLATFORMS.find((p) => p.id === effectivePlatform)?.label;
   const styleMd = buildStyleMd(style);
   const directSpecUrl = `${location.origin}/s/${style.id}.md`;
   const hasPauseControl = Boolean(style.demoVideoUrl) || (style.motionType === 'lightsweep' && Boolean(style.previewUrl)) || Boolean(style.customDemo);
@@ -101,9 +172,31 @@ export function StyleModal({
 
   const mauNutCopy = copiedKey === 'ai' ? 'nut-xong bg-emerald-700 text-white' : 'bg-[#E5A93C] hover:bg-[#F0B84B] text-black';
   const copyMau = () => {
-    handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai');
+    handleCopy(doanCopy, 'ai');
     onRecordUse(style.id);
   };
+
+  const nutChinh = (
+    <>
+      <p data-chep-gi className="mb-2 text-xs text-zinc-400 text-center truncate">
+        {effectivePlatform !== 'claude'
+          ? `Cho ${tenCongCu}, chủ đề: ${chuDe || style.exampleSubject || '[CHỦ ĐỀ CỦA BẠN]'}`
+          : chuDe
+            ? `Dán vào Claude, chủ đề: ${chuDe}`
+            : 'Dán vào Claude rồi thay [CHỦ ĐỀ CỦA BẠN].'}
+      </p>
+      <button
+        onClick={copyMau}
+        className={`w-full h-12 rounded-xl text-[15px] font-bold flex items-center justify-center gap-2 transition cursor-pointer ${mauNutCopy}`}
+      >
+        {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+        {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
+      </button>
+    </>
+  );
+  // Cột hình rộng đúng bằng hình cao hết khung; hình ngang thì chừa đủ chỗ cho cột chữ
+  const tiLe = TI_LE.get(style.id) ?? (style.customDemo ? 0.8 : style.aspectRatio.includes('9:16') ? 9 / 16 : style.aspectRatio.includes('16:9') ? 16 / 9 : 1);
+  const nutBen = 'absolute z-30 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 before:absolute before:-inset-1 rounded-full bg-black/60 hover:bg-black text-white border border-white/15 flex items-center justify-center transition cursor-pointer';
 
   return (
     <div
@@ -115,13 +208,21 @@ export function StyleModal({
         role="dialog"
         aria-modal="true"
         aria-label={style.nameVi}
-        className="w-full max-w-6xl bg-[#0C0D10] border-t sm:border border-white/12 rounded-t-2xl sm:rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden max-h-[96dvh] sm:max-h-[92vh] flex flex-col"
+        style={{ '--tl': tiLe } as CSSProperties}
+        className="khung-chi-tiet w-full bg-[#0C0D10] border-t sm:border border-white/12 rounded-t-2xl sm:rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden max-h-[96dvh] sm:max-h-[92vh] lg:h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div ref={cuonRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-hidden grid auto-rows-max lg:auto-rows-auto grid-cols-1 lg:grid-cols-12">
+        <div ref={cuonRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-hidden cot-chi-tiet grid auto-rows-max lg:grid-rows-[minmax(0,1fr)] grid-cols-1">
         {/* Left: Cinematic Preview Stage */}
-        <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[210px] lg:min-h-[560px]">
-          <div data-san className="w-full">
+        <div
+          className="relative overflow-hidden flex items-center justify-center min-h-[210px] [touch-action:pan-y]"
+          style={{ backgroundColor: mauNen(style.id, 0.24) }}
+          onPointerDown={(e) => e.pointerType !== 'mouse' && e.isPrimary && (keo.current = { x: e.clientX, y: e.clientY })}
+          onPointerMove={di}
+          onPointerUp={tha}
+          onPointerCancel={tha}
+        >
+          <div ref={sanRef} data-san className="w-full">
             <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
           </div>
           <button
@@ -132,6 +233,16 @@ export function StyleModal({
             <X className="w-4 h-4" />
           </button>
 
+          {truoc && (
+            <button onClick={() => sang(-1)} aria-label={`Mẫu trước: ${truoc.nameVi}`} title="Mẫu trước (phím ←)" className={`${nutBen} left-1.5 sm:left-3`}>
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
+          {sau && (
+            <button onClick={() => sang(1)} aria-label={`Mẫu sau: ${sau.nameVi}`} title="Mẫu sau (phím →)" className={`${nutBen} right-1.5 sm:right-3`}>
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
           <button
             onClick={() => onPhongChieu(style.id)}
             aria-label="Xem trong Phòng chiếu"
@@ -163,7 +274,8 @@ export function StyleModal({
         </div>
 
         {/* Right: Scrollable Studio Console (natural single scroll on mobile, independent scroll on desktop) */}
-        <div ref={thanRef} className="lg:col-span-6 p-4 sm:p-6 lg:overflow-y-auto lg:max-h-[92vh] space-y-5 min-w-0">
+        <div className="min-w-0 min-h-0 flex flex-col lg:border-l border-white/10">
+        <div ref={thanRef} className="p-4 sm:p-6 lg:flex-1 lg:min-h-0 lg:overflow-y-auto space-y-5 min-w-0">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex-1 min-w-[240px]">
@@ -226,29 +338,14 @@ export function StyleModal({
             </div>
           </div>
 
-          {/* Hai việc chính: đưa AI đọc demo, và tải mẫu cho Flow/Grok */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
-            <div className="min-w-0">
-              <button
-                onClick={copyMau}
-                className={`hidden w-full px-4 py-2.5 rounded-xl text-sm font-bold lg:flex items-center justify-center gap-2 transition cursor-pointer ${mauNutCopy}`}
-              >
-                {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-                {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
-              </button>
-              <p className="mt-1.5 text-xs text-zinc-400">
-                Dán vào Claude rồi thay [CHỦ ĐỀ CỦA BẠN].
-                {style.demoTrangUrl && (
-                  <>
-                    {' '}
-                    <a href={style.demoTrangUrl} target="_blank" rel="noreferrer" className="text-[#F5C563] underline">
-                      Mở demo đầy đủ
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
+          {/* Tải mẫu cho Flow, Grok. Nút "Copy cho AI" nằm ở thanh dính đáy, luôn thấy được. */}
+          <div className="min-w-0">
             <TaiMau key={style.id} style={style} />
+            {style.demoTrangUrl && (
+              <a href={style.demoTrangUrl} target="_blank" rel="noreferrer" className="mt-1.5 inline-block text-xs text-[#F5C563] underline">
+                Mở demo đầy đủ
+              </a>
+            )}
           </div>
 
           {/* Nơi dán prompt và kết quả thử */}
@@ -359,7 +456,7 @@ export function StyleModal({
                 )}
                 <div>
                   <label className="block text-xs text-zinc-400 mb-1.5">
-                    Nhập sản phẩm hoặc chủ đề muốn tạo (để trống sẽ dùng ví dụ mẫu):
+                    Sản phẩm hoặc chủ đề của bạn:
                   </label>
                   <input
                     type="text"
@@ -369,17 +466,11 @@ export function StyleModal({
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#E5A93C]"
                   />
                 </div>
-                <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
-                  <pre className="text-xs font-mono text-zinc-200 whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto pr-24">
-                    {combinedPrompt}
+                <div className="bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
+                  <p className="text-xs text-zinc-400 mb-2">Nút “Copy cho AI” sẽ chép đoạn này:</p>
+                  <pre data-doan-copy className="text-xs font-mono text-zinc-200 whitespace-pre-wrap break-words leading-relaxed max-h-56 overflow-y-auto">
+                    {doanCopy}
                   </pre>
-                  <button
-                    onClick={() => handleCopy(combinedPrompt, 'combined')}
-                    className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
-                  >
-                    {copiedKey === 'combined' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copiedKey === 'combined' ? 'Đã copy!' : 'Copy Prompt'}
-                  </button>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -427,15 +518,15 @@ export function StyleModal({
             {activeTab === 'prompt' && (
               <div className="space-y-3">
                 <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
-                  <p className="text-xs font-mono text-zinc-200 leading-relaxed max-h-56 overflow-y-auto pr-24">
+                  <p className="text-xs font-mono text-zinc-200 leading-relaxed max-h-56 overflow-y-auto pt-9">
                     {style.stylePrompt}
                   </p>
                   <button
                     onClick={() => handleCopy(style.stylePrompt, 'raw')}
-                    className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                    className="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                   >
                     {copiedKey === 'raw' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copiedKey === 'raw' ? 'Đã copy!' : 'Copy'}
+                    {copiedKey === 'raw' ? 'Đã chép' : 'Chép prompt gốc'}
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -454,15 +545,15 @@ export function StyleModal({
 
             {activeTab === 'md' && (
               <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
-                <pre className="text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto pr-24">
+                <pre className="text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto pt-9">
                   {styleMd}
                 </pre>
                 <button
                   onClick={() => handleCopy(styleMd, 'md')}
-                  className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  className="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                 >
                   {copiedKey === 'md' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copiedKey === 'md' ? 'Đã copy!' : 'Copy STYLE.md'}
+                  {copiedKey === 'md' ? 'Đã chép' : 'Chép STYLE.md'}
                 </button>
               </div>
             )}
@@ -610,17 +701,14 @@ export function StyleModal({
             )}
           </div>
         </div>
+          {/* Máy tính: cùng nút đó, dính đáy cột chữ */}
+          <div className="hidden lg:block shrink-0 border-t border-white/10 px-6 pt-2.5 pb-4">{nutChinh}</div>
+        </div>
         </div>
 
         {/* Điện thoại, máy bảng dọc: việc chính luôn trong tầm ngón cái. Nằm ngoài phần cuộn nên không che nội dung cuối. */}
-        <div data-thanh-day className="lg:hidden shrink-0 border-t border-white/10 bg-[#0C0D10] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <button
-            onClick={copyMau}
-            className={`w-full h-12 rounded-xl text-[15px] font-bold flex items-center justify-center gap-2 transition cursor-pointer ${mauNutCopy}`}
-          >
-            {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-            {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
-          </button>
+        <div data-thanh-day className="lg:hidden shrink-0 border-t border-white/10 bg-[#0C0D10] px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          {nutChinh}
         </div>
       </div>
     </div>

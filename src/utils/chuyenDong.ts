@@ -98,3 +98,9 @@ export function dongPhong(doi: () => void) {
   if (!el || itChuyenDong()) return doi();
   el.animate([...buocPhong].reverse(), { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished.then(doi, doi);
 }
+
+/** Trong chi tiết sang mẫu trước hoặc sau: hình mới trượt nhẹ vào từ phía đó. */
+export function sangMau(el: HTMLElement, huong: number) {
+  if (itChuyenDong()) return;
+  el.animate([{ opacity: 0.35, transform: `translateX(${huong * 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EM });
+}

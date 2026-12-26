@@ -48,6 +48,24 @@
   transform: translateY(-4px);
 }
 
+/* Trang chi tiết: màn rộng thì hình cao hết khung, cột hình và cả khung co giãn theo tỉ lệ hình (--tl) */
+.hinh-lon {
+  width: min(100%, var(--rong));
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .hinh-lon {
+    width: 100%;
+  }
+  .khung-chi-tiet {
+    --cot-hinh: min(92vh * var(--tl), 100vw - 40px - max(420px, 34vw));
+    max-width: min(100vw - 40px, var(--cot-hinh) + 640px);
+  }
+  .cot-chi-tiet {
+    grid-template-columns: var(--cot-hinh) minmax(0, 1fr);
+  }
+}
+
 /* Hình vừa tải xong hiện dần thay vì bật ra */
 .hinh-vao {
   transition: opacity 240ms ease-out, scale 420ms cubic-bezier(0.22, 1, 0.36, 1);

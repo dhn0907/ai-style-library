@@ -8,6 +8,7 @@ import { GIONG, TAM_AN } from '../src/data/demo.ts';
 import { NHOM_NHU_CAU, nhomNhuCau } from '../src/data/nhom-nhu-cau.ts';
 import { xepMuc, xepXen } from '../src/utils/xepXen.ts';
 import { MAU_NOI_BAT, xepTrangDau } from '../src/data/trang-dau.ts';
+import { copyChoAi as doanMacDinh } from '../src/utils/copyChoAi.ts';
 import { tinhGanGiong } from '../src/utils/ganGiong.ts';
 import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 
@@ -222,6 +223,111 @@ async function copyChoAi() {
   await p.doi(`$('h2')?.textContent===${JSON.stringify(STYLES.find((s) => s.id === giu).nameVi)}`, 'link mẫu đã cất mở mẫu giữ lại');
   await p.mo(`${base}/#/mau/${Object.keys(TAM_AN)[0]}`);
   await p.doi(`!$('h2')&&!location.hash&&$('article')&&document.body.textContent.includes('đang tạm ẩn')`, 'lời báo mẫu tạm ẩn');
+  p.xong();
+}
+
+/** Sang mẫu trước/sau ngay trong chi tiết: nút, phím, vuốt; đang gõ thì không sang; Back một lần là về lưới. */
+async function chuyenMau(w, h) {
+  const p = await trang(`chuyển mẫu ${w}`, base + '/', { w, h });
+  const ds = xepMuc(mauNhom('Phim & kể chuyện')).map((s) => s.id);
+  const o = (i, ten) => p.doi(`location.hash==='#/mau/${ds[i]}'&&$('.fixed h2').textContent===${JSON.stringify(STYLES.find((s) => s.id === ds[i]).nameVi)}`, `${ten}: mẫu thứ ${i + 1}`, 1500);
+  await p.js(tab('Phim & kể chuyện') + `scrollTo(0,400);$('article[data-id="${ds[0]}"]').click()`);
+  await o(0, 'mở mẫu đầu');
+  const dai = await p.js('return history.length');
+  ok(await p.js(`return !nut('Mẫu trước:')&&!!nut('Mẫu sau:')`), `${w}: mẫu đầu không có nút lùi`);
+  await p.js(`nut('Mẫu sau:').click()`);
+  await o(1, 'nút sau');
+  await p.phim('ArrowRight');
+  await o(2, 'phím phải');
+  await p.phim('ArrowLeft');
+  await o(1, 'phím trái');
+  await p.js(`nut('Mẫu trước:').click()`);
+  await o(0, 'nút trước');
+  await p.phim('ArrowLeft');
+  await o(0, 'mẫu đầu, phím trái đứng yên');
+  await p.js(`$('.fixed input[type=text]').focus()`);
+  await p.c('Input.insertText', { text: 'trà đào' });
+  await p.phim('ArrowRight');
+  await p.phim('ArrowLeft');
+  await o(0, 'đang gõ thì không sang');
+  if (w < 500) {
+    const vuot = async (dx, dy) => {
+      const r = await p.js(`$('.fixed [role=dialog]>div').scrollTo(0,0);const r=$('.fixed [data-hinh]').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}`);
+      await p.c('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [r] });
+      for (let i = 1; i <= 6; i++) await p.c('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: r.x + (dx * i) / 6, y: r.y + (dy * i) / 6 }] }), await nghi(16);
+      await p.c('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await vuot(-130, 8);
+    await o(1, 'vuốt sang trái');
+    await vuot(130, 8);
+    await o(0, 'vuốt sang phải');
+    await vuot(-15, -120);
+    await nghi(300);
+    await o(0, 'vuốt dọc chỉ cuộn');
+  }
+  await p.js(`document.activeElement.blur()`);
+  for (let i = 1; i <= 4; i++) await p.phim('ArrowRight'), await o(i, 'phím phải');
+  ok(await p.js(`return $('.fixed input[type=text]').value==='trà đào'&&history.length===${dai}`), `${w}: chủ đề giữ khi sang mẫu, lịch sử không dài thêm`);
+  await p.js('history.back()');
+  await p.doi(`!$('.fixed h2')&&!location.hash&&scrollY>200`, 'Back một lần là về lưới');
+  await p.js(`$('article').click()`);
+  await p.doi(`$('.fixed h2')`, 'mở lại');
+  ok(await p.js(`return $('.fixed input[type=text]').value===''`), `${w}: đóng rồi mở lại thì chủ đề trống`);
+  p.xong();
+}
+
+/** Nút "Copy cho AI" trong chi tiết: mặc định y hệt nội dung cũ, có gõ hay chọn công cụ thì theo đúng. Dùng bảng nhớ tạm nên chạy chung hàng. */
+async function copyTheoLuaChon() {
+  const p = await trang('copy theo lựa chọn', base + '/');
+  const NUT = `$$('[data-chi-tiet] button').filter(b=>b.offsetWidth&&/Copy cho AI|Đã copy/.test(b.textContent))`;
+  const chep = async () => {
+    await p.js(`await navigator.clipboard.writeText('chưa chép');${NUT}[0].click()`);
+    await p.doi(`(await navigator.clipboard.readText())!=='chưa chép'`, 'chép vào bảng nhớ tạm', 1500);
+    return p.js('return navigator.clipboard.readText()');
+  };
+  const dat = async (chu) => {
+    await p.js(`const e=$('.fixed input[type=text]');e.focus();e.select()`);
+    await p.c('Input.insertText', { text: chu });
+  };
+  const theoLoai = ['image', 'video', 'explainer', 'artmotion', 'stickman', 'custom'].map((c) => STYLES.find((s) => s.category === c));
+  for (const s of [...theoLoai, STYLES.find((x) => x.clipDayDu), STYLES.find((x) => x.demoMaUrl)]) {
+    await p.js(`location.hash='#/mau/${s.id}'`);
+    await p.doi(`$('.fixed h2')?.textContent===${JSON.stringify(s.nameVi)}`, 'chi tiết ' + s.id);
+    ok((await chep()) === doanMacDinh(s, base, true), `${s.id}: nội dung chép mặc định khác bản cũ`);
+    ok(await p.js(`return ${NUT}.length===1&&!$$('[data-chi-tiet] button').some(b=>b.offsetWidth&&b.textContent.includes('Copy Prompt'))`), `${s.id}: phải còn đúng một nút copy chính`);
+  }
+  const v = STYLES.find((s) => s.id === DOC);
+  await p.js(`location.hash='#/mau/${DOC}'`);
+  await p.doi(`$('.fixed h2')?.textContent===${JSON.stringify(v.nameVi)}`, 'mẫu video');
+  await dat('nến thơm $& quế');
+  ok((await chep()) === doanMacDinh(v, base, true).replace('[CHỦ ĐỀ CỦA BẠN]', () => 'nến thơm $& quế'), 'chủ đề đã gõ vào đúng chỗ');
+  await p.js(`nut('Google Flow / Veo 3').click()`);
+  const flow = await chep();
+  ok(flow.startsWith('[Google Flow') && flow.includes('nến thơm $& quế') && flow.includes(v.stylePrompt), 'chọn Google Flow thì chép prompt cho Flow');
+  ok(flow === (await p.js(`return $('[data-doan-copy]').textContent`)) && (await p.js(`return $$('[data-chep-gi]').some(e=>e.offsetWidth&&e.textContent.includes('Google Flow'))`)), 'đoạn xem trước và dòng chú thích khớp với đoạn đã chép');
+  await p.js(`nut('Prompt gốc').click();await new Promise(k=>setTimeout(k,60));nut('Chép prompt gốc').click()`);
+  await p.doi(`await navigator.clipboard.readText()===${JSON.stringify(v.stylePrompt)}`, 'nút phụ chép prompt gốc');
+  await p.js(`$$('[data-chi-tiet] button').find(b=>b.textContent==='STYLE.md').click();await new Promise(k=>setTimeout(k,60));nut('Chép STYLE.md').click()`);
+  await p.doi(`await navigator.clipboard.readText()===nut('Chép STYLE.md').parentElement.querySelector('pre').textContent&&(await navigator.clipboard.readText()).includes(${JSON.stringify(v.stylePrompt)})`, 'nút phụ chép STYLE.md');
+  await p.js(`$('.fixed [aria-label="Đóng"]').click()`);
+  await p.doi(`!$('.fixed h2')`, 'đóng');
+  await p.js(`location.hash='#/mau/${DOC}'`);
+  await p.doi(`$('.fixed h2')`, 'mở lại');
+  ok((await chep()) === doanMacDinh(v, base, true), 'đóng rồi mở lại thì về nội dung mặc định');
+  p.xong();
+}
+
+/** Máy tính: hình cao hết khung (dọc, vuông), hình ngang rộng hết cột; hai cột không tràn. */
+async function chiTietLon() {
+  const p = await trang('chi tiết hình lớn', base + '/', { w: 1440, h: 900 });
+  for (const [id, kieu] of [['bh-nguyen-lieu-bung', 'cao'], ['anh-gap-giay', 'cao'], ['mo-bieu-tuong-app', 'cao'], ['cv-chocolate-ribbon', 'rong']]) {
+    await p.js(`location.hash='#/mau/${id}'`);
+    await p.doi(`$('.fixed [data-bia]')?.naturalWidth`, 'hình ' + id);
+    const d = await p.js(`await new Promise(k=>setTimeout(k,450));const r=$('.fixed [data-hinh]').getBoundingClientRect(),k=$('[data-chi-tiet] [role=dialog]').getBoundingClientRect(),t=$('.fixed h2').getBoundingClientRect(),s=$('.fixed [data-san]').parentElement;return{cao:r.height/k.height,rong:r.width/s.clientWidth,w:r.width,chu:k.right-t.left,ho:r.right-t.left,nen:getComputedStyle(s).backgroundColor}`);
+    ok((kieu === 'cao' ? d.cao > 0.98 : d.w > 850) && d.rong > 0.99 && d.chu > 380 && d.ho <= 0 && d.nen !== 'rgb(9, 9, 11)', `${id}: hình chưa lớn hết khung ${JSON.stringify(d)}`);
+    await p.js(`location.hash=''`);
+    await p.doi(`!$('.fixed h2')`, 'đóng ' + id);
+  }
   p.xong();
 }
 
@@ -796,8 +902,8 @@ const chay = async (viec) => {
 const DOT = [
   [nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip],
   [congDong, boLoc, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)],
-  [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
-  [() => khungVuaHinh(1300, 900), () => khungVuaHinh(390, 844), docDuoc, () => noiBat(1440, 900), () => noiBat(390, 844), () => noiBat(360, 740), () => dienThoai(390, 844), () => dienThoai(360, 740)],
+  [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh).finally(copyTheoLuaChon), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
+  [() => khungVuaHinh(1300, 900), () => khungVuaHinh(390, 844), docDuoc, () => noiBat(1440, 900), () => noiBat(390, 844), () => noiBat(360, 740), () => dienThoai(390, 844), () => dienThoai(360, 740), () => chuyenMau(1440, 900), () => chuyenMau(390, 844), chiTietLon],
   [() => hieuUng(1440, 900, true).finally(() => hieuUng(390, 844, true)).finally(() => hieuUng(1440, 900, false)), vachTienDo, giamChuyenDong],
   [() => phongChieu(1440, 900, true), () => phongChieu(390, 844, false), phongChieuGiam, phongChieuDai],
 ];
