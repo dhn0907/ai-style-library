@@ -572,13 +572,13 @@ export default function App() {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 relative ${bgCanvas}`}>
-      {/* Subtle Ambient Cinema Light (Top Glow) */}
+      {/* Subtle Museum Top Light (Restrained, zero neon AI glow) */}
       {isDark && (
         <div
-          className="pointer-events-none fixed inset-x-0 top-0 h-[420px] opacity-60"
+          className="pointer-events-none fixed inset-x-0 top-0 h-[360px]"
           style={{
             background:
-              'radial-gradient(ellipse 65% 50% at 50% -10%, rgba(229, 169, 60, 0.14), rgba(204, 107, 73, 0.04) 45%, transparent 75%)',
+              'radial-gradient(ellipse 65% 45% at 50% -15%, rgba(255, 255, 255, 0.045), transparent 72%)',
           }}
         />
       )}
@@ -595,9 +595,9 @@ export default function App() {
             >
               AS
             </div>
-            <div className="hidden md:flex items-baseline gap-2">
-              <span className="text-sm font-bold tracking-tight">AI Style Library</span>
-              <span className={`text-[11px] font-mono ${mutedText}`}>{allStyles.length}</span>
+            <div className="hidden md:flex items-baseline gap-2.5">
+              <span className="font-editorial text-[18px] font-normal tracking-[-0.015em]">AI Style Library</span>
+              <span className={`text-[11px] tabular-nums ${mutedText}`}>{allStyles.length}</span>
             </div>
           </div>
 
@@ -742,7 +742,7 @@ export default function App() {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
-                  <span className={`text-[10px] font-mono ${active ? 'opacity-65' : 'opacity-50'}`}>{item.count}</span>
+                  <span className={`text-[10.5px] tabular-nums ${active ? 'opacity-65' : 'opacity-45'}`}>{item.count}</span>
                 </button>
               );
             })}
@@ -875,9 +875,9 @@ export default function App() {
         ) : (
           <>
             {/* True-Ratio Pinterest / Cosmos.so Masonry Wall */}
-            <div className="flex items-start gap-4 sm:gap-5">
+            <div className="flex items-start gap-5 sm:gap-6">
               {masonryColumns.map((col, colIdx) => (
-                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-5 sm:gap-6">
+                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-6 sm:gap-7">
                   {col.map(({ item, ratioClass }) => (
                     <article
                       key={item.id}
@@ -962,12 +962,12 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Clean 2-Line Caption Below Artwork (No awkward "..." cut-off!) */}
-                      <div className="pt-2 px-1 flex items-start justify-between gap-2">
-                        <h3 className="text-[13px] font-semibold tracking-tight line-clamp-2 leading-snug">
+                      {/* Clean 2-Line Editorial Caption Below Artwork */}
+                      <div className="pt-2.5 px-0.5 flex items-start justify-between gap-2.5">
+                        <h3 className="text-[13px] font-medium tracking-[-0.01em] line-clamp-2 leading-[1.4]">
                           {item.nameVi}
                         </h3>
-                        <span className={`text-[10px] font-mono shrink-0 pt-0.5 ${mutedText}`}>
+                        <span className={`text-[10.5px] tabular-nums shrink-0 pt-0.5 ${mutedText}`}>
                           {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
                             ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
                             : tenNhomNhuCau(item)}

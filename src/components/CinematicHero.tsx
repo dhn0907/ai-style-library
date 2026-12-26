@@ -51,125 +51,114 @@ export function CinematicHero({
   return (
     <section
       className={`relative border-b overflow-hidden ${
-        isDark ? 'bg-[#070708] border-white/[0.07]' : 'bg-[#F7F5F0] border-black/[0.07]'
+        isDark ? 'bg-[#08080A] border-white/[0.08]' : 'bg-[#F7F5F0] border-black/[0.08]'
       }`}
     >
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 py-4 sm:py-6 lg:py-9">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          {/* LEFT: 100% Clean Editorial Typography (Zero text-over-video clash!) */}
-          <div className="lg:col-span-6 min-w-0 space-y-3 sm:space-y-4">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold ${
-                isDark
-                  ? 'bg-white/[0.05] border-white/10 text-[#F5C563]'
-                  : 'bg-black/[0.04] border-black/10 text-[#9A4225]'
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E5A93C] animate-pulse" />
-              <span>Kho {allStyles.length} phong cách AI chuẩn mẫu</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-[42px] xl:text-[52px] font-bold tracking-[-0.03em] leading-[1.1]">
-              Chọn một{' '}
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 py-6 sm:py-9 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* LEFT: Editorial Magazine Typography (Hierarchy, White Space, Restraint — 0% AI clichés) */}
+          <div className="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5">
+            <div className="flex items-center gap-3">
               <span
-                className={`font-editorial italic font-normal text-[1.1em] tracking-normal ${
-                  isDark ? 'text-[#F5C563]' : 'text-[#CC6B49]'
+                className={`text-[11px] font-semibold uppercase tracking-[0.18em] tabular-nums ${
+                  isDark ? 'text-zinc-400' : 'text-stone-500'
                 }`}
               >
-                thế giới
+                Thư viện phong cách · {allStyles.length} mẫu
               </span>
-              , để AI dựng tác phẩm.
+              <span className={`hidden sm:block h-px w-12 ${isDark ? 'bg-white/15' : 'bg-black/15'}`} />
+            </div>
+
+            <h1 className="font-editorial text-[34px] sm:text-[50px] xl:text-[60px] font-normal tracking-[-0.028em] leading-[1.06]">
+              <span className="block">Chọn đúng phong cách.</span>
+              <span className={`block ${isDark ? 'text-zinc-400' : 'text-stone-500'}`}>
+                Để AI dựng tác phẩm.
+              </span>
             </h1>
 
-            <p className={`text-xs sm:text-sm leading-relaxed max-w-lg ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-              Xem demo của từng phong cách, bấm <strong>Copy cho AI</strong>, tạo ảnh thật ngay tại chỗ (0đ) hoặc gửi video mẫu để máy tự kiểm trùng bằng hình ảnh.
+            <p className={`text-[13px] sm:text-[14.5px] leading-[1.65] max-w-md ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
+              Xem mẫu thật, bấm <strong className={isDark ? 'text-zinc-200 font-semibold' : 'text-stone-900 font-semibold'}>Copy cho AI</strong> hoặc thả ảnh, clip đối thủ để soi phong cách tương đồng ngay tại chỗ.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            {/* Disciplined CTA Hierarchy: 1 Primary, 1 Secondary, 2 Quiet Editorial Links */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 onClick={onOpenVisualLens}
-                className="px-4 py-2 rounded-full bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-lg shadow-[#E5A93C]/20"
+                className={`px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+                  isDark
+                    ? 'bg-[#F5F4F0] text-[#0B0B0C] hover:bg-white'
+                    : 'bg-[#141413] text-[#FAF9F6] hover:bg-stone-800'
+                }`}
               >
                 <ScanSearch className="w-3.5 h-3.5" />
                 <span>Tìm bằng ảnh / clip</span>
               </button>
               <button
                 onClick={() => onOpenStyle(current.id)}
-                className={`px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-4 py-2.5 rounded-full border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
                   isDark
-                    ? 'bg-white text-black hover:bg-zinc-200'
-                    : 'bg-[#141413] text-white hover:bg-stone-800'
+                    ? 'bg-transparent hover:bg-white/[0.06] border-white/15 text-zinc-200'
+                    : 'bg-transparent hover:bg-black/[0.04] border-black/15 text-stone-800'
                 }`}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
+                <Play className="w-3 h-3 fill-current" />
                 <span>Xem mẫu nổi bật</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
               </button>
               <button
                 onClick={onOpenVideoSubmit}
-                className={`px-3.5 py-2 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                  isDark
-                    ? 'bg-white/[0.05] hover:bg-white/[0.1] border-white/12 text-white'
-                    : 'bg-white hover:bg-black/[0.03] border-black/12 text-[#141413]'
+                className={`px-2.5 py-2 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                  isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-500 hover:text-black'
                 }`}
               >
-                <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
-                <span>Gửi video mới</span>
+                <Upload className="w-3.5 h-3.5" />
+                <span>Gửi video</span>
               </button>
               <button
                 onClick={onOpenConnectAi}
-                className={`hidden sm:inline-flex px-3 py-2 rounded-full text-xs font-semibold items-center gap-1.5 transition cursor-pointer ${
-                  isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-600 hover:text-black'
+                className={`hidden sm:inline-flex px-2.5 py-2 text-xs font-medium items-center gap-1.5 transition cursor-pointer ${
+                  isDark ? 'text-zinc-400 hover:text-white' : 'text-stone-500 hover:text-black'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Kết nối AI</span>
               </button>
             </div>
 
-            {/* Clean 5-Pill Showreel Switcher (Desktop only, wraps cleanly so 04 & 05 are never clipped!) */}
-            <div className="hidden lg:flex flex-wrap items-center gap-1.5 pt-2">
+            {/* Clean Editorial Index (Hairline indicator + tabular-nums, zero pill clutter) */}
+            <div className={`hidden lg:flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-3 border-t ${isDark ? 'border-white/[0.07]' : 'border-black/[0.07]'}`}>
               {featured.map((item, idx) => {
                 const active = idx === activeIdx;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setActiveIdx(idx)}
-                    className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+                    className={`pb-1 text-[11.5px] flex items-center gap-1.5 whitespace-nowrap border-b transition cursor-pointer ${
                       active
                         ? isDark
-                          ? 'bg-white/15 text-white ring-1 ring-white/25'
-                          : 'bg-black/10 text-black ring-1 ring-black/15'
+                          ? 'border-white text-white font-medium'
+                          : 'border-black text-black font-medium'
                         : isDark
-                          ? 'text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.05]'
-                          : 'text-stone-500 hover:text-black hover:bg-black/[0.04]'
+                          ? 'border-transparent text-zinc-500 hover:text-zinc-200'
+                          : 'border-transparent text-stone-500 hover:text-black'
                     }`}
                   >
-                    <span className="font-mono text-[10px] text-[#E5A93C]">0{idx + 1}</span>
-                    <span className="max-w-[118px] truncate">{item.nameVi}</span>
+                    <span className={`text-[10px] tabular-nums ${active ? 'opacity-90' : 'opacity-45'}`}>0{idx + 1}</span>
+                    <span className="max-w-[125px] truncate">{item.nameVi}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* RIGHT: Crisp Framed Cinema Showreel Window (Desktop only -> mobile sees gallery immediately!) */}
+          {/* RIGHT: Clean Frameless Gallery Plate (Zero AI neon glow — pure photography/artwork focus) */}
           <div className="hidden lg:block lg:col-span-6 relative">
-            {isDark && (
-              <div
-                className="pointer-events-none absolute -inset-4 rounded-3xl opacity-55 blur-2xl"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 50%, rgba(229,169,60,0.22), rgba(204,107,73,0.08) 55%, transparent 75%)',
-                }}
-              />
-            )}
             <div
               onClick={() => onOpenStyle(current.id)}
               className={`group relative rounded-2xl overflow-hidden aspect-[16/10] cursor-pointer ring-1 transition-all duration-500 ${
                 isDark
-                  ? 'bg-[#0C0D10] ring-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.75)] hover:ring-white/30'
-                  : 'bg-black ring-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.14)] hover:ring-black/25'
+                  ? 'bg-[#0E0E11] ring-white/10 hover:ring-white/25'
+                  : 'bg-stone-900 ring-black/10 hover:ring-black/25'
               }`}
             >
               {current.demoVideoUrl ? (
@@ -193,13 +182,17 @@ export function CinematicHero({
                 <StylePreview style={current} tall />
               )}
 
-              {/* Subtle bottom label inside Showreel frame */}
-              <div className="absolute inset-x-0 bottom-0 p-4 pt-12 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex items-end justify-between gap-3">
+              {/* Understated Gallery Caption */}
+              <div className="absolute inset-x-0 bottom-0 p-5 pt-14 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end justify-between gap-4">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-mono text-[#F5C563]">{current.tag}</div>
-                  <div className="text-sm sm:text-base font-bold text-white truncate">{current.nameVi}</div>
+                  <div className="text-[10.5px] uppercase tracking-[0.14em] text-white/65 mb-0.5 tabular-nums">
+                    Mẫu nổi bật · 0{activeIdx + 1}
+                  </div>
+                  <div className="font-editorial text-xl font-normal text-white truncate tracking-[-0.01em]">
+                    {current.nameVi}
+                  </div>
                 </div>
-                <span className="px-3 py-1.5 rounded-full bg-white/95 text-black text-[11px] font-bold flex items-center gap-1 shrink-0 shadow-lg">
+                <span className="px-3.5 py-1.5 rounded-full bg-white/95 text-black text-[11px] font-semibold flex items-center gap-1 shrink-0">
                   Mở mẫu <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </div>

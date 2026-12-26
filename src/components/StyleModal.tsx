@@ -156,9 +156,9 @@ export function StyleModal({
                   {copiedKey === 'tag' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 </button>
                 <span className="text-xs text-zinc-400">{tenNhomNhuCau(style)}</span>
-                <span className="text-xs font-mono text-zinc-500">· {style.aspectRatio}</span>
+                <span className="text-xs tabular-nums text-zinc-500">· {style.aspectRatio}</span>
               </div>
-              <h2 className="text-2xl font-bold text-white">{style.nameVi}</h2>
+              <h2 className="font-editorial text-2xl sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">{style.nameVi}</h2>
               {style.tenAnh && style.tenAnh !== style.nameVi && <p className="text-xs text-zinc-500 mt-0.5">{style.tenAnh}</p>}
               <p className="text-sm text-zinc-400 mt-1">{style.summaryVi}</p>
             </div>
