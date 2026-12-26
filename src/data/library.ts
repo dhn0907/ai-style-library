@@ -8,6 +8,8 @@ import { MAU_DO_HOA_NHO } from './mau-do-hoa-nho.ts';
 import { MAU_ANH_GPT } from './mau-anh-gpt.ts';
 import { MAU_DUNG_LAI } from './mau-dung-lai.ts';
 import { MAU_BAN_HANG } from './mau-ban-hang.ts';
+import { MAU_VIDEO_MO } from './mau-video-mo.ts';
+import { MAU_ANH_MO } from './mau-anh-mo.ts';
 import { MAU_PHIM_CO } from './mau-phim-co.ts';
 import { MAU_3D } from './mau-3d.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
@@ -21,7 +23,9 @@ const dauExplainer = CHINH.findIndex((s) => s.category === 'explainer');
 export const GOC: StyleItem[] = [
   ...CHINH.slice(0, dauExplainer),
   ...MAU_ANH_GPT,
+  ...MAU_ANH_MO,
   ...MAU_BAN_HANG,
+  ...MAU_VIDEO_MO,
   ...MAU_PHIM_CO,
   ...MAU_QUAY_THAT,
   // Explainer mới đứng đầu nhóm Explainer để không nằm khuất ở trang cuối

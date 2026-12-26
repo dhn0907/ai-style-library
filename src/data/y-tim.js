@@ -34,6 +34,10 @@ export const Y_TIM = [
   { go: ['quảng cáo', 'tvc', 'commercial'], khop: ['ra mắt sản phẩm', 'khuyến mãi'], nhom: ['Quảng cáo & mở hộp', 'Quảng cáo & sản phẩm'] },
   { go: ['khuyến mãi', 'giảm giá', 'sale', 'flash sale', 'xả hàng'], khop: ['hạ giá', 'mùa lễ'] },
   { go: ['quà tặng', 'quà', 'gift'], khop: ['mở quà', 'hộp quà', 'quà lễ'] },
+  { go: ['hình nộm', 'manơcanh', 'ma nơ canh', 'người mẫu nhựa', 'mannequin'], khop: [] },
+  { go: ['góc nhìn thứ nhất', 'ngôi thứ nhất', 'pov', 'fpv', 'first person'], khop: [] },
+  { go: ['tạo dáng', 'dáng người', 'tư thế', 'pose'], khop: ['dáng ngồi', 'dáng đứng', 'hình nộm trắng'] },
+  { go: ['cách đánh sáng', 'đánh sáng', 'đặt đèn', 'kiểu ánh sáng', 'lighting'], khop: ['ánh sáng', 'ngược sáng'] },
   { go: ['sản phẩm', 'mặt hàng', 'product'], khop: [], nhom: ['Quảng cáo & mở hộp', 'Quảng cáo & sản phẩm'] },
 ];
 
