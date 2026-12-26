@@ -69,7 +69,7 @@ export function CinematicHero({
               <span className={`hidden sm:block h-px w-12 ${isDark ? 'bg-white/15' : 'bg-black/15'}`} />
             </div>
 
-            <h1 className="font-editorial text-[34px] sm:text-[50px] xl:text-[60px] font-normal tracking-[-0.028em] leading-[1.06]">
+            <h1 className="font-editorial text-[32px] sm:text-[42px] xl:text-[50px] font-normal tracking-[-0.025em] leading-[1.08]">
               <span className="block">Chọn đúng phong cách.</span>
               <span className={`block ${isDark ? 'text-zinc-400' : 'text-stone-500'}`}>
                 Để AI dựng tác phẩm.
