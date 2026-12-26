@@ -21,7 +21,7 @@ const phien = async (w, h) => {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description);
     return r.result.value;
   };
-  return { c, js };
+  return { c, js, dong: () => cmd('Target.disposeBrowserContext', { browserContextId }) };
 };
 // Trang riêng để đọc điểm ảnh của ảnh chụp: khung một màu là khung trống, dù trang có nói gì
 const soi = await phien();
@@ -34,7 +34,7 @@ setTimeout(() => console.error('Đang chậm ở: ' + JSON.stringify(dang)), 950
 const tong = { man: 0, the: 0, hinh: 0, chu: 0, do: 0, trong: 0 };
 const hong = [];
 async function nhom(ten, w, h, phan = 0, soPhan = 1) {
-  const { c, js } = await phien(w, h);
+  const { c, js, dong } = await phien(w, h);
   await c('Page.navigate', { url: base + '/' });
   for (let i = 0; i < 100 && !(await js(`return !!document.querySelector('article')`).catch(() => 0)); i++) await nghi(50);
   // Chọn nhóm và mở hết "Tải thêm ngay" khi mạng bị chặn, rồi mới bật mạng 10 Mbps để đo từ đầu
@@ -74,14 +74,18 @@ async function nhom(ten, w, h, phan = 0, soPhan = 1) {
     });
   }
   delete dang[`${ten} ${w}px phần ${phan + 1}`];
+  await dong();
 }
 
-const chia = (ten, w, h, soPhan) => Array.from({ length: soPhan }, (_, i) => nhom(ten, w, h, i, soPhan));
+const chia = (ten, w, h, soPhan) => Array.from({ length: soPhan }, (_, i) => () => nhom(ten, w, h, i, soPhan));
 const viec = [
   ...NHOM_NHU_CAU.flatMap((n) => chia(n.ten, 1300, 900, STYLES.filter((s) => nhomNhuCau(s) === n.id).length > 70 ? 2 : 1)),
-  ...chia('Bán hàng', 390, 844, 3), ...['Góc máy & ánh sáng', 'Hoạt hình & nhân vật', 'Thủ công & chất liệu'].flatMap((t) => chia(t, 390, 844, 2)), ...chia('Game & màn hình', 390, 844, 1),
+  ...chia('Bán hàng', 390, 844, 3), ...['Góc máy & ánh sáng', 'Hoạt hình & nhân vật', 'Thủ công & chất liệu'].flatMap((t) => chia(t, 390, 844, 2)), ...chia('Game & màn hình', 390, 844, 2),
 ];
-for (const r of await Promise.allSettled(viec)) if (r.status === 'rejected') hong.push(String(r.reason));
+// Mỗi lúc 12 trang: mở hết gần 30 trang một lượt thì máy nghẽn, hình đã về mà trang chưa kịp ghi nhận, bài trượt oan
+await Promise.all(Array.from({ length: 12 }, async () => {
+  for (let v; (v = viec.pop()); ) await v().catch((e) => hong.push(String(e)));
+}));
 const ke = `${tong.man} màn hình, ${tong.the} lượt thẻ: ${tong.hinh} có hình, ${tong.chu} có dòng trạng thái, ${tong.do} hiện nhưng chưa tải xong, ${tong.trong} trống`;
 if (hong.length) console.error(`Hình chưa đạt (${ke}). Hỏng ${hong.length}:\n- ${hong.join('\n- ')}`);
 else console.log(`Hình đạt: ${ke}.`);
