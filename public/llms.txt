@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 644 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
+> Curated registry of 648 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -197,7 +197,7 @@
 - [Sơ Đồ Căn Phòng Vẽ Tay / Illustrated Floor-Plan Map (@anh-so-do-mat-bang)](https://ai-style-library.vercel.app/s/anh-so-do-mat-bang.md): Nhìn thẳng từ trên xuống mặt bằng phòng, đồ đạc vẽ đủ, lối đi nét đứt có dấu chân mèo và la bàn ở góc.
 - [Bộ Chín Biểu Tượng Cùng Nét / 3x3 Icon Set (@anh-bo-bieu-tuong)](https://ai-style-library.vercel.app/s/anh-bo-bieu-tuong.md): Lưới 3 x 3 trên nền kem: người, sách, mèo, cây, cửa sổ, mặt trời, gối, cốc, đèn cùng độ dày viền.
 
-## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (134)
+## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (138)
 - [Quay Tay Điện Thoại UGC 9:16 (Affiliate) / Raw Handheld Smartphone UGC 9:16 (@ai-vid-ugc-handheld-9x16)](https://ai-style-library.vercel.app/s/ai-vid-ugc-handheld-9x16.md): Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.
 - [ASMR Cắt Hoa Quả Thủy Tinh (Veo 3) / ASMR Glass Fruit Slicing (@veo-asmr-glass-fruit)](https://ai-style-library.vercel.app/s/veo-asmr-glass-fruit.md): Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.
 - [Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3) / Amazon Box Garden Unboxing (@veo-amazon-room-unboxing)](https://ai-style-library.vercel.app/s/veo-amazon-room-unboxing.md): Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.
@@ -211,6 +211,10 @@
 - [Thế Giới Lego Thu Nhỏ Phiêu Lưu / Miniature Lego World Adventure (@veo-lego-miniature-world)](https://ai-style-library.vercel.app/s/veo-lego-miniature-world.md): Người gạch nhựa đi từ phố xá xuống đáy biển, lên trạm vũ trụ rồi tới núi lửa phun trào. Chuyển cảnh nhanh, màu rực.
 - [Giao Diện Tương Lai Sci-Fi Hologram / Futuristic Hologram Home UI (@veo-scifi-hologram-ui)](https://ai-style-library.vercel.app/s/veo-scifi-hologram-ui.md): Một người đưa tay chạm các vòng sáng lơ lửng trong căn hộ kính nhìn ra thành phố đêm. Ánh xanh ngọc chuyển sang tím.
 - [Kể Chuyện Cảm Xúc Điện Ảnh 35mm / 35mm Emotional Storytelling Film (@ai-vid-crystal-emotion-35mm)](https://ai-style-library.vercel.app/s/ai-vid-crystal-emotion-35mm.md): Chú chó pug ngắm quả cầu có hình chính nó trên bàn bếp, ánh đèn vàng ấm, hậu cảnh mờ. Máy cận và chậm, hợp video quà tặng.
+- [Hình vỡ thành mảnh ghép, lật ra cảnh mới / Jigsaw Flip Transition (@jigsaw-flip-transition)](https://ai-style-library.vercel.app/s/vh-manh-ghep.md): Cảnh lọ serum dưới nước nứt thành 45 mảnh ghép có cạnh bìa cứng, các mảnh bay lên, lật mặt rồi khớp lại thành cảnh cánh hoa.
+- [Điện thoại trên tay, màn hình tự chạy / Phone in Hand Screen Demo (@phone-in-hand-screen-demo)](https://ai-style-library.vercel.app/s/vh-dien-thoai-mua-hang.md): Bàn tay thật cầm điện thoại giữa vườn; trên màn hình cửa hàng tự cuộn, mở món đồ, hiện giá, bấm thêm vào giỏ rồi tung giấy màu.
+- [Một món đồ, bốn màu cùng chuyển động / Four-Colour Product Grid (@four-colour-product-grid)](https://ai-style-library.vercel.app/s/vh-bon-mau.md): Một chiếc túi xách đi trên phố, khung hình thu lại rồi tách thành bốn ô: nâu, đỏ đô, xanh rêu, xanh biển, cả bốn bước cùng một nhịp.
+- [Đen trắng, chỉ chừa một màu / Single Colour Pop (@single-colour-pop)](https://ai-style-library.vercel.app/s/vh-chua-mot-mau.md): Chai nước hoa giữa khói và luồng đèn rọi, cả cảnh rút dần thành đen trắng, chỉ phần nước màu hổ phách còn sáng rực.
 - [Tự quay selfie khoe sản phẩm / Arm-Length Selfie Product Talk (@arm-length-selfie-product-talk)](https://ai-style-library.vercel.app/s/bh-selfie-khoe.md): Cô gái giơ thẳng tay tự quay trong bếp nắng, tay kia cầm bình giữ nhiệt sát mặt, vừa nói vừa xoay cho thấy sản phẩm.
 - [Vừa giới thiệu vừa dùng thử lên tay / Hold, Show and Apply Demo (@hold-show-and-apply-demo)](https://ai-style-library.vercel.app/s/bh-dung-thu-tay.md): Cô gái ngồi cạnh cửa sổ giơ lọ serum sát má, mở nắp rồi nhỏ lên mu bàn tay cho xem, máy đặt yên ngang ngực.
 - [Trò chuyện kiểu phòng thu podcast / Podcast Studio Host Shot (@podcast-studio-host-shot)](https://ai-style-library.vercel.app/s/bh-podcast.md): Người đàn ông đeo tai nghe nghiêng người nói vào micro cần dài, đèn bàn vàng ấm và tấm tiêu âm tối phía sau.

@@ -1,0 +1,22 @@
+# Đen trắng, chỉ chừa một màu. AI Style Library, Viral Hub tự dựng.
+# Cần: opencv-python, numpy. Khung hình gốc 720x1280 ở nh/001.png … nh/120.png (24 khung/giây).
+# Chạy: python chua-mot-mau.py <thư mục có nh/> <thư mục ra>
+import cv2, sys, os, numpy as np
+from concurrent.futures import ProcessPoolExecutor
+D, RA = sys.argv[1], sys.argv[2]; CHON = [int(x) for x in sys.argv[3:]]
+SAC, RONG, DAM = 27, 17, .80   # màu cần chừa: sắc (độ, 0 = đỏ, 30 = hổ phách, 120 = lục, 240 = lam), rộng bao nhiêu độ, độ đậm tối thiểu
+SANG, NHO = .16, 500           # bỏ chỗ quá tối; bỏ đốm lẻ nhỏ hơn chừng này điểm ảnh
+RUT = (.45, 1.35)              # giây bắt đầu và kết thúc lúc rút màu
+em = lambda x: x * x * (3 - 2 * x)
+def khung(i):
+    im = cv2.imread(f'{D}/nh/{i:03d}.png').astype(np.float32) / 255; hsv = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 1.4), cv2.COLOR_BGR2HSV)
+    lech = np.abs((hsv[..., 0] - SAC + 180) % 360 - 180); m = np.clip((RONG - lech) / 5, 0, 1) * np.clip((hsv[..., 1] - DAM) / .08, 0, 1) * np.clip((hsv[..., 2] - SANG) / .10, 0, 1)
+    n, l, s, _ = cv2.connectedComponentsWithStats((m > .5).astype(np.uint8)); giu = np.isin(l, [k for k in range(1, n) if s[k, 4] > NHO]).astype(np.uint8)
+    lien = cv2.morphologyEx(giu, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))          # vá lỗ do vệt bóng
+    m = cv2.GaussianBlur(np.maximum(m * cv2.dilate(giu, np.ones((9, 9), np.uint8)), lien.astype(np.float32)), (0, 0), 2)[..., None]
+    g = im @ np.array([.10, .52, .38], np.float32); g = np.clip((g - .02) * 1.1, 0, 1); g = np.dstack([g * .55 + em(g) * .45] * 3)   # đen trắng tương phản mạnh
+    mau = np.clip(im * np.array([.80, .96, 1.10], np.float32), 0, 1); rut = em(np.clip(((i - 1) / 24 - RUT[0]) / (RUT[1] - RUT[0]), 0, 1))
+    cv2.imwrite(f'{RA}/{i:04d}.jpg', (im * (1 - rut) + (g * (1 - m) + mau * m) * rut) * 255, [cv2.IMWRITE_JPEG_QUALITY, 95])
+if __name__ == '__main__':
+    os.makedirs(RA, exist_ok=True)
+    with ProcessPoolExecutor(5) as ex: list(ex.map(khung, CHON or range(1, 121)))

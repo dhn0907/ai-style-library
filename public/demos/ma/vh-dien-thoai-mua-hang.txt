@@ -1,0 +1,81 @@
+===== TỆP: dien-thoai.html =====
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Điện thoại cầm tay thật, màn hình tự chạy</title>
+<!-- AI Style Library, Viral Hub tự dựng. Ảnh tay cầm máy: Artem Beliaikin (CC0). Thay ba tệp ảnh, bốn góc màn hình GOC và nội dung trong #man. -->
+<style>
+*{box-sizing:border-box;margin:0}body{width:720px;height:1280px;overflow:hidden;background:#222;font-family:"Helvetica Neue",Arial,sans-serif}
+.lop{position:absolute;left:0;top:0;width:1024px;height:683px;transform-origin:0 0}.lop img{position:absolute;left:0;top:0;width:1024px;height:683px}
+#man{position:absolute;left:0;top:0;width:400px;height:710px;transform-origin:0 0;overflow:hidden;background:#fff7f0;color:#3a2a22}
+.dau{position:absolute;inset:0 0 auto;height:74px;background:#c8553d;color:#fff;display:flex;align-items:center;padding:0 22px;font-size:27px;font-weight:800;z-index:3}
+.gio{margin-left:auto;margin-right:12px;position:relative;width:38px;height:34px;border:4px solid #fff;border-top-width:10px;border-radius:5px 5px 9px 9px}
+.so{position:absolute;right:-20px;top:-26px;min-width:32px;height:32px;border-radius:16px;background:#ffd23f;color:#3a2a22;font-size:21px;line-height:32px;text-align:center}
+.luoi{position:absolute;left:14px;top:88px;width:372px}.the{position:absolute;width:180px;height:236px;background:#fff;border-radius:16px;box-shadow:0 3px 12px #0002;overflow:hidden}
+.lop .the img{position:static;width:180px;height:150px;object-fit:cover;display:block}.the b{display:block;padding:9px 12px 2px;font-size:19px}.the i{padding:0 12px;font-style:normal;font-weight:800;font-size:21px;color:#c8553d}
+#hang{position:absolute;background:#fff;overflow:hidden;z-index:2}#hang img{position:absolute;left:0;top:0;width:100%;object-fit:cover}
+#chu{position:absolute;left:24px;right:24px}#chu h1{font-size:35px;line-height:1.12;letter-spacing:-.5px}.sao{margin:10px 0 4px;font-size:32px;letter-spacing:3px;color:#ffb400;height:38px;overflow:hidden;white-space:nowrap}#gia{font-size:47px;font-weight:900;color:#c8553d}
+#nut{position:absolute;left:24px;right:24px;bottom:28px;height:78px;border-radius:39px;background:#c8553d;color:#fff;font-size:29px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#cham{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;background:#0003;z-index:9}
+#xong{position:absolute;inset:0;background:#2f9e6e;z-index:6;color:#fff;text-align:center;font-weight:800;font-size:37px;line-height:1.2}
+#xong svg{display:block;margin:190px auto 26px;width:190px;height:190px}.giay{position:absolute;width:14px;height:22px;border-radius:3px}
+#bong{position:absolute;inset:0;z-index:20;background:linear-gradient(112deg,#fff0 28%,#ffffff2e 41%,#ffffff12 50%,#fff0 51%)}
+</style>
+<div class="lop" id="nen"><img src="dt-nen.jpg"></div>
+<div class="lop" id="tay"><img src="dt-tay.png">
+ <div id="man">
+  <div class="dau">Tiệm Tay Khéo<span class="gio"><span class="so" id="so">0</span></span></div>
+  <div class="luoi" id="luoi"></div>
+  <div id="hang"><img src="pt-len-choc.webp"><div id="chu"><h1>Gấu len chọc tay</h1><div class="sao" id="sao">★★★★★</div><div id="gia">189.000đ</div></div><div id="nut">Thêm vào giỏ</div></div>
+  <div id="xong"><svg viewBox="0 0 100 100"><circle id="vong" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="7"/><path id="tich" d="M29 52 L44 67 L72 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Đã thêm vào giỏ<div id="giay"></div></div>
+  <div id="cham"></div><div id="bong"></div>
+ </div></div>
+<script>
+const $=(i)=>document.getElementById(i),kep=(x)=>Math.min(1,Math.max(0,x)),em=(x)=>{x=kep(x);return x*x*(3-2*x)},ra=(x)=>1-(1-kep(x))**3,nay=(x)=>{x=kep(x);return x===0?0:1+2.4*(x-1)**3+1.4*(x-1)**2},tron=(a,b,p)=>a+(b-a)*p;
+// Bốn góc màn hình trong ảnh: trên trái, trên phải, dưới phải, dưới trái
+const GOC=[[603,134.2],[796.6,127.2],[804.9,467.8],[611.7,471.6]];
+function phoiCanh(w,h,g){const [a,b,c,d]=g,dx1=b[0]-c[0],dx2=d[0]-c[0],dx3=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],dy3=a[1]-b[1]+c[1]-d[1],m=dx1*dy2-dx2*dy1,p=(dx3*dy2-dx2*dy3)/m,q=(dx1*dy3-dx3*dy1)/m;
+ return `matrix3d(${(b[0]-a[0]+p*b[0])/w},${(b[1]-a[1]+p*b[1])/w},0,${p/w},${(d[0]-a[0]+q*d[0])/h},${(d[1]-a[1]+q*d[1])/h},0,${q/h},0,0,1,0,${a[0]},${a[1]},0,1)`}
+$('man').style.transform=phoiCanh(400,710,GOC);
+const HANG=[['pt-phap-lam','Đĩa pháp lam','450.000đ'],['pt-giay-cuon','Tranh giấy cuốn','320.000đ'],['pt-len-choc','Gấu len chọc tay','189.000đ'],['pt-may-dong-ho','Chim máy đồng','690.000đ'],['pt-giay-cuon','Thiệp hoa dâm bụt','65.000đ'],['pt-phap-lam','Khay trà hạc','520.000đ']];
+$('luoi').innerHTML=HANG.map(([a,t,g],i)=>`<div class="the" style="left:${i%2*192}px;top:${Math.floor(i/2)*250}px"><img src="${a}.webp"><b>${t}</b><i>${g}</i></div>`).join('');
+$('giay').innerHTML=Array.from({length:26},(_,i)=>`<div class="giay" style="background:${['#ffd23f','#fff','#ff8f6b','#bff0d8'][i%4]}"></div>`).join('');
+window.seekTo=(t)=>{
+ // Tay rung nhẹ, nền trôi chậm hơn nên thấy chiều sâu
+ const x=Math.sin(t*1.7)*3.2+Math.sin(t*4.1+1)*.9,y=Math.cos(t*1.3)*3.4+Math.sin(t*3.3)*1.1,xoay=Math.sin(t*1.1+.6)*.55+Math.sin(t*2.7)*.18,to=tron(1.98,2.12,em(t/5));
+ const dat=(el,k,s,r)=>{el.style.transform=`translate(360px,640px) scale(${s}) rotate(${r}deg) translate(${-705+x*k}px,${-326+y*k}px)`};dat($('nen'),-.5,tron(2.06,2.1,em(t/5)),0);dat($('tay'),1,to,xoay);
+ const cuon=tron(0,1,em((t-.25)/.85))*250;$('luoi').style.transform=`translateY(${-cuon}px)`;
+ const mo=ra((t-1.62)/.5),h=$('hang');h.style.display=mo>0?'block':'none';h.style.left=tron(14,0,mo)+'px';h.style.top=tron(88,74,mo)+'px';h.style.width=tron(180,400,mo)+'px';h.style.height=tron(236,636,mo)+'px';h.style.borderRadius=tron(16,0,mo)+'px';
+ h.firstChild.style.height=tron(150,330,mo)+'px';h.firstChild.style.transform=`scale(${1+.1*em((t-1.7)/2)})`;$('chu').style.top=tron(160,350,mo)+'px';$('chu').style.opacity=em((t-1.6)/.2);$('chu').style.transform=`translateY(${(1-ra((t-1.6)/.45))*24}px)`;
+ $('sao').style.width=em((t-2.0)/.5)*172+'px';$('gia').textContent=(Math.round(189*ra((t-1.68)/.75))+'.000đ');const nh=nay((t-2.15)/.4);$('nut').style.transform=`scale(${nh*(1-.08*Math.sin(kep((t-3.02)/.26)*Math.PI))})`;
+ const cham=(t0,cx,cy)=>{const p=(t-t0)/.36;if(p<0||p>1)return false;const c=$('cham');c.style.left=cx+'px';c.style.top=cy+'px';c.style.transform=`scale(${.4+ra(p)})`;c.style.opacity=1-p*p;return true};if(!cham(1.32,104,170)&&!cham(3.0,200,643))$('cham').style.opacity=0;
+ const x2=ra((t-3.24)/.42),k=$('xong');k.style.clipPath=`circle(${x2*830}px at 200px 643px)`;$('tich').style.strokeDasharray=`${em((t-3.5)/.35)} 1`;$('tich').style.opacity=t>3.5?1:0;$('vong').style.transformOrigin='50px 50px';$('vong').style.transform=`scale(${nay((t-3.36)/.4)})`;
+ $('so').textContent=t>3.3?1:0;[...$('giay').children].forEach((g,i)=>{const p=kep((t-3.45)/1.5),a=i*2.4,v=150+i*53%170;g.style.left=200+Math.cos(a)*v*ra(p)+'px';g.style.top=285+Math.sin(a)*v*ra(p)+p*p*230+'px';g.style.transform=`rotate(${i*40+p*500}deg)`;g.style.opacity=p>0?1-em((p-.7)/.3):0});
+};
+seekTo(+(new URLSearchParams(location.search).get('t')??0));Promise.all([...document.images].map(i=>i.decode())).then(()=>window.READY=1);
+if(!location.search.includes('chup')){const b=performance.now();(function v(){seekTo((performance.now()-b)/1000%5);requestAnimationFrame(v)})()}
+</script>
+</html>
+
+===== TỆP: dt-lop.py =====
+import cv2,numpy as np
+import sys; D=sys.argv[1]+'/'   # thư mục có ảnh điện thoại gốc
+im=cv2.imread(D+'dt/fd42351d-b4e2-4219-98ee-70e08370cf7a.jpg');m=cv2.imread(D+'mat/dt-0.png',0)
+k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7));m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_CLOSE,k),cv2.MORPH_OPEN,k)
+n,l,s,_=cv2.connectedComponentsWithStats(m);m=np.where(l==1+np.argmax(s[1:,4]),255,0).astype(np.uint8)
+# viền ốp xanh là hình lồi: lấy bao lồi để mép máy thẳng, không gợn
+hv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV);t=cv2.inRange(hv,(74,110,70),(96,255,255));t[:,:570]=0;t[:,835:]=0;t[525:]=0;n,l,s,_=cv2.connectedComponentsWithStats(t);t=np.isin(l,[i for i in range(1,n) if s[i,4]>60]).astype(np.uint8)
+h=cv2.convexHull(cv2.findNonZero(t));o=np.zeros((683*4,1024*4),np.uint8);cv2.fillPoly(o,[(h*4+2)],255);may=cv2.resize(o,(1024,683),interpolation=cv2.INTER_AREA);print('máy',h[:,0].min(0),h[:,0].max(0))
+# nền: bỏ tay và máy, lấp bằng trung bình có trọng số của phần nền còn lại (từ gần tới xa), rồi làm nhòe cả nền cho liền một mảng
+big=cv2.dilate(cv2.max(m,(may>40).astype(np.uint8)*255),np.ones((23,23),np.uint8));k1=(big==0).astype(np.float32);x=im.astype(np.float32)*k1[...,None];bg=im.astype(np.float32);con=1-k1
+for sg in (90,45,24,12):
+    t1=cv2.GaussianBlur(k1,(0,0),sg);f=cv2.GaussianBlur(x,(0,0),sg)/np.maximum(t1,1e-4)[...,None];u1=np.clip((t1-.02)/.18,0,1)[...,None] if sg<90 else 1.;bg=np.where(con[...,None]>0,bg*(1-u1)+f*u1,bg)
+bg=cv2.GaussianBlur(bg,(0,0),13);bg=np.clip(bg+np.random.default_rng(7).normal(0,1.6,bg.shape[:2])[...,None],0,255).astype(np.uint8)
+S=3;cv2.imwrite(D+'web/dt-nen.jpg',cv2.resize(bg,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),[1,92])
+u=cv2.resize(im,None,fx=S,fy=S,interpolation=cv2.INTER_LANCZOS4);u=cv2.addWeighted(u,1.5,cv2.GaussianBlur(u,(0,0),2.4),-.5,0)
+da=cv2.inRange(hv,(0,28,60),(19,190,255))|cv2.inRange(hv,(168,28,60),(180,255,255));da=cv2.morphologyEx(da,cv2.MORPH_CLOSE,k)   # da tay và móng: giữ sát mép ốp, không để hở nền
+vanh=(cv2.dilate(may,np.ones((13,13),np.uint8))>0)&(may<128);mm=np.where(vanh,np.where(da>0,m,0),m).astype(np.uint8);gop=np.maximum(mm,may);dong=cv2.morphologyEx(gop,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))   # vá khe tối giữa tay và ốp
+ct,hc=cv2.findContours((dong>127).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE);[cv2.drawContours(dong,ct,i,255,-1) for i in range(len(ct)) if hc[0][i][3]>=0 and cv2.contourArea(ct[i])<1500]
+gan=cv2.dilate(may,np.ones((31,31),np.uint8))>0;mm=np.where(gan&(np.arange(683)[:,None]>230)&(m>127),np.maximum(mm,dong),mm).astype(np.uint8);mm=np.maximum(mm,np.where(cv2.dilate(mm,np.ones((9,9),np.uint8))>0,may,0));a=cv2.resize(mm,None,fx=S,fy=S,interpolation=cv2.INTER_LINEAR).astype(np.float32)/255;a=cv2.GaussianBlur(a,(0,0),6.5);a=np.clip((a-.52)/.3,0,1);a=np.maximum(a*a*(3-2*a),cv2.GaussianBlur(cv2.resize(o,(3072,2049),interpolation=cv2.INTER_AREA).astype(np.float32)/255,(0,0),1.6));a=(a*255).astype(np.uint8)
+cv2.imwrite(D+'web/dt-tay.png',np.dstack([u,a]))
+print(u.shape)

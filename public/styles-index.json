@@ -4949,6 +4949,143 @@
     "stylePrompt": "Warm cafe promo flyer in three stacked bands: textured cream paper with a small logo and promo title on top, a rich close-up photo of the drink in the middle, a dark brown band with the discount, a handwritten line and opening hours at the bottom. No watermark, no signature, no logo."
   },
   {
+    "id": "vh-manh-ghep",
+    "tag": "@jigsaw-flip-transition",
+    "nameVi": "Hình vỡ thành mảnh ghép, lật ra cảnh mới",
+    "nameEn": "Jigsaw Flip Transition",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Cảnh lọ serum dưới nước nứt thành 45 mảnh ghép có cạnh bìa cứng, các mảnh bay lên, lật mặt rồi khớp lại thành cảnh cánh hoa.",
+    "keywordsVi": [
+      "mảnh ghép",
+      "ghép hình",
+      "xếp hình",
+      "chuyển cảnh",
+      "lật mặt",
+      "vỡ ra",
+      "trước sau",
+      "puzzle"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Chuyển giữa hai cảnh sản phẩm",
+      "Trước và sau khi dùng",
+      "Mở màn, hé lộ sản phẩm mới"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Kling"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vh-manh-ghep.md",
+    "stylePrompt": "A product scene suddenly cracks into a grid of jigsaw puzzle pieces with visible cardboard edges. The pieces lift off, tumble in 3D space against a plain dark backdrop and flip over in a wave; the back of every piece carries part of a completely different scene. They fall back and lock together into the new full picture, the seams fade away and the new scene keeps moving. Same product, same position and size in both scenes, soft studio light, crisp shadows between pieces."
+  },
+  {
+    "id": "vh-dien-thoai-mua-hang",
+    "tag": "@phone-in-hand-screen-demo",
+    "nameVi": "Điện thoại trên tay, màn hình tự chạy",
+    "nameEn": "Phone in Hand Screen Demo",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Bàn tay thật cầm điện thoại giữa vườn; trên màn hình cửa hàng tự cuộn, mở món đồ, hiện giá, bấm thêm vào giỏ rồi tung giấy màu.",
+    "keywordsVi": [
+      "điện thoại",
+      "cầm điện thoại",
+      "màn hình",
+      "ứng dụng",
+      "app",
+      "giỏ hàng",
+      "mua hàng online",
+      "chốt đơn",
+      "giới thiệu app"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Giới thiệu app, web bán hàng",
+      "Hướng dẫn đặt hàng",
+      "Quảng cáo gian hàng online"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Kling"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vh-dien-thoai-mua-hang.md",
+    "stylePrompt": "A real hand holds a smartphone upright, close to the camera, softly blurred outdoor background, natural daylight. The hand sways slightly as if filmed by a friend. The phone screen is bright and perfectly readable: a clean shop page scrolls, one product card opens to fill the screen, the price and stars appear, the add-to-cart button is pressed, then a full green confirmation screen with a tick and a little confetti. The screen stays locked to the phone, with a faint glass reflection."
+  },
+  {
+    "id": "vh-bon-mau",
+    "tag": "@four-colour-product-grid",
+    "nameVi": "Một món đồ, bốn màu cùng chuyển động",
+    "nameEn": "Four-Colour Product Grid",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "9:16",
+    "summaryVi": "Một chiếc túi xách đi trên phố, khung hình thu lại rồi tách thành bốn ô: nâu, đỏ đô, xanh rêu, xanh biển, cả bốn bước cùng một nhịp.",
+    "keywordsVi": [
+      "nhiều màu",
+      "đổi màu",
+      "bảng màu",
+      "bốn ô",
+      "chia bốn",
+      "phân loại hàng",
+      "túi xách",
+      "thời trang"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Khoe các màu của một sản phẩm",
+      "Thời trang, túi, giày, ốp điện thoại",
+      "Cho khách chọn màu ở phần bình luận"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Kling"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vh-bon-mau.md",
+    "stylePrompt": "One continuous street shot of a product in use, golden late-afternoon light. After a second the picture shrinks into the top-left corner and three more tiles slide in to form a clean 2x2 grid with thin white gaps. All four tiles play exactly the same footage in perfect sync; only the colour of the product changes from tile to tile. Leather texture, highlights, stitching, hand, clothes and background stay identical. A small white pill label with a colour dot sits at the bottom-left of each tile."
+  },
+  {
+    "id": "vh-chua-mot-mau",
+    "tag": "@single-colour-pop",
+    "nameVi": "Đen trắng, chỉ chừa một màu",
+    "nameEn": "Single Colour Pop",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "9:16",
+    "summaryVi": "Chai nước hoa giữa khói và luồng đèn rọi, cả cảnh rút dần thành đen trắng, chỉ phần nước màu hổ phách còn sáng rực.",
+    "keywordsVi": [
+      "đen trắng",
+      "chừa một màu",
+      "giữ một màu",
+      "điểm nhấn",
+      "nhấn màu",
+      "tương phản",
+      "sang trọng",
+      "nước hoa"
+    ],
+    "addedAt": "2026-12-26",
+    "bestFor": [
+      "Nhấn một chi tiết của sản phẩm",
+      "Nước hoa, rượu, trang sức, xe",
+      "Cảnh cảm xúc, hồi tưởng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok",
+      "Kling"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/vh-chua-mot-mau.md",
+    "stylePrompt": "Slow push-in on a single product standing on a black glossy surface under one spotlight, thin smoke drifting behind. In the first second every colour drains away into deep high-contrast black and white, except one accent colour on the product, which stays vivid and glowing. Background, light beam, smoke, label and glass are pure greyscale, no tint. The accent keeps the same hue to the end, also in the reflection, and is always the first thing the eye lands on."
+  },
+  {
     "id": "bh-selfie-khoe",
     "tag": "@arm-length-selfie-product-talk",
     "nameVi": "Tự quay selfie khoe sản phẩm",

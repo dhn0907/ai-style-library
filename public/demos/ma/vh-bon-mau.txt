@@ -1,0 +1,98 @@
+# Một món đồ, bốn màu cùng chuyển động. AI Style Library, Viral Hub tự dựng.
+# Cần: opencv-python, numpy, pillow. Khung hình gốc 720x1280 ở tui/001.png … tui/120.png (24 khung/giây).
+# Cách làm: tách món đồ ở một khung rõ nhất, bám nó qua cả clip, lấy ý kiến số đông 9 khung liền nhau để mép không nhảy, rồi chỉ thay phần màu (giữ nguyên sáng tối).
+import cv2, sys, os, numpy as np
+from concurrent.futures import ProcessPoolExecutor
+from PIL import Image, ImageDraw, ImageFont
+D, RA = sys.argv[1], sys.argv[2]; CHON = [int(x) for x in sys.argv[3:]]
+CHUAN, SO, DAY = 14, 120, 10   # khung rõ nhất để làm chuẩn, tổng số khung, bề dày dây đeo
+# tên, sắc a, sắc b, nhân sáng, cộng sáng (thang LAB); None = giữ màu gốc
+MAU = [('Nâu da', None, (142, 74, 48)), ('Đỏ đô', (46, 20, 1.0, 1), (160, 28, 44)), ('Xanh rêu', (-17, 17, 1.05, 5), (74, 98, 58)), ('Xanh biển', (4, -40, 1.05, 5), (38, 84, 158))]
+F = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 27)
+el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+doc = lambda i: cv2.imread(f'{D}/tui/{i:03d}.png')
+def tho(i):
+    """Mặt nạ thô từng khung theo màu da nâu: thân, quai cầm, dây đeo; chừa bàn tay, áo khoác, khóa vàng."""
+    L, a, b = cv2.split(cv2.GaussianBlur(cv2.cvtColor(doc(i).astype(np.float32) / 255, cv2.COLOR_BGR2LAB), (0, 0), .8))
+    C = np.hypot(a, b); H = np.degrees(np.arctan2(b, a)); r = C / np.maximum(L, 4); can = .40 + np.clip((H - 52) / 9.5, 0, 1) * .30
+    khoa = ((L < 56) & (H < 62) & (H > 22) & (C > 10) & (r > can)).astype(np.uint8)
+    n, l, s, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(khoa, cv2.MORPH_OPEN, el(61))); goc = (l == 1 + s[1:, 4].argmax()).astype(np.uint8)
+    if i == CHUAN: goc |= cv2.morphologyEx((cv2.imread(f'{D}/mt/{i:03d}.png', 0) > 127).astype(np.uint8), cv2.MORPH_OPEN, el(61))       # khung chuẩn: thêm mặt nạ tách bằng SAM cho đủ hai hông
+    y = cv2.boundingRect(goc)[1]; than = np.zeros_like(khoa); cv2.fillConvexPoly(than, cv2.convexHull(cv2.findNonZero(goc)), 1)
+    kim = ((H > 64) & (L > 42)).astype(np.uint8); ys = np.arange(1280)[:, None]
+    tay = cv2.dilate(cv2.morphologyEx(khoa * (ys < y - 8).astype(np.uint8), cv2.MORPH_OPEN, el(43)), el(9))
+    toi = lambda k: cv2.morphologyEx(L, cv2.MORPH_CLOSE, el(k)) - L                           # vệt mảnh tối hơn hẳn xung quanh
+    quai = (khoa | ((toi(45) > 9) & (H < 66) & (C > 7) & (L < 50)).astype(np.uint8)) & (1 - tay)
+    day = ((toi(27) > 8) & (H < 70) & (C > 6) & (L < 42)).astype(np.uint8)
+    return than, cv2.morphologyEx(quai, cv2.MORPH_CLOSE, el(7)), cv2.morphologyEx(day | khoa, cv2.MORPH_CLOSE, el(7)), kim, ((H > 61.5) & (L > 21)).astype(np.uint8), khoa, (np.clip(toi(27) / 22, 0, 1) * ((H < 74) & (C > 5) & (L < 46))).astype(np.float32)
+def bam(ds, than):
+    """Bám thân túi từ khung chuẩn sang từng khung trong ds (liền nhau), trả về phép chiếu 3x3."""
+    xam = lambda i: cv2.createCLAHE(3, (8, 8)).apply(cv2.cvtColor(doc(i), cv2.COLOR_BGR2GRAY)); ds = list(ds); W = np.eye(3); ra_ = {ds[0]: W}
+    truoc = g0 = xam(ds[0]); trong = cv2.erode(than, el(9)) * 255; p0 = cv2.goodFeaturesToTrack(g0, 500, .004, 6, mask=trong)[:, 0]
+    bx, by, bw, bh = cv2.boundingRect(than); gocT = np.array([[bx, by], [bx + bw, by], [bx, by + bh], [bx + bw, by + bh]], np.float32); dich = lambda W, p: cv2.perspectiveTransform(p[:, None].astype(np.float32), W)[:, 0]; lk = dict(winSize=(31, 31), maxLevel=4)
+    for i in ds[1:]:
+        nay = xam(i); m = cv2.warpPerspective(trong, W, (720, 1280)); p = cv2.goodFeaturesToTrack(truoc, 400, .004, 7, mask=m)
+        q, ok, _ = cv2.calcOpticalFlowPyrLK(truoc, nay, p, None, **lk); ok = ok[:, 0] > 0; A, _ = cv2.estimateAffinePartial2D(p[ok], q[ok], ransacReprojThreshold=2); W = np.vstack([A, [0, 0, 1]]) @ W
+        q, ok, _ = cv2.calcOpticalFlowPyrLK(g0, nay, p0[:, None], dich(W, p0)[:, None].copy(), flags=cv2.OPTFLOW_USE_INITIAL_FLOW, winSize=(25, 25), maxLevel=1); ok = ok[:, 0] > 0   # nắn thẳng về khung chuẩn, khỏi trôi dần
+        lech = np.linalg.norm(q[:, 0] - dich(W, p0), axis=1); ok &= lech < 16; A, trung = cv2.findHomography(p0[ok], q[ok][:, 0], cv2.RANSAC, 4) if ok.sum() > 40 else (None, np.zeros(1))
+        if A is not None and trung.sum() > 60 and np.abs(dich(A, gocT) - dich(W, gocT)).max() < 22: W = A
+        ra_[i] = W; truoc = nay
+    return ra_
+def tach():
+    """Mặt nạ cuối cho cả clip."""
+    with ProcessPoolExecutor(5) as ex: T = dict(zip(range(1, SO + 1), ex.map(tho, range(1, SO + 1))))
+    than, q0, d0 = T[CHUAN][:3]; x, y, w, h = cv2.boundingRect(than); ys, xs = np.mgrid[0:1280, 0:720]
+    B = bam(range(CHUAN, SO + 1), than); B.update(bam(range(CHUAN, 0, -1), than))
+    e = lambda rx, ry: ((xs - x - .475 * w) / (rx * w)) ** 2 + ((ys - y) / (ry * h)) ** 2     # vành quai cầm
+    vq = ((e(.272, .475) < 1) & (e(.17, .29) > 1) & (ys < y + 14)).astype(np.uint8)
+    manh = lambda d: d & (1 - cv2.dilate(cv2.morphologyEx(d, cv2.MORPH_OPEN, el(21)), el(7)))   # chỉ giữ vệt mảnh, bỏ mảng to (chân, bóng áo)
+    d0 = manh(d0 & (1 - cv2.dilate(than, el(5))) & (ys > y + .1 * h).astype(np.uint8)); n, l, s, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(d0, cv2.MORPH_CLOSE, el(11))); d0 = (l == 1 + s[1:, 2].argmax()).astype(np.uint8)
+    vd = cv2.dilate(d0, el(71)) & (ys > y + .1 * h).astype(np.uint8); ria = 1 - cv2.erode(than, el(41)); quanh = (cv2.dilate(than, el(31)) & (ys < y + .8 * h).astype(np.uint8)) | cv2.dilate(than, el(17)); ve = lambda m, i: cv2.warpPerspective(m.astype(np.float32), B[i], (720, 1280), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    # dây đeo: đường cong trơn quanh tâm túi, mỗi khung lệch một chút so với khung chuẩn
+    cx, cy = x + .5 * w, y + .5 * h; goc = np.degrees(np.arctan2(ys - cy, xs - cx)); bk = np.hypot(xs - cx, ys - cy); G = np.arange(30, 151); chuanhoa = lambda g: (g - 90) / 60
+    yy, xx = np.nonzero(d0); g, v = goc[yy, xx], bk[yy, xx]; ok = (g > 28) & (g < 152); R0 = np.polyval(np.polyfit(chuanhoa(g[ok]), v[ok], 8), chuanhoa(G))
+    LE = np.arange(-46, 47); mx = (cx + (R0[:, None] + LE) * np.cos(np.radians(G))[:, None]).astype(np.float32); my = (cy + (R0[:, None] + LE) * np.sin(np.radians(G))[:, None]).astype(np.float32)
+    def duong(diem):
+        # duỗi vùng quanh dây thành dải thẳng rồi tìm đường tối, mảnh và trơn nhất đi suốt dải (quy hoạch động)
+        z = cv2.GaussianBlur(cv2.remap(diem, mx, my, cv2.INTER_LINEAR), (5, 3), 0) - np.abs(LE) * .003; F = z.copy(); ve_ = np.zeros(z.shape, int)
+        for k in range(1, len(G)):
+            ung = np.stack([np.roll(F[k - 1], u) - .16 * abs(u) - (9 if u else 0) * (np.arange(len(LE)) < 3) - (9 if u else 0) * (np.arange(len(LE)) > len(LE) - 4) for u in range(-3, 4)]); c = ung.argmax(0); F[k] += ung.max(0); ve_[k] = np.arange(len(LE)) - (c - 3)
+        j = int(F[-1].argmax()); D_ = np.zeros(len(G))
+        for k in range(len(G) - 1, -1, -1): D_[k] = LE[j]; j = int(np.clip(ve_[k][j], 0, len(LE) - 1))
+        return np.polyval(np.polyfit(chuanhoa(G), D_, 7), chuanhoa(G))
+    P = {i: (ve(T[i][1], i) * vq, duong(ve(T[i][6], i) * (1 - cv2.dilate(than, el(9)))), ve(T[i][4], i) * ria > .5, ve(T[i][5], i) * quanh > .5) for i in B}; kq = {}
+    for i in B:
+        lan = [j for j in range(i - 4, i + 5) if j in B]; q = (sum(P[j][0] for j in lan) / len(lan) > .36).astype(np.uint8)
+        ao = sum(P[j][2] for j in lan) / len(lan) > .5; them = sum(P[j][3] for j in lan) / len(lan) > .5
+        t = (than | them) & (1 - cv2.morphologyEx(ao.astype(np.uint8), cv2.MORPH_OPEN, el(5))); R = R0 + P[i][1]; d = np.zeros_like(than); pt = np.stack([cx + R * np.cos(np.radians(G)), cy + R * np.sin(np.radians(G))], 1); cv2.polylines(d, [np.round(pt * 16).astype(np.int32)], False, 1, DAY, cv2.LINE_8, 4)
+        gop = t | q | d; n, l, s, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(gop, cv2.MORPH_CLOSE, el(25))); gop = gop & (l == 1 + s[1:, 4].argmax()).astype(np.uint8)
+        m = cv2.warpPerspective(gop.astype(np.float32), B[i], (720, 1280), flags=cv2.INTER_LINEAR); m = np.minimum(m, 1 - cv2.morphologyEx(T[i][3], cv2.MORPH_OPEN, el(3))); kq[i] = cv2.GaussianBlur(m, (0, 0), 1.1)
+    return kq
+def doi(lab, m, v):
+    if v is None: return None
+    a, b, k, c = v; L = lab[..., 0]; r = np.clip(np.hypot(lab[..., 1], lab[..., 2]) / 27, 0, 1.25); o = np.dstack([np.clip(L * k + c, 0, 100), a * r, b * r]).astype(np.float32)
+    return lab * (1 - m[..., None]) + o * m[..., None]
+em = lambda x: (lambda x: x * x * (3 - 2 * x))(min(1, max(0, x))); ra = lambda x: 1 - (1 - min(1, max(0, x))) ** 3
+def nhan(ten, mau):
+    im = Image.new('RGBA', (360, 60)); d = ImageDraw.Draw(im); w = int(d.textlength(ten, font=F)) + 66; d.rounded_rectangle((0, 4, w, 52), 24, fill=(255, 255, 255, 236)); d.ellipse((12, 14, 40, 42), fill=mau); d.text((50, 28), ten, font=F, fill=(35, 28, 24), anchor='lm'); return np.array(im)[..., [2, 1, 0, 3]].astype(np.float32)
+NHAN = [nhan(t, c) for t, _, c in MAU]
+def dan(nen, im, x, y):
+    H, W = nen.shape[:2]; h, w = im.shape[:2]; x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    p = im[y0 - y:y1 - y, x0 - x:x1 - x]; a = p[..., 3:] / 255 if p.shape[2] == 4 else 1; nen[y0:y1, x0:x1] = nen[y0:y1, x0:x1] * (1 - a) + p[..., :3] * a
+def khung(v):
+    i, m = v; t = (i - 1) / 24; im = doc(i); lab = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB); W, H = 720, 1280; nen = np.full((H, W, 3), 246, np.float32); p = em((t - .75) / .55)
+    for k, (ten, v, _) in enumerate(MAU):
+        o = im if v is None else np.clip(cv2.cvtColor(doi(lab, m, v).astype(np.float32), cv2.COLOR_LAB2BGR) * 255, 0, 255)
+        if k == 0: w = round(720 + (357 - 720) * p); h = round(w * 16 / 9); x = y = 0
+        else:
+            q = ra((t - .85 - k * .13) / .5)
+            if q <= 0: continue
+            w, h = 357, 635; x = 363 if k % 2 else 0; y = 645 if k > 1 else 0; x += round((1 - q) * 380) * (1 if k % 2 else -1) if k != 2 else 0; y += round((1 - q) * 660) if k == 2 else 0
+        dan(nen, cv2.resize(o.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA), x, y); g = ra((t - 1.35 - k * .12) / .35)
+        if g > 0: n = NHAN[k].copy(); n[..., 3] *= g; dan(nen, n, x + 14, y + h - 72 + round((1 - g) * 24))
+    cv2.imwrite(f'{RA}/{i:04d}.jpg', nen, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    if CHON: cv2.imwrite(f'{RA}/m{i:04d}.jpg', im * (1 - .6 * m[..., None]) + np.array([0, 255, 0]) * .6 * m[..., None])
+if __name__ == '__main__':
+    os.makedirs(RA, exist_ok=True); M = tach()
+    with ProcessPoolExecutor(5) as ex: list(ex.map(khung, [(i, M[i]) for i in CHON or range(1, SO + 1)]))

@@ -1,0 +1,10 @@
+# Nguồn các mẫu `vh-*` Viral Hub tự dựng ngày 26/12/2026
+
+Cả 4 clip do Viral Hub dựng bằng mã, dùng clip và ảnh gốc có giấy phép cho dùng lại. Mọi clip đã được sửa so với bản gốc.
+
+| Mẫu | Mã | Clip, ảnh gốc |
+|---|---|---|
+| vh-manh-ghep | `/demos/ma/vh-manh-ghep.txt` | Hai cảnh nền: clip "product-water-splash" và "product-petal-fall" của [RefVid](https://refvid.com), kho [awesome-reference-to-video-prompts](https://github.com/refvid/awesome-reference-to-video-prompts/tree/910e24dde846203ee4ff265616e69d78a8fd9222), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Viral Hub cắt đoạn, xếp lên mảnh ghép 3D. Người làm clip gốc không bảo trợ trang này. Phần dựng 3D dùng [three.js](https://threejs.org) (giấy phép MIT). |
+| vh-dien-thoai-mua-hang | `/demos/ma/vh-dien-thoai-mua-hang.txt` | Ảnh tay cầm điện thoại: "Woman hand with smartphone. Fall background." của Artem Beliaikin, [Flickr](https://www.flickr.com/photos/157635012@N07/48846000382), CC0 1.0. Viral Hub tách nền và thay màn hình. Ảnh món đồ trong màn hình: các mẫu `pt-*` có sẵn trong kho (CC0). Tên tiệm, tên món và giá là ví dụ, không có thật. |
+| vh-bon-mau | `/demos/ma/vh-bon-mau.txt` | Clip gốc: "handbag-street-style" của [RefVid](https://refvid.com), kho [awesome-reference-to-video-prompts](https://github.com/refvid/awesome-reference-to-video-prompts/tree/910e24dde846203ee4ff265616e69d78a8fd9222), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Người và nhãn túi trong clip do AI tạo. Viral Hub đổi màu túi và ghép bốn ô. Người làm clip gốc không bảo trợ trang này. |
+| vh-chua-mot-mau | `/demos/ma/vh-chua-mot-mau.txt` | Clip gốc: "perfume-reveal" của [RefVid](https://refvid.com), kho [awesome-reference-to-video-prompts](https://github.com/refvid/awesome-reference-to-video-prompts/tree/910e24dde846203ee4ff265616e69d78a8fd9222), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Clip do AI tạo. Viral Hub khử màu và giữ lại một màu. Người làm clip gốc không bảo trợ trang này. |

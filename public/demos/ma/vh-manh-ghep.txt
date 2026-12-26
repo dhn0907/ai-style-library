@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Hình vỡ thành mảnh ghép, lật sang cảnh mới</title>
+<!-- AI Style Library, Viral Hub tự dựng. Thay hai dãy khung hình a/ và b/ (hoặc hai ảnh) bằng cảnh của bạn. -->
+<style>body{margin:0;background:#15090d;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+// Dùng ngoài bộ này thì đổi dòng trên thành https://unpkg.com/three@0.170.0/build/three.module.js
+import * as THREE from 'three';
+const COT=5,HANG=9,W=9,H=16,cw=W/COT,ch=H/HANG,DAY=.16,SO_A=72,SO_B=60,FPS=24;
+const kep=(x)=>Math.min(1,Math.max(0,x)),em=(x)=>{x=kep(x);return x*x*(3-2*x)},vao=(x)=>{x=kep(x);return x<.5?4*x**3:1-(-2*x+2)**3/2};
+let hat=20261226;const ng=()=>{hat=(hat*1664525+1013904223)>>>0;return hat/4294967296};
+const ve=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ve.setPixelRatio(1.5);ve.setSize(innerWidth,innerHeight,false);ve.shadowMap.enabled=true;ve.shadowMap.type=THREE.PCFSoftShadowMap;document.body.append(ve.domElement);
+const canh=new THREE.Scene(),may=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,200);const XA=H/2/Math.tan(15*Math.PI/180);
+const den=new THREE.DirectionalLight('#fff',2.6);den.position.set(-6,9,16);den.castShadow=true;den.shadow.mapSize.set(2048,2048);Object.assign(den.shadow.camera,{left:-12,right:12,top:14,bottom:-14,near:1,far:60});den.shadow.radius=6;den.shadow.bias=-.0008;canh.add(den,new THREE.AmbientLight('#fff',.75));
+const tuong=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshLambertMaterial({color:'#5b2836'}));tuong.position.z=-3.2;tuong.receiveShadow=true;canh.add(tuong);
+// Cạnh có tai ghép: s=1 lồi, -1 lõm, 0 thẳng. Đi từ p tới q.
+function canhManh(sh,p,q,s){if(!s)return sh.lineTo(...q);const dx=q[0]-p[0],dy=q[1]-p[1],nx=dy*s,ny=-dx*s,at=(u,v)=>[p[0]+dx*u+nx*v,p[1]+dy*u+ny*v];const c=(a,b,d)=>sh.bezierCurveTo(...at(...a),...at(...b),...at(...d));
+ c([.2,0],[.47,-.05],[.42,.05]);c([.38,.1],[.3,.24],[.5,.24]);c([.7,.24],[.62,.1],[.58,.05]);c([.53,-.05],[.8,0],[1,0])}
+const doc=[],ngang=[];for(let r=0;r<HANG;r++){doc.push(Array.from({length:COT+1},(_,c)=>c%COT===0?0:ng()<.5?1:-1))}for(let r=0;r<=HANG;r++)ngang.push(Array.from({length:COT},()=>r%HANG===0?0:ng()<.5?1:-1));
+const hinh=(x)=>{const t=new THREE.Texture(x);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.needsUpdate=true;return t};
+const tai=(d,n)=>Promise.all(Array.from({length:n},(_,i)=>{const im=new Image();im.src=`${d}/${String(i+1).padStart(3,'0')}.jpg`;return im.decode().then(()=>im)}));
+const [KA,KB]=await Promise.all([tai('a',SO_A),tai('b',SO_B)]);const tA=hinh(KA[0]),tB=hinh(KB[0]);
+// Mặt in ảnh: nhìn thẳng thì đúng màu gốc, nghiêng thì tối đi và lóe sáng
+const mat=(t)=>new THREE.ShaderMaterial({uniforms:{t:{value:t}},vertexShader:'varying vec2 u;varying vec3 n,v;void main(){u=uv;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+ fragmentShader:'uniform sampler2D t;varying vec2 u;varying vec3 n,v;void main(){vec3 N=normalize(n);float d=abs(N.z);vec3 L=normalize(vec3(-.45,.55,.7));float s=pow(max(dot(reflect(-L,N),v),0.),28.);float k=smoothstep(.999,.96,d);vec3 c=texture2D(t,u).rgb*mix(1.,.34+.72*max(dot(N,L),0.),k)+s*.55*k;gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
+const mA=mat(tA),mB=mat(tB),vien=new THREE.MeshLambertMaterial({color:'#d9b58c'});const manh=[];
+for(let r=0;r<HANG;r++)for(let c=0;c<COT;c++){const x0=-W/2+c*cw,y0=H/2-r*ch,mx=x0+cw/2,my=y0-ch/2,a=[-cw/2,ch/2],b=[cw/2,ch/2],d=[cw/2,-ch/2],e=[-cw/2,-ch/2];const sh=new THREE.Shape();sh.moveTo(...a);
+ canhManh(sh,a,b,-ngang[r][c]);canhManh(sh,b,d,-doc[r][c+1]);canhManh(sh,d,e,ngang[r+1][c]);canhManh(sh,e,a,doc[r][c]);
+ let g=new THREE.ExtrudeGeometry(sh,{depth:DAY-.05,bevelEnabled:true,bevelThickness:.025,bevelSize:.02,bevelOffset:-.02,bevelSegments:2,curveSegments:10});g.translate(0,0,-(DAY-.05)/2);
+ const P=g.attributes.position,N=g.attributes.normal,nh=[[],[],[]];for(let i=0;i<P.count;i+=3){const z=N.getZ(i);const k=z>.999?0:z<-.999?1:2;nh[k].push(i,i+1,i+2)}
+ const o=new THREE.BufferGeometry(),pos=[],nor=[],uv=[];o.clearGroups();let bd=0;nh.forEach((ds,k)=>{for(const i of ds){const x=P.getX(i),y=P.getY(i);pos.push(x,y,P.getZ(i));nor.push(N.getX(i),N.getY(i),N.getZ(i));const X=x+mx,Y=(y+my+H/2)/H;uv.push(k===1?(W/2-X)/W:(X+W/2)/W,Y)}o.addGroup(bd,ds.length,k);bd+=ds.length});
+ o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const m=new THREE.Mesh(o,[mA,mB,vien]);m.castShadow=true;canh.add(m);const cach=Math.hypot(mx-3,(my+5)*.75);manh.push({m,mx,my,tre:cach*.058+ng()*.14,r:[ng()-.5,ng()-.5,ng()-.5,ng(),ng()-.5]})}
+// Ảnh liền phủ lên trên lúc đầu và lúc cuối để đường ghép hiện dần rồi tan dần
+const phu=(t)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.position.z=DAY/2+.012;canh.add(m);return m};const fA=phu(tA),fB=phu(tB);
+window.seekTo=(t)=>{const kA=KA[Math.min(SO_A-1,Math.floor(t*FPS*.9))],kB=KB[Math.min(SO_B-1,Math.max(0,Math.floor((t-2)*FPS*.42)))];if(tA.image!==kA){tA.image=kA;tA.needsUpdate=true}if(tB.image!==kB){tB.image=kB;tB.needsUpdate=true}
+ fA.material.opacity=1-em((t-.35)/.45);fA.visible=t<.8;fB.material.opacity=em((t-3.95)/.5);fB.visible=t>3.95;
+ for(const {m,mx,my,tre,r} of manh){const p=kep((t-.85-tre)/1.95),e=vao(p),v=Math.sin(Math.PI*p),v2=Math.sin(Math.PI*Math.min(1,p*1.08));const rung=t<.85+tre?Math.sin(em((t-.55)/.3)*Math.PI)*.05:0;
+  m.position.set(mx*(1-2*e)+r[0]*5.5*v,my+r[1]*5*v+.8*v,(1.2+r[3]*5.2)*v2+rung+(p>0&&p<1?.02:0));m.rotation.set(r[2]*3.4*v,Math.PI*e,r[4]*2.6*v)}
+ const tien=em(t/5);may.position.set(Math.sin(t*.9)*.5*Math.sin(Math.PI*kep((t-.8)/3.1)),0,DAY/2+.012+XA*(1-.018-.03*tien));may.lookAt(0,0,0);ve.render(canh,may)};
+seekTo(0);window.READY=1;if(!location.search.includes('chup')){const b=performance.now();(function v(){seekTo((performance.now()-b)/1000%5);requestAnimationFrame(v)})()}
+</script>
+</html>
