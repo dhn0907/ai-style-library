@@ -3,37 +3,39 @@ import {
   Search,
   Copy,
   Check,
-  Image as ImageIcon,
   Film,
-  Code2,
-  Sparkles,
   Layers,
   Plus,
-  Star,
   Download,
-  Palette,
   Sun,
   Moon,
   X,
   Heart,
   Cpu,
-  Target,
-  Flame,
   Columns3,
-  Clock,
   Upload,
   SlidersHorizontal,
   ChevronRight,
+  ShoppingBag,
+  Lightbulb,
+  Clapperboard,
+  Smile,
+  Type,
+  Palette,
+  Scissors,
+  Camera,
+  Gamepad2,
+  Ratio,
+  Map as MapIcon,
   ArrowUp,
 } from 'lucide-react';
-import type { StyleCategory, StyleItem } from './data/styles';
+import type { StyleItem } from './data/styles';
 import { STYLES } from './data/library';
 import { GIONG, TAM_AN } from './data/demo';
 import { timKiem } from './utils/search';
-import { xepXen } from './utils/xepXen';
+import { xepMuc, xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
-import { GOAL_FILTERS, matchesGoal, type GoalFilterId } from './utils/aiHandoff';
 import { registerWebMcpTools } from './utils/webmcp';
 import {
   fetchCommunityState,
@@ -55,18 +57,45 @@ import { BrandKitBar } from './components/BrandKitBar';
 import { VideoSubmitModal } from './components/VideoSubmitModal';
 import { CinematicHero } from './components/CinematicHero';
 import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
-import { NHOM_CON } from './data/nhom-con';
-import { mauMoi } from './utils/moiThem';
+import { NHOM_NHU_CAU, nhomNhuCau, tenNhomNhuCau, type NhomNhuCau } from './data/nhom-nhu-cau';
 import GAN_GIONG from 'virtual:gan-giong';
 
-type FilterTab = 'all' | 'trending' | 'fav' | 'moi' | StyleCategory;
+type FilterTab = 'all' | 'fav' | NhomNhuCau;
+type DangLoc = 'all' | 'video' | 'anh';
+type KhungLoc = 'all' | 'doc' | 'ngang' | 'khac';
+const DANG_LOC: { id: DangLoc; label: string }[] = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'video', label: 'Video' },
+  { id: 'anh', label: 'Ảnh' },
+];
+const KHUNG_LOC: { id: KhungLoc; label: string }[] = [
+  { id: 'all', label: 'Mọi khung' },
+  { id: 'doc', label: 'Dọc 9:16' },
+  { id: 'ngang', label: 'Ngang 16:9' },
+  { id: 'khac', label: 'Vuông và khung khác' },
+];
+const hopKhung = (s: StyleItem, k: KhungLoc) => {
+  const [doc, ngang] = [s.aspectRatio.includes('9:16'), s.aspectRatio.includes('16:9')];
+  return k === 'all' || (k === 'doc' ? doc : k === 'ngang' ? ngang : !doc && !ngang);
+};
+const ICON_NHOM: Record<NhomNhuCau, typeof Layers> = {
+  'ban-hang': ShoppingBag,
+  'kien-thuc': Lightbulb,
+  'so-lieu': MapIcon,
+  phim: Clapperboard,
+  'nhan-vat': Smile,
+  chu: Type,
+  tranh: Palette,
+  'chat-lieu': Scissors,
+  'goc-may': Camera,
+  game: Gamepad2,
+};
 const STORAGE_KEY = 'ai-style-library-custom-v1';
 const THEME_KEY = 'ai-style-library-theme-v1';
 const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 30;
 const LINK_PREFIX = '#/mau/';
 const SO_PREFIX = '#/so-sanh/';
-const MOI = mauMoi(STYLES);
 
 /** Mẫu đã cất vì trùng kiểu thì dùng mẫu giữ lại, để link và mục yêu thích cũ vẫn chạy. */
 const mauGiu = (id: string) => GIONG[id] ?? id;
@@ -165,8 +194,8 @@ function getColumnCount(w: number): number {
 
 export default function App() {
   const [tab, setTab] = useState<FilterTab>('all');
-  const [goalFilter, setGoalFilter] = useState<GoalFilterId>('all');
-  const [subFilter, setSubFilter] = useState<string>('all');
+  const [dangFilter, setDangFilter] = useState<DangLoc>('all');
+  const [khungFilter, setKhungFilter] = useState<KhungLoc>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(idTuLink);
@@ -424,31 +453,14 @@ export default function App() {
     }
   }, [soIds, mauSoSanh.length]);
 
-  const counts = useMemo(
-    () => ({
-      all: allStyles.length,
-      moi: allStyles.filter((s) => MOI.has(s.id)).length,
-      fav: allStyles.filter((s) => favs.has(s.id)).length,
-      custom: allStyles.filter((s) => s.category === 'custom').length,
-      image: allStyles.filter((s) => s.category === 'image').length,
-      video: allStyles.filter((s) => s.category === 'video').length,
-      explainer: allStyles.filter((s) => s.category === 'explainer').length,
-      artmotion: allStyles.filter((s) => s.category === 'artmotion').length,
-      stickman: allStyles.filter((s) => s.category === 'stickman').length,
-    }),
-    [allStyles, favs],
-  );
-
-  // Dynamic sub-categories for the currently active tab
-  const subCategories = useMemo(() => {
-    if (tab === 'all' || tab === 'fav' || tab === 'moi' || tab === 'trending') return [];
-    const set = new Set<string>();
-    allStyles.forEach((s) => {
-      if (s.category === tab) set.add(s.subCategory);
-    });
-    const thuTu = (NHOM_CON[tab] ?? []).filter((n) => set.has(n));
-    return [...new Set([...thuTu, ...set])];
-  }, [allStyles, tab]);
+  const counts = useMemo(() => {
+    const dem: Partial<Record<FilterTab, number>> = { all: allStyles.length, fav: allStyles.filter((s) => favs.has(s.id)).length };
+    for (const s of allStyles) {
+      const nhom = nhomNhuCau(s);
+      if (nhom) dem[nhom] = (dem[nhom] ?? 0) + 1;
+    }
+    return dem;
+  }, [allStyles, favs]);
 
   const activeKitStyles = useMemo(() => {
     if (sharedKitIds) {
@@ -464,25 +476,16 @@ export default function App() {
     }
     const trongNhom = allStyles.filter((item) => {
       if (tab === 'fav') return favs.has(item.id);
-      if (tab === 'moi' ? !MOI.has(item.id) : tab !== 'all' && tab !== 'trending' && item.category !== tab) return false;
-      if (!matchesGoal(item, goalFilter)) return false;
-      return subFilter === 'all' || item.subCategory === subFilter;
+      if (tab !== 'all' && nhomNhuCau(item) !== tab) return false;
+      if (dangFilter !== 'all' && (item.category === 'image') !== (dangFilter === 'anh')) return false;
+      return hopKhung(item, khungFilter);
     });
     if (tab === 'fav') return timKiem(trongNhom, query);
-    if (tab === 'trending') {
-      return timKiem(trongNhom, query).sort((a, b) => {
-        const sa = communityStats[a.id] || { uses: 0, upvotes: 0 };
-        const sb = communityStats[b.id] || { uses: 0, upvotes: 0 };
-        const scoreA = sa.upvotes * 3 + sa.uses + (a.ketQuaThu?.length ? 2 : 0) + (a.category === 'custom' ? 1 : 0);
-        const scoreB = sb.upvotes * 3 + sb.uses + (b.ketQuaThu?.length ? 2 : 0) + (b.category === 'custom' ? 1 : 0);
-        return scoreB - scoreA;
-      });
-    }
     // Mẫu người dùng tự thêm luôn đứng đầu
     const tuThem = new Set(userStyles.map((s) => s.id));
-    const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...xepXen(trongNhom.filter((s) => !tuThem.has(s.id)), tab === 'moi')];
+    const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...(tab === 'all' ? xepXen : xepMuc)(trongNhom.filter((s) => !tuThem.has(s.id)))];
     return timKiem(xep, query);
-  }, [userStyles, allStyles, tab, goalFilter, subFilter, query, favs, sharedKitIds, activeKitStyles, communityStats]);
+  }, [userStyles, allStyles, tab, dangFilter, khungFilter, query, favs, sharedKitIds, activeKitStyles]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
   const hasMoreStyles = filteredStyles.length > visibleCount;
@@ -522,7 +525,6 @@ export default function App() {
 
   const handleTabChange = (nextTab: FilterTab) => {
     setTab(nextTab);
-    setSubFilter('all');
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -563,7 +565,7 @@ export default function App() {
   const inputBg = isDark
     ? 'bg-white/[0.05] border-white/[0.09] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25'
     : 'bg-white/90 border-black/[0.09] text-[#141413] placeholder:text-stone-400 focus:bg-white focus:border-black/30';
-  const activeFilterCount = (goalFilter !== 'all' ? 1 : 0) + (subFilter !== 'all' ? 1 : 0);
+  const activeFilterCount = (dangFilter !== 'all' ? 1 : 0) + (khungFilter !== 'all' ? 1 : 0);
 
   return (
     <div className={`min-h-screen transition-colors duration-300 relative ${bgCanvas}`}>
@@ -681,7 +683,7 @@ export default function App() {
       </header>
 
       {/* Full-Bleed Cinematic Showreel Hero + Infinite Marquee (hidden while searching or viewing shared kit) */}
-      {!query.trim() && !sharedKitIds && tab === 'all' && goalFilter === 'all' && (
+      {!query.trim() && !sharedKitIds && tab === 'all' && activeFilterCount === 0 && (
         <CinematicHero
           allStyles={allStyles}
           isDark={isDark}
@@ -700,16 +702,9 @@ export default function App() {
             {(
               [
                 { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
-                { id: 'moi', label: 'Mới thêm', count: counts.moi, icon: Clock },
-                { id: 'trending', label: 'Thịnh hành', count: counts.all, icon: Flame },
-                { id: 'custom', label: 'Độc bản', count: counts.custom, icon: Star },
-                { id: 'image', label: 'Ảnh AI', count: counts.image, icon: ImageIcon },
-                { id: 'video', label: 'Video AI', count: counts.video, icon: Film },
-                { id: 'explainer', label: 'Explainer 3D', count: counts.explainer, icon: Code2 },
-                { id: 'artmotion', label: 'Art Motion', count: counts.artmotion, icon: Palette },
-                { id: 'stickman', label: 'Stickman', count: counts.stickman, icon: Sparkles },
+                ...NHOM_NHU_CAU.map((n) => ({ id: n.id, label: n.ten, count: counts[n.id] ?? 0, icon: ICON_NHOM[n.id] })),
                 { id: 'fav', label: 'Yêu thích', count: counts.fav, icon: Heart },
-              ] as const
+              ] satisfies { id: FilterTab; label: string; count: number | undefined; icon: typeof Layers }[]
             ).map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -786,60 +781,39 @@ export default function App() {
         {/* Collapsible Secondary Filters (Only shown when clicked or active!) */}
         {(showFilters || activeFilterCount > 0) && !sharedKitIds && tab !== 'fav' && (
           <div className={`mt-3 p-3.5 rounded-2xl border space-y-2.5 ${isDark ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-white/80 border-black/[0.07]'}`}>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
-                <Target className="w-3 h-3" /> Mục tiêu:
-              </span>
-              {GOAL_FILTERS.map((g) => (
-                <button
-                  key={g.id}
-                  onClick={() => {
-                    setGoalFilter(g.id);
-                    setVisibleCount(PAGE_SIZE);
-                  }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    goalFilter === g.id
-                      ? isDark
-                        ? 'bg-[#E5A93C]/25 text-[#F5C563] font-semibold'
-                        : 'bg-[#CC6B49]/15 text-[#9A4225] font-semibold'
-                      : mutedText
-                  }`}
-                >
-                  {g.label}
-                </button>
-              ))}
-            </div>
-            {subCategories.length > 1 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.06]">
-                <button
-                  onClick={() => setSubFilter('all')}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    subFilter === 'all'
-                      ? isDark
-                        ? 'bg-white/15 text-white font-semibold'
-                        : 'bg-black/10 text-black font-semibold'
-                      : mutedText
-                  }`}
-                >
-                  Tất cả nhóm con
-                </button>
-                {subCategories.map((sub) => (
-                  <button
-                    key={sub}
-                    onClick={() => setSubFilter(sub)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                      subFilter === sub
-                        ? isDark
-                          ? 'bg-white/15 text-white font-semibold'
-                          : 'bg-black/10 text-black font-semibold'
-                        : mutedText
-                    }`}
-                  >
-                    {sub}
-                  </button>
-                ))}
-              </div>
-            )}
+            {(
+              [
+                { ten: 'Dạng', dang: dangFilter, chon: (v: string) => setDangFilter(v as DangLoc), icon: Film, ds: DANG_LOC },
+                { ten: 'Khung hình', dang: khungFilter, chon: (v: string) => setKhungFilter(v as KhungLoc), icon: Ratio, ds: KHUNG_LOC },
+              ] as const
+            ).map((hang) => {
+              const Icon = hang.icon;
+              return (
+                <div key={hang.ten} className="flex flex-wrap items-center gap-1.5">
+                  <span className={`text-[11px] font-semibold flex items-center gap-1 mr-1 ${mutedText}`}>
+                    <Icon className="w-3 h-3" /> {hang.ten}:
+                  </span>
+                  {hang.ds.map((g) => (
+                    <button
+                      key={g.id}
+                      onClick={() => {
+                        hang.chon(g.id);
+                        setVisibleCount(PAGE_SIZE);
+                      }}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                        hang.dang === g.id
+                          ? isDark
+                            ? 'bg-[#E5A93C]/25 text-[#F5C563] font-semibold'
+                            : 'bg-[#CC6B49]/15 text-[#9A4225] font-semibold'
+                          : mutedText
+                      }`}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         )}
       </section>
@@ -869,7 +843,8 @@ export default function App() {
             <button
               onClick={() => {
                 setQuery('');
-                setGoalFilter('all');
+                setDangFilter('all');
+                setKhungFilter('all');
                 handleTabChange('all');
               }}
               className={`mt-4 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${isDark ? 'bg-white text-black' : 'bg-[#141413] text-white'}`}
@@ -975,7 +950,7 @@ export default function App() {
                         <span className={`text-[10px] font-mono shrink-0 pt-0.5 ${mutedText}`}>
                           {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
                             ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
-                            : item.subCategory.split('·')[0].trim()}
+                            : tenNhomNhuCau(item)}
                         </span>
                       </div>
                     </article>
