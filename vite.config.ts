@@ -4,8 +4,10 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { STYLES } from './src/data/library'
+import { GIONG } from './src/data/demo'
 import { tinhGanGiong } from './src/utils/ganGiong'
 import { fileBia, lanLuot, mauChinh } from './scripts/lib/hinh-bia.mjs'
+import { ghiTheChiaSe, theTrangChu } from './scripts/lib/the-chia-se.mjs'
 
 /** Đưa styles/<id>/STYLE.md lên web để link trong "Copy cho AI" mở được. */
 function styleMd(): Plugin {
@@ -57,6 +59,17 @@ function mauHinh(): Plugin {
   }
 }
 
+/** Thẻ og cho trang chủ và trang /m/<id> của từng mẫu, kèm ảnh 1200x630, để gửi link là thấy đúng hình mẫu. */
+function theChiaSe(): Plugin {
+  let dist = ''
+  return {
+    name: 'the-chia-se',
+    configResolved: (c) => void (dist = path.resolve(c.root, c.build.outDir)),
+    transformIndexHtml: theTrangChu,
+    writeBundle: () => ghiTheChiaSe(dist, STYLES, GIONG),
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), styleMd(), ganGiong(), mauHinh()],
+  plugins: [react(), tailwindcss(), styleMd(), ganGiong(), mauHinh(), theChiaSe()],
 })

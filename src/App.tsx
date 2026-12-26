@@ -111,13 +111,16 @@ const THEME_KEY = 'ai-style-library-theme-v1';
 const FAV_KEY = 'ai-style-library-favorites-v1';
 const PAGE_SIZE = 30;
 const LINK_PREFIX = '#/mau/';
+/** Địa chỉ để gửi cho người khác: trang có sẵn ảnh và tên mẫu cho Zalo, Facebook (scripts/lib/the-chia-se.mjs). */
+const DUONG_MAU = /^\/m\/([^/]+)\/?$/;
+const linkGui = (id: string) => `${location.origin}/m/${encodeURIComponent(id)}`;
 const SO_PREFIX = '#/so-sanh/';
 const PHONG = '#/phong-chieu';
 
 /** Mẫu đã cất vì trùng kiểu thì dùng mẫu giữ lại, để link và mục yêu thích cũ vẫn chạy. */
 const mauGiu = (id: string) => GIONG[id] ?? id;
 
-/** id của mẫu đang mở, đọc từ địa chỉ trang (vd #/mau/ev-bento-keynote hoặc ?style=ev-bento-keynote). */
+/** id của mẫu đang mở, đọc từ địa chỉ trang (vd /m/ev-bento-keynote, #/mau/ev-bento-keynote hoặc ?style=ev-bento-keynote). */
 function idTuLink(): string | null {
   if (location.hash.startsWith(LINK_PREFIX)) {
     try {
@@ -127,6 +130,12 @@ function idTuLink(): string | null {
     }
   }
   if (location.hash.startsWith(SO_PREFIX) || location.hash.startsWith(PHONG)) return null;
+  try {
+    const id = DUONG_MAU.exec(location.pathname)?.[1];
+    if (id) return mauGiu(decodeURIComponent(id));
+  } catch {
+    return null;
+  }
   const sp = new URLSearchParams(location.search);
   return mauGiu(sp.get('style') ?? '') || null;
 }
@@ -170,12 +179,13 @@ function docSharedKitTuUrl(): { kitIds: string[] | null; initialMix: { primaryId
   }
   return { kitIds: null, initialMix: null };
 }
-/** Địa chỉ của thư viện khi đã đóng chi tiết: bỏ ?style= để không tự mở lại. */
+/** Địa chỉ của thư viện khi đã đóng chi tiết: bỏ /m/<id> và ?style= để không tự mở lại. */
 const linkGoc = () => {
+  const duong = location.pathname.startsWith('/m/') ? '/' : location.pathname;
   const sp = new URLSearchParams(location.search);
-  if (!sp.has('style')) return location.pathname + location.search;
+  if (!sp.has('style')) return duong + location.search;
   sp.delete('style');
-  return location.pathname + (sp.size ? `?${sp}` : '');
+  return duong + (sp.size ? `?${sp}` : '');
 };
 
 /**
@@ -410,34 +420,34 @@ export default function App() {
 
   /** `tu`: hình vừa bấm, để nó phóng thành hình trong trang chi tiết. */
   const openDetail = (id: string, tu?: HTMLElement | null) => {
-    themTrang(LINK_PREFIX + encodeURIComponent(id));
+    themTrang(linkGoc() + LINK_PREFIX + encodeURIComponent(id));
     ghiNoiMo(id, tu ?? null);
     doiTrang('mo', tu ? id : null, { open: id });
   };
 
   // Từ chi tiết sang mẫu gần giống: thay địa chỉ chứ không chồng thêm, để một lần Back hoặc Đóng là về nơi đã mở
   const doiChiTiet = (id: string) => {
-    history.replaceState(history.state, '', LINK_PREFIX + encodeURIComponent(id));
+    history.replaceState(history.state, '', linkGoc() + LINK_PREFIX + encodeURIComponent(id));
     dangMo.current = { open: id, so: null, phong: null };
     setOpenId(id);
   };
 
   const moSoSanh = (ids: string[]) => {
-    themTrang(SO_PREFIX + ids.map(encodeURIComponent).join(','));
+    themTrang(linkGoc() + SO_PREFIX + ids.map(encodeURIComponent).join(','));
     doiTrang('mo', null, { so: ids });
     setToastMsg(null);
   };
 
   /** Mở Phòng chiếu ở mẫu `id`, không ghi thì từ mẫu đầu danh sách đang xem. */
   const moPhongChieu = (id = '') => {
-    themTrang(PHONG + (id && '/' + encodeURIComponent(id)));
+    themTrang(linkGoc() + PHONG + (id && '/' + encodeURIComponent(id)));
     doiTrang('mo', null, { phong: id });
   };
 
   // Lướt sang mẫu khác chỉ thay địa chỉ, để một lần Back là ra khỏi Phòng chiếu
   const doiMauPhong = (id: string) => {
     if (dangMo.current.phong === null || dangDong.current) return;
-    history.replaceState(history.state, '', `${PHONG}/${encodeURIComponent(id)}`);
+    history.replaceState(history.state, '', `${linkGoc()}${PHONG}/${encodeURIComponent(id)}`);
     dangMo.current.phong = id;
   };
 
@@ -1204,7 +1214,7 @@ export default function App() {
         onClose={closeDetail}
         isFav={openId !== null && favs.has(openId)}
         onToggleFav={() => openId && toggleFav(openId)}
-        link={location.origin + linkGoc() + LINK_PREFIX + encodeURIComponent(openId ?? '')}
+        link={linkGui(openId ?? '')}
         isUserStyle={openId !== null && laTuThem(openId)}
         stat={openId ? communityStats[openId] : undefined}
         hasVoted={openId !== null && votedIds.has(openId)}

@@ -10,20 +10,27 @@ import { xepMuc, xepXen } from '../src/utils/xepXen.ts';
 import { MAU_NOI_BAT, xepTrangDau } from '../src/data/trang-dau.ts';
 import { copyChoAi as doanMacDinh } from '../src/utils/copyChoAi.ts';
 import { tinhGanGiong } from '../src/utils/ganGiong.ts';
+import { kichThuoc } from './lib/kich-thuoc.mjs';
 import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 
 const anh = path.resolve(process.argv[2] || tmp('asl-anh-'));
 fs.mkdirSync(anh, { recursive: true });
 // Mỗi đợt kiểm có 70 giây
 gioiHan(70 * (process.env.DOT?.split(',').length ?? 6));
+// Bài chưa xong lúc sắp hết giờ: ghi ra để biết kẹt ở đâu
+const dangLam = new Set();
+setTimeout(() => console.error('Đang chậm ở: ' + [...dangLam].join(' | ') + `. Hỏng tới lúc này: ${hong.join(' | ')}`), 65000 * (process.env.DOT?.split(',').length ?? 6)).unref();
 
 let dat = 0;
 const hong = [];
 const ok = (dung, ten) => (dung ? dat++ : hong.push(ten));
 const mangHong = new Set();
+/** Trang đã mở trong đợt này; hết đợt thì đóng, để clip của đợt trước không chạy ngầm làm nghẽn đợt sau. */
+const dangMo = [];
 
 async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', chan, giam = false } = {}) {
   const { browserContextId } = await cmd('Target.createBrowserContext');
+  dangMo.push(browserContextId);
   const { targetId } = await cmd('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
   const c = (m, p) => cmd(m, p, sessionId);
@@ -102,6 +109,7 @@ const tenThe = `return $$('article h3').map(h=>h.textContent)`;
 const DOC = 'ai-vid-ugc-handheld-9x16';
 const DOC2 = 'ai-vid-crystal-emotion-35mm';
 
+const TEN_CU = 'Mới thêm|Thịnh hành|Độc bản|Explainer 3D|3D Explainer|Art Motion|Stickman|Ảnh AI|Video AI|Tự sáng tạo';
 async function nhomVaTim() {
   const p = await trang('nhóm và tìm', base + '/');
   ok(await p.js(`return document.body.textContent.includes('${STYLES.length} mẫu')`), 'tổng số lấy từ dữ liệu');
@@ -111,8 +119,7 @@ async function nhomVaTim() {
   }
   // Tên phân loại bên trong không được hiện ra cho người xem
   // (trừ mã gọi như @stickman-a1: đổi mã thì link và lệnh cũ hỏng)
-  const TEN_CU = '/Mới thêm|Thịnh hành|Độc bản|Explainer 3D|3D Explainer|Art Motion|Stickman|Ảnh AI|Video AI|Tự sáng tạo/i';
-  const lo = (goc) => `const w=document.createTreeWalker(${goc},NodeFilter.SHOW_TEXT),r=[];while(w.nextNode()){const t=w.currentNode.data.trim();if(${TEN_CU}.test(t)&&!t.startsWith('@')&&!w.currentNode.parentElement.closest('script,style'))r.push(t.slice(0,80))}return r`;
+  const lo = (goc) => `const w=document.createTreeWalker(${goc},NodeFilter.SHOW_TEXT),r=[];while(w.nextNode()){const t=w.currentNode.data.trim();if(/${TEN_CU}/i.test(t)&&!t.startsWith('@')&&!w.currentNode.parentElement.closest('script,style'))r.push(t.slice(0,80))}return r`;
   const loTrang = await p.js(tab('Tất cả') + hetThe + lo('document.body'));
   ok(!loTrang.length, 'trang còn lộ tên phân loại cũ: ' + loTrang);
   for (const id of ['stickman-a1', 'ev-bento-keynote', 'art-01-cave', 'boss-mascot-owl-explainer', 'ai-img-case-99', DOC]) {
@@ -161,7 +168,7 @@ async function thichVaLink() {
   await p.js(`nut('Chép link').click()`);
   await nghi(150);
   const link = await p.js(`return navigator.clipboard.readText()`);
-  ok(link === (await p.js('return location.href')), 'chép link đúng: ' + link);
+  ok(link === `${base}/m/${idMo}`, 'chép link đúng: ' + link);
   await p.js('history.back()');
   await p.doi(`!$('h2')&&$('article')`, 'thư viện sau khi Back');
   ok(await p.js(`return $('article h3').textContent===${JSON.stringify(ten)}`), 'Back giữ nguyên nhóm đang xem');
@@ -328,6 +335,78 @@ async function chiTietLon() {
     await p.js(`location.hash=''`);
     await p.doi(`!$('.fixed h2')`, 'đóng ' + id);
   }
+  p.xong();
+}
+
+/** /m/<id> của mọi mẫu: đủ thẻ og, ảnh có thật đúng cỡ, không lộ tên phân loại bên trong. */
+async function theChiaSe() {
+  const doc = async (duong) => {
+    const r = await fetch(base + duong);
+    const html = r.ok ? await r.text() : '';
+    const the = Object.fromEntries([...html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/g)].map((m) => [m[1], m[2].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')]));
+    return { html, the, title: /<title>(.*?)<\/title>/s.exec(html)?.[1] ?? '' };
+  };
+  const anhDat = new Map();
+  const kiemAnh = async (u) => {
+    if (!/^https:\/\//.test(u)) return 'địa chỉ ảnh không đầy đủ';
+    const duong = new URL(u).pathname;
+    if (!anhDat.has(duong)) {
+      const r = await fetch(base + duong);
+      const b = Buffer.from(await r.arrayBuffer());
+      anhDat.set(duong, !r.ok ? 'ảnh không có' : b[0] !== 0xff || kichThuoc(b)?.join() !== '1200,630' ? 'ảnh sai cỡ' : b.length > 200 * 1024 ? `ảnh nặng ${b.length}` : '');
+    }
+    return anhDat.get(duong);
+  };
+  // Mã mẫu trong địa chỉ được bỏ qua (vd stickman-a1): đổi mã thì link cũ hỏng
+  const LO = new RegExp(TEN_CU, 'i');
+  const xau = [];
+  const hang = [...STYLES];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let s; (s = hang.pop()); ) {
+      const { the, title } = await doc(`/m/${s.id}`);
+      const trongKho = !s.customDemo && (s.biaUrl || s.previewUrl)?.startsWith('/');
+      const loi = [
+        the['og:title'] !== s.nameVi && 'og:title', the['og:description'] !== s.summaryVi && 'og:description', !the['og:url']?.endsWith(`/m/${s.id}`) && 'og:url',
+        the['twitter:card'] !== 'summary_large_image' && 'twitter:card', !the['og:image']?.endsWith(trongKho ? `/og/${s.id}.jpg` : '/og-chung.jpg') && 'og:image',
+        await kiemAnh(the['og:image'] ?? ''), LO.test((title + Object.values(the).join('|')).replaceAll(s.id, '')) && 'lộ tên phân loại',
+      ].filter(Boolean);
+      if (loi.length) xau.push(`${s.id}: ${loi}`);
+    }
+  }));
+  ok(!xau.length, `/m/<id>: ${xau.length} mẫu sai: ${xau.slice(0, 5).join('; ')}`);
+  const chu = await doc('/');
+  ok(chu.the['og:image']?.endsWith('/og-chung.jpg') && !(await kiemAnh(chu.the['og:image'])) && chu.the['og:title'] && chu.the['og:description'] && !LO.test(chu.title + Object.values(chu.the).join('|')), 'trang chủ có bộ thẻ og riêng');
+  console.log(`Thẻ chia sẻ: ${STYLES.length} mẫu, ${anhDat.size} ảnh`);
+}
+
+/** Mở link /m/<id>: vào thẳng mẫu; Đóng thì về trang chủ; link sai thì báo; link cũ vẫn chạy. */
+async function moLinkGui() {
+  const p = await trang('link gửi', base + '/');
+  const ten = (id) => JSON.stringify(STYLES.find((s) => s.id === id).nameVi);
+  const [a] = STYLES.map((s) => s.id);
+  await p.mo(`${base}/m/${DOC}`);
+  await p.doi(`$('.fixed h2')?.textContent===${ten(DOC)}&&location.pathname==='/m/${DOC}'`, '/m/<id> mở thẳng mẫu');
+  await p.js(`nut('Mẫu sau:').click()`);
+  await p.doi(`location.pathname==='/'&&location.hash.startsWith('#/mau/')&&!location.hash.endsWith('${DOC}')`, 'sang mẫu khác thì địa chỉ không còn dính mẫu cũ');
+  await p.js(`$('.fixed [aria-label="Đóng"]').click()`);
+  await p.doi(`!$('.fixed h2')&&location.pathname==='/'&&!location.hash&&$('article')`, 'đóng thì về trang chủ');
+  await p.mo(`${base}/m/${a}/`);
+  await p.doi(`$('.fixed h2')?.textContent===${ten(a)}`, '/m/<id>/ có gạch cuối');
+  await p.js('history.back()');
+  await p.doi(`!$('.fixed h2')&&location.pathname==='/'&&$('article')`, 'Back về trang chủ');
+  const [cat, giu] = Object.entries(GIONG)[0];
+  await p.mo(`${base}/m/${cat}`);
+  await p.doi(`$('.fixed h2')?.textContent===${ten(giu)}`, '/m/ của mẫu đã cất mở mẫu giữ lại');
+  await p.mo(`${base}/m/khong-co`);
+  await p.doi(`!$('h2')&&location.pathname==='/'&&$('article')&&document.body.textContent.includes('Không tìm thấy mẫu')`, '/m/ sai thì về trang chủ có lời báo');
+  await p.mo(`${base}/m/${Object.keys(TAM_AN)[0]}`);
+  await p.doi(`!$('h2')&&location.pathname==='/'&&document.body.textContent.includes('đang tạm ẩn')`, '/m/ của mẫu tạm ẩn có lời báo');
+  await p.mo(`${base}/?kit=${a},${DOC}`);
+  await p.doi(`$$('article').length===2`, 'link ?kit= cũ');
+  await p.js(`$('article').click()`);
+  await p.doi(`$('.fixed h2')&&location.search.includes('kit=')&&location.hash.startsWith('#/mau/')`, 'mở mẫu trong bộ giữ nguyên ?kit=');
+  await p.js('history.back()');
+  await p.doi(`!$('.fixed h2')&&$$('article').length===2`, 'Back về đúng bộ');
   p.xong();
 }
 
@@ -850,6 +929,19 @@ async function phongChieuDai() {
   p.xong();
 }
 
+/** Nút copy trong Phòng chiếu chép y như trong chi tiết và cộng một lượt dùng. Dùng bảng nhớ tạm nên chạy chung hàng. */
+async function copyTrongPhong() {
+  const p = await trang('copy trong Phòng chiếu', `${base}/#/phong-chieu/${DOC}`, { w: 390, h: 844 });
+  await p.doi(`${MAU_PHONG}==='${DOC}'`, 'mẫu cần chép');
+  const dung = `(JSON.stringify(Object.entries(localStorage)).match(/${DOC}[^}]*?uses[^0-9]*(\\d+)/)?.[1]??'0')`;
+  const truoc = Number(await p.js(`return ${dung}`));
+  await p.js(`await navigator.clipboard.writeText('chưa chép');[...${PHONG}.querySelectorAll('button')].find(b=>b.textContent.includes('Copy cho AI')).click()`);
+  await p.doi(`await navigator.clipboard.readText()===${JSON.stringify(doanMacDinh(STYLES.find((s) => s.id === DOC), base, true))}`, 'chép đúng nội dung', 2000);
+  await p.doi(`${PHONG}.textContent.includes('Đã copy')`, 'nút báo đã copy', 1500);
+  ok(Number(await p.js(`return ${dung}`)) === truoc + 1, 'Phòng chiếu: copy phải cộng một lượt dùng');
+  p.xong();
+}
+
 async function phongChieuGiam() {
   const p = await trang('phòng chiếu giảm chuyển động', `${base}/#/phong-chieu/bh-nguyen-lieu-bung`, { giam: true });
   await p.doi(`${PHONG}?.querySelector('[data-bia]').naturalWidth&&nut('Chạy clip')`, 'bìa và nút chạy');
@@ -895,14 +987,20 @@ async function giaoDien(w, h, dark) {
 
 // Hai bài dùng bảng nhớ tạm chung của máy nên phải chạy lần lượt
 const chay = async (viec) => {
-  for (const r of await Promise.allSettled(viec.map((v) => v()))) if (r.status === 'rejected') hong.push(String(r.reason));
+  const lam = viec.map((v) => {
+    const ten = v.name || String(v).replace('() => ', '').slice(0, 60);
+    dangLam.add(ten);
+    return v().finally(() => dangLam.delete(ten));
+  });
+  for (const r of await Promise.allSettled(lam)) if (r.status === 'rejected') hong.push(String(r.reason));
+  for (const id of dangMo.splice(0)) await cmd('Target.disposeBrowserContext', { browserContextId: id }).catch(() => {});
 };
 // Chạy từng đợt: mở quá nhiều trang có clip cùng lúc làm máy nghẽn và bài kiểm trượt oan
 // DOT=1,3 để chỉ chạy vài đợt khi đang sửa
 const DOT = [
   [nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip],
-  [congDong, boLoc, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)],
-  [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh).finally(copyTheoLuaChon), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
+  [congDong, boLoc, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true), theChiaSe, moLinkGui],
+  [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh).finally(copyTheoLuaChon).finally(copyTrongPhong), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
   [() => khungVuaHinh(1300, 900), () => khungVuaHinh(390, 844), docDuoc, () => noiBat(1440, 900), () => noiBat(390, 844), () => noiBat(360, 740), () => dienThoai(390, 844), () => dienThoai(360, 740), () => chuyenMau(1440, 900), () => chuyenMau(390, 844), chiTietLon],
   [() => hieuUng(1440, 900, true).finally(() => hieuUng(390, 844, true)).finally(() => hieuUng(1440, 900, false)), vachTienDo, giamChuyenDong],
   [() => phongChieu(1440, 900, true), () => phongChieu(390, 844, false), phongChieuGiam, phongChieuDai],

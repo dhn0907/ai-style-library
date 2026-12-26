@@ -22,10 +22,15 @@ const goiApi = async (q, r) => {
   await congDong(Object.assign(q, { body, query: {} }), r);
 };
 
+const doiHuong = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../vercel.json'), 'utf8')).rewrites.map((r) => new RegExp(`^${r.source.replace(/\/:\w+\*/, '(/[^/]+)*')}/?$`));
+
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   if (u === '/api/community') return goiApi(q, r).catch(() => r.writeHead(500).end());
-  const f = path.join(dist, u === '/' ? 'index.html' : u);
+  // Như Vercel: thư mục có index.html thì trả file đó; /m/<id> không có mẫu thì theo "rewrites" trong vercel.json
+  let f = path.join(dist, u);
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f) && doiHuong.some((x) => x.test(u))) f = path.join(dist, 'index.html');
   if (!f.startsWith(dist + path.sep) || !fs.existsSync(f)) return r.writeHead(404).end();
   const type = MIME[path.extname(f).slice(1)] || 'application/octet-stream';
   if (q.method === 'HEAD') return r.writeHead(200, { 'content-type': type }).end();
