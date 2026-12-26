@@ -90,7 +90,7 @@ export function KhungSoSanh({ mau, copiedId, onCopy, onChiTiet, onClose }: Khung
                 </button>
                 <button
                   onClick={(e) => onCopy(e, s)}
-                  className={`shrink-0 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${copiedId === `prompt-${s.id}` ? 'bg-emerald-600 text-white' : 'bg-[#E5A93C] hover:bg-[#F0B84B] text-black'}`}
+                  className={`shrink-0 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${copiedId === `prompt-${s.id}` ? 'nut-xong bg-emerald-700 text-white' : 'bg-[#E5A93C] hover:bg-[#F0B84B] text-black'}`}
                 >
                   {copiedId === `prompt-${s.id}` ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                   {copiedId === `prompt-${s.id}` ? 'Đã copy' : 'Copy cho AI'}

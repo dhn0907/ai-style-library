@@ -42,10 +42,78 @@
 }
 
 .gallery-card {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .gallery-card:hover {
   transform: translateY(-4px);
+}
+
+/* Hình vừa tải xong hiện dần thay vì bật ra */
+.hinh-vao {
+  transition: opacity 240ms ease-out, scale 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mở, đóng chi tiết: hình trên thẻ phóng thành hình lớn (src/utils/chuyenDong.ts) */
+/* Lớp cũ đứng yên, lớp mới hiện đè lên: hai trang chữ không mờ chồng vào nhau */
+::view-transition-old(root),
+::view-transition-old(hinh-mau) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root),
+::view-transition-new(hinh-mau) {
+  /* Tên riêng để bỏ hẳn hiệu ứng mặc định: nó cộng sáng hai lớp, hình bị cháy trắng */
+  animation: lopMoi 240ms ease-out both;
+  mix-blend-mode: normal;
+}
+@keyframes lopMoi {
+  from { opacity: 0; }
+}
+::view-transition-group(hinh-mau) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(hinh-mau),
+::view-transition-new(hinh-mau) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bấm nút: lún nhẹ. Copy xong: nảy nhẹ kèm đổi màu */
+button:not(:disabled):active {
+  scale: 0.96;
+}
+@keyframes nutXong {
+  from { transform: scale(0.94); }
+  60% { transform: scale(1.03); }
+  to { transform: scale(1); }
+}
+.nut-xong {
+  animation: nutXong 260ms ease-out;
+}
+
+/* Vạch tiến độ của mẫu nổi bật: chạy hết vạch thì sang mẫu kế tiếp */
+@keyframes vachTienDo {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.vach-tien-do {
+  transform-origin: left;
+  animation: vachTienDo 6.5s linear forwards;
+}
+@keyframes chuVao {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.chu-vao {
+  animation: chuVao 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @keyframes marqueeScroll {

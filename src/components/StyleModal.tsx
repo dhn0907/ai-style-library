@@ -97,6 +97,7 @@ export function StyleModal({
     }
   };
 
+  const mauNutCopy = copiedKey === 'ai' ? 'nut-xong bg-emerald-700 text-white' : 'bg-[#E5A93C] hover:bg-[#F0B84B] text-black';
   const copyMau = () => {
     handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai');
     onRecordUse(style.id);
@@ -104,6 +105,7 @@ export function StyleModal({
 
   return (
     <div
+      data-chi-tiet
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/88 backdrop-blur-xl sm:p-5"
       onClick={onClose}
     >
@@ -117,7 +119,7 @@ export function StyleModal({
         <div ref={cuonRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-hidden grid auto-rows-max lg:auto-rows-auto grid-cols-1 lg:grid-cols-12">
         {/* Left: Cinematic Preview Stage */}
         <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[210px] lg:min-h-[560px]">
-          <div className="w-full">
+          <div data-san className="w-full">
             <StylePreview key={style.id} style={style} tall playing={playing} muted={muted} />
           </div>
           <button
@@ -219,7 +221,7 @@ export function StyleModal({
             <div className="min-w-0">
               <button
                 onClick={copyMau}
-                className="hidden w-full px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-sm font-bold lg:flex items-center justify-center gap-2 transition cursor-pointer"
+                className={`hidden w-full px-4 py-2.5 rounded-xl text-sm font-bold lg:flex items-center justify-center gap-2 transition cursor-pointer ${mauNutCopy}`}
               >
                 {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                 {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
@@ -604,7 +606,7 @@ export function StyleModal({
         <div data-thanh-day className="lg:hidden shrink-0 border-t border-white/10 bg-[#0C0D10] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <button
             onClick={copyMau}
-            className="w-full h-12 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-[15px] font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+            className={`w-full h-12 rounded-xl text-[15px] font-bold flex items-center justify-center gap-2 transition cursor-pointer ${mauNutCopy}`}
           >
             {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
             {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}

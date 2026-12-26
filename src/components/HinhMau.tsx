@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { ExternalLink, LoaderCircle, Play, RotateCw } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { TI_LE } from '../data/ti-le-hinh';
@@ -50,6 +50,7 @@ function useViTri(luonXem: boolean) {
 export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung = false }: Props) {
   const { ref, gan, trong } = useViTri(tall);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const biaRef = useRef<HTMLImageElement | null>(null);
   const clipUrl = (tall && style.clipDayDu) || style.demoVideoUrl || '';
   const biaUrl = style.biaUrl || style.previewUrl;
   const anhLon = tall && !clipUrl && style.previewUrl !== biaUrl ? style.previewUrl : '';
@@ -59,6 +60,11 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   const [lan, setLan] = useState(0);
   const [ratio, setRatio] = useState<number | null>(TI_LE.get(style.id) ?? null);
   const [giay, setGiay] = useState(0);
+
+  // Bìa đã có sẵn trong bộ nhớ (vừa xem trên thẻ): hiện ngay từ khung hình đầu, không nháy dòng chờ
+  useLayoutEffect(() => {
+    if (biaRef.current?.complete && biaRef.current.naturalWidth) setBia('xong');
+  }, []);
 
   // Bìa xong (hoặc hỏng) mới tải clip, để mọi thẻ có hình trước. Rời xa thì gỡ clip cho nhẹ máy và mạng.
   const taiClip = Boolean(clipUrl) && gan && (!biaUrl || bia !== 'cho');
@@ -100,13 +106,13 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
   // Hình dọc trên thẻ ngang: hiện trọn khung trên nền bìa làm mờ để không cắt mất đầu người
   const docTrenThe = !tall && !vuaKhung && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
   const fit = !vuaKhung && (tall || khungSo || docTrenThe) ? 'object-contain' : 'object-cover';
-  const lop = `absolute inset-0 w-full h-full ${fit}`;
+  const lop = `hinh-vao absolute inset-0 w-full h-full ${fit}`;
   const motion =
     tall || clipUrl
       ? ''
       : style.category === 'video'
         ? { handheld: 'anim-handheld', stopmotion: 'anim-stopmotion', kenburns: 'anim-kenburns', lightsweep: 'anim-kenburns' }[style.motionType ?? 'kenburns']
-        : 'transition-transform duration-700 ease-out group-hover:scale-[1.03]';
+        : 'group-hover:scale-[1.03]';
 
   const nutNho = `inline-flex items-center gap-1.5 rounded-lg bg-white/15 hover:bg-white/25 font-semibold text-white whitespace-nowrap ${trangThai === 'loi' ? 'px-3 py-1.5' : 'px-2 py-1'}`;
   const hanhDong = (
@@ -129,6 +135,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung 
         <img
           key={`bia-${lan}`}
           data-bia
+          ref={biaRef}
           src={biaUrl}
           alt={style.nameVi}
           loading={tall ? 'eager' : 'lazy'}

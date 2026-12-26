@@ -14,14 +14,14 @@ import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 const anh = path.resolve(process.argv[2] || tmp('asl-anh-'));
 fs.mkdirSync(anh, { recursive: true });
 // Mỗi đợt kiểm có 70 giây
-gioiHan(70 * (process.env.DOT?.split(',').length ?? 4));
+gioiHan(70 * (process.env.DOT?.split(',').length ?? 5));
 
 let dat = 0;
 const hong = [];
 const ok = (dung, ten) => (dung ? dat++ : hong.push(ten));
 const mangHong = new Set();
 
-async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', chan } = {}) {
+async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', chan, giam = false } = {}) {
   const { browserContextId } = await cmd('Target.createBrowserContext');
   const { targetId } = await cmd('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
@@ -43,6 +43,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
   for (const d of ['Page', 'Runtime', 'Log']) await c(d + '.enable');
   await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: w < 500 ? 2 : 1, mobile: w < 500 });
   await c('Emulation.setFocusEmulationEnabled', { enabled: true });
+  if (giam) await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   if (chan) {
     // Giữ yêu cầu (không trả lời) hoặc cho hỏng ngay, để thử lúc clip ngoài chưa tải được
     nghe.push((m) => m.sessionId === sessionId && m.method === 'Fetch.requestPaused' && chan.hong && c('Fetch.failRequest', { requestId: m.params.requestId, errorReason: 'Failed' }).catch(() => {}));
@@ -71,7 +72,11 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
   const go = async (t) => {
     await js(`const e=$('input[type=text]');e.focus();e.select()`);
     t ? await c('Input.insertText', { text: t }) : await js(`nut('Tất cả');const x=$('input[type=text]').parentElement.querySelector('button');x&&x.click()`);
-    await nghi(80);
+    // Lưới thẻ theo sau ô tìm một nhịp: chờ tới khi nó hiện đúng kết quả của từ vừa gõ
+    await doi(`$('main').dataset.tim===${JSON.stringify(t)}`, `kết quả tìm "${t}" trong 1 giây`, 1000);
+    const { o, tim } = await js(`return {o:$('input[type=text]').value,tim:$('main').dataset.tim}`);
+    if (tim !== t) hong.push(`${ten}: ô tìm đang là "${o}", lưới đang theo "${tim}"`);
+    await nghi(40);
   };
   const phim = async (key) => {
     for (const type of ['keyDown', 'keyUp']) await c('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: 27 });
@@ -85,7 +90,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
   const xong = () => ok(!loi.length, `${ten}: lỗi console: ${loi.join(' | ')}`);
   await mo(url);
   const boChan = () => c('Fetch.disable');
-  return { boChan, js, doi, mo, go, phim, chup, vua, xong, tai };
+  return { c, boChan, js, doi, mo, go, phim, chup, vua, xong, tai };
 }
 
 const mauNhom = (ten) => STYLES.filter((s) => nhomNhuCau(s) === NHOM_NHU_CAU.find((n) => n.ten === ten).id);
@@ -520,6 +525,81 @@ async function dienThoai(w, h) {
   p.xong();
 }
 
+/** Hiệu ứng: hình phóng từ thẻ vào chi tiết và thu về, thẻ hiện lần lượt, mẫu nổi bật dừng đúng lúc. */
+async function hieuUng(w, h, coVT) {
+  const p = await trang(`hiệu ứng ${w}${coVT ? '' : ' không có View Transitions'}`, base + '/', { w, h, init: coVT ? '' : 'delete Document.prototype.startViewTransition;' });
+  const gia = `document.getAnimations().map(a=>a.effect.pseudoElement||'')`;
+  const khoe = coVT ? `${gia}.includes('::view-transition-group(hinh-mau)')` : `$('[data-chi-tiet]')?.getAnimations().length>0`;
+  const cho = `await new Promise(k=>setTimeout(k,600));`;
+  await p.js(cho);
+  // Đổi nhóm: các thẻ trong màn hình hiện lần lượt, xong dưới 0,5 giây, chỉ dùng transform và opacity
+  const luot = await p.js(`$('[data-nhom=phim]').click();await new Promise(k=>setTimeout(k,40));return $$('article').flatMap(a=>a.getAnimations().filter(x=>x.effect.getTiming().fill==='backwards').map(x=>{const t=x.effect.getTiming();return{cho:t.delay,het:t.delay+t.duration,trong:a.getBoundingClientRect().top<innerHeight+11,kieu:Object.keys(x.effect.getKeyframes()[0]).filter(k=>!['offset','easing','composite','computedOffset'].includes(k)).sort().join()}}))`);
+  ok(luot.length >= 1 && luot.every((x) => x.trong && x.het < 500 && x.kieu === 'opacity,transform') && (w < 500 || new Set(luot.map((x) => x.cho)).size > 2), `${w}: thẻ hiện lần lượt sai ${JSON.stringify(luot)}`);
+  await p.js(cho);
+  const id = await p.js(`return $('article').dataset.id`);
+  for (const [cach, dong] of [['nút Đóng', () => p.js(`$('.fixed [aria-label="Đóng"]').click()`)], ['Esc', () => p.phim('Escape')], ['Back', () => p.js('history.back()')]]) {
+    await p.js(`$('article').click()`);
+    await p.doi(khoe, `hình phóng ra khi mở (${cach})`, 350);
+    await p.doi(`location.hash==='#/mau/${id}'&&$('.fixed h2')`, 'chi tiết đã mở', 1000);
+    await p.js(cho);
+    ok(await p.js(`return !document.getAnimations().some(a=>a.effect.pseudoElement?.startsWith('::view-transition'))&&!$$('[style*=view-transition-name]').some(e=>e.style.viewTransitionName)`), `${w}: mở xong còn sót tên chuyển cảnh`);
+    // Theo dõi từ trước khi đóng, vì lượt thu về chỉ dài 0,36 giây
+    await p.js(`window.daThu=false;const t0=performance.now();(function x(){if(${khoe})window.daThu=true;if(performance.now()-t0<900)requestAnimationFrame(x)})()`);
+    await dong();
+    await p.doi(`!$('.fixed h2')&&!location.hash&&$('article').dataset.id==='${id}'`, `đóng bằng ${cach}`, 1200);
+    ok(await p.js(cho + `return window.daThu`), `${w}: không thu hình về khi đóng bằng ${cach}`);
+  }
+  // Hai lớp hình chồng nhau không được cộng sáng (mặc định của trình duyệt), nếu không hình cháy trắng giữa chừng
+  if (coVT) {
+    const tron = await p.js(`$('article').click();let v=[];for(let i=0;i<60&&!v.length;i++){await new Promise(requestAnimationFrame);if(${khoe})v=['old','new'].flatMap(l=>['root','hinh-mau'].map(t=>getComputedStyle(document.documentElement,'::view-transition-'+l+'('+t+')').mixBlendMode))}${cho}history.back();${cho}return v`);
+    ok(tron.length === 4 && tron.every((x) => x === 'normal'), `${w}: chuyển cảnh trộn màu kiểu ${tron}`);
+  }
+  // Copy xong nút đổi trạng thái ngay
+  await p.js(`await navigator.clipboard.writeText('x').catch(()=>{});$('article').click();` + cho);
+  await p.js(`$$('[data-chi-tiet] button').filter(b=>b.offsetWidth).find(b=>b.textContent.includes('Copy cho AI')).click()`);
+  await p.doi(`$$('[data-chi-tiet] button').some(b=>b.offsetWidth&&b.classList.contains('nut-xong')&&b.textContent.includes('Đã copy'))`, 'nút Copy cho AI đổi trạng thái', 300);
+  p.xong();
+}
+
+/** Mẫu nổi bật tự đổi theo vạch tiến độ; dừng khi rê chuột và khi đang mở chi tiết. */
+async function vachTienDo() {
+  const p = await trang('vạch tiến độ', base + '/', { w: 1440, h: 900 });
+  const chay = `$('[data-vach]').getAnimations()[0]?.playState`;
+  await p.doi(`${chay}==='running'`, 'vạch tiến độ chạy');
+  const [x, y] = await p.js(`const r=$('[data-khung-noi-bat]').getBoundingClientRect();return[r.left+80,r.top+80]`);
+  await p.c('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+  await p.doi(`${chay}==='paused'`, 'vạch dừng khi rê chuột', 800);
+  await p.c('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 100, y: 200 });
+  await p.doi(`${chay}==='running'`, 'vạch chạy lại khi rời chuột', 800);
+  await p.js(`$('[data-khung-noi-bat]').click()`);
+  await p.doi(`$('.fixed h2')&&${chay}==='paused'&&$('[data-khung-noi-bat] video').paused`, 'vạch và clip dừng khi mở chi tiết', 2000);
+  await p.js('history.back()');
+  await p.doi(`!$('.fixed h2')&&${chay}==='running'`, 'vạch chạy lại khi đóng chi tiết', 2000);
+  await p.js(`window.scrollTo(0,1500)`);
+  await p.doi(`${chay}==='paused'`, 'vạch dừng khi cuộn khuất', 800);
+  await p.js(`window.scrollTo(0,0);$('[data-vach]').getAnimations()[0].currentTime=6400`);
+  await p.doi(`$('[data-ten-noi-bat]').textContent===${JSON.stringify(STYLES.find((s) => s.id === MAU_NOI_BAT[1]).nameVi)}`, 'hết vạch thì sang mẫu kế', 1500);
+  p.xong();
+}
+
+/** Máy đặt giảm chuyển động: không hiệu ứng nào chạy, mẫu nổi bật đứng yên, mọi thứ vẫn bấm được. */
+async function giamChuyenDong() {
+  const p = await trang('giảm chuyển động', base + '/', { w: 1440, h: 900, giam: true, init: `const g=Document.prototype.startViewTransition;window.soVT=0;if(g)Document.prototype.startViewTransition=function(f){window.soVT++;return g.call(this,f)};` });
+  await p.js(`await new Promise(k=>setTimeout(k,500))`);
+  ok(await p.js(`return !$('[data-vach]')&&!$('[data-khung-noi-bat] video')&&$('[data-khung-noi-bat] img').naturalWidth>0`), 'giảm chuyển động: mẫu nổi bật phải đứng yên, còn ảnh bìa');
+  const ten = await p.js(`return $('[data-ten-noi-bat]').textContent`);
+  await p.js(`$('[data-nhom=phim]').click();await new Promise(k=>setTimeout(k,30))`);
+  ok(await p.js(`return document.getAnimations().length===0`), 'giảm chuyển động: đổi nhóm không có hiệu ứng');
+  await p.js(`$('article').click();await new Promise(k=>setTimeout(k,30))`);
+  ok(await p.js(`return !!$('.fixed h2')&&window.soVT===0&&document.getAnimations().length===0`), 'giảm chuyển động: chi tiết mở ngay, không chuyển cảnh');
+  await p.phim('Escape');
+  await p.doi(`!$('.fixed h2')&&!location.hash`, 'đóng được chi tiết');
+  await p.js(`$('[data-nhom=all]').click()`);
+  await nghi(7000);
+  ok(await p.js(`return $('[data-ten-noi-bat]').textContent`) === ten, 'giảm chuyển động: mẫu nổi bật không tự đổi');
+  p.xong();
+}
+
 async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
   const p = await trang(ma, base + '/', { w, h, dark });
@@ -563,6 +643,7 @@ const DOT = [
   [congDong, boLoc, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)],
   [() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)],
   [() => khungVuaHinh(1300, 900), () => khungVuaHinh(390, 844), docDuoc, () => noiBat(1440, 900), () => noiBat(390, 844), () => noiBat(360, 740), () => dienThoai(390, 844), () => dienThoai(360, 740)],
+  [() => hieuUng(1440, 900, true).finally(() => hieuUng(390, 844, true)).finally(() => hieuUng(1440, 900, false)), vachTienDo, giamChuyenDong],
 ];
 const chonDot = process.env.DOT?.split(',').map(Number);
 for (const [i, viec] of DOT.entries()) if (!chonDot || chonDot.includes(i + 1)) await chay(viec);

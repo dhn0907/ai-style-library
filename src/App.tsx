@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   Copy,
@@ -39,6 +39,7 @@ import { timKiem } from './utils/search';
 import { xepMuc, xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
 import { copyChoAi } from './utils/copyChoAi';
+import { chuyenChiTiet, ghiNoiMo, hienLanLuot, kieuCuon } from './utils/chuyenDong';
 import { registerWebMcpTools } from './utils/webmcp';
 import {
   fetchCommunityState,
@@ -178,12 +179,15 @@ export default function App() {
   const [dangFilter, setDangFilter] = useState<DangLoc>('all');
   const [khungFilter, setKhungFilter] = useState<KhungLoc>('all');
   const [query, setQuery] = useState('');
+  // Ô tìm nhận phím ngay, lưới thẻ tính lại sau một nhịp nên gõ nhanh không bị khựng
+  const queryLuoi = useDeferredValue(query);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(idTuLink);
   const [soIds, setSoIds] = useState<string[] | null>(soTuLink);
   const [dangChon, setDangChon] = useState(false);
   const [chon, setChon] = useState<string[]>([]);
   const dangDong = useRef(false);
+  const dangMo = useRef({ open: openId, so: soIds });
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
   const [showVisualLens, setShowVisualLens] = useState(false);
@@ -236,7 +240,7 @@ export default function App() {
     if (!el || !nut) return;
     const che = window.innerWidth < 640 ? 20 : 48;
     const [o, n] = [el.getBoundingClientRect(), nut.getBoundingClientRect()];
-    el.scrollBy({ left: n.left - o.left - Math.max(0, (o.width - che - n.width) / 2), behavior: 'smooth' });
+    el.scrollBy({ left: n.left - o.left - Math.max(0, (o.width - che - n.width) / 2), behavior: kieuCuon() });
   }, [tab]);
 
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -342,8 +346,12 @@ export default function App() {
     }
     const dongBo = () => {
       dangDong.current = false;
-      setOpenId(idTuLink());
-      setSoIds(soTuLink());
+      const cu = dangMo.current;
+      const [open, so] = [idTuLink(), soTuLink()];
+      // Một lần Back phát cả popstate lẫn hashchange: chỉ chuyển cảnh cho lần đầu
+      if (open === cu.open && so?.join() === cu.so?.join()) return;
+      const dong = !open && !so;
+      doiTrang(dong ? 'dong' : 'mo', dong ? cu.open : null, open, so);
     };
     window.addEventListener('popstate', dongBo);
     window.addEventListener('hashchange', dongBo);
@@ -353,22 +361,32 @@ export default function App() {
     };
   }, []);
 
-  const openDetail = (id: string) => {
+  /** Đổi giữa thư viện, chi tiết và so sánh. Ghi ngay `dangMo` vì state chỉ đổi sau khi chuyển cảnh bắt đầu, trong lúc đó người dùng có thể đã bấm Esc. */
+  const doiTrang = (kieu: 'mo' | 'dong', hinhCua: string | null, open: string | null, so: string[] | null) => {
+    dangMo.current = { open, so };
+    chuyenChiTiet(kieu, hinhCua, () => {
+      setOpenId(open);
+      setSoIds(so);
+    });
+  };
+
+  /** `tu`: hình vừa bấm, để nó phóng thành hình trong trang chi tiết. */
+  const openDetail = (id: string, tu?: HTMLElement | null) => {
     history.pushState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
-    setOpenId(id);
-    setSoIds(null);
+    ghiNoiMo(id, tu ?? null);
+    doiTrang('mo', tu ? id : null, id, null);
   };
 
   // Từ chi tiết sang mẫu gần giống: thay địa chỉ chứ không chồng thêm, để một lần Back hoặc Đóng là về nơi đã mở
   const doiChiTiet = (id: string) => {
     history.replaceState({ moChiTiet: true }, '', LINK_PREFIX + encodeURIComponent(id));
+    dangMo.current = { open: id, so: null };
     setOpenId(id);
   };
 
   const moSoSanh = (ids: string[]) => {
     history.pushState({ moChiTiet: true }, '', SO_PREFIX + ids.map(encodeURIComponent).join(','));
-    setSoIds(ids);
-    setOpenId(null);
+    doiTrang('mo', null, null, ids);
     setToastMsg(null);
   };
 
@@ -390,8 +408,7 @@ export default function App() {
       history.back();
     } else {
       history.replaceState(null, '', linkGoc());
-      setOpenId(null);
-      setSoIds(null);
+      doiTrang('dong', dangMo.current.open, null, null);
     }
   };
 
@@ -420,7 +437,7 @@ export default function App() {
 
   // Register W3C WebMCP tools silently for AI-native browsers
   useEffect(() => {
-    setWebMcpActive(registerWebMcpTools(allStyles, openDetail));
+    setWebMcpActive(registerWebMcpTools(allStyles, (id) => openDetail(id)));
   }, [allStyles]);
 
   const laTuThem = (id: string) => userStyles.some((s) => s.id === id);
@@ -464,7 +481,7 @@ export default function App() {
 
   const filteredStyles = useMemo(() => {
     if (sharedKitIds) {
-      return timKiem(activeKitStyles, query);
+      return timKiem(activeKitStyles, queryLuoi);
     }
     const trongNhom = allStyles.filter((item) => {
       if (tab === 'fav') return favs.has(item.id);
@@ -472,17 +489,17 @@ export default function App() {
       if (dangFilter !== 'all' && (item.category === 'image') !== (dangFilter === 'anh')) return false;
       return hopKhung(item, khungFilter);
     });
-    if (tab === 'fav') return timKiem(trongNhom, query);
+    if (tab === 'fav') return timKiem(trongNhom, queryLuoi);
     // Mẫu người dùng tự thêm luôn đứng đầu
     const tuThem = new Set(userStyles.map((s) => s.id));
     const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...(tab === 'all' ? xepXen : xepMuc)(trongNhom.filter((s) => !tuThem.has(s.id)))];
     // Trang đầu khi chưa lọc, chưa tìm: mẫu mạnh lên trước. Đang tìm thì giữ nguyên thứ tự cũ để kết quả không đổi.
-    if (tab === 'all' && dangFilter === 'all' && khungFilter === 'all' && !query.trim()) {
+    if (tab === 'all' && dangFilter === 'all' && khungFilter === 'all' && !queryLuoi.trim()) {
       const dau = xep.filter((s) => tuThem.has(s.id));
       return [...dau, ...xepTrangDau(xep.slice(dau.length))];
     }
-    return timKiem(xep, query);
-  }, [userStyles, allStyles, tab, dangFilter, khungFilter, query, favs, sharedKitIds, activeKitStyles]);
+    return timKiem(xep, queryLuoi);
+  }, [userStyles, allStyles, tab, dangFilter, khungFilter, queryLuoi, favs, sharedKitIds, activeKitStyles]);
 
   const displayedStyles = useMemo(() => filteredStyles.slice(0, visibleCount), [filteredStyles, visibleCount]);
   const hasMoreStyles = filteredStyles.length > visibleCount;
@@ -520,7 +537,29 @@ export default function App() {
     return cols;
   }, [displayedStyles, colCount]);
 
+  // Rời "Tất cả" thì khung nổi bật biến mất: kéo trang theo để thanh nhóm đứng yên, không rơi vào giữa danh sách
+  const thanhNhomO = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const lech = (tabsScrollRef.current?.getBoundingClientRect().top ?? 0) - (thanhNhomO.current ?? 0);
+    if (thanhNhomO.current !== null && lech < 0) window.scrollBy(0, lech);
+    thanhNhomO.current = null;
+  }, [tab]);
+
+  // Đổi nhóm, đổi lọc: thẻ trong màn hình hiện lần lượt. Đang tìm: chỉ thẻ vừa xuất hiện. Cuộn tải thêm: hiện cùng lúc.
+  const luoiRef = useRef<HTMLDivElement | null>(null);
+  const luotTruoc = useRef<{ khoa: string; ds: StyleItem[]; ids: Set<string> } | null>(null);
+  useLayoutEffect(() => {
+    const khoa = [tab, dangFilter, khungFilter, sharedKitIds].join('|');
+    const truoc = luotTruoc.current;
+    luotTruoc.current = { khoa, ds: filteredStyles, ids: new Set(displayedStyles.map((s) => s.id)) };
+    if (!truoc || !luoiRef.current) return;
+    const the = [...luoiRef.current.querySelectorAll<HTMLElement>('article')];
+    if (truoc.khoa !== khoa) hienLanLuot(the);
+    else hienLanLuot(the.filter((a) => !truoc.ids.has(a.dataset.id ?? '')), truoc.ds === filteredStyles);
+  }, [displayedStyles]);
+
   const handleTabChange = (nextTab: FilterTab) => {
+    thanhNhomO.current = tabsScrollRef.current?.getBoundingClientRect().top ?? null;
     setTab(nextTab);
     setVisibleCount(PAGE_SIZE);
   };
@@ -537,7 +576,9 @@ export default function App() {
       setCopiedId(key);
       showToast(`Đã copy ${label}`);
       setTimeout(() => setCopiedId(null), 1600);
-    } catch {}
+    } catch {
+      showToast('Trình duyệt chặn copy, hãy mở mẫu rồi chép tay');
+    }
   };
 
   const exportUserStyles = () => {
@@ -562,6 +603,121 @@ export default function App() {
   const inputBg = isDark
     ? 'bg-white/[0.05] border-white/[0.09] text-white placeholder:text-zinc-400 focus:bg-white/[0.08] focus:border-white/25'
     : 'bg-white/90 border-black/[0.09] text-[#141413] placeholder:text-stone-600 focus:bg-white focus:border-black/30';
+  // Giữ nguyên lưới khi chỉ có ô tìm hay hộp thoại đổi, để gõ phím và mở chi tiết không vẽ lại cả trăm thẻ
+  const luoi = useMemo(
+    () => (
+      <div ref={luoiRef} className="flex items-start gap-5 sm:gap-6">
+        {masonryColumns.map((col, colIdx) => (
+          <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-6 sm:gap-7">
+            {col.map(({ item, tiLe, vuaKhung }) => (
+              <article
+                key={item.id}
+                data-id={item.id}
+                onClick={(e) => (dangChon ? doiChon(item.id) : openDetail(item.id, e.currentTarget.querySelector<HTMLElement>('[data-khung-the]')))}
+                className="group gallery-card flex flex-col cursor-pointer"
+              >
+                {/* Frameless Artwork Tile with True Aspect Ratio */}
+                <div
+                  data-khung-the
+                  className={`relative rounded-2xl overflow-hidden ring-1 ${
+                    chon.includes(item.id)
+                      ? 'ring-2 ring-[#E5A93C]'
+                      : isDark
+                        ? 'ring-white/[0.08]'
+                        : 'ring-black/[0.08]'
+                  }`}
+                >
+                  <div style={{ aspectRatio: tiLe }}>
+                    <StylePreview style={item} khung="h-full" vuaKhung={vuaKhung} />
+                  </div>
+
+                  <span className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-inset ring-white/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+
+                  {/* Top-right Heart / Compare */}
+                  {dangChon ? (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        doiChon(item.id);
+                      }}
+                      aria-pressed={chon.includes(item.id)}
+                      aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
+                      className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${
+                        chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/45 text-transparent'
+                      }`}
+                    >
+                      <Check className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFav(item.id);
+                      }}
+                      aria-pressed={favs.has(item.id)}
+                      aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
+                      className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${
+                        favs.has(item.id)
+                          ? 'bg-black/60 text-rose-500 opacity-100'
+                          : 'bg-black/45 hover:bg-black/75 text-white opacity-0 group-hover:opacity-100 focus:opacity-100'
+                      }`}
+                    >
+                      <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
+                    </button>
+                  )}
+
+                  {/* Floating Frosted Glass Action Dock */}
+                  <div className="pointer-events-auto sm:pointer-events-none sm:group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
+                    <button
+                      onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
+                      className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
+                      title="Copy từ khóa gọi nhanh"
+                    >
+                      {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        recordUse(item.id);
+                        quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
+                      }}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
+                        copiedId === `prompt-${item.id}`
+                          ? 'nut-xong bg-emerald-700 text-white'
+                          : 'bg-white/95 hover:bg-white text-black shadow-lg'
+                      }`}
+                    >
+                      {copiedId === `prompt-${item.id}` ? (
+                        <>
+                          <Check className="w-3 h-3" /> Đã copy
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" /> Copy cho AI
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Clean 2-Line Editorial Caption Below Artwork */}
+                <div className="pt-2.5 px-0.5 flex items-start justify-between gap-2.5">
+                  <h3 className="text-[13px] font-medium tracking-[-0.01em] line-clamp-2 leading-[1.4]">
+                    {item.nameVi}
+                  </h3>
+                  <span className={`text-[10.5px] tabular-nums shrink-0 pt-0.5 ${mutedText}`}>
+                    {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
+                      ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
+                      : tenNhomNhuCau(item)}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    ),
+    [masonryColumns, isDark, dangChon, chon, favs, copiedId, communityStats, userStyles],
+  );
   const activeFilterCount = (dangFilter !== 'all' ? 1 : 0) + (khungFilter !== 'all' ? 1 : 0);
 
   return (
@@ -607,7 +763,7 @@ export default function App() {
                 setQuery(val);
                 setVisibleCount(PAGE_SIZE);
                 if (val.trim() && window.scrollY > 120) {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  window.scrollTo({ top: 0, behavior: kieuCuon() });
                 }
               }}
               placeholder={`Tìm ${allStyles.length} mẫu...`}
@@ -696,10 +852,11 @@ export default function App() {
       </header>
 
       {/* Full-Bleed Cinematic Showreel Hero + Infinite Marquee (hidden while searching or viewing shared kit) */}
-      {!query.trim() && !sharedKitIds && tab === 'all' && activeFilterCount === 0 && (
+      {!queryLuoi.trim() && !sharedKitIds && tab === 'all' && activeFilterCount === 0 && (
         <CinematicHero
           allStyles={allStyles}
           isDark={isDark}
+          tamDung={Boolean(openId || soIds || showAddModal || showVideoSubmit || showVisualLens || showConnectAi)}
           onOpenStyle={openDetail}
           onOpenVisualLens={() => setShowVisualLens(true)}
           onOpenVideoSubmit={() => setShowVideoSubmit(true)}
@@ -754,7 +911,7 @@ export default function App() {
                 <button
                   type="button"
                   aria-label="Cuộn xem thêm danh mục"
-                  onClick={() => tabsScrollRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
+                  onClick={() => tabsScrollRef.current?.scrollBy({ left: 220, behavior: kieuCuon() })}
                   className={`pointer-events-auto w-7 h-7 rounded-full border hidden sm:flex items-center justify-center transition cursor-pointer ${subtleBg}`}
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -835,7 +992,7 @@ export default function App() {
       </section>
 
       {/* Pure Visual Museum Gallery Grid (Cosmos.so / Midjourney Explore aesthetic — 4 columns edge-to-edge) */}
-      <main className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pb-24">
+      <main data-tim={queryLuoi} className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 pb-24">
         {(tab === 'fav' || Boolean(sharedKitIds)) && activeKitStyles.length > 0 && (
           <BrandKitBar
             kitStyles={activeKitStyles}
@@ -854,7 +1011,7 @@ export default function App() {
             <p className={`text-sm ${mutedText}`}>
               {tab === 'fav' && !query.trim()
                 ? 'Chưa có mẫu yêu thích. Bấm hình trái tim trên thẻ để lưu lại.'
-                : `Không tìm thấy phong cách nào khớp với "${query}".`}
+                : `Không tìm thấy phong cách nào khớp với "${queryLuoi}".`}
             </p>
             <button
               onClick={() => {
@@ -871,111 +1028,7 @@ export default function App() {
         ) : (
           <>
             {/* True-Ratio Pinterest / Cosmos.so Masonry Wall */}
-            <div className="flex items-start gap-5 sm:gap-6">
-              {masonryColumns.map((col, colIdx) => (
-                <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-6 sm:gap-7">
-                  {col.map(({ item, tiLe, vuaKhung }) => (
-                    <article
-                      key={item.id}
-                      onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
-                      className="group gallery-card flex flex-col cursor-pointer"
-                    >
-                      {/* Frameless Artwork Tile with True Aspect Ratio */}
-                      <div
-                        className={`relative rounded-2xl overflow-hidden ring-1 transition-all duration-300 ${
-                          chon.includes(item.id)
-                            ? 'ring-2 ring-[#E5A93C]'
-                            : isDark
-                              ? 'ring-white/[0.08] group-hover:ring-white/25 group-hover:shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
-                              : 'ring-black/[0.08] group-hover:ring-black/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)]'
-                        }`}
-                      >
-                        <div data-khung-the style={{ aspectRatio: tiLe }}>
-                          <StylePreview style={item} khung="h-full" vuaKhung={vuaKhung} />
-                        </div>
-
-                        {/* Top-right Heart / Compare */}
-                        {dangChon ? (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              doiChon(item.id);
-                            }}
-                            aria-pressed={chon.includes(item.id)}
-                            aria-label={`${chon.includes(item.id) ? 'Bỏ chọn' : 'Chọn'} ${item.nameVi} để so sánh`}
-                            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center transition cursor-pointer ${
-                              chon.includes(item.id) ? 'bg-[#E5A93C] text-black' : 'bg-black/45 text-transparent'
-                            }`}
-                          >
-                            <Check className="w-4 h-4" />
-                          </button>
-                        ) : (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleFav(item.id);
-                            }}
-                            aria-pressed={favs.has(item.id)}
-                            aria-label={favs.has(item.id) ? `Bỏ thích ${item.nameVi}` : `Yêu thích ${item.nameVi}`}
-                            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all cursor-pointer ${
-                              favs.has(item.id)
-                                ? 'bg-black/60 text-rose-500 opacity-100'
-                                : 'bg-black/45 hover:bg-black/75 text-white opacity-0 group-hover:opacity-100 focus:opacity-100'
-                            }`}
-                          >
-                            <Heart className={`w-4 h-4 ${favs.has(item.id) ? 'fill-rose-500 text-rose-500' : ''}`} />
-                          </button>
-                        )}
-
-                        {/* Floating Frosted Glass Action Dock */}
-                        <div className="pointer-events-auto sm:pointer-events-none sm:group-hover:pointer-events-auto absolute inset-x-0 bottom-0 p-3 pt-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex items-end justify-between gap-2">
-                          <button
-                            onClick={(e) => quickCopy(e, item.tag, `tag-${item.id}`, item.tag)}
-                            className="font-mono text-[11px] text-[#F5C563] hover:text-white truncate transition cursor-pointer"
-                            title="Copy từ khóa gọi nhanh"
-                          >
-                            {copiedId === `tag-${item.id}` ? '✓ Đã copy' : item.tag}
-                          </button>
-                          <button
-                            onClick={(e) => {
-                              recordUse(item.id);
-                              quickCopy(e, copyChoAi(item, location.origin, !laTuThem(item.id)), `prompt-${item.id}`, `cho AI: ${item.nameVi}`);
-                            }}
-                            className={`px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 shrink-0 backdrop-blur-md transition cursor-pointer ${
-                              copiedId === `prompt-${item.id}`
-                                ? 'bg-emerald-500 text-white'
-                                : 'bg-white/95 hover:bg-white text-black shadow-lg'
-                            }`}
-                          >
-                            {copiedId === `prompt-${item.id}` ? (
-                              <>
-                                <Check className="w-3 h-3" /> Đã copy
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3 h-3" /> Copy cho AI
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Clean 2-Line Editorial Caption Below Artwork */}
-                      <div className="pt-2.5 px-0.5 flex items-start justify-between gap-2.5">
-                        <h3 className="text-[13px] font-medium tracking-[-0.01em] line-clamp-2 leading-[1.4]">
-                          {item.nameVi}
-                        </h3>
-                        <span className={`text-[10.5px] tabular-nums shrink-0 pt-0.5 ${mutedText}`}>
-                          {(communityStats[item.id]?.uses || communityStats[item.id]?.upvotes)
-                            ? `🔥 ${(communityStats[item.id]?.uses || 0) + (communityStats[item.id]?.upvotes || 0)}`
-                            : tenNhomNhuCau(item)}
-                        </span>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ))}
-            </div>
+            {luoi}
 
             {/* Pinterest-style Infinite Scroll Sentinel */}
             {hasMoreStyles ? (
@@ -995,7 +1048,7 @@ export default function App() {
               filteredStyles.length > 12 && (
                 <div className="mt-12 text-center">
                   <button
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    onClick={() => window.scrollTo({ top: 0, behavior: kieuCuon() })}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-semibold transition cursor-pointer ${subtleBg}`}
                   >
                     <span>Đã xem hết {filteredStyles.length} phong cách</span>
@@ -1011,7 +1064,7 @@ export default function App() {
       {/* Floating Back-to-Top button while endless-scrolling */}
       {showBackToTop && !openId && !soIds && (
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0, behavior: kieuCuon() })}
           aria-label="Lên đầu trang"
           title="Lên đầu trang"
           className={`fixed ${dangChon ? 'bottom-24' : 'bottom-6'} right-5 sm:right-8 z-40 w-10 h-10 rounded-full border shadow-xl backdrop-blur-xl flex items-center justify-center transition cursor-pointer ${

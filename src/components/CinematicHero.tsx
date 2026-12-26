@@ -1,23 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Play, ScanSearch, Sparkles, Upload } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
+import { itChuyenDong } from '../utils/chuyenDong';
 import { MAU_NOI_BAT, biaNoiBat } from '../data/trang-dau';
 
 interface Props {
   allStyles: StyleItem[];
   isDark: boolean;
-  onOpenStyle: (id: string) => void;
+  /** Đang mở chi tiết hoặc hộp thoại khác: dừng clip và vạch tiến độ. */
+  tamDung: boolean;
+  onOpenStyle: (id: string, tu?: HTMLElement | null) => void;
   onOpenVisualLens: () => void;
   onOpenVideoSubmit: () => void;
   onOpenConnectAi: () => void;
 }
 
 /** Ảnh bìa hiện ngay, clip đè lên khi đã có khung hình đầu (bìa chính là khung hình đó nên không nháy). */
-function LopNoiBat({ mau, dang, truoc, onBia }: { mau: StyleItem; dang: boolean; truoc: boolean; onBia: () => void }) {
+function LopNoiBat({ mau, dang, truoc, dauTien, chay, coClipMau, onBia }: { mau: StyleItem; dang: boolean; truoc: boolean; dauTien: boolean; chay: boolean; coClipMau: boolean; onBia: () => void }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [coBia, setCoBia] = useState(false);
   const [coClip, setCoClip] = useState(false);
-  const giuClip = coBia && (dang || truoc);
+  const giuClip = coClipMau && coBia && (dang || truoc);
 
   useEffect(() => {
     if (!giuClip) setCoClip(false);
@@ -26,12 +29,12 @@ function LopNoiBat({ mau, dang, truoc, onBia }: { mau: StyleItem; dang: boolean;
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (dang) v.play().catch(() => {});
+    if (dang && chay) v.play().catch(() => {});
     else v.pause();
-  }, [dang, giuClip]);
+  }, [dang, chay, giuClip]);
 
-  // Mẫu vừa rời đi nằm lại bên dưới tới khi bìa mẫu mới tải xong, để khung không bao giờ trống
-  const lop = dang && coBia ? 'z-20' : truoc ? 'z-10' : dang ? 'z-0' : 'z-0 opacity-0';
+  // Mẫu mới hiện dần đè lên mẫu vừa rời đi, nên khung không bao giờ trống. Hình đầu tiên của trang thì hiện ngay.
+  const lop = dang ? `z-20 ${coBia || dauTien ? '' : 'opacity-0'} ${dauTien ? '' : 'transition-opacity duration-[420ms] ease-out'}` : truoc ? 'z-10' : 'z-0 opacity-0';
   return (
     <div data-lop={mau.id} aria-hidden={!dang} className={`absolute inset-0 ${lop}`}>
       <img
@@ -52,14 +55,14 @@ function LopNoiBat({ mau, dang, truoc, onBia }: { mau: StyleItem; dang: boolean;
           muted
           playsInline
           onLoadedData={() => setCoClip(true)}
-          className={`absolute inset-0 w-full h-full object-cover ${coClip ? '' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${coClip ? '' : 'opacity-0'}`}
         />
       )}
     </div>
   );
 }
 
-export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens, onOpenVideoSubmit, onOpenConnectAi }: Props) {
+export function CinematicHero({ allStyles, isDark, tamDung, onOpenStyle, onOpenVisualLens, onOpenVideoSubmit, onOpenConnectAi }: Props) {
   const featured = useMemo(() => {
     const map = new Map(allStyles.map((s) => [s.id, s]));
     return MAU_NOI_BAT.map((id) => map.get(id)).filter((s): s is StyleItem => Boolean(s));
@@ -73,11 +76,25 @@ export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens
     setDaXem((ds) => new Set([...ds, i]));
   };
 
+  const khungRef = useRef<HTMLDivElement | null>(null);
+  const [giam] = useState(itChuyenDong);
+  const [reChuot, setReChuot] = useState(false);
+  const [thay, setThay] = useState(true);
   useEffect(() => {
-    if (featured.length <= 1) return;
-    const t = setTimeout(() => chuyen((dang + 1) % featured.length), 6500);
-    return () => clearTimeout(t);
-  }, [dang, featured.length]);
+    let trongMan = true;
+    const tinh = () => setThay(trongMan && !document.hidden);
+    const o = new IntersectionObserver(([e]) => {
+      trongMan = e.isIntersecting;
+      tinh();
+    });
+    if (khungRef.current) o.observe(khungRef.current);
+    document.addEventListener('visibilitychange', tinh);
+    return () => {
+      o.disconnect();
+      document.removeEventListener('visibilitychange', tinh);
+    };
+  }, []);
+  const chay = thay && !tamDung;
 
   const current = featured[dang];
   if (!current) return null;
@@ -113,8 +130,11 @@ export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens
 
           <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center min-w-0">
             <div
+              ref={khungRef}
               data-khung-noi-bat
-              onClick={() => onOpenStyle(current.id)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setReChuot(true)}
+              onPointerLeave={() => setReChuot(false)}
+              onClick={() => onOpenStyle(current.id, khungRef.current)}
               className={`group relative isolate rounded-2xl overflow-hidden aspect-video cursor-pointer ring-1 ${
                 isDark ? 'bg-[#0E0E11] ring-white/10 hover:ring-white/25' : 'bg-stone-300 ring-black/10 hover:ring-black/25'
               }`}
@@ -126,6 +146,9 @@ export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens
                     mau={mau}
                     dang={i === dang}
                     truoc={i === truoc}
+                    dauTien={truoc < 0}
+                    chay={chay}
+                    coClipMau={!giam}
                     onBia={() => i === dang && setDaXem((ds) => new Set([...ds, (i + 1) % featured.length]))}
                   />
                 ),
@@ -136,14 +159,26 @@ export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens
                   <div className="hidden sm:block text-[11px] text-white/85 mb-0.5 tabular-nums">
                     Mẫu nổi bật {dang + 1}/{featured.length}
                   </div>
-                  <div data-ten-noi-bat className="font-editorial text-[17px] sm:text-xl font-normal text-white truncate tracking-[-0.01em]">
+                  <div key={current.id} data-ten-noi-bat className="chu-vao font-editorial text-[17px] sm:text-xl font-normal text-white truncate tracking-[-0.01em]">
                     {current.nameVi}
                   </div>
+                  {/* Hết vạch thì sang mẫu kế tiếp. Máy đặt giảm chuyển động thì không có vạch và không tự đổi. */}
+                  {!giam && (
+                    <div className="mt-2 h-[2px] w-32 sm:w-44 rounded-full bg-white/30 overflow-hidden">
+                      <div
+                        key={current.id}
+                        data-vach
+                        className="vach-tien-do h-full bg-white"
+                        style={{ animationPlayState: chay && !reChuot ? 'running' : 'paused' }}
+                        onAnimationEnd={() => chuyen((dang + 1) % featured.length)}
+                      />
+                    </div>
+                  )}
                 </div>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    onOpenStyle(current.id);
+                    onOpenStyle(current.id, khungRef.current);
                   }}
                   className="px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-black text-[11px] font-semibold flex items-center gap-1 shrink-0 cursor-pointer transition"
                 >
@@ -165,7 +200,7 @@ export function CinematicHero({ allStyles, isDark, onOpenStyle, onOpenVisualLens
                 <span>Tìm bằng ảnh / clip</span>
               </button>
               <button
-                onClick={() => onOpenStyle(current.id)}
+                onClick={() => onOpenStyle(current.id, khungRef.current)}
                 className={`hidden sm:flex px-4 py-2.5 rounded-full border text-xs font-medium items-center gap-1.5 transition cursor-pointer ${
                   isDark ? 'hover:bg-white/[0.06] border-white/15 text-zinc-200' : 'hover:bg-black/[0.04] border-black/15 text-stone-800'
                 }`}
