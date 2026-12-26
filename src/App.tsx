@@ -29,6 +29,7 @@ import {
   Map as MapIcon,
   ArrowUp,
   ScanSearch,
+  Compass,
 } from 'lucide-react';
 import type { StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -57,6 +58,7 @@ import { ConnectAiModal } from './components/ConnectAiModal';
 import { BrandKitBar } from './components/BrandKitBar';
 import { VideoSubmitModal } from './components/VideoSubmitModal';
 import { VisualLensModal } from './components/VisualLensModal';
+import { VisualUniverseModal } from './components/VisualUniverseModal';
 import { CinematicHero } from './components/CinematicHero';
 import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
 import { NHOM_NHU_CAU, nhomNhuCau, tenNhomNhuCau, type NhomNhuCau } from './data/nhom-nhu-cau';
@@ -208,6 +210,7 @@ export default function App() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
   const [showVisualLens, setShowVisualLens] = useState(false);
+  const [showUniverse, setShowUniverse] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
@@ -769,6 +772,18 @@ export default function App() {
 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
+              onClick={() => setShowUniverse(true)}
+              title="Mở Bản đồ Vũ Trụ — kéo thả & phóng to 644 phong cách mượt 60fps"
+              className={`px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                isDark
+                  ? 'bg-[#E5A93C]/15 border-[#E5A93C]/35 text-[#F5C563] hover:bg-[#E5A93C]/25'
+                  : 'bg-[#CC6B49]/12 border-[#CC6B49]/30 text-[#9A4225] hover:bg-[#CC6B49]/20'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Vũ trụ</span>
+            </button>
+            <button
               onClick={() => setShowFilters((v) => !v)}
               aria-expanded={showFilters}
               className={`px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
@@ -1067,6 +1082,15 @@ export default function App() {
           onClose={closeDetail}
         />
       )}
+      <VisualUniverseModal
+        open={showUniverse}
+        onClose={() => setShowUniverse(false)}
+        allStyles={allStyles}
+        isUserStyle={laTuThem}
+        onOpenStyle={openDetail}
+        onRecordUse={recordUse}
+        onToast={showToast}
+      />
       <VisualLensModal
         open={showVisualLens}
         onClose={() => setShowVisualLens(false)}
