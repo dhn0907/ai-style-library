@@ -5,9 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STYLES } from '../src/data/library.ts';
 import { GIONG, TAM_AN } from '../src/data/demo.ts';
-import { NHOM_CON } from '../src/data/nhom-con.ts';
-import { mauMoi } from '../src/utils/moiThem.ts';
-import { xepXen } from '../src/utils/xepXen.ts';
+import { NHOM_NHU_CAU, nhomNhuCau } from '../src/data/nhom-nhu-cau.ts';
+import { xepMuc, xepXen } from '../src/utils/xepXen.ts';
 import { tinhGanGiong } from '../src/utils/ganGiong.ts';
 import { base, cmd, gioiHan, ket, nghe, nghi, tmp } from './lib/chrome.mjs';
 
@@ -87,8 +86,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
   return { boChan, js, doi, mo, go, phim, chup, vua, xong, tai };
 }
 
-const TABS = { 'Tự sáng tạo': 'custom', 'Ảnh AI': 'image', 'Video AI': 'video', 'Explainer 3D': 'explainer', 'Art Motion': 'artmotion', Stickman: 'stickman' };
-const soMau = (c) => STYLES.filter((s) => s.category === c).length;
+const mauNhom = (ten) => STYLES.filter((s) => nhomNhuCau(s) === NHOM_NHU_CAU.find((n) => n.ten === ten).id);
 const tab = (t) => `[...document.querySelectorAll('section button.rounded-full')].find(b=>b.textContent.startsWith(${JSON.stringify(t)})).click();await new Promise(k=>setTimeout(k,60));`;
 const hetThe = `for(let b;b=nut('Xem thêm');){b.click();await new Promise(k=>setTimeout(k,30))}`;
 const tenThe = `return $$('article h3').map(h=>h.textContent)`;
@@ -99,17 +97,31 @@ const DOC2 = 'ai-vid-crystal-emotion-35mm';
 async function nhomVaTim() {
   const p = await trang('nhóm và tìm', base + '/');
   ok(await p.js(`return document.body.textContent.includes('${STYLES.length} phong cách')`), 'tổng số lấy từ dữ liệu');
-  for (const t of ['Art Motion', 'Stickman', 'Explainer 3D', 'Stickman', 'Art Motion', 'Ảnh AI', 'Video AI', 'Tự sáng tạo', 'Stickman']) {
+  for (const t of [...NHOM_NHU_CAU.map((n) => n.ten), 'Bán hàng', 'Kiến thức']) {
     const n = await p.js(tab(t) + hetThe + `return $$('article').length`);
-    ok(n === soMau(TABS[t]), `nhóm ${t}: hiện ${n}, đúng là ${soMau(TABS[t])}`);
+    ok(n === mauNhom(t).length, `nhóm ${t}: hiện ${n}, đúng là ${mauNhom(t).length}`);
   }
-  await p.js(tab('Tất cả'));
+  // Tên phân loại bên trong không được hiện ra cho người xem
+  // (trừ mã gọi như @stickman-a1: đổi mã thì link và lệnh cũ hỏng)
+  const TEN_CU = '/Mới thêm|Thịnh hành|Độc bản|Explainer 3D|3D Explainer|Art Motion|Stickman|Ảnh AI|Video AI|Tự sáng tạo/i';
+  const lo = (goc) => `const w=document.createTreeWalker(${goc},NodeFilter.SHOW_TEXT),r=[];while(w.nextNode()){const t=w.currentNode.data.trim();if(${TEN_CU}.test(t)&&!t.startsWith('@')&&!w.currentNode.parentElement.closest('script,style'))r.push(t.slice(0,80))}return r`;
+  const loTrang = await p.js(tab('Tất cả') + hetThe + lo('document.body'));
+  ok(!loTrang.length, 'trang còn lộ tên phân loại cũ: ' + loTrang);
+  for (const id of ['stickman-a1', 'ev-bento-keynote', 'art-01-cave', 'boss-mascot-owl-explainer', 'ai-img-case-99', DOC]) {
+    await p.js(`location.hash='#/mau/${id}'`);
+    await p.doi(`$('.fixed h2')`, 'chi tiết ' + id);
+    const loMau = await p.js(lo(`$('.fixed')`));
+    ok(!loMau.length, `chi tiết ${id} còn lộ tên phân loại cũ: ${loMau}`);
+    await p.js(`$('.fixed [aria-label="Đóng"]').click()`);
+    await p.doi(`!$('.fixed h2')`, 'đóng chi tiết ' + id);
+  }
   for (const [a, b] of [['ban do', 'bản đồ'], ['so lieu', 'số liệu'], ['quang cao', 'quảng cáo']]) {
     await p.go(a);
     const x = await p.js(hetThe + tenThe);
     await p.go(b);
     const y = await p.js(hetThe + tenThe);
-    ok(x.length > 5 && x.join() === y.join(), `tìm "${a}" (${x.length}) khác "${b}" (${y.length})`);
+    // Gõ không dấu được ra thêm vài mẫu trùng chữ khác dấu ("bán đồ", "bàn đồ"), nhưng không được thiếu mẫu nào
+    ok(y.length > 5 && y.every((t) => x.includes(t)) && x.length <= y.length * 1.3, `tìm "${a}" (${x.length}) khác "${b}" (${y.length})`);
   }
   for (const [q, can] of [['Paper Pop-Up', 'Giấy cắt dựng nổi trên bàn báo cũ'], ['@art-01-cave', 'Tranh hang động tiền sử'], ['truot van', 'Phim tài liệu lên đỉnh rồi lụi tàn'], ['UGC', 'KOC / Reviewer Cầm Sản Phẩm Nói Tự Nhiên'], ['phối đồ', 'Quay Tay Điện Thoại UGC 9:16 (Affiliate)'], ['quà tặng', 'Kể Chuyện Cảm Xúc Điện Ảnh 35mm']]) {
     await p.go(q);
@@ -130,7 +142,7 @@ async function nhomVaTim() {
 
 async function thichVaLink() {
   const p = await trang('thích và link', base + '/');
-  await p.js(tab('Explainer 3D') + `nut('Yêu thích ').click()`);
+  await p.js(tab('Số liệu & bản đồ') + `nut('Yêu thích ').click()`);
   const ten = await p.js(`return $('article h3').textContent`);
   await p.js(`$('article').click()`);
   await p.doi(`$('h2')`, 'chi tiết');
@@ -167,11 +179,9 @@ async function thichVaLink() {
   p.xong();
 }
 
-/** Thịnh hành, bình chọn và thành phẩm: chạy được cả khi chưa nối cơ sở dữ liệu chung. */
+/** Bình chọn và thành phẩm: chạy được cả khi chưa nối cơ sở dữ liệu chung. */
 async function congDong() {
   const p = await trang('cộng đồng', base + '/');
-  await p.js(tab('Thịnh hành'));
-  await p.doi(`$$('article').length>=24`, 'Thịnh hành có thẻ');
   await p.mo(`${base}/#/mau/ev-bento-keynote`);
   await p.doi(`$('.fixed h2')&&document.body.textContent.includes('Thành phẩm làm thật (0)')&&$('[data-gan-giong]')`, 'chi tiết có cả thành phẩm và mẫu gần giống');
   await p.js(`nut('Vote').click()`);
@@ -183,7 +193,7 @@ async function congDong() {
 
 async function copyChoAi() {
   const p = await trang('Copy cho AI', base + '/');
-  await p.js(tab('Explainer 3D'));
+  await p.js(tab('Game & màn hình'));
   await p.go('Spatial Glass');
   await p.js(`await navigator.clipboard.writeText('chưa chép');nut('Copy cho AI').click()`);
   await p.doi(`(await navigator.clipboard.readText()).startsWith('Claude, ')`, 'thẻ chép vào bảng nhớ tạm');
@@ -243,10 +253,10 @@ async function chuClip(w, h) {
   for (const [kieu, chu] of [['cho', 'Đang tải demo'], ['loi', 'Không tải được demo']]) {
     const chan = { mau: 'https://github.com/user-attachments/*', hong: kieu === 'loi' };
     const p = await trang(`clip ${kieu} ${w}`, base + '/', { w, h, chan });
-    await p.js(tab('Video AI'));
-    // Clip chỉ tải khi thẻ vào gần màn hình nên phải cuộn tới từng thẻ
+    // Clip chỉ tải khi thẻ vào gần màn hình nên tìm tên để thẻ lên đầu
     for (const s of w < 500 ? veo.slice(0, 3) : veo) {
       const the = `$$('article').find(a=>a.querySelector('h3').textContent===${JSON.stringify(s.nameVi)})`;
+      await p.go(s.nameVi);
       await p.js(`${the}.scrollIntoView({block:'center'})`);
       await p.doi(`${the}.querySelector('[role=status]')?.textContent.includes('${chu}')`, `"${chu}" ở thẻ ${s.id}`);
       if (kieu === 'loi') ok(await p.js(`return ${the}.querySelector('[role=status] a').href===${JSON.stringify(s.sourceUrl)}&&${the}.querySelector('[role=status] button').textContent.includes('Thử lại')`), `${s.id}: lỗi có thử lại và link gốc`);
@@ -267,12 +277,12 @@ async function biaVaClip() {
   const the = `$$('article').find(a=>a.querySelector('video'))`;
   const chanBia = { mau: '*/demos/ev-*.webp', hong: true };
   let p = await trang('bìa hỏng', base + '/', { chan: chanBia });
-  await p.js(tab('Explainer 3D'));
+  await p.js(tab('Số liệu & bản đồ'));
   await p.doi(`${the}.querySelector('video').readyState>=2&&!${the}.querySelector('[role=status]')`, 'clip hiện dù bìa hỏng', 20000);
 
   const chan = { mau: '*/demos/*', hong: true };
   p = await trang('bìa và clip hỏng', base + '/', { chan });
-  await p.js(tab('Explainer 3D'));
+  await p.js(tab('Số liệu & bản đồ'));
   await p.doi(`${the}.querySelector('[role=status]')?.textContent.includes('Không tải được demo')`, 'báo hỏng khi mất cả bìa lẫn clip');
   await p.chup('hong-ca-hai-1300.png');
   await p.boChan();
@@ -280,12 +290,12 @@ async function biaVaClip() {
   await p.doi(`${the}.querySelector('video').readyState>=2&&!${the}.querySelector('[role=status]')&&!location.hash`, 'bấm Thử lại thì hiện hình, không mở chi tiết', 20000);
 
   p = await trang('clip hỏng', base + '/', { chan: { mau: '*/demos/*.mp4', hong: true } });
-  await p.js(tab('Explainer 3D'));
+  await p.js(tab('Số liệu & bản đồ'));
   await p.doi(`${the}.querySelector('[role=status]')?.textContent.includes('Không tải được clip')&&${the}.querySelector('[data-bia]').naturalWidth`, 'clip hỏng vẫn còn bìa và có lời báo');
   await p.chup('hong-clip-1300.png');
 
   p = await trang('tạm dừng', base + '/');
-  await p.js(tab('Explainer 3D'));
+  await p.js(tab('Số liệu & bản đồ'));
   await p.doi(`!${the}.querySelector('video').paused&&${the}.querySelector('video').currentTime>0`, 'clip chạy khi trong màn hình');
   ok(await p.js(`return $$('article video').at(-1).getAttribute('src')===null`), 'thẻ ở xa chưa tải clip');
   await p.js(`const r=${the}.getBoundingClientRect();scrollTo(0,scrollY+r.bottom+60)`);
@@ -296,31 +306,32 @@ async function biaVaClip() {
   p.xong();
 }
 
-/** Nhóm con đã gom và bộ lọc "Mới thêm". */
-async function nhomConVaMoi() {
-  const p = await trang('nhóm con và mới thêm', base + '/');
-  for (const [t, loai] of [['Ảnh AI', 'image'], ['Video AI', 'video']]) {
-    const hang = `[...nut('Tất cả nhóm con').parentElement.querySelectorAll('button')]`;
-    const ten = await p.js(tab(t) + `return ${hang}.slice(1).map(b=>b.textContent)`);
-    ok(ten.join() === NHOM_CON[loai].join(), `${t}: nhóm con là ${ten}`);
-    for (const n of ten) {
-      const so = await p.js(`${hang}.find(b=>b.textContent===${JSON.stringify(n)}).click();await new Promise(k=>setTimeout(k,60));` + hetThe + `return $$('article').length`);
-      const dung = STYLES.filter((s) => s.category === loai && s.subCategory === n).length;
-      ok(so === dung, `${t} / ${n}: hiện ${so}, đúng là ${dung}`);
-    }
-  }
-  const moi = mauMoi(STYLES);
-  const thay = await p.js(tab('Mới thêm') + hetThe + tenThe);
-  ok(thay.length === moi.size && STYLES.filter((s) => moi.has(s.id)).every((s) => thay.includes(s.nameVi)), `"Mới thêm" hiện ${thay.length}, đúng là ${moi.size}`);
-  ok(thay.join() === xepXen(STYLES.filter((s) => moi.has(s.id)), true).map((s) => s.nameVi).join(), '"Mới thêm" xếp xen nhóm');
-  for (const [t, loai] of [['Tất cả', ''], ['Ảnh AI', 'image']]) {
-    const thu = await p.js(tab(t) + hetThe + tenThe);
-    ok(thu.join() === xepXen(STYLES.filter((s) => !loai || s.category === loai)).map((s) => s.nameVi).join(), `${t}: mẫu cùng cảnh nằm xen giữa mẫu khác`);
-  }
-  await p.js(tab('Mới thêm'));
+/** Bộ lọc dạng và khung hình, cộng dồn với nhóm; thứ tự thẻ xếp xen. */
+async function boLoc() {
+  const p = await trang('bộ lọc', base + '/');
+  await p.js(tab('Bán hàng') + `nut('Bộ lọc').click();await new Promise(k=>setTimeout(k,60))`);
+  const bam = (t) => `$$('section .rounded-2xl button').find(b=>b.textContent===${JSON.stringify(t)}).click();await new Promise(k=>setTimeout(k,60));`;
+  const dem = async (ten, viec, dk) => {
+    const so = await p.js(viec + hetThe + `return $$('article').length`);
+    const dung = mauNhom('Bán hàng').filter(dk).length;
+    ok(dung > 0 && so === dung, `lọc ${ten}: hiện ${so}, đúng là ${dung}`);
+  };
+  const [anh, doc, ngang] = [(s) => s.category === 'image', (s) => s.aspectRatio.includes('9:16'), (s) => s.aspectRatio.includes('16:9')];
+  await dem('Ảnh', bam('Ảnh'), anh);
+  await dem('Video', bam('Video'), (s) => !anh(s));
+  await dem('Video dọc', bam('Dọc 9:16'), (s) => !anh(s) && doc(s));
+  await dem('Video ngang', bam('Ngang 16:9'), (s) => !anh(s) && ngang(s));
+  await dem('khung khác', bam('Tất cả') + bam('Vuông và khung khác'), (s) => !doc(s) && !ngang(s));
+  await dem('bỏ lọc', bam('Mọi khung'), () => true);
+  await p.js(tab('Thủ công & chất liệu'));
   await p.go('gấp giấy');
-  ok((await p.js(tenThe))[0] === 'Thế Giới Gấp Giấy', 'tìm trong "Mới thêm"');
+  ok((await p.js(tenThe))[0] === 'Thế Giới Gấp Giấy', 'tìm trong một nhóm');
   p.xong();
+  // Màn hẹp chỉ có một cột nên thứ tự thẻ trên trang là thứ tự xếp; màn rộng chia cột nên không so được
+  const d = await trang('thứ tự thẻ', base + '/', { w: 390, h: 844 });
+  ok((await d.js(tab('Bán hàng') + hetThe + tenThe)).join() === xepMuc(mauNhom('Bán hàng')).map((s) => s.nameVi).join(), 'nhóm xếp xen ảnh với video');
+  ok((await d.js(tab('Tất cả') + hetThe + tenThe)).join() === xepXen(STYLES).map((s) => s.nameVi).join(), 'Tất cả: mẫu cùng cảnh nằm xen giữa mẫu khác');
+  d.xong();
 }
 
 /** Đầu trang: mọi nút một dòng, có nhãn; trên điện thoại vùng bấm đủ 44px. Thử cả khi có thêm nút Xuất JSON. */
@@ -375,7 +386,7 @@ async function ganGiong(w, h) {
 /** So sánh: chọn 2-3 thẻ, xem cạnh nhau, copy đúng mẫu, Back và Esc quay lại, link mở thẳng. */
 async function soSanh(w, h, dark) {
   const p = await trang(`so sánh ${w}`, base + '/', { w, h, dark });
-  await p.js(tab('Mới thêm') + `nut('So sánh').click()`);
+  await p.js(tab('Tranh vẽ') + `nut('So sánh').click()`);
   await p.doi(`$('[data-thanh-so]')`, 'thanh so sánh');
   ok(await p.js(`return $('[data-thanh-so] button:not([aria-label])').disabled&&!$('article [aria-label^="Yêu thích"]')`), `${w}: chưa đủ 2 mẫu thì nút xem bị khóa`);
   await p.js(`for(const a of $$('article').slice(0,4)){a.click();await new Promise(k=>setTimeout(k,50))}`);
@@ -440,7 +451,7 @@ async function giaoDien(w, h, dark) {
   const ma = `${w}-${dark ? 'toi' : 'sang'}`;
   const p = await trang(ma, base + '/', { w, h, dark });
   await p.vua('trang đầu');
-  for (const [t, f] of [['Mới thêm', 'moi-them'], ['Ảnh AI', 'anh-ai'], ['Video AI', 'video'], ['Explainer 3D', 'explainer'], ['Art Motion', 'art-motion'], ['Stickman', 'stickman']]) {
+  for (const [t, f] of [['Bán hàng', 'ban-hang'], ['Kiến thức', 'kien-thuc'], ['Số liệu & bản đồ', 'so-lieu'], ['Hoạt hình & nhân vật', 'nhan-vat'], ['Tranh vẽ', 'tranh'], ['Góc máy & ánh sáng', 'goc-may']]) {
     await p.js(tab(t) + `scrollTo(0,${w < 500 ? 520 : 330})`);
     // Ảnh động nặng: chỉ cần đã hiện, không chờ tải hết mọi khung
     await p.doi(`$$('article img').slice(0,2).every(i=>i.naturalWidth)`, `hình nhóm ${t}`, 20000);
@@ -474,7 +485,7 @@ const chay = async (viec) => {
 };
 // Chạy hai đợt: mở quá nhiều trang có clip cùng lúc làm máy nghẽn và bài kiểm trượt oan
 await chay([nhomVaTim, chanLuuTru, () => chuClip(1300, 900), () => chuClip(390, 844), biaVaClip]);
-await chay([congDong, nhomConVaMoi, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
+await chay([congDong, boLoc, dauTrang, () => ganGiong(1300, 900), () => ganGiong(390, 844), () => soSanh(1300, 900, false), () => soSanh(390, 844, true)]);
 await chay([() => thichVaLink().finally(copyChoAi).finally(copyTrongSoSanh), taiMau, () => giaoDien(1300, 900, false), () => giaoDien(1300, 900, true), () => giaoDien(390, 844, false), () => giaoDien(390, 844, true)]);
 if (mangHong.size) console.log(`Ảnh/clip ngoài không tải được (${mangHong.size}):\n- ${[...mangHong].join('\n- ')}`);
 console.log(`Ảnh chụp: ${anh}`);

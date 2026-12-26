@@ -39,6 +39,15 @@ export function xepXen(ds: StyleItem[], xenHet = false): StyleItem[] {
   return xenHet ? tachNhom(xong) : xong;
 }
 
+/**
+ * Thứ tự thẻ trong một mục của web: xen ảnh với video. Mẫu không có bìa (clip nặng ở máy chủ ngoài) xuống cuối,
+ * đứng đầu thì mạng chậm phải chờ chúng tải xong mới tới các thẻ khác.
+ */
+export const xepMuc = (ds: StyleItem[]): StyleItem[] => {
+  const coBia = (s: StyleItem) => Boolean(s.biaUrl || s.previewUrl || s.customDemo);
+  return [...xepXen(ds.filter(coBia), true), ...ds.filter((s) => !coBia(s))];
+};
+
 /** Hai thẻ liền nhau trùng nhóm (một thẻ cùng cảnh rơi cạnh mẫu khác cùng nhóm) thì đổi chỗ thẻ sau với thẻ gần nhất hợp cả hai chỗ. */
 function tachNhom(ds: StyleItem[]): StyleItem[] {
   const o = [...ds];

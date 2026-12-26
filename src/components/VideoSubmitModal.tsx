@@ -482,18 +482,18 @@ export function VideoSubmitModal({ open, onClose, allStyles, onOpenExisting, onT
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Nhóm</label>
+                <label className="block text-xs text-zinc-400 mb-1">Loại</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as StyleCategory)}
                   className="w-full px-3 py-2 rounded-xl bg-[#0B0C0F] border border-white/15 text-white text-xs focus:outline-none focus:border-[#E5A93C]"
                 >
-                  <option value="video">Video AI</option>
-                  <option value="explainer">Explainer 3D &amp; Motion</option>
-                  <option value="artmotion">Art Motion</option>
-                  <option value="stickman">Stickman</option>
-                  <option value="image">Ảnh AI</option>
-                  <option value="custom">Tự sáng tạo</option>
+                  <option value="video">Video quay hoặc AI tạo</option>
+                  <option value="explainer">Video đồ họa, 3D</option>
+                  <option value="artmotion">Tranh vẽ chuyển động</option>
+                  <option value="stickman">Người que</option>
+                  <option value="image">Ảnh</option>
+                  <option value="custom">Khác</option>
                 </select>
               </div>
             </div>

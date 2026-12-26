@@ -2,6 +2,8 @@
 // Cuộn hết từng nhóm với bộ nhớ trống trên mạng giả lập 10 Mbps, trễ 120 ms: sau 2,5 giây ở mỗi màn hình
 // không thẻ nào được trống, và mọi thẻ trừ veo- phải có hình thật.
 // Dùng: npm run build && npm run check:hinh   (DIST=/thư/mục/dist để đo bản khác, CHO=1500 để đổi thời gian chờ)
+import { STYLES } from '../src/data/library.ts';
+import { NHOM_NHU_CAU, nhomNhuCau } from '../src/data/nhom-nhu-cau.ts';
 import { base, cmd, gioiHan, ket, nghi } from './lib/chrome.mjs';
 
 const CHO = Number(process.env.CHO || 2500);
@@ -44,6 +46,11 @@ async function nhom(ten, w, h, phan = 0, soPhan = 1) {
     const g=document.querySelector('article').parentElement.getBoundingClientRect();return [g.top+scrollY,g.bottom+scrollY]`);
   const so = Math.ceil((cao[1] - cao[0]) / h);
   const [tu, den] = [Math.floor((so * phan) / soPhan), Math.floor((so * (phan + 1)) / soPhan)];
+  // Phần sau bắt đầu từ màn liền trước (phần trước đã đo màn đó) như người cuộn tới, không nhảy thẳng từ trang vừa mở
+  if (tu) {
+    await js(`scrollTo(0,${Math.round(cao[0] + (tu - 1) * h)})`);
+    await nghi(CHO);
+  }
   for (let i = tu; i < den; i++) {
     dang[`${ten} ${w}px phần ${phan + 1}`] = `màn ${i + 1}, tới màn ${den}`;
     await js(`scrollTo(0,${Math.round(cao[0] + i * h)})`);
@@ -69,7 +76,11 @@ async function nhom(ten, w, h, phan = 0, soPhan = 1) {
   delete dang[`${ten} ${w}px phần ${phan + 1}`];
 }
 
-const viec = [nhom('Tự sáng tạo', 1300, 900), ...[0, 1, 2].map((i) => nhom('Ảnh AI', 1300, 900, i, 3)), ...[0, 1, 2].map((i) => nhom('Video AI', 1300, 900, i, 3)), ...[0, 1, 2].map((i) => nhom('Explainer 3D', 1300, 900, i, 3)), nhom('Art Motion', 1300, 900), nhom('Stickman', 1300, 900), nhom('Stickman', 390, 844), ...[0, 1, 2, 3].map((i) => nhom('Video AI', 390, 844, i, 4)), ...[0, 1, 2, 3, 4].map((i) => nhom('Ảnh AI', 390, 844, i, 5))];
+const chia = (ten, w, h, soPhan) => Array.from({ length: soPhan }, (_, i) => nhom(ten, w, h, i, soPhan));
+const viec = [
+  ...NHOM_NHU_CAU.flatMap((n) => chia(n.ten, 1300, 900, STYLES.filter((s) => nhomNhuCau(s) === n.id).length > 70 ? 2 : 1)),
+  ...chia('Bán hàng', 390, 844, 3), ...['Góc máy & ánh sáng', 'Hoạt hình & nhân vật', 'Thủ công & chất liệu'].flatMap((t) => chia(t, 390, 844, 2)), ...chia('Game & màn hình', 390, 844, 1),
+];
 for (const r of await Promise.allSettled(viec)) if (r.status === 'rejected') hong.push(String(r.reason));
 const ke = `${tong.man} màn hình, ${tong.the} lượt thẻ: ${tong.hinh} có hình, ${tong.chu} có dòng trạng thái, ${tong.do} hiện nhưng chưa tải xong, ${tong.trong} trống`;
 if (hong.length) console.error(`Hình chưa đạt (${ke}). Hỏng ${hong.length}:\n- ${hong.join('\n- ')}`);

@@ -71,7 +71,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "customDemo": "code-notebook",
     "isAnimatedDemo": true,
-    "summaryVi": "Phong cách độc bản Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.",
+    "summaryVi": "Trang sổ tay Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.",
     "bestFor": [
       "Kênh Học viện Ecommerce 9:16",
       "So sánh Shopee vs TikTok Shop",
@@ -132,7 +132,7 @@ export const STYLES: StyleItem[] = [
   {
     "id": "boss-mascot-owl-explainer",
     "tag": "@mascot-owl-explainer",
-    "nameVi": "Cú Mascot Kiến Thức Ecom 9:16 (Độc Bản)",
+    "nameVi": "Cú Mascot Kiến Thức Ecom 9:16",
     "nameEn": "Owl Mascot Ecommerce Explainer 9:16",
     "category": "custom",
     "subCategory": "Tự sáng tạo · Mascot 9:16",
@@ -141,7 +141,7 @@ export const STYLES: StyleItem[] = [
     "previewUrl": "",
     "customDemo": "code-mascot",
     "isAnimatedDemo": true,
-    "summaryVi": "Phong cách Mascot độc bản kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.",
+    "summaryVi": "Mascot kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.",
     "bestFor": [
       "Kênh Kiến thức Ecommerce 9:16",
       "Video giải thích thuế, Amazon, Etsy 45–60s",

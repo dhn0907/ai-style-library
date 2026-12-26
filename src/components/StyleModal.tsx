@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, Copy, Check, Sparkles, FileCode2, Wand2, Play, Pause, ExternalLink, Volume2, VolumeX, Heart, Link2, ClipboardPaste, Bot, Columns3, Flame, Plus } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
+import { tenNhomNhuCau } from '../data/nhom-nhu-cau';
 import { StylePreview } from './StylePreview';
 import { moTaKetQua, noiDan } from '../utils/huongDan';
 import { copyChoAi } from '../utils/copyChoAi';
@@ -154,7 +155,7 @@ export function StyleModal({
                   <span>{style.tag}</span>
                   {copiedKey === 'tag' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 </button>
-                <span className="text-xs text-zinc-400">{style.subCategory}</span>
+                <span className="text-xs text-zinc-400">{tenNhomNhuCau(style)}</span>
                 <span className="text-xs font-mono text-zinc-500">· {style.aspectRatio}</span>
               </div>
               <h2 className="text-2xl font-bold text-white">{style.nameVi}</h2>

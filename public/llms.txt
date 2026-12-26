@@ -9,9 +9,9 @@
 - Direct style spec URL pattern: https://ai-style-library.vercel.app/s/<id>.md
 
 ## Tự sáng tạo (Signature Styles) (3)
-- [Sổ Tay Kem Ô Ly (Học Viện Ecommerce) / Cream Grid Strategy Notebook (@notebook-cream-grid)](https://ai-style-library.vercel.app/s/boss-notebook-cream-grid.md): Phong cách độc bản Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.
+- [Sổ Tay Kem Ô Ly (Học Viện Ecommerce) / Cream Grid Strategy Notebook (@notebook-cream-grid)](https://ai-style-library.vercel.app/s/boss-notebook-cream-grid.md): Trang sổ tay Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.
 - [Tối Ấm 100% Bằng Chứng Thật (Warm Noir) / Warm Noir Real-Proof Documentary (@warm-noir-real-proof)](https://ai-style-library.vercel.app/s/boss-warm-noir-real-proof.md): Luật 80-15-5: 80% nền nâu-than #110F0E, 15% chữ kem & 100% ảnh chụp màn hình thật (GitHub, sách, số liệu), 5% vàng mật #E5A93C và đỏ gạch bỏ rác.
-- [Cú Mascot Kiến Thức Ecom 9:16 (Độc Bản) / Owl Mascot Ecommerce Explainer 9:16 (@mascot-owl-explainer)](https://ai-style-library.vercel.app/s/boss-mascot-owl-explainer.md): Phong cách Mascot độc bản kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.
+- [Cú Mascot Kiến Thức Ecom 9:16 / Owl Mascot Ecommerce Explainer 9:16 (@mascot-owl-explainer)](https://ai-style-library.vercel.app/s/boss-mascot-owl-explainer.md): Mascot kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.
 
 ## Ảnh AI (Midjourney, GPT Image 2, Nano Banana, Flux) (168)
 - [Quảng Cáo Vật Thật + Nét Vẽ Tay / Creative Ad with Real Object and Hand-Drawn Doodle (@ai-img-case-100)](https://ai-style-library.vercel.app/s/ai-img-case-100.md): Hạt cà phê chụp thật trên nền trắng, nét mực đen vẽ tay bay lên như làn khói. Chữ đậm căn giữa, rất nhiều khoảng trống.

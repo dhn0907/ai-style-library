@@ -80,7 +80,7 @@ export function CinematicHero({
             </h1>
 
             <p className={`text-xs sm:text-sm leading-relaxed max-w-lg ${isDark ? 'text-zinc-400' : 'text-stone-600'}`}>
-              Xem demo sống cho Ảnh AI, Video AI &amp; Motion 3D — bấm <strong>Copy cho AI</strong>, tạo ảnh thật ngay tại chỗ (0đ) hoặc gửi video mẫu để máy tự kiểm trùng bằng hình ảnh.
+              Xem demo của từng phong cách, bấm <strong>Copy cho AI</strong>, tạo ảnh thật ngay tại chỗ (0đ) hoặc gửi video mẫu để máy tự kiểm trùng bằng hình ảnh.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">

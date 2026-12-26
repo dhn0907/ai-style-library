@@ -1,6 +1,6 @@
 > **Tên tiếng Việt:** Sổ Tay Kem Ô Ly (Học Viện Ecommerce)
 >
-> **Lời tả:** Phong cách độc bản Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.
+> **Lời tả:** Trang sổ tay Học viện Ecommerce: nền giấy kem ô ly #F2EDE3, tối đa 2–3 thẻ logo thật khổ lớn, chỉ bật viền mực đậm theo lời đọc, sạch 18% đáy.
 >
 > **Từ khóa:** bán hàng, thương mại điện tử, sàn thương mại, giấy ô ly, giáo dục
 

@@ -16,6 +16,7 @@ import { xepXen } from '../src/utils/xepXen.ts';
 import { mauMoi } from '../src/utils/moiThem.ts';
 import { ANH_ATLAS } from '../src/data/anh-atlas.ts';
 import { NHOM_CON, NHOM_CUA_MAU } from '../src/data/nhom-con.ts';
+import { CHON_NHOM, NHOM_NHU_CAU, nhomNhuCau } from '../src/data/nhom-nhu-cau.ts';
 import { taoDanhMuc } from './lib/danh-muc.mjs';
 import mcp from '../api/mcp.js';
 
@@ -180,6 +181,13 @@ for (const [loai, nhom] of Object.entries(NHOM_CON)) {
   for (const n of nhom) can(STYLES.some((s) => s.category === loai && s.subCategory === n), `${loai}: nhóm con "${n}" không có mẫu nào`);
 }
 for (const id of Object.keys(NHOM_CUA_MAU)) can(ids.has(id), `nhom-con.ts có id không tồn tại: ${id}`);
+
+// Nhóm trên web: mẫu nào đang hiện cũng có đúng một nhóm, id ghi tay có thật và không ghi hai lần
+const ghiTay = Object.values(CHON_NHOM).flatMap((x) => x.trim().split(/\s+/));
+for (const id of ghiTay) can(ids.has(id), `nhom-nhu-cau.ts có id không tồn tại: ${id}`);
+can(new Set(ghiTay).size === ghiTay.length, `nhom-nhu-cau.ts ghi hai lần: ${ghiTay.filter((x, i) => ghiTay.indexOf(x) !== i)}`);
+for (const s of STYLES) can(nhomNhuCau(s), `[${s.id}] chưa có nhóm trên web: ghi vào CHON_NHOM trong nhom-nhu-cau.ts`);
+for (const n of NHOM_NHU_CAU) can(STYLES.filter((s) => nhomNhuCau(s) === n.id).length >= 20, `nhóm "${n.ten}" có quá ít mẫu`);
 
 // Mẫu ở file dữ liệu riêng phải ghi ngày thêm để bộ lọc "Mới thêm" thấy được
 const chinh = new Set(CHINH.map((s) => s.id));

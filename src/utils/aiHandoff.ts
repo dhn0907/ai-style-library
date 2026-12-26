@@ -1,15 +1,6 @@
 import type { StyleItem } from '../data/styles';
 
-export type GoalFilterId = 'all' | 'affiliate' | 'knowledge' | 'product_ad' | 'viral_shorts';
 export type AiPlatformId = 'claude' | 'flow' | 'grok' | 'midjourney';
-
-export const GOAL_FILTERS: { id: GoalFilterId; label: string }[] = [
-  { id: 'all', label: 'Mọi mục tiêu' },
-  { id: 'affiliate', label: 'Bán hàng Affiliate' },
-  { id: 'knowledge', label: 'Xây kênh Kiến thức' },
-  { id: 'product_ad', label: 'Quảng cáo Sản phẩm' },
-  { id: 'viral_shorts', label: 'Viral Shorts / TikTok' },
-];
 
 export const AI_PLATFORMS: { id: AiPlatformId; label: string }[] = [
   { id: 'claude', label: 'Claude / Antigravity' },
@@ -17,22 +8,6 @@ export const AI_PLATFORMS: { id: AiPlatformId; label: string }[] = [
   { id: 'grok', label: 'Grok / Kling Video' },
   { id: 'midjourney', label: 'Midjourney / Nano Banana' },
 ];
-
-export function matchesGoal(item: StyleItem, goal: GoalFilterId): boolean {
-  if (goal === 'all') return true;
-  const hay = `${item.id} ${item.nameVi} ${item.nameEn} ${item.subCategory} ${item.summaryVi} ${item.bestFor.join(' ')} ${item.keywords.join(' ')}`.toLowerCase();
-  if (goal === 'affiliate') {
-    return item.category === 'video' || /affiliate|ugc|unboxing|review|ecommerce|shopee|amazon|koc|sản phẩm|bán hàng|mở hộp/.test(hay);
-  }
-  if (goal === 'knowledge') {
-    return item.category === 'custom' || item.category === 'explainer' || item.category === 'stickman' || /kiến thức|giải thích|explainer|mascot|bản đồ|số liệu|tài chính|lịch sử|whiteboard|sơ đồ/.test(hay);
-  }
-  if (goal === 'product_ad') {
-    return /quảng cáo|commercial|product|luxury|poster|packaging|apple|nike|ecommerce|bao bì|thương hiệu|sản phẩm/.test(hay);
-  }
-  // viral_shorts
-  return item.category === 'video' || item.category === 'stickman' || /9:16|asmr|viral|tiktok|reels|shorts|claymation|fpv|vlog|hook|stickman|mascot/.test(hay);
-}
 
 export function buildPlatformPrompt(
   style: StyleItem,
