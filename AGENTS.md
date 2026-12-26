@@ -14,7 +14,7 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 2. **Đủ bộ 2 nơi:** Khi thêm phong cách mới, cập nhật cả `src/data/styles.ts` **và** tạo file `styles/<id>/STYLE.md`.
 3. **Danh mục hợp lệ (`category`):** `'custom' | 'image' | 'video' | 'explainer' | 'artmotion' | 'stickman'`.
 4. **Video demo nhẹ:** Clip tự host trong `public/demos/` cắt đúng 5 giây, nén H.264/AAC dưới `500 KB` để web tải nhanh.
-5. **Giữ sạch giao diện (Apple HIG):** Không thêm nhiều nhãn rối mắt lên thẻ; giữ 3 tầng rõ ràng (Khung xem trước `16:10` → Nhóm + `@tag` + Tiêu đề & mô tả 2 dòng → Nguồn + nút Copy).
+5. **Giữ sạch giao diện (Apple HIG):** Không thêm nhiều nhãn rối mắt lên thẻ; giữ 3 tầng rõ ràng (Khung xem trước theo đúng tỉ lệ hình → Nhóm + `@tag` + Tiêu đề & mô tả 2 dòng → Nguồn + nút Copy).
 
 ## 3. Quy trình kiểm tra & đẩy code an toàn
 1. Chạy `npm run build` (Windows PowerShell dùng `npm.cmd run build`) và đảm bảo **0 lỗi TypeScript / Vite**.
@@ -30,6 +30,8 @@ Kho mã nguồn của web **AI Style Library** (`https://ai-style-library.vercel
 - Danh mục cho AI đọc (`public/llms.txt`, `styles-index.json`, `s/*.md`) do `node scripts/generate-ai-native.mjs` sinh ra, kèm tên và lời tả tiếng Việt. Đổi dữ liệu mẫu xong phải chạy lại; `check:data` báo nếu quên. Không sửa tay các file đó.
 - `src/utils/ganGiong.ts`: "Mẫu gần giống", tính từ chữ trong dữ liệu lúc build. Explainer xếp theo kiểu thể hiện ở `src/data/kieu-the-hien.ts` (xem ảnh bìa mà ghi, một mẫu được nhiều kiểu); `check:data` bắt mọi mẫu Explainer đang hiện phải ghi kiểu; đoán từ chữ chỉ là dự phòng, đúng khoảng 6/10. Gợi ý nào còn lệch thì chọn tay ở `CHON_TAY`.
 - `src/utils/xepXen.ts`: thứ tự thẻ. Lô ảnh vẽ chung một cảnh ghi cùng `canh` để được trải xen giữa mẫu khác (tối đa 2 thẻ liền nhau); trong từng mục của web thì xen cả ảnh với video.
+- `src/data/trang-dau.ts`: 5 mẫu nổi bật ở đầu trang và 12 thẻ đầu của "Tất cả" khi chưa lọc. Đổi mẫu nổi bật thì tạo thêm bìa ở `public/noi-bat/` (lệnh ghi trong file). Không chọn mẫu có logo hãng thật.
+- `src/data/ti-le-hinh.ts`: tỉ lệ thật của hình trên thẻ, do `node scripts/tao-ti-le.mjs` sinh ra. Thêm mẫu hoặc đổi hình xong phải chạy lại; `check:data` báo nếu quên.
 - So sánh mẫu (`src/components/SoSanh.tsx`): link dạng `#/so-sanh/<id1>,<id2>,<id3>`.
 - Không chạy `scripts/export-style-mds.mjs`: nó xóa cả thư mục `styles/` và chỉ biết mẫu trong `styles.ts`.
 - `src/utils/search.ts`: gõ có dấu khớp đúng dấu trước; kết quả xếp theo tên, từ khóa, lời tả, rồi phần còn lại. Từ khóa tiếng Việt chỉ gắn khi demo thực sự hợp.

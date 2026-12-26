@@ -8,11 +8,12 @@ interface Props {
   playing?: boolean;
   muted?: boolean;
   khung?: string;
+  vuaKhung?: boolean;
 }
 
-export function StylePreview({ style, tall = false, playing = true, muted = true, khung }: Props) {
+export function StylePreview({ style, tall = false, playing = true, muted = true, khung, vuaKhung }: Props) {
   // 1. CLIP HOẶC ẢNH THẬT
-  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} khung={khung} />;
+  if (style.demoVideoUrl || (style.previewUrl && !style.customDemo)) return <HinhMau style={style} tall={tall} playing={playing} muted={muted} khung={khung} vuaKhung={vuaKhung} />;
 
   const ratioClass = khung ?? (tall ? (style.customDemo ? 'h-64 sm:h-80' : 'aspect-video max-h-[50vh]') : 'aspect-[16/10]');
   const badgePos = tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3';
@@ -51,8 +52,8 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           </div>
         </div>
         <div className={badgePos}>
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
-            <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
+            <Play className="w-2.5 h-2.5 fill-current" /> Hình động
           </span>
         </div>
       </div>
@@ -109,8 +110,8 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           </div>
         </div>
         <div className={badgePos}>
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
-            <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
+            <Play className="w-2.5 h-2.5 fill-current" /> Hình động
           </span>
         </div>
       </div>
@@ -142,8 +143,8 @@ export function StylePreview({ style, tall = false, playing = true, muted = true
           <div className="h-1" />
         </div>
         <div className={badgePos}>
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
-            <Play className="w-2.5 h-2.5 fill-current" /> Live Demo
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md">
+            <Play className="w-2.5 h-2.5 fill-current" /> Hình động
           </span>
         </div>
       </div>

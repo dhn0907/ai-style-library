@@ -72,7 +72,7 @@ export function BrandKitBar({
   const boxClass = isDark
     ? 'bg-[#12141A] border-white/10 text-white'
     : 'bg-white border-black/10 text-[#141413] shadow-sm';
-  const muted = isDark ? 'text-zinc-400' : 'text-stone-500';
+  const muted = isDark ? 'text-zinc-400' : 'text-stone-600';
   const btnSubtle = isDark
     ? 'bg-white/[0.06] hover:bg-white/12 border-white/10 text-zinc-200'
     : 'bg-black/[0.04] hover:bg-black/[0.08] border-black/10 text-[#141413]';

@@ -33,6 +33,8 @@ import {
 import type { StyleItem } from './data/styles';
 import { STYLES } from './data/library';
 import { GIONG, TAM_AN } from './data/demo';
+import { TI_LE } from './data/ti-le-hinh';
+import { xepTrangDau } from './data/trang-dau';
 import { timKiem } from './utils/search';
 import { xepMuc, xepXen } from './utils/xepXen';
 import { docMang, ghi } from './utils/storage';
@@ -151,39 +153,16 @@ const linkGoc = () => {
   return location.pathname + (sp.size ? `?${sp}` : '');
 };
 
-/** Chọn đúng tỷ lệ khung hình thật của từng mẫu để xếp gạch so le kiểu Pinterest / Cosmos.so (không ép ảnh ngang vào khung vuông!) */
-function getMasonryAspect(item: StyleItem): { ratioClass: string; weight: number } {
-  const ar = (item.aspectRatio || '').toLowerCase();
-  const id = item.id.toLowerCase();
-  const url = (item.biaUrl || item.previewUrl || '').toLowerCase();
-  // Ảnh/clip có chữ 16x9 rõ ràng trong URL -> luôn giữ khung ngang 16:10 (tránh dải mờ trên dưới!)
-  if (url.includes('16x9') || url.includes('16-9')) {
-    return { ratioClass: 'aspect-[16/10]', weight: 0.63 };
-  }
-  // Mẫu dọc 9:16 (LumReels, Reels, Mascot, Sổ tay dọc...)
-  if (
-    (ar.includes('9:16') && !ar.includes('16:9')) ||
-    id.includes('lumreels') ||
-    id.includes('9x16') ||
-    id.includes('mascot') ||
-    id.includes('notebook')
-  ) {
-    return { ratioClass: 'aspect-[9/14]', weight: 1.56 };
-  }
-  // Poster / chân dung dọc 4:5 hoặc 3:4
-  if ((ar.includes('4:5') || ar.includes('3:4') || ar.includes('2:3')) && !ar.includes('16:9')) {
-    return { ratioClass: 'aspect-[4/5]', weight: 1.25 };
-  }
-  // Chỉ dùng khung vuông khi mẫu thực sự là 1:1 (không ép tất cả category image vào vuông!)
-  if (ar.includes('1:1') && !ar.includes('16:9')) {
-    return { ratioClass: 'aspect-square', weight: 1.0 };
-  }
-  // Art Motion & Stickman: tỷ lệ 4:3 cân đối
-  if (item.category === 'artmotion' || item.category === 'stickman') {
-    return { ratioClass: 'aspect-[4/3]', weight: 0.75 };
-  }
-  // Video / Explainer / Ảnh ngang 16:10
-  return { ratioClass: 'aspect-[16/10]', weight: 0.63 };
+/**
+ * Khung của thẻ theo đúng tỉ lệ hình thật (ti-le-hinh.ts), kẹp trong 9:16 đến 1,9:1; hình dài hơn thì cắt bớt mép.
+ * Mẫu vẽ bằng code và mẫu người dùng tự thêm không có số đo: lấy theo khung ghi trong dữ liệu.
+ */
+function khungThe(s: StyleItem): { tiLe: number; vuaKhung: boolean } {
+  const that = TI_LE.get(s.id);
+  if (that) return { tiLe: Math.min(1.9, Math.max(0.5625, that)), vuaKhung: true };
+  if (s.customDemo) return { tiLe: s.customDemo === 'code-noir' ? 1.6 : 0.8, vuaKhung: false };
+  const ngang = s.aspectRatio.includes('16:9');
+  return { tiLe: ngang ? 16 / 9 : s.aspectRatio.includes('9:16') ? 9 / 16 : 1, vuaKhung: false };
 }
 
 function getColumnCount(w: number): number {
@@ -249,6 +228,16 @@ export default function App() {
       window.removeEventListener('resize', check);
     };
   }, []);
+
+  // Mục đang chọn luôn hiện trọn: cuộn thanh nhóm để nó nằm giữa phần không bị mép mờ che
+  useEffect(() => {
+    const el = tabsScrollRef.current;
+    const nut = el?.querySelector<HTMLElement>(`[data-nhom="${tab}"]`);
+    if (!el || !nut) return;
+    const che = window.innerWidth < 640 ? 20 : 48;
+    const [o, n] = [el.getBoundingClientRect(), nut.getBoundingClientRect()];
+    el.scrollBy({ left: n.left - o.left - Math.max(0, (o.width - che - n.width) / 2), behavior: 'smooth' });
+  }, [tab]);
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -487,6 +476,11 @@ export default function App() {
     // Mẫu người dùng tự thêm luôn đứng đầu
     const tuThem = new Set(userStyles.map((s) => s.id));
     const xep = [...trongNhom.filter((s) => tuThem.has(s.id)), ...(tab === 'all' ? xepXen : xepMuc)(trongNhom.filter((s) => !tuThem.has(s.id)))];
+    // Trang đầu khi chưa lọc, chưa tìm: mẫu mạnh lên trước. Đang tìm thì giữ nguyên thứ tự cũ để kết quả không đổi.
+    if (tab === 'all' && dangFilter === 'all' && khungFilter === 'all' && !query.trim()) {
+      const dau = xep.filter((s) => tuThem.has(s.id));
+      return [...dau, ...xepTrangDau(xep.slice(dau.length))];
+    }
     return timKiem(xep, query);
   }, [userStyles, allStyles, tab, dangFilter, khungFilter, query, favs, sharedKitIds, activeKitStyles]);
 
@@ -512,16 +506,16 @@ export default function App() {
 
   // Chia cột Masonry kiểu Pinterest (luôn bỏ vào cột ngắn nhất -> cân đều đáy, bấm Xem thêm không nhảy vị trí!)
   const masonryColumns = useMemo(() => {
-    const cols: { item: StyleItem; ratioClass: string }[][] = Array.from({ length: colCount }, () => []);
+    const cols: { item: StyleItem; tiLe: number; vuaKhung: boolean }[][] = Array.from({ length: colCount }, () => []);
     const heights = new Array<number>(colCount).fill(0);
     for (const item of displayedStyles) {
       let minIdx = 0;
       for (let i = 1; i < colCount; i++) {
         if (heights[i] < heights[minIdx]) minIdx = i;
       }
-      const { ratioClass, weight } = getMasonryAspect(item);
-      cols[minIdx].push({ item, ratioClass });
-      heights[minIdx] += weight + 0.18;
+      const { tiLe, vuaKhung } = khungThe(item);
+      cols[minIdx].push({ item, tiLe, vuaKhung });
+      heights[minIdx] += 1 / tiLe + 0.18;
     }
     return cols;
   }, [displayedStyles, colCount]);
@@ -561,13 +555,13 @@ export default function App() {
   const headerBg = isDark
     ? 'bg-[#070708]/75 border-white/[0.06]'
     : 'bg-[#F7F5F0]/80 border-black/[0.06]';
-  const mutedText = isDark ? 'text-zinc-400' : 'text-stone-500';
+  const mutedText = isDark ? 'text-zinc-400' : 'text-stone-600';
   const subtleBg = isDark
     ? 'bg-white/[0.05] text-zinc-300 border-white/[0.08] hover:bg-white/[0.09]'
     : 'bg-black/[0.04] text-stone-700 border-black/[0.07] hover:bg-black/[0.07]';
   const inputBg = isDark
-    ? 'bg-white/[0.05] border-white/[0.09] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25'
-    : 'bg-white/90 border-black/[0.09] text-[#141413] placeholder:text-stone-400 focus:bg-white focus:border-black/30';
+    ? 'bg-white/[0.05] border-white/[0.09] text-white placeholder:text-zinc-400 focus:bg-white/[0.08] focus:border-white/25'
+    : 'bg-white/90 border-black/[0.09] text-[#141413] placeholder:text-stone-600 focus:bg-white focus:border-black/30';
   const activeFilterCount = (dangFilter !== 'all' ? 1 : 0) + (khungFilter !== 'all' ? 1 : 0);
 
   return (
@@ -624,7 +618,7 @@ export default function App() {
                 <button
                   onClick={() => setQuery('')}
                   aria-label="Xóa tìm kiếm"
-                  className={`p-1 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
+                  className={`relative z-10 p-1 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -638,7 +632,7 @@ export default function App() {
                 onClick={() => setShowVisualLens(true)}
                 aria-label="Tìm phong cách bằng ảnh hoặc clip"
                 title="Tìm phong cách bằng ảnh / clip đối thủ (AI Lens · 0đ)"
-                className={`w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer ${
+                className={`vung-bam w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer ${
                   isDark
                     ? 'text-[#F5C563] hover:bg-[#E5A93C]/20'
                     : 'text-[#9A4225] hover:bg-[#CC6B49]/15'
@@ -650,7 +644,7 @@ export default function App() {
           </div>
 
           {/* Minimal Action Controls (Fits cleanly on 390px mobile without clipping!) */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-1.5 shrink-0">
             {userStyles.length > 0 && (
               <button
                 onClick={exportUserStyles}
@@ -673,7 +667,7 @@ export default function App() {
             <button
               onClick={() => setIsDark((d) => !d)}
               aria-label="Đổi giao diện Sáng / Tối"
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+              className={`vung-bam w-8 h-8 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
               title={isDark ? 'Chuyển sang nền Sáng' : 'Chuyển sang nền Tối'}
             >
               {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
@@ -690,7 +684,7 @@ export default function App() {
               onClick={() => setShowVideoSubmit(true)}
               aria-label="Gửi video phong cách mới"
               title="Dán link hoặc up video (tự kiểm trùng bằng hình)"
-              className={`h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+              className={`vung-bam h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                 isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-[#141413] text-white hover:bg-stone-800'
               }`}
             >
@@ -718,7 +712,7 @@ export default function App() {
         {/* Single Whisper-Quiet Navigation Strip (Zero stacked dashboard clutter) */}
         <div className="flex items-center justify-between gap-2 sm:gap-3">
           <div className="relative flex-1 min-w-0">
-            <div ref={tabsScrollRef} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pr-8">
+            <div ref={tabsScrollRef} className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pr-6 sm:pr-8">
             {(
               [
                 { id: 'all', label: 'Tất cả', count: counts.all, icon: Layers },
@@ -731,8 +725,10 @@ export default function App() {
               return (
                 <button
                   key={item.id}
+                  data-nhom={item.id}
+                  aria-pressed={active}
                   onClick={() => handleTabChange(item.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                     active
                       ? isDark
                         ? 'bg-white text-black'
@@ -742,14 +738,14 @@ export default function App() {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
-                  <span className={`text-[10.5px] tabular-nums ${active ? 'opacity-65' : 'opacity-45'}`}>{item.count}</span>
+                  <span className={`text-[10.5px] tabular-nums ${active ? 'opacity-75' : ''}`}>{item.count}</span>
                 </button>
               );
             })}
             </div>
             {canScrollTabsRight && (
               <div
-                className={`pointer-events-none absolute inset-y-0 right-0 w-12 flex items-center justify-end ${
+                className={`pointer-events-none absolute inset-y-0 right-0 w-5 sm:w-12 flex items-center justify-end ${
                   isDark
                     ? 'bg-gradient-to-l from-[#070708] via-[#070708]/85 to-transparent'
                     : 'bg-gradient-to-l from-[#F7F5F0] via-[#F7F5F0]/85 to-transparent'
@@ -759,7 +755,7 @@ export default function App() {
                   type="button"
                   aria-label="Cuộn xem thêm danh mục"
                   onClick={() => tabsScrollRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                  className={`pointer-events-auto w-7 h-7 rounded-full border flex items-center justify-center transition cursor-pointer ${subtleBg}`}
+                  className={`pointer-events-auto w-7 h-7 rounded-full border hidden sm:flex items-center justify-center transition cursor-pointer ${subtleBg}`}
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -878,7 +874,7 @@ export default function App() {
             <div className="flex items-start gap-5 sm:gap-6">
               {masonryColumns.map((col, colIdx) => (
                 <div key={colIdx} className="flex-1 min-w-0 flex flex-col gap-6 sm:gap-7">
-                  {col.map(({ item, ratioClass }) => (
+                  {col.map(({ item, tiLe, vuaKhung }) => (
                     <article
                       key={item.id}
                       onClick={() => (dangChon ? doiChon(item.id) : openDetail(item.id))}
@@ -894,7 +890,9 @@ export default function App() {
                               : 'ring-black/[0.08] group-hover:ring-black/25 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)]'
                         }`}
                       >
-                        <StylePreview style={item} khung={ratioClass} />
+                        <div data-khung-the style={{ aspectRatio: tiLe }}>
+                          <StylePreview style={item} khung="h-full" vuaKhung={vuaKhung} />
+                        </div>
 
                         {/* Top-right Heart / Compare */}
                         {dangChon ? (
@@ -988,7 +986,7 @@ export default function App() {
                 </div>
                 <button
                   onClick={() => setVisibleCount((c) => Math.min(c + PAGE_SIZE, filteredStyles.length))}
-                  className={`px-4 py-1.5 rounded-full border text-[11px] font-semibold transition cursor-pointer opacity-70 hover:opacity-100 ${subtleBg}`}
+                  className={`px-4 py-1.5 rounded-full border text-[11px] font-semibold transition cursor-pointer ${subtleBg}`}
                 >
                   Tải thêm ngay
                 </button>

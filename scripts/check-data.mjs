@@ -17,6 +17,9 @@ import { mauMoi } from '../src/utils/moiThem.ts';
 import { ANH_ATLAS } from '../src/data/anh-atlas.ts';
 import { NHOM_CON, NHOM_CUA_MAU } from '../src/data/nhom-con.ts';
 import { CHON_NHOM, NHOM_NHU_CAU, nhomNhuCau } from '../src/data/nhom-nhu-cau.ts';
+import { TI_LE } from '../src/data/ti-le-hinh.ts';
+import { MAU_NOI_BAT, THE_DAU, biaNoiBat, xepTrangDau } from '../src/data/trang-dau.ts';
+import { tiLeCuaFile } from './lib/kich-thuoc.mjs';
 import { taoDanhMuc } from './lib/danh-muc.mjs';
 import mcp from '../api/mcp.js';
 
@@ -248,6 +251,35 @@ for (const ds of [dsMoi, [...dsMoi, ...loMoi]]) {
 // Đếm cả Explainer mới có thật lẫn lô ghép giả: trang đầu của "Mới thêm" phải thấy được nhóm trọng tâm này
 for (const ds of [dsMoi, [...dsMoi, ...loMoi]])
   can(xepXen(ds, true).slice(0, 24).filter((s) => s.category === 'explainer').length >= 4, '"Mới thêm": lô Explainer mới bị đẩy khỏi trang đầu');
+
+// Khung thẻ dựng theo tỉ lệ ghi sẵn: thiếu hoặc sai thì thẻ bị cắt hình hay nhảy trang
+const lechTiLe = STYLES.filter((s) => {
+  if (s.customDemo) return false;
+  const u = s.demoVideoUrl || s.biaUrl || s.previewUrl;
+  return !TI_LE.has(s.id) || (u.startsWith('/') && fs.existsSync(path.join(root, 'public', u)) && tiLeCuaFile(fs.readFileSync(path.join(root, 'public', u))) !== TI_LE.get(s.id));
+}).map((s) => s.id);
+can(!lechTiLe.length, `ti-le-hinh.ts thiếu hoặc sai tỉ lệ của ${lechTiLe.length} mẫu (${lechTiLe.slice(0, 3).join(', ')}): chạy node scripts/tao-ti-le.mjs`);
+
+// Trang đầu: mẫu nổi bật và 12 thẻ đầu
+const theoIdHien = new Map(STYLES.map((s) => [s.id, s]));
+const trongKho = (s) => [s.biaUrl || s.previewUrl, s.demoVideoUrl].every((u) => !u || u.startsWith('/')) && Boolean(s.biaUrl || s.previewUrl);
+for (const id of [...MAU_NOI_BAT, ...THE_DAU]) can(theoIdHien.has(id) && trongKho(theoIdHien.get(id)), `trang-dau.ts: ${id} không hiện trên web hoặc hình không nằm trong kho`);
+can(MAU_NOI_BAT.length === 5 && new Set(MAU_NOI_BAT).size === 5, 'trang-dau.ts: cần đúng 5 mẫu nổi bật khác nhau');
+for (const id of MAU_NOI_BAT) {
+  const c = co(biaNoiBat(id));
+  can(c > 0 && c <= 82_000, `mẫu nổi bật ${id}: thiếu ảnh bìa public${biaNoiBat(id)} hoặc quá 80 KB (${c} byte)`);
+  can(theoIdHien.get(id)?.demoVideoUrl && TI_LE.get(id) > 1.5, `mẫu nổi bật ${id}: phải có clip khung ngang`);
+}
+const dauTrang = THE_DAU.map((id) => theoIdHien.get(id)).filter(Boolean);
+can(dauTrang.length === 12 && new Set(THE_DAU).size === 12, 'trang-dau.ts: cần đúng 12 thẻ đầu khác nhau');
+can(new Set(dauTrang.map(nhomNhuCau)).size >= 7, '12 thẻ đầu: cần ít nhất 7 nhóm khác nhau');
+can(dauTrang.every((s, i) => !i || !s.demoVideoUrl !== !dauTrang[i - 1].demoVideoUrl), '12 thẻ đầu: phải xen clip với ảnh');
+can([(t) => t < 1, (t) => t > 1].every((f) => dauTrang.filter((s) => f(TI_LE.get(s.id))).length >= 4), '12 thẻ đầu: cần ít nhất 4 khung dọc và 4 khung ngang');
+{
+  const x = xepTrangDau(xepXen(STYLES));
+  can(cungBo(x, STYLES) && THE_DAU.every((id, i) => x[i].id === id), 'Tất cả: xếp trang đầu làm mất, lặp thẻ hoặc sai thứ tự');
+  can(dai(x, (s) => s.canh) <= 2, `Tất cả sau khi xếp trang đầu: ${dai(x, (s) => s.canh)} thẻ liền nhau cùng cảnh`);
+}
 
 // Danh mục cho AI đọc phải khớp dữ liệu và có đủ tiếng Việt cho mọi mẫu đang hiện
 const pub = (f) => (fs.existsSync(path.join(root, 'public', f)) ? fs.readFileSync(path.join(root, 'public', f), 'utf8') : '');

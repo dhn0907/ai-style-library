@@ -63,8 +63,10 @@ export function StyleModal({
 
   // Chuyển sang mẫu gần giống thì đọc lại từ đầu
   const thanRef = useRef<HTMLDivElement | null>(null);
+  const cuonRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     thanRef.current?.scrollTo(0, 0);
+    cuonRef.current?.scrollTo(0, 0);
   }, [style?.id]);
 
   if (!style) return null;
@@ -95,18 +97,24 @@ export function StyleModal({
     }
   };
 
+  const copyMau = () => {
+    handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai');
+    onRecordUse(style.id);
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 backdrop-blur-xl p-2 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/88 backdrop-blur-xl sm:p-5"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={style.nameVi}
-        className="w-full max-w-6xl bg-[#0C0D10] border border-white/12 rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-y-auto lg:overflow-hidden my-auto max-h-[92vh] grid grid-cols-1 lg:grid-cols-12"
+        className="w-full max-w-6xl bg-[#0C0D10] border-t sm:border border-white/12 rounded-t-2xl sm:rounded-2xl shadow-[0_32px_100px_rgba(0,0,0,0.85)] overflow-hidden max-h-[96dvh] sm:max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        <div ref={cuonRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:overflow-hidden grid auto-rows-max lg:auto-rows-auto grid-cols-1 lg:grid-cols-12">
         {/* Left: Cinematic Preview Stage */}
         <div className="relative lg:col-span-6 bg-[#050507] flex items-center justify-center lg:border-r border-white/10 min-h-[210px] lg:min-h-[560px]">
           <div className="w-full">
@@ -156,10 +164,10 @@ export function StyleModal({
                   {copiedKey === 'tag' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 </button>
                 <span className="text-xs text-zinc-400">{tenNhomNhuCau(style)}</span>
-                <span className="text-xs tabular-nums text-zinc-500">· {style.aspectRatio}</span>
+                <span className="text-xs tabular-nums text-zinc-400">· {style.aspectRatio}</span>
               </div>
               <h2 className="font-editorial text-2xl sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">{style.nameVi}</h2>
-              {style.tenAnh && style.tenAnh !== style.nameVi && <p className="text-xs text-zinc-500 mt-0.5">{style.tenAnh}</p>}
+              {style.tenAnh && style.tenAnh !== style.nameVi && <p className="text-xs text-zinc-400 mt-0.5">{style.tenAnh}</p>}
               <p className="text-sm text-zinc-400 mt-1">{style.summaryVi}</p>
             </div>
 
@@ -210,11 +218,8 @@ export function StyleModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
             <div className="min-w-0">
               <button
-                onClick={() => {
-                  handleCopy(copyChoAi(style, location.origin, !isUserStyle), 'ai');
-                  onRecordUse(style.id);
-                }}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                onClick={copyMau}
+                className="hidden w-full px-4 py-2.5 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-sm font-bold lg:flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                 {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
@@ -349,7 +354,7 @@ export function StyleModal({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={style.exampleSubject}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#E5A93C]"
                   />
                 </div>
                 <div className="relative bg-[#0B0C0F] border border-white/10 rounded-xl p-4">
@@ -532,13 +537,13 @@ export function StyleModal({
                     value={proofAuthor}
                     onChange={(e) => setProofAuthor(e.target.value)}
                     placeholder="Tên bạn (VD: Hoàng Nam)"
-                    className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-500"
+                    className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-400"
                   />
                   <input
                     value={proofTool}
                     onChange={(e) => setProofTool(e.target.value)}
                     placeholder="Công cụ đã dùng (VD: Flow, Grok, Claude)"
-                    className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-500"
+                    className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-400"
                   />
                 </div>
                 <input
@@ -547,13 +552,13 @@ export function StyleModal({
                   value={proofUrl}
                   onChange={(e) => setProofUrl(e.target.value)}
                   placeholder="Dán link ảnh / video thành phẩm (https://...)"
-                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-400"
                 />
                 <input
                   value={proofNote}
                   onChange={(e) => setProofNote(e.target.value)}
                   placeholder="Ghi chú ngắn (VD: Chạy 1 phát ra đúng màu, mất 20 giây)"
-                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-white placeholder:text-zinc-400"
                 />
                 <div className="flex justify-end">
                   <button
@@ -592,6 +597,18 @@ export function StyleModal({
               </div>
             )}
           </div>
+        </div>
+        </div>
+
+        {/* Điện thoại, máy bảng dọc: việc chính luôn trong tầm ngón cái. Nằm ngoài phần cuộn nên không che nội dung cuối. */}
+        <div data-thanh-day className="lg:hidden shrink-0 border-t border-white/10 bg-[#0C0D10] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <button
+            onClick={copyMau}
+            className="w-full h-12 rounded-xl bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-[15px] font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            {copiedKey === 'ai' ? <Check className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+            {copiedKey === 'ai' ? 'Đã copy!' : 'Copy cho AI'}
+          </button>
         </div>
       </div>
     </div>

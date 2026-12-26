@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ExternalLink, LoaderCircle, Play, RotateCw } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
+import { TI_LE } from '../data/ti-le-hinh';
 
 interface Props {
   style: StyleItem;
@@ -9,6 +10,8 @@ interface Props {
   muted: boolean;
   /** Lớp chiều cao của khung khi so sánh: hiện trọn hình trong khung này thay cho 16:10. */
   khung?: string;
+  /** Khung thẻ đã đúng tỉ lệ hình (xem ti-le-hinh.ts): hình lấp đầy khung, không cần nền mờ. */
+  vuaKhung?: boolean;
 }
 
 type TrangThai = 'cho' | 'xong' | 'loi';
@@ -44,7 +47,7 @@ function useViTri(luonXem: boolean) {
 }
 
 /** Ảnh bìa nhẹ hiện trước, clip hoặc ảnh lớn chồng lên khi đã tải; luôn có dòng trạng thái khi chưa có hình. */
-export function HinhMau({ style, tall, playing, muted, khung: khungSo }: Props) {
+export function HinhMau({ style, tall, playing, muted, khung: khungSo, vuaKhung = false }: Props) {
   const { ref, gan, trong } = useViTri(tall);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const clipUrl = (tall && style.clipDayDu) || style.demoVideoUrl || '';
@@ -54,7 +57,7 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo }: Props) 
   const [bia, setBia] = useState<TrangThai>('cho');
   const [chinh, setChinh] = useState<TrangThai>('cho');
   const [lan, setLan] = useState(0);
-  const [ratio, setRatio] = useState<number | null>(null);
+  const [ratio, setRatio] = useState<number | null>(TI_LE.get(style.id) ?? null);
   const [giay, setGiay] = useState(0);
 
   // Bìa xong (hoặc hỏng) mới tải clip, để mọi thẻ có hình trước. Rời xa thì gỡ clip cho nhẹ máy và mạng.
@@ -91,10 +94,12 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo }: Props) 
   const trangThai: TrangThai = coHinh ? 'xong' : coLoi && (chinh === 'loi' || !clipUrl) ? 'loi' : 'cho';
   const linkGoc = style.sourceUrl || clipUrl || style.previewUrl;
 
-  const khung = !tall ? undefined : ratio && ratio < 1 ? { height: '56vh' } : { aspectRatio: ratio ?? 16 / 9, maxHeight: '50vh' };
+  // Chi tiết: khung ôm sát hình, dọc cao 56vh, ngang cao tối đa 50vh, luôn vừa bề ngang
+  const tiLe = ratio ?? 16 / 9;
+  const khung = tall ? { aspectRatio: tiLe, width: `min(100%, calc(${tiLe < 1 ? 56 : 50}vh * ${tiLe}))`, marginInline: 'auto' } : undefined;
   // Hình dọc trên thẻ ngang: hiện trọn khung trên nền bìa làm mờ để không cắt mất đầu người
-  const docTrenThe = !tall && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
-  const fit = tall || khungSo || docTrenThe ? 'object-contain' : 'object-cover';
+  const docTrenThe = !tall && !vuaKhung && Boolean(biaUrl) && (Boolean(khungSo) || (ratio !== null && ratio < 0.8));
+  const fit = !vuaKhung && (tall || khungSo || docTrenThe) ? 'object-contain' : 'object-cover';
   const lop = `absolute inset-0 w-full h-full ${fit}`;
   const motion =
     tall || clipUrl
@@ -184,16 +189,16 @@ export function HinhMau({ style, tall, playing, muted, khung: khungSo }: Props) 
 
       {coHinh && (clipUrl || style.isAnimatedDemo) && (
         <div className={tall ? 'absolute top-3 right-3' : 'absolute top-3 left-3'}>
-          <span data-nhan className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
+          <span data-nhan className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/65 text-white backdrop-blur-md">
             {clipUrl && chinh === 'xong' ? (
               <>
                 <span className={`w-1.5 h-1.5 rounded-full ${playing ? 'bg-red-500 animate-pulse' : 'bg-zinc-400'}`} />
                 {/* Chỉ ghi số giây khi clip thật sự ngắn */}
-                {giay <= 6 ? `${Math.round(giay)}s Video` : 'Video'}
+                {giay <= 6 ? `Clip ${Math.round(giay)} giây` : 'Clip'}
               </>
             ) : (
               <>
-                <Play className="w-2.5 h-2.5 fill-current" /> Demo
+                <Play className="w-2.5 h-2.5 fill-current" /> Clip
               </>
             )}
           </span>

@@ -117,7 +117,7 @@ export function LiveStudioPanel({ style, initialSubject = '', onRecordUse }: Pro
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder={`Nhập chủ đề muốn tạo thật... (VD: ${style.exampleSubject})`}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E5A93C]"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0C0F] border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#E5A93C]"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
