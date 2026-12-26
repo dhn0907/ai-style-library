@@ -42,7 +42,7 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
   'ban-hang': `
     ks-exploded-lens cv-chocolate-ribbon cv-softbox-studio cv-metal-camera cv-perfume-milk-splash cv-diamond-light cv-jelly-citrus cv-crt-candy-ad
     vt-price-drop-3d lr-toy-podium-3d lr-velvet-stage lr-sketch-to-dish lr-led-billboard-3d lr-diffraction-fabric es-dark-showroom-3d
-    lo-fifties-ad lo-hologram-scan ev-iphone-spatial-reel ev-bento-keynote`,
+    lo-fifties-ad lo-hologram-scan ev-iphone-spatial-reel ev-bento-keynote pt-tiem-nho-cat-mo`,
   'kien-thuc': `
     boss-notebook-cream-grid boss-warm-noir-real-proof
     m3-earth-block m3-ocean-cube m3-planet-cutaway m3-dollhouse m3-ball-and-stick m3-plastic-gears cg-watermill-cutaway ks-sphere-diagram
@@ -55,7 +55,7 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     gp-xe-trong-suot gp-trang-bach-khoa gp-mat-cat-dia-chat gp-ap-phich-giai-phau gp-hinh-bai-bao gp-bang-tuan-hoan gp-bo-nao-nha-may ai-img-case-83
     mo-may-cat-roi anh-so-tay-tu-nhien-hoc anh-vong-tron-soi-ben-trong
     vd-chat-long-gai vd-hoa-van-cat vd-ket-tinh vd-cat-ky-nuoc vd-bot-mau vd-vong-mau-no vd-moc-trong-coc vd-lo-lung
-    na-round-flame na-schlieren-flow na-sun-closeup`,
+    na-round-flame na-schlieren-flow na-sun-closeup pt-cat-ngang-tram-phong`,
   'so-lieu': `
     m3-clay-chart m3-ball-tubes m3-coin-climbers m3-contour-hill es-profit-cards-3d as-paper-popup-map as-city-route-3d
     lo-pastel-town lo-data-stacks lo-pen-plotter lo-projection-city lo-launch-countdown lo-pencil-chart lo-iso-journey lo-pictogram lo-sketchnote
@@ -79,7 +79,7 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     ev-mindset-minimal-ink ev-oversimplified-history-stage ev-ponzi-pyramid-collapse ev-schooloflife-vintage-collage ev-stick-qa-history
     ev-teded-editorial-cutout ev-kento-bento-blueprint ev-satire-punch-explainer
     ai-img-case-75 ai-img-case-96 veo-yeti-selfie-vlog wm-3d-slapstick wm-3d-real-fur pf-chalk-blackboard-1906 pf-ink-paper-1914 pf-fairytale-1937
-    art-33-rubberhose art-52-south-park`,
+    art-33-rubberhose art-52-south-park pt-nguoi-que-pho-3d`,
   chu: `
     mg-inflated-type mg-liquid-blobs mg-shape-morph mg-variety-captions bm-words-to-city vs-engraving-match-cut vs-particle-logo
     lr-led-ticker lr-photocopy-zine lr-chicha-neon lr-light-painting lr-postage-stamp lr-saigon-sign-paint lr-fileteado-sign

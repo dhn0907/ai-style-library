@@ -1,6 +1,6 @@
 # AI Style Library
 
-> Curated registry of 624 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
+> Curated registry of 644 AI Image, AI Video, and Motion/Code visual styles with direct machine-readable STYLE.md specs. Names and descriptions are in Vietnamese; English name in parentheses.
 
 ## How AI Agents Use This Registry
 - Browse JSON index: https://ai-style-library.vercel.app/styles-index.json
@@ -13,7 +13,7 @@
 - [Tối Ấm 100% Bằng Chứng Thật (Warm Noir) / Warm Noir Real-Proof Documentary (@warm-noir-real-proof)](https://ai-style-library.vercel.app/s/boss-warm-noir-real-proof.md): Luật 80-15-5: 80% nền nâu-than #110F0E, 15% chữ kem & 100% ảnh chụp màn hình thật (GitHub, sách, số liệu), 5% vàng mật #E5A93C và đỏ gạch bỏ rác.
 - [Cú Mascot Kiến Thức Ecom 9:16 / Owl Mascot Ecommerce Explainer 9:16 (@mascot-owl-explainer)](https://ai-style-library.vercel.app/s/boss-mascot-owl-explainer.md): Mascot kênh Kiến thức Ecom: nền giấy kem ấm #F2EDE3, nhân vật Cú PNG gốc tương tác trực tiếp với thẻ ảnh thật (gõ số lật, đẩy thẻ, gõ búa chốt), 4 màu nhãn có nghĩa & sạch 100% vùng 18% đáy Reels.
 
-## Ảnh AI (Midjourney, GPT Image 2, Nano Banana, Flux) (168)
+## Ảnh AI (Midjourney, GPT Image 2, Nano Banana, Flux) (182)
 - [Quảng Cáo Vật Thật + Nét Vẽ Tay / Creative Ad with Real Object and Hand-Drawn Doodle (@ai-img-case-100)](https://ai-style-library.vercel.app/s/ai-img-case-100.md): Hạt cà phê chụp thật trên nền trắng, nét mực đen vẽ tay bay lên như làn khói. Chữ đậm căn giữa, rất nhiều khoảng trống.
 - [Quái Vật Vẽ Tay Khổng Lồ Giữa Phố Thật / Giant Hand-Drawn Visitor on Real Street (@giant-visitors)](https://ai-style-library.vercel.app/s/cb-giant-visitors.md): Con mèo hồng nét vẽ tay to bằng dãy nhà nằm ngủ giữa phố tuyết có tàu điện và người đi bộ. Chữ vàng khổng lồ phía sau.
 - [Nội Thất Quiet Luxury Bảng Tên Tạp Chí / Quiet Luxury Furniture Nameplate (@quiet-luxury-furniture-nameplate-poster-style)](https://ai-style-library.vercel.app/s/cb-quiet-luxury-furniture-nameplate-poster-style.md): Ghế bành vải bông màu kem đặt đè lên chữ xanh rêu khổng lồ, nền be phẳng. Chữ chú thích nhỏ xếp gọn như trang tạp chí.
@@ -109,6 +109,20 @@
 - [Ảnh Thật Lồng Trong Chữ / Photo Inside Giant Type (@anh-trong-chu)](https://ai-style-library.vercel.app/s/gp-anh-trong-chu.md): Bốn chữ cái cao kín trang làm cửa sổ nhìn ra ảnh biển xanh, người lướt sóng và bọt nước tràn ra ngoài nét chữ.
 - [Bộ Thành Phần Giao Diện / UI Component Sheet (@bo-thanh-phan-giao-dien)](https://ai-style-library.vercel.app/s/gp-bo-thanh-phan-giao-dien.md): Trang trắng gọn xếp đủ nút bấm, ô nhập, thẻ giá, nhãn, công tắc và cỡ chữ của một ứng dụng, thêm hàng màu ở góc.
 - [Màn Hình Ứng Dụng Trên Điện Thoại / Mobile App Screen Mockup (@man-hinh-ung-dung)](https://ai-style-library.vercel.app/s/gp-man-hinh-ung-dung.md): Điện thoại viền đen trên nền trắng, màn hình có số dư to, ba ô tóm tắt, biểu đồ cột và danh sách giao dịch.
+- [Tranh Giấy Cuốn Từng Sợi / Paper Quilling (@pt-giay-cuon)](https://ai-style-library.vercel.app/s/pt-giay-cuon.md): Chim ruồi và hoa dâm bụt ghép từ hàng nghìn dải giấy mảnh cuộn tròn, dựng cạnh trên nền trắng, đổ bóng nhẹ.
+- [Pháp Lam Viền Chỉ Vàng / Cloisonné Enamel (@pt-phap-lam)](https://ai-style-library.vercel.app/s/pt-phap-lam.md): Đĩa men bóng màu xanh lam sâu, đôi hạc và núi ngăn từng ô bằng sợi vàng mảnh, đặt trên vải tối.
+- [Thú Len Chọc Kim Mịn Lông / Needle-Felted Wool (@pt-len-choc)](https://ai-style-library.vercel.app/s/pt-len-choc.md): Gấu trúc đỏ làm từ sợi len chọc kim, bề mặt xù mịn không thấy mũi đan, ngồi cạnh cành rêu trên bàn thợ.
+- [Con Vật Máy Đồng Hồ Bằng Đồng / Clockwork Brass Creature (@pt-may-dong-ho)](https://ai-style-library.vercel.app/s/pt-may-dong-ho.md): Chim ruồi ráp từ bánh răng, đồng thau và men màu, mắt đá xanh, hút mật bông hoa kim loại trên nền hồng mờ.
+- [Mô Hình Tiệm Nhỏ Cắt Mở / Cutaway Shop Diorama (@pt-tiem-nho-cat-mo)](https://ai-style-library.vercel.app/s/pt-tiem-nho-cat-mo.md): Tiệm bánh hai tầng nhìn chéo từ trên, cắt mở tường thấy lò nướng, quầy và người thợ, đặt gọn trên một miếng đế.
+- [Hình Cắt Ngang Trăm Phòng Nhỏ / Vintage Many-Room Cutaway (@pt-cat-ngang-tram-phong)](https://ai-style-library.vercel.app/s/pt-cat-ngang-tram-phong.md): Tàu ngầm vàng bổ dọc, bên trong chia hàng chục phòng vẽ mực tỉ mỉ, vạch chỉ dẫn tỏa ra các đoạn chú thích.
+- [Bản Đồ Cổ Khắc Nét Đen Trắng / Engraved Antique Map (@pt-ban-do-khac)](https://ai-style-library.vercel.app/s/pt-ban-do-khac.md): Bản đồ thế giới chỉ có nét đen trên nền trắng: bờ biển gạch bóng, thuyền buồm, la bàn và viền hoa văn dày.
+- [Bộ Nhân Vật Tròn Chung Một Khuôn / One-Mould Mascot Set (@pt-bo-nhan-vat-mot-khuon)](https://ai-style-library.vercel.app/s/pt-bo-nhan-vat-mot-khuon.md): Tám nhân vật nhựa bóng cùng dáng tròn, mỗi bạn khác màu, tóc và phụ kiện, xếp hai hàng trên nền hồng.
+- [Khung Truyện Trinh Thám Đen Đặc / Noir Comic Panel (@pt-truyen-noir)](https://ai-style-library.vercel.app/s/pt-truyen-noir.md): Chỉ hai màu đen và trắng tuyệt đối: mưa gạch chéo kín trời, bốt điện thoại sáng rực, thám tử chỉ còn là mảng bóng.
+- [Căn Bếp Ngày Bão Vẽ Nét Dày / Storm-Lit Painted Interior (@pt-bep-ngay-bao)](https://ai-style-library.vercel.app/s/pt-bep-ngay-bao.md): Bếp đá tường nứt vẽ bằng nét cọ dày, ngoài cửa sổ biển xám nổi sóng, trong nhà áo mưa vàng và ấm đồng bốc hơi.
+- [Tranh Bìa Hộp Board Game / Board Game Box Art (@pt-bia-hop-game)](https://ai-style-library.vercel.app/s/pt-bia-hop-game.md): Thuyền gỗ rễ cây bay giữa biển mây, thuỷ thủ leo thang dây, vườn quả vàng hai bên, màu kem nắng trong trẻo.
+- [Đêm Tuyết Dưới Cực Quang / Aurora Night Photography (@pt-cuc-quang)](https://ai-style-library.vercel.app/s/pt-cuc-quang.md): Dải cực quang xanh lục phủ kín trời, nhuộm cả mặt tuyết; nhà trạm đỏ sáng đèn vàng, hai người nhỏ xíu đi về.
+- [Ngôi Nhà Lên Đèn Lúc Chạng Vạng / Architecture at Blue Hour (@pt-nha-chang-vang)](https://ai-style-library.vercel.app/s/pt-nha-chang-vang.md): Nhà tường đất nện chụp chéo lúc trời xanh sẫm, ánh đèn vàng hắt ra từ các khe cửa dọc và lối đi sân vườn.
+- [Trong Nhà Ấm, Ngoài Trời Lạnh / Warm Inside, Cold Outside (@pt-trong-am-ngoai-lanh)](https://ai-style-library.vercel.app/s/pt-trong-am-ngoai-lanh.md): Phòng gỗ đỏ cam vì bếp lò và đèn bàn, ba ô cửa mở ra núi tuyết xanh thẫm và trời sao, hai màu đối nhau rõ.
 - [Vệt Nắng Qua Rèm Lá Sách / Venetian Blind Light (@sang-ke-soc-rem)](https://ai-style-library.vercel.app/s/sang-ke-soc-rem.md): Nắng xiên qua rèm lá sách in thành sọc sáng tối song song lên hình nộm, quả cầu và bức tường kem.
 - [Ánh Nước Lung Linh Trên Người / Water Caustic Light (@sang-gon-nuoc)](https://ai-style-library.vercel.app/s/sang-gon-nuoc.md): Mạng sáng gợn sóng từ mặt hồ hắt lên phủ khắp hình nộm và quả cầu, sau lưng là vườn chiều nắng muộn.
 - [Hai Đèn Neon Hồng Và Xanh / Magenta and Cyan Neon Light (@sang-hong-xanh)](https://ai-style-library.vercel.app/s/sang-hong-xanh.md): Một bên hắt hồng tím, một bên hắt xanh lơ, hai màu gặp nhau giữa người, mặt đường ướt phản sáng.
@@ -183,7 +197,7 @@
 - [Sơ Đồ Căn Phòng Vẽ Tay / Illustrated Floor-Plan Map (@anh-so-do-mat-bang)](https://ai-style-library.vercel.app/s/anh-so-do-mat-bang.md): Nhìn thẳng từ trên xuống mặt bằng phòng, đồ đạc vẽ đủ, lối đi nét đứt có dấu chân mèo và la bàn ở góc.
 - [Bộ Chín Biểu Tượng Cùng Nét / 3x3 Icon Set (@anh-bo-bieu-tuong)](https://ai-style-library.vercel.app/s/anh-bo-bieu-tuong.md): Lưới 3 x 3 trên nền kem: người, sách, mèo, cây, cửa sổ, mặt trời, gối, cốc, đèn cùng độ dày viền.
 
-## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (128)
+## Video AI (Veo 3.1, Kling, Grok, Flow, Runway) (134)
 - [Quay Tay Điện Thoại UGC 9:16 (Affiliate) / Raw Handheld Smartphone UGC 9:16 (@ai-vid-ugc-handheld-9x16)](https://ai-style-library.vercel.app/s/ai-vid-ugc-handheld-9x16.md): Cô gái giơ bộ đồ còn trên tay trong căn hộ, búng tay là mặc luôn mũ nồi, áo len kẻ và quần trắng, rồi xoay người khoe dáng trước máy.
 - [ASMR Cắt Hoa Quả Thủy Tinh (Veo 3) / ASMR Glass Fruit Slicing (@veo-asmr-glass-fruit)](https://ai-style-library.vercel.app/s/veo-asmr-glass-fruit.md): Dao cắt chậm qua lát thanh long bằng thủy tinh hồng trong suốt trên thớt gỗ sáng. Máy cận sát, đứng yên, nền trắng.
 - [Mở Hộp Amazon Biến Hình Sân Vườn (Veo 3) / Amazon Box Garden Unboxing (@veo-amazon-room-unboxing)](https://ai-style-library.vercel.app/s/veo-amazon-room-unboxing.md): Drone thả hộp giấy xuống bãi cỏ trống, rồi sofa, giàn gỗ, bàn ghế và cây cối bung ra thành góc sân vườn. Nắng chiều ấm.
@@ -253,6 +267,12 @@
 - [Đèn flash gắt kiểu máy ảnh đầu 2000 / Hard Flash Y2K Party (@hard-flash-y2k-party)](https://ai-style-library.vercel.app/s/bh-flash-gat.md): Cô gái đeo bờm tai mèo cầm cốc đỏ quay lại cười trước ống kính, đèn flash chiếu thẳng để bóng đổ đậm lên tường.
 - [Lướt dọc bàn tiệc dưới ánh nến / Candlelit Feast Glide (@candlelit-feast-glide)](https://ai-style-library.vercel.app/s/bh-ban-tiec-nen.md): Máy quay lướt qua bàn gỗ bày gà quay, bí ngô, ly và nến cháy trong phòng tối ấm, dừng ở người chủ tiệc nâng ly.
 - [Món đồ trên bàn bỗng cựa mình / Desk Toy Comes Alive (@desk-toy-comes-alive)](https://ai-style-library.vercel.app/s/bh-song-day.md): Tượng cáo nhỏ đứng im cạnh ống bút bỗng liếc mắt, nghiêng đầu rồi bước một bước trên mặt bàn gỗ sáng.
+- [Chia đôi màn hình, hai người so sánh / Split-Screen Comparison (@split-screen-comparison)](https://ai-style-library.vercel.app/s/pt-hai-thoi-dai.md): Khung chia hai như cuộn phim: bên trái ông thập niên 80 khoe băng cassette, bên phải cô gái khoe điện thoại, mỗi người nói một câu.
+- [Đồ gia dụng có mặt cãi nhau / Arguing Appliances (@arguing-appliances)](https://ai-style-library.vercel.app/s/pt-do-gia-dung-cai-nhau.md): Quạt, hai máy làm mát mọc mắt miệng và tay đeo găng trắng, tranh nhau khoe ngay trên bục cửa hàng điện máy.
+- [Người que 2D giữa phố hoạt hình 3D / 2D Stickman in a 3D Cartoon Street (@2d-stickman-in-a-3d-cartoon-street)](https://ai-style-library.vercel.app/s/pt-nguoi-que-pho-3d.md): Người que nét đen áo đỏ, phẳng như vẽ tay, đi trên con phố 3D rực rỡ rồi gặp chiếc nút xanh phát sáng.
+- [Tiến dần tới ô cửa sáng trong đêm mưa / Push-In to a Warm Window (@push-in-to-a-warm-window)](https://ai-style-library.vercel.app/s/pt-cua-so-dem-mua.md): Rừng tối xanh lạnh, máy tiến chậm tới ô cửa nhà gỗ có ánh lửa cam, nước mưa chảy trên kính, chớp lóe phản vào.
+- [Lướt dọc hàng vật khổng lồ ngược nắng / Glide Past Giant Silhouettes (@glide-past-giant-silhouettes)](https://ai-style-library.vercel.app/s/pt-luot-doc-hang-tuong.md): Máy bay thấp lướt dọc hàng tượng đá sẫm màu, nắng sớm lấp ló phía sau, bóng đổ kéo dài trên cỏ ra tận biển.
+- [Người ngắm trăng khổng lồ, viền sáng / Giant Moon Portrait (@giant-moon-portrait)](https://ai-style-library.vercel.app/s/pt-trang-khong-lo.md): Như tranh vẽ chuyển động: người đàn ông nhìn nghiêng trên mái nhà, trăng vàng to bất thường viền sáng mái tóc và cổ áo.
 - [Thanh nốt chạy theo nhạc như game nhịp điệu / Rhythm Game Note Highway (@rhythm-game-note-highway)](https://ai-style-library.vercel.app/s/vd-game-nhip.md): Nốt nhạc và mũi tên nhiều màu lao xuống các làn sáng xanh, chạm vạch là tóe sáng, điểm số nhảy ở góc.
 - [Ngồi trong buồng lái nhìn ra / Cockpit Point of View (@cockpit-point-of-view)](https://ai-style-library.vercel.app/s/vd-buong-lai.md): Góc rộng từ ghế phi công máy bay nhỏ: tay cầm lái, đồng hồ kín bảng, đường băng trôi tới trong nắng chiều.
 - [Nhìn bằng mắt người đang làm / First-Person Hands View (@first-person-hands-view)](https://ai-style-library.vercel.app/s/vd-mat-nguoi-lam.md): Máy như gắn trên đầu người câu cá: thấy hai tay áo xanh đang quay cần, mặt hồ phẳng, trời xanh, mũi thuyền bên dưới.

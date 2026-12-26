@@ -10,6 +10,7 @@ import { MAU_DUNG_LAI } from './mau-dung-lai.ts';
 import { MAU_BAN_HANG } from './mau-ban-hang.ts';
 import { MAU_VIDEO_MO } from './mau-video-mo.ts';
 import { MAU_ANH_MO } from './mau-anh-mo.ts';
+import { MAU_PROMPTS_CHAT_ANH, MAU_PROMPTS_CHAT_VIDEO } from './mau-prompts-chat.ts';
 import { MAU_PHIM_CO } from './mau-phim-co.ts';
 import { MAU_3D } from './mau-3d.ts';
 import { NHOM_CUA_MAU } from './nhom-con.ts';
@@ -23,8 +24,10 @@ const dauExplainer = CHINH.findIndex((s) => s.category === 'explainer');
 export const GOC: StyleItem[] = [
   ...CHINH.slice(0, dauExplainer),
   ...MAU_ANH_GPT,
+  ...MAU_PROMPTS_CHAT_ANH,
   ...MAU_ANH_MO,
   ...MAU_BAN_HANG,
+  ...MAU_PROMPTS_CHAT_VIDEO,
   ...MAU_VIDEO_MO,
   ...MAU_PHIM_CO,
   ...MAU_QUAY_THAT,

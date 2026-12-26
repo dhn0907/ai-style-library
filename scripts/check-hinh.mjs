@@ -37,12 +37,12 @@ async function nhom(ten, w, h, phan = 0, soPhan = 1) {
   const { c, js } = await phien(w, h);
   await c('Page.navigate', { url: base + '/' });
   for (let i = 0; i < 100 && !(await js(`return !!document.querySelector('article')`).catch(() => 0)); i++) await nghi(50);
-  // Chọn nhóm và mở hết "Xem thêm" khi mạng bị chặn, rồi mới bật mạng 10 Mbps để đo từ đầu
+  // Chọn nhóm và mở hết "Tải thêm ngay" khi mạng bị chặn, rồi mới bật mạng 10 Mbps để đo từ đầu
   await c('Network.enable');
   await c('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: 1.25e6, uploadThroughput: 1.25e6 });
   const cao = await js(`const nut=t=>[...document.querySelectorAll('button')].find(b=>b.textContent.includes(t));
     [...document.querySelectorAll('section button.rounded-full')].find(b=>b.textContent.startsWith(${JSON.stringify(ten)})).click();
-    for(let b,i=0;i<20;i++){await new Promise(k=>setTimeout(k,40));(b=nut('Xem thêm'))&&b.click()}
+    for(let b,i=0;i<20;i++){await new Promise(k=>setTimeout(k,40));(b=nut('Tải thêm ngay'))&&b.click()}
     const g=document.querySelector('article').parentElement.getBoundingClientRect();return [g.top+scrollY,g.bottom+scrollY]`);
   const so = Math.ceil((cao[1] - cao[0]) / h);
   const [tu, den] = [Math.floor((so * phan) / soPhan), Math.floor((so * (phan + 1)) / soPhan)];

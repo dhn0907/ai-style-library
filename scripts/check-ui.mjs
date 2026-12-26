@@ -88,7 +88,7 @@ async function trang(ten, url, { w = 1300, h = 900, dark = false, init = '', cha
 
 const mauNhom = (ten) => STYLES.filter((s) => nhomNhuCau(s) === NHOM_NHU_CAU.find((n) => n.ten === ten).id);
 const tab = (t) => `[...document.querySelectorAll('section button.rounded-full')].find(b=>b.textContent.startsWith(${JSON.stringify(t)})).click();await new Promise(k=>setTimeout(k,60));`;
-const hetThe = `for(let b;b=nut('Xem thêm');){b.click();await new Promise(k=>setTimeout(k,30))}`;
+const hetThe = `for(let b;b=nut('Tải thêm ngay');){b.click();await new Promise(k=>setTimeout(k,30))}`;
 const tenThe = `return $$('article h3').map(h=>h.textContent)`;
 // Hai mẫu clip dọc 9:16
 const DOC = 'ai-vid-ugc-handheld-9x16';
