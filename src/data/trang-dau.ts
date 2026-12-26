@@ -13,7 +13,7 @@ export const biaNoiBat = (id: string) => `/noi-bat/${id}.webp`;
 export const THE_DAU = [
   'bh-nguyen-lieu-bung',
   'pt-giay-cuon',
-  'as-paper-popup-map',
+  'vh-chua-mot-mau',
   'gp-ho-boi-nang-gat',
   'cv-treasure-island',
   'anh-hoat-hinh-3d-mat-to',
