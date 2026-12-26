@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Play, Sparkles, Upload } from 'lucide-react';
+import { ArrowUpRight, Play, ScanSearch, Sparkles, Upload } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { StylePreview } from './StylePreview';
 
@@ -7,6 +7,7 @@ interface Props {
   allStyles: StyleItem[];
   isDark: boolean;
   onOpenStyle: (id: string) => void;
+  onOpenVisualLens: () => void;
   onOpenVideoSubmit: () => void;
   onOpenConnectAi: () => void;
 }
@@ -23,6 +24,7 @@ export function CinematicHero({
   allStyles,
   isDark,
   onOpenStyle,
+  onOpenVisualLens,
   onOpenVideoSubmit,
   onOpenConnectAi,
 }: Props) {
@@ -85,8 +87,15 @@ export function CinematicHero({
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <button
+                onClick={onOpenVisualLens}
+                className="px-4 py-2 rounded-full bg-[#E5A93C] hover:bg-[#F0B84B] text-black text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-lg shadow-[#E5A93C]/20"
+              >
+                <ScanSearch className="w-3.5 h-3.5" />
+                <span>Tìm bằng ảnh / clip</span>
+              </button>
+              <button
                 onClick={() => onOpenStyle(current.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                   isDark
                     ? 'bg-white text-black hover:bg-zinc-200'
                     : 'bg-[#141413] text-white hover:bg-stone-800'
@@ -105,7 +114,7 @@ export function CinematicHero({
                 }`}
               >
                 <Upload className="w-3.5 h-3.5 text-[#CC6B49]" />
-                <span>Gửi video · Kiểm trùng hình</span>
+                <span>Gửi video mới</span>
               </button>
               <button
                 onClick={onOpenConnectAi}
@@ -114,7 +123,7 @@ export function CinematicHero({
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
-                <span>Kết nối AI tự động</span>
+                <span>Kết nối AI</span>
               </button>
             </div>
 

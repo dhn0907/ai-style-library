@@ -72,6 +72,33 @@ async function ensureModel(onStatus?: (msg: string) => void) {
   return { processor: cachedProcessor, vision: cachedVision };
 }
 
+/** Chuyển file ảnh (hoặc ảnh dán từ Ctrl+V) sang JPEG data URL tối đa 384px để chạy CLIP cực nhanh */
+export async function imageFileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    const cleanup = () => URL.revokeObjectURL(url);
+    img.onerror = () => {
+      cleanup();
+      reject(new Error('Không đọc được file ảnh này.'));
+    };
+    img.onload = () => {
+      const maxDim = 384;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(1, Math.round((img.naturalWidth || maxDim) * scale));
+      const h = Math.max(1, Math.round((img.naturalHeight || maxDim) * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx?.drawImage(img, 0, 0, w, h);
+      cleanup();
+      resolve(canvas.toDataURL('image/jpeg', 0.88));
+    };
+    img.src = url;
+  });
+}
+
 /** Cắt 3 khung hình đại diện (15%, 50%, 80%) từ file video MP4 ngay trên trình duyệt */
 export async function extractFramesFromVideoFile(file: File): Promise<string[]> {
   return new Promise((resolve, reject) => {
@@ -131,6 +158,7 @@ export interface VisualMatchResult {
 export async function matchFramesVisually(
   frameDataUrls: string[],
   onStatus?: (msg: string) => void,
+  topK = 3,
 ): Promise<VisualMatchResult[]> {
   if (frameDataUrls.length === 0) return [];
   const [db, { processor, vision }] = await Promise.all([ensureDb(), ensureModel(onStatus)]);
@@ -165,5 +193,5 @@ export async function matchFramesVisually(
   }
 
   scored.sort((a, b) => b.rawSim - a.rawSim);
-  return scored.slice(0, 3);
+  return scored.slice(0, topK);
 }

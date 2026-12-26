@@ -28,6 +28,7 @@ import {
   Ratio,
   Map as MapIcon,
   ArrowUp,
+  ScanSearch,
 } from 'lucide-react';
 import type { StyleItem } from './data/styles';
 import { STYLES } from './data/library';
@@ -55,6 +56,7 @@ import { AddStyleModal } from './components/AddStyleModal';
 import { ConnectAiModal } from './components/ConnectAiModal';
 import { BrandKitBar } from './components/BrandKitBar';
 import { VideoSubmitModal } from './components/VideoSubmitModal';
+import { VisualLensModal } from './components/VisualLensModal';
 import { CinematicHero } from './components/CinematicHero';
 import { KhungSoSanh, ThanhSoSanh, TOI_DA_SO } from './components/SoSanh';
 import { NHOM_NHU_CAU, nhomNhuCau, tenNhomNhuCau, type NhomNhuCau } from './data/nhom-nhu-cau';
@@ -205,6 +207,7 @@ export default function App() {
   const dangDong = useRef(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showVideoSubmit, setShowVideoSubmit] = useState(false);
+  const [showVisualLens, setShowVisualLens] = useState(false);
   const [showConnectAi, setShowConnectAi] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [webMcpActive, setWebMcpActive] = useState(false);
@@ -598,7 +601,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Centered Spotlight Search */}
+          {/* Centered Spotlight Search + AI Visual Lens (Google Lens style) */}
           <div className="relative flex-1 min-w-0 max-w-md">
             <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${mutedText}`} />
             <input
@@ -614,20 +617,36 @@ export default function App() {
                 }
               }}
               placeholder={`Tìm ${allStyles.length} mẫu...`}
-              className={`w-full pl-8 sm:pl-9 pr-8 sm:pr-14 py-1.5 sm:py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
+              className={`w-full pl-8 sm:pl-9 pr-10 sm:pr-24 py-1.5 sm:py-2 rounded-full border text-xs sm:text-[13px] focus:outline-none transition ${inputBg}`}
             />
-            {query ? (
+            <div className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {query ? (
+                <button
+                  onClick={() => setQuery('')}
+                  aria-label="Xóa tìm kiếm"
+                  className={`p-1 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <kbd className={`hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded-full border ${subtleBg}`}>
+                  Ctrl K
+                </kbd>
+              )}
               <button
-                onClick={() => setQuery('')}
-                className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${mutedText}`}
+                type="button"
+                onClick={() => setShowVisualLens(true)}
+                aria-label="Tìm phong cách bằng ảnh hoặc clip"
+                title="Tìm phong cách bằng ảnh / clip đối thủ (AI Lens · 0đ)"
+                className={`w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer ${
+                  isDark
+                    ? 'text-[#F5C563] hover:bg-[#E5A93C]/20'
+                    : 'text-[#9A4225] hover:bg-[#CC6B49]/15'
+                }`}
               >
-                <X className="w-3.5 h-3.5" />
+                <ScanSearch className="w-4 h-4" />
               </button>
-            ) : (
-              <kbd className={`hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded-full border ${subtleBg}`}>
-                Ctrl K
-              </kbd>
-            )}
+            </div>
           </div>
 
           {/* Minimal Action Controls (Fits cleanly on 390px mobile without clipping!) */}
@@ -688,6 +707,7 @@ export default function App() {
           allStyles={allStyles}
           isDark={isDark}
           onOpenStyle={openDetail}
+          onOpenVisualLens={() => setShowVisualLens(true)}
           onOpenVideoSubmit={() => setShowVideoSubmit(true)}
           onOpenConnectAi={() => setShowConnectAi(true)}
         />
@@ -1047,6 +1067,16 @@ export default function App() {
           onClose={closeDetail}
         />
       )}
+      <VisualLensModal
+        open={showVisualLens}
+        onClose={() => setShowVisualLens(false)}
+        allStyles={allStyles}
+        isUserStyle={laTuThem}
+        onOpenStyle={openDetail}
+        onOpenSubmit={() => setShowVideoSubmit(true)}
+        onRecordUse={recordUse}
+        onToast={showToast}
+      />
       <VideoSubmitModal
         open={showVideoSubmit}
         onClose={() => setShowVideoSubmit(false)}
