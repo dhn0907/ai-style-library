@@ -960,6 +960,7 @@ export default function App() {
           onOpenVisualLens={() => setShowVisualLens(true)}
           onOpenVideoSubmit={() => setShowVideoSubmit(true)}
           onOpenConnectAi={() => setShowConnectAi(true)}
+          onMoPhong={() => moPhongChieu()}
         />
       )}
 

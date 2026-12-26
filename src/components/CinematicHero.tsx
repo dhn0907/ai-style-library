@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Play, ScanSearch, Sparkles, Upload } from 'lucide-react';
+import { ArrowUpRight, GalleryVertical, ScanSearch, Sparkles, Upload } from 'lucide-react';
 import type { StyleItem } from '../data/styles';
 import { itChuyenDong } from '../utils/chuyenDong';
 import { MAU_NOI_BAT, biaNoiBat } from '../data/trang-dau';
@@ -13,6 +13,7 @@ interface Props {
   onOpenVisualLens: () => void;
   onOpenVideoSubmit: () => void;
   onOpenConnectAi: () => void;
+  onMoPhong: () => void;
 }
 
 /** Ảnh bìa hiện ngay, clip đè lên khi đã có khung hình đầu (bìa chính là khung hình đó nên không nháy). */
@@ -62,7 +63,7 @@ function LopNoiBat({ mau, dang, truoc, dauTien, chay, coClipMau, onBia }: { mau:
   );
 }
 
-export function CinematicHero({ allStyles, isDark, tamDung, onOpenStyle, onOpenVisualLens, onOpenVideoSubmit, onOpenConnectAi }: Props) {
+export function CinematicHero({ allStyles, isDark, tamDung, onOpenStyle, onOpenVisualLens, onOpenVideoSubmit, onOpenConnectAi, onMoPhong }: Props) {
   const featured = useMemo(() => {
     const map = new Map(allStyles.map((s) => [s.id, s]));
     return MAU_NOI_BAT.map((id) => map.get(id)).filter((s): s is StyleItem => Boolean(s));
@@ -200,14 +201,14 @@ export function CinematicHero({ allStyles, isDark, tamDung, onOpenStyle, onOpenV
                 <span>Tìm bằng ảnh / clip</span>
               </button>
               <button
-                onClick={() => onOpenStyle(current.id, khungRef.current)}
+                data-mo-phong
+                onClick={onMoPhong}
                 className={`hidden sm:flex px-4 py-2.5 rounded-full border text-xs font-medium items-center gap-1.5 transition cursor-pointer ${
                   isDark ? 'hover:bg-white/[0.06] border-white/15 text-zinc-200' : 'hover:bg-black/[0.04] border-black/15 text-stone-800'
                 }`}
               >
-                <Play className="w-3 h-3 fill-current" />
-                <span>Xem mẫu nổi bật</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                <GalleryVertical className="w-3.5 h-3.5" />
+                <span>Xem trong Phòng chiếu</span>
               </button>
               <button onClick={onOpenVideoSubmit} className={`hidden sm:flex ${nutPhu}`}>
                 <Upload className="w-3.5 h-3.5" />
