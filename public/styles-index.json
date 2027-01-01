@@ -8081,6 +8081,1421 @@
     "stylePrompt": "Use the plain white mannequin clip as the motion reference. Create an adult model who copies every movement exactly: same steps, same arm positions, same timing, same framing and camera. The model wears the outfit from the product photo, natural skin and hair, soft diagonal studio light on a plain grey backdrop. Do not change the pose, the speed or the background."
   },
   {
+    "id": "cp-mot-mau",
+    "tag": "@tone-on-tone-studio",
+    "nameVi": "Cả cảnh nhuộm chung một màu",
+    "nameEn": "Tone-on-Tone Studio",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hồng hạc, hồ nước và phông cùng một sắc hồng, chỉ khác đậm nhạt. Chim cúi mỏ chạm nước, gợn sóng lan ra thành vòng.",
+    "keywordsVi": [
+      "một màu",
+      "đơn sắc",
+      "tông xuyệt tông",
+      "hồng",
+      "studio",
+      "phông trơn",
+      "tối giản"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Ảnh và clip sản phẩm theo màu thương hiệu",
+      "Mỹ phẩm, phụ kiện thời trang",
+      "Hình mở đầu bộ sưu tập"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-mot-mau.md",
+    "stylePrompt": "Tone-on-tone studio scene: subject, props, floor and backdrop all share one single hue, separated only by lighter and darker shades of it. Smooth lacquered surfaces, seamless curved backdrop, one soft key light with a clear cast shadow, a gentle mirror reflection, lots of empty space. Pick one hue and keep it everywhere; no second colour except tiny dark accents."
+  },
+  {
+    "id": "cp-xep-thang-hang",
+    "tag": "@knolling-flat-lay",
+    "nameVi": "Đồ vật tự xếp thẳng hàng nhìn từ trên",
+    "nameEn": "Knolling Flat Lay",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bút chì, kéo, thước và cuộn băng dính tự trượt, xoay rồi nằm song song ngay ngắn trên nền xám nhạt, nhìn thẳng từ trên xuống.",
+    "keywordsVi": [
+      "xếp đồ",
+      "sắp đồ",
+      "thẳng hàng",
+      "nhìn từ trên",
+      "flat lay",
+      "gọn gàng",
+      "văn phòng phẩm",
+      "bộ dụng cụ"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giới thiệu trọn bộ sản phẩm",
+      "Liệt kê đồ trong hộp, trong túi",
+      "Mở đầu video hướng dẫn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-xep-thang-hang.md",
+    "stylePrompt": "Knolling arrangement seen from directly overhead: a set of related objects slides and rotates until every piece lies parallel or at right angles, with even gaps between them, like a tidy workbench. Plain light surface, one lamp from the upper left giving short crisp shadows, clean product detail, a few repeated accent colours. Static camera; only the objects move."
+  },
+  {
+    "id": "cp-thuy-tinh-vien-den",
+    "tag": "@bright-field-glass",
+    "nameVi": "Thủy tinh viền đen trên nền trắng",
+    "nameEn": "Bright-Field Glass",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc cốc trong suốt lắc lư rồi đứng yên trên nền trắng tinh, mép kính hiện rõ nhờ hai đường viền đen sắc.",
+    "keywordsVi": [
+      "thủy tinh",
+      "cốc",
+      "ly",
+      "trong suốt",
+      "nền trắng",
+      "viền đen",
+      "chụp sản phẩm"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Bán ly cốc, bình, lọ thủy tinh",
+      "Nước hoa, tinh dầu",
+      "Ảnh sản phẩm trên sàn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-thuy-tinh-vien-den.md",
+    "stylePrompt": "Bright-field glass photography: clear glass in front of a glowing pure white background, its outline drawn by thin crisp black edges, thick base bending the light, faint cool tint inside the glass, soft contact reflection below. No colour cast, no props, very clean. The glass object gently rocks and settles while the dark edges slide along its contour."
+  },
+  {
+    "id": "cp-ep-nhu",
+    "tag": "@foil-stamping",
+    "nameVi": "Ép nhũ kim loại lên giấy",
+    "nameEn": "Foil Stamping",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Khuôn đồng nhấc lên, lá nhũ bóc dần để lại hình chim én ánh vàng lún xuống tấm bìa xanh, vệt sáng lướt qua mặt nhũ.",
+    "keywordsVi": [
+      "ép nhũ",
+      "ép kim",
+      "nhũ vàng",
+      "thiệp cưới",
+      "danh thiếp",
+      "in ấn",
+      "sang trọng",
+      "giấy mỹ thuật"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Ra mắt logo",
+      "Thiệp cưới, danh thiếp",
+      "Bao bì quà biếu cao cấp"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ep-nhu.md",
+    "stylePrompt": "Hot-foil stamping on thick uncoated paper: a polished metal stamp lifts away, the leftover foil peels back and reveals a mirror-bright metallic emblem pressed slightly into the card. Visible paper fibre, sharp debossed edges, thin rim highlights, one glint travelling across the foil. Warm soft light, slow close-up, a deep paper colour that contrasts with the metal."
+  },
+  {
+    "id": "cp-ba-khung-noi",
+    "tag": "@split-screen-match-cut",
+    "nameVi": "Chia ba khung, vật nhảy từ khung này sang khung kia",
+    "nameEn": "Split-Screen Match Cut",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Ba ô màu đứng cạnh nhau; quả bóng vàng nảy từ vợt sang găng đấm rồi rơi vào chảo, thành quả trứng ốp la.",
+    "keywordsVi": [
+      "chia khung",
+      "ba khung",
+      "nối cảnh",
+      "khớp hình",
+      "chuyển cảnh",
+      "màn hình chia",
+      "hài hước",
+      "trứng"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Kể ba bước trong một khung hình",
+      "Video ngắn vui cho quán ăn",
+      "So ba công dụng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ba-khung-noi.md",
+    "stylePrompt": "Three tall panels side by side, each with its own flat pastel backdrop and one simple glossy 3D prop. A small bright object bounces out of one panel and lands in the next without breaking its path, changing meaning at every stop and becoming something new in the last panel. Same object size and colour throughout, soft studio light, locked camera, playful timing."
+  },
+  {
+    "id": "cp-ban-dinh",
+    "tag": "@pin-screen-relief",
+    "nameVi": "Khuôn mặt nổi từ bàn đinh ghim",
+    "nameEn": "Pin Screen Relief",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hàng nghìn đầu đinh nhỏ thụt ra thụt vào thành gương mặt biết nhăn mũi, liếc mắt theo con bọ rùa đỏ.",
+    "keywordsVi": [
+      "đinh ghim",
+      "bảng đinh",
+      "hình nổi",
+      "khuôn mặt",
+      "kim loại",
+      "bọ rùa"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Nhân vật dẫn chuyện lạ mắt",
+      "Logo hoặc gương mặt hiện ra",
+      "Đồ chơi, quà công nghệ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ban-dinh.md",
+    "stylePrompt": "Giant pin-screen toy come alive: thousands of tiny round-headed metal pins slide in and out to form a three-dimensional relief of the subject. Close view shows the regular grid of pin heads and the stepped edges; from further away it reads as a smooth sculpture. Low side light rakes across the pins, dark plain surround. The relief changes expression as the pins move."
+  },
+  {
+    "id": "cp-da-cham",
+    "tag": "@tooled-leather",
+    "nameVi": "Da thuộc chạm hoa văn, khâu chỉ nổi",
+    "nameEn": "Tooled Leather",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Móng ngựa bằng da nâu đỏ khâu chỉ sáng rơi xuống nền da dập hoa văn tròn, mép bọc đồng, cọc quấn dây xanh.",
+    "keywordsVi": [
+      "da thuộc",
+      "đồ da",
+      "chạm khắc",
+      "khâu tay",
+      "da bò",
+      "ví da",
+      "thắt lưng",
+      "miền tây"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Bán ví, túi, thắt lưng da",
+      "Thương hiệu thủ công",
+      "Chủ đề cao bồi, trang trại"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-da-cham.md",
+    "stylePrompt": "A world made of tooled saddle leather: every surface is thick tanned hide with stamped scrolls and rosettes pressed into it, pale waxed stitching along the edges, burnished darker borders, small metal eyelets and corner caps. Warm late-afternoon light rakes over the carving so the grooves read clearly. Close, tactile, slightly worn."
+  },
+  {
+    "id": "cp-may-tre-lua",
+    "tag": "@wicker-and-embers",
+    "nameVi": "Hình nhân mây tre đan giữa lửa",
+    "nameEn": "Wicker and Embers",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đầu thú khổng lồ đan bằng mây tre, hai sừng cuộn tròn, lửa hắt sáng từ bên trong qua mắt và miệng trên nền đêm.",
+    "keywordsVi": [
+      "mây tre",
+      "đan lát",
+      "tre nứa",
+      "lửa trại",
+      "lễ hội",
+      "hình nhân",
+      "đêm"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Lễ hội, đốt lửa trại",
+      "Làng nghề mây tre",
+      "Phim huyền bí, dân gian"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-may-tre-lua.md",
+    "stylePrompt": "Monumental woven wicker sculpture: the subject is built from interlaced willow and rattan strands, loose twig ends sticking out at the edges, clear over-under weave. A fire burns inside and below, glowing orange through the gaps, sparks drifting up. Dark blue night landscape behind, low camera, strong contrast between warm glow and cold sky."
+  },
+  {
+    "id": "cp-banh-gung",
+    "tag": "@gingerbread-village",
+    "nameVi": "Ngôi làng bánh gừng phủ kem đường",
+    "nameEn": "Gingerbread Village",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người bánh gừng ngồi cáp treo đỏ qua ngôi làng bánh quy, mái phủ kem bắt bông, cột kẹo sọc, núi đường trắng.",
+    "keywordsVi": [
+      "bánh gừng",
+      "giáng sinh",
+      "noel",
+      "kem đường",
+      "bánh quy",
+      "kẹo",
+      "mùa đông",
+      "bánh kẹo"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Quảng cáo mùa Giáng sinh",
+      "Tiệm bánh",
+      "Truyện cho bé"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-banh-gung.md",
+    "stylePrompt": "Edible miniature world made of baked gingerbread and piped royal icing: walls with a fine biscuit crumb, thick white icing along every seam, swirled piped rosettes, striped candy posts, sugar snow on the ground. Cosy warm windows, low golden sun, shallow depth of field like a tabletop miniature. Friendly rounded characters cut from the same biscuit."
+  },
+  {
+    "id": "cp-kim-sa-hai-mat",
+    "tag": "@flip-sequin-cloth",
+    "nameVi": "Vải kim sa vuốt lật ra hình",
+    "nameEn": "Flip Sequin Cloth",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bàn tay đeo găng vuốt lên ống vải kim sa đen, từng vảy lật sang mặt trắng thành hình con thỏ biết chạy.",
+    "keywordsVi": [
+      "kim sa",
+      "vải lật",
+      "vuốt đổi hình",
+      "ảo thuật",
+      "thỏ",
+      "sân khấu",
+      "vải lấp lánh"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thời trang, phụ kiện biểu diễn",
+      "Hé lộ hình hoặc logo",
+      "Nội dung ảo thuật, thiếu nhi"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-kim-sa-hai-mat.md",
+    "stylePrompt": "Two-sided flip-sequin fabric: a dense field of small overlapping round discs, one colour on the front and a contrasting colour on the back. A hand strokes the cloth and the discs turn over in a wave, drawing a clear picture with slightly jagged, disc-by-disc edges. Draped fabric with soft folds, stage curtain and blurred round bulbs behind, warm theatrical light."
+  },
+  {
+    "id": "cp-den-sau-phu-dieu",
+    "tag": "@backlit-relief-reveal",
+    "nameVi": "Phù điêu khổng lồ hiện lên khi có đèn phía sau",
+    "nameEn": "Backlit Relief Reveal",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người áo đỏ cầm đèn qua cầu băng; vách hang xanh lạnh sáng dần, lộ gương mặt và đôi tay khổng lồ màu cam ấm.",
+    "keywordsVi": [
+      "đèn sau",
+      "phù điêu",
+      "hang động",
+      "hiện hình",
+      "huyền bí",
+      "thần linh",
+      "ánh sáng ấm",
+      "xuyên sáng"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Đoạn hé lộ trong phim",
+      "Truyện cổ, thần thoại",
+      "Giới thiệu đèn, đồ trang trí"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-den-sau-phu-dieu.md",
+    "stylePrompt": "A thin translucent wall looks plain and cold until a small warm light passes behind it, then a huge carved relief image glows through: the thinner the material, the brighter it shines, so the picture is made only of light and shade. Cold dark cave around it, tiny figure carrying the lamp for scale, soft haze, slow side-on staging."
+  },
+  {
+    "id": "cp-guong-tru",
+    "tag": "@mirror-anamorphosis",
+    "nameVi": "Hình vẽ méo, soi vào xô bạc thì ngay ngắn",
+    "nameEn": "Mirror Anamorphosis",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Nét vẽ loang méo trên khay tròn phản chiếu vào thành xô đá mạ bạc, thành gương mặt ria cong, môi đỏ rõ ràng.",
+    "keywordsVi": [
+      "ảo giác",
+      "gương cong",
+      "hình méo",
+      "phản chiếu",
+      "xô đá",
+      "đánh lừa mắt",
+      "ria mép"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Quán bar, đồ uống",
+      "Đoạn mở đầu gây tò mò",
+      "Trưng bày, sự kiện"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-guong-tru.md",
+    "stylePrompt": "Cylindrical mirror anamorphosis: a stretched, unreadable drawing curves around a flat tray, and a polished metal cylinder standing in the middle reflects it as a clean, correctly proportioned picture. Show both at once, the distorted ink on the surface and the perfect image on the chrome. Glossy tabletop, crisp studio highlights, camera glides from the distorted part to the mirror."
+  },
+  {
+    "id": "cp-bong-phe-lieu",
+    "tag": "@scrap-shadow-sculpture",
+    "nameVi": "Đống phế liệu hắt bóng thành con thú",
+    "nameEn": "Scrap Shadow Sculpture",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Mớ sắt gỉ treo lơ lửng trông vô nghĩa, nhưng đèn hắt lên tường gạch thành đầu sói há miệng trước chú chuột nhỏ.",
+    "keywordsVi": [
+      "bóng đổ",
+      "múa bóng",
+      "phế liệu",
+      "sắt vụn",
+      "con sói",
+      "tường gạch",
+      "tái chế"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Kể chuyện bất ngờ",
+      "Chủ đề tái chế",
+      "Trưng bày nghệ thuật"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-bong-phe-lieu.md",
+    "stylePrompt": "Shadow sculpture: a hanging tangle of scrap metal looks random on its own, yet a single hard lamp throws its shadow onto a rough wall as a sharp, recognisable silhouette. Keep both the messy object and the precise shadow in frame. Warm spotlight on brick, dark industrial edges, slow rotation so the shadow forms, moves and falls apart again."
+  },
+  {
+    "id": "cp-ren-trang",
+    "tag": "@bobbin-lace",
+    "nameVi": "Tấm ren trắng bung tròn giữa vũ hội",
+    "nameEn": "Bobbin Lace",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Dải ren trắng cuộn theo tay người khiêu vũ rồi bung thành vòng hoa lớn, thấy rõ từng sợi chỉ bắt chéo trên nền xanh tối.",
+    "keywordsVi": [
+      "ren",
+      "đăng ten",
+      "móc chỉ",
+      "khiêu vũ",
+      "váy cưới",
+      "sợi chỉ",
+      "hoa văn"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Váy cưới, khăn ren",
+      "Tiệc cưới, sự kiện",
+      "Đồ thủ công chỉ sợi"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ren-trang.md",
+    "stylePrompt": "Oversized handmade lace as the hero of the scene: fine twisted white threads crossing over and under each other, petal shapes and open mesh arranged in a round medallion, delicate scalloped border. The lace unfurls like a fan against a deep dark background so every hole reads clearly. Soft warm points of light, elegant slow movement."
+  },
+  {
+    "id": "cp-dap-noi-trang",
+    "tag": "@blind-embossing",
+    "nameVi": "Giấy trắng dập nổi không mực",
+    "nameEn": "Blind Embossing",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú chó xù trồi lên từ tờ giấy trắng, chỉ có bóng xám mỏng vẽ ra lông và dấu chân dập nổi; con ruồi đen bay quanh.",
+    "keywordsVi": [
+      "dập nổi",
+      "giấy trắng",
+      "trắng tinh",
+      "không mực",
+      "in nổi",
+      "chó",
+      "tối giản"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thiệp, bao bì cao cấp",
+      "Thương hiệu tối giản",
+      "Hoạt hình ngắn nhẹ nhàng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-dap-noi-trang.md",
+    "stylePrompt": "Blind-embossed paper animation: everything is pressed up out of one sheet of uninked white cotton paper, described only by soft grey shadows and small highlights along rounded raised edges. Subtle paper tooth, no printed colour, no outlines. One tiny dark accent element may move across the white field. Low raking light from one side, calm framing."
+  },
+  {
+    "id": "cp-co-giay-duc",
+    "tag": "@papel-picado",
+    "nameVi": "Dây cờ giấy đục lỗ rợp phố",
+    "nameEn": "Papel Picado",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Những lá cờ giấy màu đục hoa văn bay giữa phố nắng, bóng lỗ thủng in lên trái chanh xanh rơi vào tấm giấy hồng.",
+    "keywordsVi": [
+      "cờ giấy",
+      "giấy đục lỗ",
+      "lễ hội",
+      "mexico",
+      "dây cờ",
+      "trang trí",
+      "nắng",
+      "trái cây"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Lễ hội đường phố",
+      "Quán ăn, nước trái cây",
+      "Trang trí Tết, khai trương"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-co-giay-duc.md",
+    "stylePrompt": "Festival street hung with strings of thin coloured tissue-paper banners, each punched with intricate patterns of petals, scallops and diamonds. Bright sun shines through the paper and throws the cut-out pattern as light and shadow onto everything below. Painted house fronts softly out of focus, paper fluttering in the breeze, festive mixed colours."
+  },
+  {
+    "id": "cp-vai-det-chau-phi",
+    "tag": "@kente-cloth-world",
+    "nameVi": "Con vật khoác vải dệt ô màu châu Phi",
+    "nameEn": "Kente Cloth World",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú voi phủ kín vải dệt ô vuông, hình thoi rực màu kéo chiếc xe tải chở trái cây khỏi ổ gà trên đường đất đỏ.",
+    "keywordsVi": [
+      "vải dệt",
+      "thổ cẩm",
+      "châu phi",
+      "kente",
+      "voi",
+      "ô màu",
+      "hoa văn dệt"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thương hiệu vải, thổ cẩm",
+      "Truyện cho bé",
+      "Du lịch, văn hóa"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-vai-det-chau-phi.md",
+    "stylePrompt": "Characters and props covered in strip-woven cloth: narrow bands sewn side by side, packed with small blocks, steps, zigzags and diamonds in several saturated thread colours, visible ribbed weave and running stitches on the seams. The pattern follows the body of each character. Dusty open landscape, warm sun, toy-like proportions."
+  },
+  {
+    "id": "cp-day-thep",
+    "tag": "@bent-wire-portrait",
+    "nameVi": "Chân dung uốn bằng dây thép",
+    "nameEn": "Bent Wire Portrait",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Gương mặt phụ nữ uốn từ dây thép đen xoay chậm, bóng hắt lên tường giấy ngả vàng thành một gương mặt khác.",
+    "keywordsVi": [
+      "dây thép",
+      "uốn dây",
+      "chân dung",
+      "nét mảnh",
+      "bóng đổ",
+      "hoa tai",
+      "điêu khắc"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Trang sức, phụ kiện",
+      "Trưng bày nghệ thuật",
+      "Chân dung tối giản"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-day-thep.md",
+    "stylePrompt": "Wire sculpture portrait: the subject is drawn in space with a few lengths of hand-bent dark wire, small twisted joins, uneven thickness and tiny metallic glints, no filled surfaces. It hangs in front of a plain warm wall and casts a softer line shadow that shifts shape as the sculpture turns. One small bead or object carries the only strong colour."
+  },
+  {
+    "id": "cp-sat-cat",
+    "tag": "@cut-iron-sculpture",
+    "nameVi": "Chim lá cắt từ tấm sắt",
+    "nameEn": "Cut Iron Sculpture",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú chim và cành lá đục từ sắt đen, lá thủng lỗ, mặt kim loại có vết búa và gỉ nâu, đổ bóng lên tường kem.",
+    "keywordsVi": [
+      "sắt",
+      "cắt sắt",
+      "đồ sắt",
+      "sắt mỹ thuật",
+      "chim",
+      "trang trí tường",
+      "gỉ sét",
+      "đục lỗ"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Đồ trang trí tường, sân vườn",
+      "Xưởng sắt mỹ thuật",
+      "Logo kiểu thủ công"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-sat-cat.md",
+    "stylePrompt": "Hand-cut iron wall sculpture: flat sheet metal chiselled into silhouettes, pierced with rows of leaf-shaped openings, hammered facets, punched dots along the edges, patches of rust and bare bright metal where tools have worked. Mounted slightly off a pale plaster wall so it throws a lacy shadow. Side light, gentle springy movement in the thin metal."
+  },
+  {
+    "id": "cp-hop-tuong",
+    "tag": "@retablo-box",
+    "nameVi": "Hộp gỗ mở cửa, bên trong là tượng nhỏ",
+    "nameEn": "Retablo Box",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai cánh cửa vẽ hoa mở ra, lộ sân khấu hai tầng có lạc đà đứng trên, nhóm nhạc công và cô gái xoay váy bên dưới.",
+    "keywordsVi": [
+      "hộp gỗ",
+      "tượng nhỏ",
+      "peru",
+      "cửa mở",
+      "dân gian",
+      "hoa vẽ",
+      "nhạc công",
+      "sân khấu nhỏ"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Kể chuyện trong một khung",
+      "Quà lưu niệm",
+      "Lễ hội, văn hóa"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-hop-tuong.md",
+    "stylePrompt": "Painted folk-art box with two hinged doors covered in bold hand-painted flowers. The doors swing open on small shelves filled with slightly lumpy hand-modelled figurines acting out a scene, each painted in thick matte colours with simple dot details. Scalloped top, visible wood grain, front-on view against a plain wall, one lamp giving a solid shadow."
+  },
+  {
+    "id": "cp-cham-vach",
+    "tag": "@gond-dot-painting",
+    "nameVi": "Tranh con thú tô kín chấm và vạch",
+    "nameEn": "Gond Dot Painting",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Con nai thân xanh, cổ vàng được lấp đầy bằng hàng chấm, vạch ngắn trên giấy kem; lá nhiều màu mọc dọc đôi sừng.",
+    "keywordsVi": [
+      "chấm vạch",
+      "tranh dân gian",
+      "ấn độ",
+      "con nai",
+      "họa tiết",
+      "tranh gond",
+      "lá cây"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Sách tranh, truyện cổ",
+      "Bao bì trà, đặc sản",
+      "Chủ đề thiên nhiên"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-cham-vach.md",
+    "stylePrompt": "Flat folk painting of an animal in clean profile on plain handmade paper. The whole body is filled with disciplined rows of tiny dots, dashes, seeds and fish-scale marks that follow the muscles, each body part in its own strong colour with a thin dark contour. Branches and leaves may grow out of the animal. No shading, no background scenery, generous empty margin."
+  },
+  {
+    "id": "cp-son-bong-chau-phi",
+    "tag": "@tingatinga-enamel",
+    "nameVi": "Tranh sơn bóng chim đốm trời lửa",
+    "nameEn": "Tingatinga Enamel",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai con sếu đen đốm trắng, cánh viền màu, cúi chào nhau trước nền trời chuyển từ đỏ sang vàng bóng như sơn.",
+    "keywordsVi": [
+      "tranh châu phi",
+      "sơn bóng",
+      "chim sếu",
+      "đốm trắng",
+      "hoàng hôn",
+      "rực rỡ"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Áp phích lễ hội",
+      "Quán cà phê, trang trí",
+      "Truyện thú cho bé"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-son-bong-chau-phi.md",
+    "stylePrompt": "Glossy enamel folk painting: bold stylised animals with solid dark bodies covered in round pale dots, oversized eyes, every feather edged with repeated bright rings. Background is one smooth horizontal blend between two or three hot colours with visible wide brush streaks, simple dark grass at the bottom. Flat, decorative, high contrast, wet paint shine."
+  },
+  {
+    "id": "cp-nen-vang-thanh",
+    "tag": "@byzantine-icon",
+    "nameVi": "Tranh thánh trên nền vàng lá",
+    "nameEn": "Byzantine Icon",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Sáu cánh đỏ kẻ chỉ vàng mở ra, lộ gương mặt nghiêm trang mắt to trên nền vàng lá, vệt sáng lướt ngang.",
+    "keywordsVi": [
+      "nền vàng",
+      "vàng lá",
+      "tranh thánh",
+      "thiên thần",
+      "cánh đỏ",
+      "trang nghiêm",
+      "cổ kính"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Nội dung lịch sử, tôn giáo",
+      "Bìa sách cổ điển",
+      "Bao bì sang trọng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-nen-vang-thanh.md",
+    "stylePrompt": "Byzantine-style icon panel: a frontal, solemn figure with large still eyes, skin built up from dark umber to fine pale highlights in thin tempera strokes. Robes or wings drawn with thin radiating gold lines. Background of real gold leaf with visible square joins, a punched halo and ornamented corners, framed by a flat painted border. A band of light slides across the gilding."
+  },
+  {
+    "id": "cp-gian-hoa-van-sao",
+    "tag": "@geometric-star-lattice",
+    "nameVi": "Giàn hoa văn hình sao đổ bóng xuống sân",
+    "nameEn": "Geometric Star Lattice",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Nhìn từ trên xuống giàn nan đồng và xanh ngọc đan thành sao nhiều cánh, nắng lọt qua in bóng sao lên chú chó nằm ngủ.",
+    "keywordsVi": [
+      "hoa văn hình học",
+      "ngôi sao",
+      "hồi giáo",
+      "giàn hoa",
+      "bóng nắng",
+      "đối xứng",
+      "kiến trúc"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Khách sạn, khu nghỉ dưỡng",
+      "Gạch bông, vách ngăn",
+      "Chủ đề Trung Đông"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-gian-hoa-van-sao.md",
+    "stylePrompt": "Interlaced geometric lattice in the Islamic tradition: straight bevelled straps weave over and under each other into repeating many-pointed stars and polygons, perfectly symmetrical. Hard sunlight passes through the openings and prints the same star pattern as shadow on the floor and on whatever rests below. Start looking straight down through the lattice, then descend through the central star."
+  },
+  {
+    "id": "cp-in-ca",
+    "tag": "@gyotaku-fish-print",
+    "nameVi": "In hình con cá thật lên giấy",
+    "nameEn": "Gyotaku Fish Print",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tờ giấy ẩm lật khỏi con cá, để lại bản in mực đen rõ từng vảy và gai vây; cây cọ chấm thêm con mắt.",
+    "keywordsVi": [
+      "in cá",
+      "mực đen",
+      "nhật bản",
+      "giấy dó",
+      "hải sản",
+      "vảy cá",
+      "quán sushi"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Quán hải sản, quán Nhật",
+      "Thực đơn, tranh treo",
+      "Bao bì cá khô, nước mắm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-in-ca.md",
+    "stylePrompt": "Japanese fish-rubbing print: a real subject is inked and pressed against damp handmade paper, then the sheet is peeled back to show a life-size impression in one dark ink. Scales, fins and ridges print as fine broken texture, heavier ink on raised parts, dry patches and paper grain showing through. Top-down view on a dark wooden table, soft daylight."
+  },
+  {
+    "id": "cp-ap-phich-ba-lan",
+    "tag": "@polish-poster",
+    "nameVi": "Áp phích một hình ẩn ý, nét cọ thô",
+    "nameEn": "Polish Poster",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đôi môi đỏ quét cọ thô chiếm trọn nền giấy kem, phím máy chữ bật lên thay hàm răng rồi bị môi khép lại.",
+    "keywordsVi": [
+      "áp phích",
+      "ẩn dụ",
+      "môi đỏ",
+      "cọ thô",
+      "sân khấu",
+      "máy chữ",
+      "kịch"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Áp phích kịch, phim, hòa nhạc",
+      "Bìa sách, bìa podcast",
+      "Chiến dịch xã hội"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ap-phich-ba-lan.md",
+    "stylePrompt": "Mid-century painted theatre poster built on one surprising visual metaphor: two unrelated things fused into a single big image in the centre of a plain aged-paper background. Rough dry-brush edges, broken flat colour masses, very few colours, no realistic shading, small hand-made lettering used as part of the picture. A single simple movement delivers the idea."
+  },
+  {
+    "id": "cp-do-choi-go",
+    "tag": "@turned-wooden-toy",
+    "nameVi": "Đồ chơi gỗ tiện tròn, lộ vân gỗ",
+    "nameEn": "Turned Wooden Toy",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú vịt gỗ sáng màu lắc lư gõ mỏ vào quả sồi, thấy rõ vân gỗ uốn theo thân tròn, phông xanh bạc hà trơn.",
+    "keywordsVi": [
+      "đồ chơi gỗ",
+      "gỗ tiện",
+      "con vịt",
+      "vân gỗ",
+      "trẻ em",
+      "mộc",
+      "lật đật"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Đồ chơi, đồ cho bé",
+      "Linh vật thương hiệu thân thiện",
+      "Nội thất gỗ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-do-choi-go.md",
+    "stylePrompt": "Simple wooden toy character turned on a lathe: a few smooth rounded volumes pegged together, pale natural timber with growth rings and long grain wrapping around the curves, one or two parts in a darker wood, tiny glossy bead eyes. Satin waxed finish. Plain soft-gradient studio backdrop, large soft light, gentle rocking movement with real weight."
+  },
+  {
+    "id": "cp-bong-dai",
+    "tag": "@long-shadow-graphic",
+    "nameVi": "Hình phẳng đổ bóng dài thành hình khác",
+    "nameEn": "Long-Shadow Graphic",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Quân tốt đỏ phẳng trên nền nhạt, bóng xanh đậm kéo dài và đổi dần thành quân hậu đội vương miện.",
+    "keywordsVi": [
+      "bóng dài",
+      "hình phẳng",
+      "cờ vua",
+      "quân tốt",
+      "ẩn dụ",
+      "logo",
+      "đồ họa"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Nói về ước mơ, phát triển",
+      "Logo, biểu tượng app",
+      "Áp phích tối giản"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-bong-dai.md",
+    "stylePrompt": "Flat graphic with one dominant object in a single solid colour and an extra-long diagonal shadow in one dark solid colour, hard-edged and without blur, on a pale plain background. As the light lowers, the shadow stretches and turns into the silhouette of what the object wants to become. Only three flat colours in total, huge empty space, no texture."
+  },
+  {
+    "id": "cp-soc-den-trang",
+    "tag": "@op-art-stripes",
+    "nameVi": "Sọc đen trắng gây ảo giác",
+    "nameEn": "Op Art Stripes",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai thợ áo cam kéo chiếc ghế sọc qua khung cửa, sọc đen trắng uốn cong khắp tường khiến mắt thấy như đang rung.",
+    "keywordsVi": [
+      "ảo giác",
+      "sọc đen trắng",
+      "đánh lừa mắt",
+      "op art",
+      "ghế",
+      "vằn"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thời trang, nội thất cá tính",
+      "Áp phích sự kiện",
+      "Đoạn mở đầu bắt mắt"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-soc-den-trang.md",
+    "stylePrompt": "Op Art room: every wall, floor and piece of furniture is covered in high-contrast black and white stripes that bend, swell and narrow around the forms, so layered patterns shimmer when anything moves. Shapes are recognised only by the way the stripes curve. One flat accent colour on the characters to hold the eye. Even light, frontal stage-like view."
+  },
+  {
+    "id": "cp-khoi-troi",
+    "tag": "@suprematist-composition",
+    "nameVi": "Khối hình học trôi nghiêng trên nền trống",
+    "nameEn": "Suprematist Composition",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Thanh đen, ô vuông đỏ, dải xanh và vàng đặt chéo trên nền trắng ngà; một khối rơi xuống làm cả thanh bập bênh.",
+    "keywordsVi": [
+      "hình học",
+      "trừu tượng",
+      "khối vuông",
+      "nghiêng",
+      "tối giản",
+      "bập bênh",
+      "nga"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Áp phích triển lãm",
+      "Logo chuyển động",
+      "Minh họa cân bằng, tác động"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-khoi-troi.md",
+    "stylePrompt": "Suprematist abstract composition: a handful of plain rectangles, bars and squares float at tilted angles on an off-white field, with no figures, no letters and no ground line. Tension comes only from size, angle and empty space. Flat matte paint with slight paper grain, thin soft shadows lifting the shapes off the surface. One shape moves and the others react to its weight."
+  },
+  {
+    "id": "cp-mang-mau-ke-den",
+    "tag": "@de-stijl-interior",
+    "nameVi": "Căn phòng mảng màu cơ bản kẻ đen",
+    "nameEn": "De Stijl Interior",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chú mèo đen trắng nhảy qua căn phòng ghép từ tấm phẳng đỏ, vàng, xanh, trắng và các thanh đen vuông góc.",
+    "keywordsVi": [
+      "mảng màu",
+      "kẻ đen",
+      "màu cơ bản",
+      "mondrian",
+      "nội thất",
+      "con mèo",
+      "hình học"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Nội thất, kiến trúc",
+      "Thời trang khối màu",
+      "Bối cảnh cho nhân vật"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-mang-mau-ke-den.md",
+    "stylePrompt": "De Stijl space in 3D: walls, shelves and furniture reduced to flat rectangular planes and straight bars meeting only at right angles, a few pure primary-colour panels set among large white and grey ones, thick black lines sliding past each other at the corners. Asymmetrical balance, hard sunlight with clean shadows, no curves except the living character."
+  },
+  {
+    "id": "cp-vi-lai",
+    "tag": "@futurist-motion",
+    "nameVi": "Tốc độ cắt thành lớp kiểu vị lai",
+    "nameEn": "Futurist Motion",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai tay đua xe đạp lao trên đường gỗ, thân người kéo theo các mảng màu trong suốt xếp lớp và nét cọ xiên.",
+    "keywordsVi": [
+      "tốc độ",
+      "vị lai",
+      "xe đạp",
+      "đua xe",
+      "thể thao",
+      "lớp màu",
+      "nét cọ",
+      "chuyển động"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thể thao, giải chạy, giải đua",
+      "Giày, xe đạp",
+      "Áp phích năng lượng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-vi-lai.md",
+    "stylePrompt": "Futurist painting in motion: a fast subject leaves overlapping translucent slices of itself, sharp wedge-shaped planes of colour sweeping behind and through the body. Broken diagonal brush strokes follow the direction of speed across ground and sky, canvas texture visible, strong warm and cool contrast. Low dynamic camera angles, everything leaning forward."
+  },
+  {
+    "id": "cp-da-thu",
+    "tag": "@fauvist-paint",
+    "nameVi": "Tranh màu gắt, da cam nước xanh",
+    "nameEn": "Fauvist Paint",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người bơi vẽ bằng da cam rực, áo xanh chanh giữa nước xanh đậm vằn đỏ; nét cọ thô và viền tối đứt đoạn.",
+    "keywordsVi": [
+      "màu gắt",
+      "dã thú",
+      "rực rỡ",
+      "nét cọ",
+      "hồ bơi",
+      "sơn dầu",
+      "tương phản màu"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Du lịch hè, hồ bơi",
+      "Áp phích âm nhạc",
+      "Tranh trang trí"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-da-thu.md",
+    "stylePrompt": "Fauvist oil painting: colour is chosen for energy instead of realism, so skin, water, shadows and buildings take intense unmixed complementary hues placed side by side. Loose thick strokes, broken dark contours, patches of bare ground showing, flat simplified shapes. Light is shown by changing hue, never by grey shading. Painted texture moves with the action."
+  },
+  {
+    "id": "cp-vay-son",
+    "tag": "@abstract-expressionism",
+    "nameVi": "Nét cọ lớn trên lớp sơn vẩy rối",
+    "nameEn": "Abstract Expressionism",
+    "category": "video",
+    "subCategory": "Hoạt hình & thủ công",
+    "aspectRatio": "16:9",
+    "summaryVi": "Cây cọ kéo một vệt sơn trắng dày uốn vòng trên nền chằng chịt dây sơn đen, đỏ, xanh két và vàng.",
+    "keywordsVi": [
+      "vẩy sơn",
+      "trừu tượng",
+      "cọ lớn",
+      "sơn nhỏ giọt",
+      "hội họa",
+      "nghệ thuật"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Bán sơn, họa cụ",
+      "Mở đầu kênh nghệ thuật",
+      "Nền cho tên thương hiệu"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-vay-son.md",
+    "stylePrompt": "Action painting close-up: a dense web of thrown and dripped paint lines in several colours covers raw canvas, strings crossing over each other with real thickness, splatters and pools. One huge loaded brush pulls a single confident stroke across the chaos, bristle grooves and wet shine visible, paint thinning into threads as it lifts. Low side light, camera follows the brush."
+  },
+  {
+    "id": "cp-dolly-zoom",
+    "tag": "@dolly-zoom",
+    "nameVi": "Phông nền phình to quanh nhân vật đứng yên",
+    "nameEn": "Dolly Zoom",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Phi hành gia giữ nguyên cỡ giữa khung hình trong khi hành tinh có vành phía sau lớn dần tới mức choán cả bầu trời.",
+    "keywordsVi": [
+      "dolly zoom",
+      "phông nền giãn",
+      "góc máy",
+      "chóng mặt",
+      "phi hành gia",
+      "hành tinh",
+      "kịch tính"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Khoảnh khắc nhận ra sự thật",
+      "Cảnh choáng ngợp trong phim",
+      "Mở đầu kịch tính"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-dolly-zoom.md",
+    "stylePrompt": "Dolly zoom shot: the camera moves back while zooming in, so the main character stays exactly the same size in the centre of frame while the background swells and crowds in behind them. Strong converging lines such as rails or corridors make the change of perspective obvious. Smooth continuous move, subject almost still, cinematic light, unsettling sense of scale."
+  },
+  {
+    "id": "cp-den-chop-vet",
+    "tag": "@rear-curtain-flash",
+    "nameVi": "Vật rõ nét kéo vệt sáng phía sau",
+    "nameEn": "Rear-Curtain Flash",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc giày trượt bốn bánh sắc nét lướt qua nền xanh tối, bánh xe kéo theo dải sáng cam và bóng mờ của chính nó.",
+    "keywordsVi": [
+      "đèn chớp",
+      "vệt sáng",
+      "giày trượt",
+      "phơi sáng",
+      "tốc độ",
+      "chụp đêm",
+      "kéo vệt"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giày, đồ thể thao",
+      "Xe máy, xe điện",
+      "Clip sản phẩm có tốc độ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-den-chop-vet.md",
+    "stylePrompt": "Rear-curtain flash photography: the moving subject is frozen razor sharp at the front of its path while smooth ribbons of light and a ghostly blur trail only behind it, never in front. Dark plain studio with a faint coloured glow, glossy floor reflection, crisp flash detail on texture and stitching, small lights on the subject drawing continuous streaks."
+  },
+  {
+    "id": "cp-nen-xoay",
+    "tag": "@petzval-swirl-portrait",
+    "nameVi": "Chân dung nền xoáy tròn",
+    "nameEn": "Petzval Swirl Portrait",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Con cáo lông cam quay nhìn thẳng ống kính, rõ nét ở giữa, còn đốm lá phía sau xoáy thành vòng quanh đầu.",
+    "keywordsVi": [
+      "nền xoáy",
+      "bokeh",
+      "chân dung",
+      "con cáo",
+      "ống kính cổ",
+      "xóa phông",
+      "lá cây"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Chân dung ngoài trời",
+      "Ảnh cưới, kỷ yếu",
+      "Thú cưng"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-nen-xoay.md",
+    "stylePrompt": "Portrait shot on a vintage Petzval lens: the subject's face in the centre is crisp, and sharpness falls away quickly towards the edges. Sunlit leaves behind become bright oval highlights that stretch and curve into a swirling ring around the head, gentle darkening in the corners. Warm natural light, calm close framing, subject turns slowly to the lens."
+  },
+  {
+    "id": "cp-hong-ngoai",
+    "tag": "@infrared-black-and-white",
+    "nameVi": "Ảnh hồng ngoại lá trắng trời đen",
+    "nameEn": "Infrared Black and White",
+    "category": "video",
+    "subCategory": "Kỹ thuật quay đặc biệt",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc thuyền buồm đen lướt qua hồ; cây và lau sậy trắng như phủ tuyết, trời đen thẫm, mặt nước tối.",
+    "keywordsVi": [
+      "hồng ngoại",
+      "đen trắng",
+      "lá trắng",
+      "trời đen",
+      "phong cảnh",
+      "thuyền buồm",
+      "mộng mị"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Phong cảnh khác lạ",
+      "Bìa nhạc, bìa sách",
+      "Cảnh giấc mơ trong phim"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-hong-ngoai.md",
+    "stylePrompt": "Black and white infrared landscape: all living leaves and grass glow bright white as if covered in frost, clear sky and water turn almost black, clouds stand out softly, man-made dark materials stay dark. Fine film grain, strong sunlight with real shadows, quiet composition, slight glow around the brightest foliage. No colour at all."
+  },
+  {
+    "id": "cp-phim-bac",
+    "tag": "@bleach-bypass",
+    "nameVi": "Phim bạc màu, tương phản gắt",
+    "nameEn": "Bleach Bypass",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Bánh tàu hơi nước đỏ xỉn quay giữa hơi trắng; kim loại ánh bạc, vùng tối đen đặc, gần như không còn màu.",
+    "keywordsVi": [
+      "phim bạc màu",
+      "tương phản",
+      "tàu hỏa",
+      "hơi nước",
+      "lạnh",
+      "gai góc",
+      "kim loại"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Phim hành động, chiến tranh",
+      "Xưởng cơ khí, máy móc",
+      "Quảng cáo nam tính"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-phim-bac.md",
+    "stylePrompt": "Bleach-bypass film look: colour is drained until only a trace of the strongest hue remains, contrast is steep with dense black shadows and hard silvery highlights, metallic surfaces look wet and gritty, visible film grain. Overcast cold light, steam or dust in the air, tight shots of heavy texture. Harsh, physical, serious mood."
+  },
+  {
+    "id": "cp-gan-xa-cung-net",
+    "tag": "@split-diopter",
+    "nameVi": "Gần và xa cùng nét trong một khung",
+    "nameEn": "Split Diopter",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Chiếc tai đeo khuyên ngọc choán nửa khung, nửa kia là người phục vụ cầm nhẫn ở xa; cả hai cùng rõ nét.",
+    "keywordsVi": [
+      "gần xa cùng nét",
+      "ống kính chia",
+      "hồi hộp",
+      "góc máy",
+      "khuyên tai",
+      "nghe lén",
+      "trinh thám"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Cảnh nghe lén, nghi ngờ",
+      "Trang sức",
+      "Phim ngắn hồi hộp"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-gan-xa-cung-net.md",
+    "stylePrompt": "Split-diopter shot: one half of the frame holds an extreme close-up, the other half a figure several metres away, and both are perfectly sharp at the same time. A narrow soft blurred seam between the two halves, hidden along a vertical edge such as a door frame. Tense stillness, small gestures, moody practical lamps, rich interior."
+  },
+  {
+    "id": "cp-anh-kinh",
+    "tag": "@wet-plate-glass-photo",
+    "nameVi": "Tấm ảnh kính xưa đổi từ âm sang dương",
+    "nameEn": "Wet-Plate Glass Photo",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hai tay cầm tấm kính ố mép; khi nền phía sau tối đi, hình gia đình trắng mờ hiện thành ảnh đen bạc nghiêm nghị.",
+    "keywordsVi": [
+      "ảnh kính",
+      "ảnh cổ",
+      "ảnh gia đình",
+      "thế kỷ 19",
+      "đen trắng",
+      "âm bản",
+      "hoài niệm"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Chuyện gia đình, hồi ký",
+      "Phim tài liệu lịch sử",
+      "Chuyện ma, bí ẩn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-anh-kinh.md",
+    "stylePrompt": "Antique wet-plate collodion photograph on glass: silvery grey tones on black, uneven chemical edges, streaks, specks and peeled corners, sitters stiff and staring with slight blur where someone moved. Held in the hand, the plate looks like a pale negative over a light background and flips into a rich positive image when something dark slides behind it."
+  },
+  {
+    "id": "cp-anh-nghieng",
+    "tag": "@lenticular-card",
+    "nameVi": "Tấm thẻ nghiêng qua nghiêng lại đổi hình",
+    "nameEn": "Lenticular Card",
+    "category": "video",
+    "subCategory": "Quảng cáo & mở hộp",
+    "aspectRatio": "16:9",
+    "summaryVi": "Nghiêng tấm thẻ gân nhựa, máy bay đỏ lao qua vòng vàng ra khỏi khung; nghiêng ngược lại thì bay lùi vào mây.",
+    "keywordsVi": [
+      "ảnh nghiêng",
+      "ảnh 3d",
+      "thẻ nhựa",
+      "đổi hình",
+      "máy bay",
+      "đồ chơi",
+      "quà tặng kèm"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Quà tặng kèm, thẻ sưu tầm",
+      "Trước và sau",
+      "Thiệp, vé sự kiện"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-anh-nghieng.md",
+    "stylePrompt": "Lenticular 3D picture card: a thick plastic card with fine vertical ribs and a rounded border. Tilting it left and right plays a short scene with strong layered depth, parts of the picture appearing to come out past the frame, faint ghosting between steps and a soft sheen sliding across the ribs. The card floats against a plain warm backdrop."
+  },
+  {
+    "id": "cp-tivi-long-tivi",
+    "tag": "@video-feedback-loop",
+    "nameVi": "Tivi cũ quay chính nó, hình lồng vô tận",
+    "nameEn": "Video Feedback Loop",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Người gác cửa áo đỏ vẫy tay trước dãy tivi cũ; trong màn hình xanh ngọc, hình anh lặp nhỏ dần thành đường hầm.",
+    "keywordsVi": [
+      "tivi cũ",
+      "hình lồng hình",
+      "lặp vô tận",
+      "camera giám sát",
+      "xanh ngọc",
+      "vòng lặp",
+      "khách sạn"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Chuyện kỳ bí, giám sát",
+      "Video nhạc",
+      "Chủ đề vòng lặp, mạng xã hội"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-tivi-long-tivi.md",
+    "stylePrompt": "Analogue video feedback: a camera films the old tube monitor it is connected to, so the picture repeats inside itself, smaller and slightly rotated each time, sinking into a glowing tunnel. Scan lines, soft colour fringing, rolling bars, each copy a fraction of a second late. A real person stands beside the bulky monitors, lit by the screen glow in a dark room."
+  },
+  {
+    "id": "cp-quan-ven-duong",
+    "tag": "@googie-diner",
+    "nameVi": "Quán ven đường thập niên 50 lúc chạng vạng",
+    "nameEn": "Googie Diner",
+    "category": "video",
+    "subCategory": "Điện ảnh & kể chuyện",
+    "aspectRatio": "16:9",
+    "summaryVi": "Mái quán vút chéo viền đèn hồng xanh, biển mũi tên bóng vàng sáng dần từng chữ, xe cổ màu ngọc đỗ trước cửa.",
+    "keywordsVi": [
+      "quán ăn",
+      "ven đường",
+      "thập niên 50",
+      "biển hiệu",
+      "xe cổ",
+      "hoàng hôn",
+      "mái vút",
+      "mỹ"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Quán ăn, quán cà phê kiểu cũ",
+      "Mở đầu chuyến đi",
+      "Áp phích khai trương"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-quan-ven-duong.md",
+    "stylePrompt": "Mid-century roadside architecture at dusk: a low building with a dramatic upswept roof, slanted posts, big glass front and a tall sign with a starburst, stacked letter panels and a curved arrow of chasing bulbs. Thin neon tubes along the roof edge, warm interior lamps, a chrome-trimmed classic car, silhouetted trees and a smooth gradient sky. Clean stylised 3D."
+  },
+  {
     "id": "pf-painted-set-1902",
     "tag": "@painted-set-1902",
     "nameVi": "Phim ảo thuật phông vẽ 1902",
@@ -8913,6 +10328,329 @@
     ],
     "styleMdUrl": "https://ai-style-library.vercel.app/s/wm-speedpaint.md",
     "stylePrompt": "Screen recording of a digital painting sped up many times. The canvas starts with a few rough blocks of colour; brush strokes flicker across it, shapes are corrected, layers of light, foliage and architecture build up until a detailed forest waterfall or any other landscape appears. The painting software frame with its tool strip and colour wheel stays visible around the edge, the view zooms and rotates in quick jumps. No hand in shot. Satisfying transformation from messy to finished, ending with a short hold on the full picture."
+  },
+  {
+    "id": "cp-bang-lat-cham",
+    "tag": "@flip-dot-sign",
+    "nameVi": "Bảng chỉ đường lật từng chấm tròn",
+    "nameEn": "Flip-Dot Sign",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Mũi tên vàng trên bảng đen đổi hướng khi từng đĩa tròn lật mặt lan thành sóng, người giao hàng đạp xe chờ bên dưới.",
+    "keywordsVi": [
+      "bảng lật",
+      "chấm tròn",
+      "bến xe",
+      "mũi tên",
+      "bảng thông báo",
+      "bảng đen",
+      "giao hàng"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Thông báo, đổi giờ, đổi giá",
+      "Chỉ đường, giao hàng",
+      "Mở đầu có chữ chạy"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-bang-lat-cham.md",
+    "stylePrompt": "Electromechanical flip-disc sign: a dark board packed with rows of small round discs, each with one bright side and one dark side. The picture changes as discs physically flip over in a travelling wave, some caught edge-on mid-turn. Bold low-resolution arrows, icons or words made only of dots, real outdoor light and tiny shadows on each disc, sturdy metal frame."
+  },
+  {
+    "id": "cp-huynh-quang-xe",
+    "tag": "@vacuum-fluorescent-display",
+    "nameVi": "Đồng hồ xe phát sáng xanh ngọc kiểu cũ",
+    "nameEn": "Vacuum Fluorescent Display",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Cánh quạt xếp từ các ô sáng xanh ngọc quay sau mặt kính taplo tím; vé gửi xe bay tới che mất khe gió.",
+    "keywordsVi": [
+      "màn hình huỳnh quang",
+      "xanh ngọc",
+      "taplo",
+      "xe hơi",
+      "đồng hồ xe",
+      "hoài cổ",
+      "thập niên 80"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giới thiệu xe, đồ điện tử",
+      "Giao diện kiểu cũ",
+      "Nhạc synth, đêm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-huynh-quang-xe.md",
+    "stylePrompt": "Retro vacuum-fluorescent instrument panel: pictures and numbers built from separate glowing segments with crisp gaps, faint unlit segments still visible, fine grid wires across the glass, soft halo and a short afterglow as segments switch. Set in a dark moulded dashboard with knobs and vents, coloured reflections on the curved glass, close camera."
+  },
+  {
+    "id": "cp-ky-tu-mau",
+    "tag": "@colour-ascii-art",
+    "nameVi": "Hình ghép từ chữ cái nhiều màu",
+    "nameEn": "Colour ASCII Art",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đầu mèo vằn quay lại nhìn thẳng, cả bộ lông, đôi mắt xanh và ria đều ghép từ chữ cái nhỏ phát sáng trên nền đen.",
+    "keywordsVi": [
+      "ký tự",
+      "ascii",
+      "chữ cái",
+      "con mèo",
+      "lập trình",
+      "mã máy",
+      "phát sáng",
+      "nền đen"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Kênh lập trình, công nghệ",
+      "Ảnh đại diện động",
+      "Mở đầu video về AI"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-ky-tu-mau.md",
+    "stylePrompt": "Full-colour ASCII rendering: the subject is made entirely of small monospaced letters, digits and symbols on a fixed grid against a near-black background. Denser characters make brighter areas, thinner ones make shadows, and every character takes the local colour of the subject. Slight phosphor glow, characters keep flickering as the form turns in 3D, still readable as a solid object."
+  },
+  {
+    "id": "cp-dem-bang-hinh",
+    "tag": "@isotype-pictogram-chart",
+    "nameVi": "Số liệu đếm bằng hàng hình giống nhau",
+    "nameEn": "Isotype Pictogram Chart",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Hàng bảy con chim đỏ và hàng ba con; từng con bay xuống tới khi hai hàng bằng nhau, nền kem trống.",
+    "keywordsVi": [
+      "số liệu",
+      "biểu đồ hình",
+      "đếm",
+      "so sánh",
+      "con chim",
+      "hàng",
+      "thống kê"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "So sánh số lượng dễ hiểu",
+      "Dạy toán cho bé",
+      "Báo cáo ngắn"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-dem-bang-hinh.md",
+    "stylePrompt": "Pictorial statistics: each unit of data is one identical simple icon, lined up in straight evenly spaced rows so amounts can be compared by counting. Icons are flat shapes with one main colour and a few dark details, very light shadow, plain pale background, no axes and no decoration. When the numbers change, single icons move from one row to another."
+  },
+  {
+    "id": "cp-nut-noi",
+    "tag": "@neumorphic-control",
+    "nameVi": "Nút gạt nổi lên từ chính mặt nền",
+    "nameEn": "Neumorphic Control",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Núm tròn trượt từ mặt trăng sang mặt trời trong rãnh lõm, nút và nền cùng một màu, chỉ phân biệt nhờ bóng mềm.",
+    "keywordsVi": [
+      "nút gạt",
+      "công tắc",
+      "giao diện",
+      "app",
+      "cùng màu nền",
+      "bóng mềm",
+      "sáng tối"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giới thiệu app, nhà thông minh",
+      "Minh họa bật tắt",
+      "Bộ giao diện tối giản"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-nut-noi.md",
+    "stylePrompt": "Neumorphic interface: buttons, tracks and icons are moulded out of the same smooth satin panel as the background, so nothing has an outline or a different colour. Shape is shown only by a soft highlight on one side and a soft shadow on the other; pressed parts sink, active parts rise. Rounded forms, one light source, very close straight-on view. The panel tint shifts gently when the state changes."
+  },
+  {
+    "id": "cp-sonar-ho-phach",
+    "tag": "@side-scan-sonar",
+    "nameVi": "Quét sonar một màu hổ phách, bóng đen dài",
+    "nameEn": "Side-Scan Sonar",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Vạch sáng quét qua nền sạn hạt thô một màu hổ phách, chiếc xe ba bánh hiện ra cùng vệt bóng đen kéo dài.",
+    "keywordsVi": [
+      "sonar",
+      "quét",
+      "đáy biển",
+      "hổ phách",
+      "bóng dài",
+      "tìm kiếm",
+      "máy quét",
+      "xác tàu"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Chuyện tìm tàu đắm, đồ thất lạc",
+      "Khoa học biển",
+      "Mở đầu phim trinh thám"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-sonar-ho-phach.md",
+    "stylePrompt": "Side-scan sonar look: the whole scene in one monochrome tint from near-black to pale, coarse echo grain and fine scan lines over the ground, objects catching a bright edge on the side facing the scanner and throwing long pure-black acoustic shadows away from it. A thin bright scan line sweeps across and reveals the seabed strip by strip. No sky, low oblique view."
+  },
+  {
+    "id": "cp-radar-gio",
+    "tag": "@volumetric-storm-radar",
+    "nameVi": "Radar quét cơn bão dựng khối",
+    "nameEn": "Volumetric Storm Radar",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tia quét quay trên đĩa tròn nền tối, hiện dần khối mây xoáy xanh và đỏ cho thấy gió thổi ngược chiều nhau.",
+    "keywordsVi": [
+      "radar",
+      "bão",
+      "thời tiết",
+      "gió xoáy",
+      "dự báo",
+      "bản tin",
+      "mây"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Bản tin thời tiết",
+      "Giải thích bão",
+      "Màn hình điều khiển trong phim"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-radar-gio.md",
+    "stylePrompt": "Volumetric weather radar display: a dark round scope with thin range rings and tick marks seen at an angle, a bright fan-shaped beam rotating around the centre. Each sweep leaves behind soft, grainy translucent clouds of data rising above the disc, two contrasting colours showing opposite wind directions. Slow orbiting camera, glowing thin lines, no clutter."
+  },
+  {
+    "id": "cp-song-am-khoi",
+    "tag": "@spectral-waterfall",
+    "nameVi": "Âm thanh dựng thành dãy núi màu",
+    "nameEn": "Spectral Waterfall",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Tiếng kèn trombone dựng thành dãy đỉnh nhọn xếp lớp, màu chuyển từ cam sang tím; kéo cần kèn thì cả dãy nghiêng theo.",
+    "keywordsVi": [
+      "âm thanh",
+      "sóng âm",
+      "dải phổ",
+      "nhạc cụ",
+      "kèn",
+      "biểu đồ 3d",
+      "âm nhạc"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Dạy nhạc, vật lý âm thanh",
+      "Giới thiệu loa, nhạc cụ",
+      "Kênh podcast, sản xuất nhạc"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-song-am-khoi.md",
+    "stylePrompt": "3D sound landscape: many thin glowing contour lines stacked one behind another form a ridge of sharp peaks, height showing loudness and the colour gradient running from newest to oldest line. Dark empty background, the instrument or sound source floating below in polished realistic detail. The ridges bend and slide as the pitch changes."
+  },
+  {
+    "id": "cp-canh-buom-hon-loan",
+    "tag": "@lorenz-attractor",
+    "nameVi": "Vệt sáng vẽ quỹ đạo hình cánh bướm",
+    "nameEn": "Lorenz Attractor",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đốm sáng chạy mãi quanh hai vòng xoáy, để lại hàng trăm sợi mảnh màu cam và xanh thành hình cánh bướm trên nền đen.",
+    "keywordsVi": [
+      "quỹ đạo",
+      "hỗn loạn",
+      "cánh bướm",
+      "vệt sáng",
+      "toán học",
+      "sợi sáng",
+      "nền đen"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giải thích toán, lý thuyết hỗn loạn",
+      "Nền cho bài công nghệ",
+      "Hình chờ nhạc nhẹ"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-canh-buom-hon-loan.md",
+    "stylePrompt": "Mathematical light sculpture: a single bright spark travels endlessly along a smooth looping path and leaves hundreds of hair-thin translucent filaments that never quite overlap, building two joined spiral wings in black space. Colour shifts gradually from one wing to the other, brightest near the spark with a tapering wake. Slow rotation, no text, no grid."
+  },
+  {
+    "id": "cp-nhua-phan-cuc",
+    "tag": "@photoelastic-stress",
+    "nameVi": "Nhựa trong hiện cầu vồng khi bị ép",
+    "nameEn": "Photoelastic Stress",
+    "category": "explainer",
+    "subCategory": "3D Explainer & Science",
+    "aspectRatio": "16:9",
+    "summaryVi": "Đĩa nhựa trong bị hai đầu kim loại ép, dải cầu vồng dày lên quanh các lỗ rồi đĩa nứt đôi, mảnh vụn văng ra.",
+    "keywordsVi": [
+      "phân cực",
+      "cầu vồng",
+      "ứng suất",
+      "nhựa trong",
+      "ép vỡ",
+      "vật lý",
+      "thí nghiệm",
+      "chịu lực"
+    ],
+    "addedAt": "2027-01-01",
+    "bestFor": [
+      "Giải thích lực, độ bền",
+      "Thử sản phẩm chịu lực",
+      "Kênh thí nghiệm"
+    ],
+    "compatibleTools": [
+      "Claude Code",
+      "Google Flow",
+      "Grok"
+    ],
+    "styleMdUrl": "https://ai-style-library.vercel.app/s/cp-nhua-phan-cuc.md",
+    "stylePrompt": "Photoelastic stress experiment: a clear plastic part held between polarising filters in a dark lab. As force is applied, tight rainbow contour bands bloom and crowd together around holes, corners and contact points, while relaxed areas stay clear or milky. Precise machined metal clamps, shallow depth of field, slow build-up, then a clean crack with glittering fragments."
   },
   {
     "id": "m3-earth-block",

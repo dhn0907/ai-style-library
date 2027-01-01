@@ -44,6 +44,7 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     vt-price-drop-3d lr-toy-podium-3d lr-velvet-stage lr-sketch-to-dish lr-led-billboard-3d lr-diffraction-fabric es-dark-showroom-3d
     lo-fifties-ad lo-hologram-scan ev-iphone-spatial-reel ev-bento-keynote pt-tiem-nho-cat-mo`,
   'kien-thuc': `
+    cp-sonar-ho-phach cp-radar-gio cp-canh-buom-hon-loan cp-nhua-phan-cuc
     boss-notebook-cream-grid boss-warm-noir-real-proof
     m3-earth-block m3-ocean-cube m3-planet-cutaway m3-dollhouse m3-ball-and-stick m3-plastic-gears cg-watermill-cutaway ks-sphere-diagram
     cv-xray-tooth cv-spacetime-grid cv-rocket-stages cv-mars-rover cv-temple-assembly cv-light-machine vs-pixel-cutaway na-airflow-colors na-aerosol-earth
@@ -57,6 +58,7 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     vd-chat-long-gai vd-hoa-van-cat vd-ket-tinh vd-cat-ky-nuoc vd-bot-mau vd-vong-mau-no vd-moc-trong-coc vd-lo-lung
     na-round-flame na-schlieren-flow na-sun-closeup pt-cat-ngang-tram-phong`,
   'so-lieu': `
+    cp-dem-bang-hinh cp-song-am-khoi
     m3-clay-chart m3-ball-tubes m3-coin-climbers m3-contour-hill es-profit-cards-3d as-paper-popup-map as-city-route-3d
     lo-pastel-town lo-data-stacks lo-pen-plotter lo-projection-city lo-launch-countdown lo-pencil-chart lo-iso-journey lo-pictogram lo-sketchnote
     lo-instruction-manual lo-spreadsheet lr-fish-tank-data
@@ -67,12 +69,14 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     ev-pareto-80-20-lever ev-wealth-compounding ev-rich-vs-broke-cashflow ev-kinetic-data-poster ev-receipt-expose-scroll ev-year-wrapped-recap
     ev-tool-stack-blueprint ev-github-3d-skyline ai-img-case-82`,
   phim: `
+    cp-ba-khung-noi cp-bong-phe-lieu
     cv-red-ghost-ship cv-golden-library cv-storm-lighthouse cv-sunset-organ cv-treasure-island cv-neon-alley cv-gold-haze-plane cv-light-city-laptop
     cv-midnight-radio lr-pearl-desert lr-deep-sea-rays lr-silent-horror lr-action-trailer lo-lost-tape lo-newsreel-1920s as-one-horizon
     ev-epichistory-3d-campaign ev-fern-3d-crime-room ev-finance-diorama-3d ev-macmave-3d-mystery ev-motorsport-crash-replay ev-billion-dark-cinema
     ev-coldfusion-empire ev-lemmino-noir-dossier ev-magnates-corkboard ev-split-timeline-heist ev-sunnyv2-rise-fall
     gp-suong-cam-tuong-lai gp-dong-que-quy-toc gp-bang-phan-canh mo-tien-canh anh-khung-hinh-dien-anh anh-thanh-pho-tuong-lai`,
   'nhan-vat': `
+    cp-do-choi-go
     boss-mascot-owl-explainer cg-chibi-turntable ks-block-talk cv-painted-pots cv-anime-3d cv-kamishibai cv-side-scroll-coast cv-torn-paper-tale
     vt-toy-storybook-3d vs-3d-mascot-story lr-kawaii-pastel lr-puppet-diner lr-water-puppet-night lr-fluffy-candy lr-anime-food
     ev-ai-risk-creature-fable ev-casually-minimal-doodle ev-cgpgrey-stick-logic ev-desktop-stickman-studio ev-illustrated-civilization-story
@@ -81,11 +85,13 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     ai-img-case-75 ai-img-case-96 veo-yeti-selfie-vlog wm-3d-slapstick wm-3d-real-fur pf-chalk-blackboard-1906 pf-ink-paper-1914 pf-fairytale-1937
     art-33-rubberhose art-52-south-park pt-nguoi-que-pho-3d`,
   chu: `
+    cp-ap-phich-ba-lan cp-bong-dai
     mg-inflated-type mg-liquid-blobs mg-shape-morph mg-variety-captions bm-words-to-city vs-engraving-match-cut vs-particle-logo
     lr-led-ticker lr-photocopy-zine lr-chicha-neon lr-light-painting lr-postage-stamp lr-saigon-sign-paint lr-fileteado-sign
     lo-neon-signs lo-spy-titles lo-flash-cuts ev-kinetic-stomp-drums ev-quote-highlighter-reel ev-swiss-kinetic ev-liquid-glass-manifesto
     ai-img-case-80 anh-bo-bieu-tuong anh-lich-to-thap-nien-30`,
   tranh: `
+    cp-day-thep cp-cham-vach cp-son-bong-chau-phi cp-nen-vang-thanh cp-in-ca cp-soc-den-trang cp-khoi-troi cp-mang-mau-ke-den cp-vi-lai cp-da-thu cp-vay-son
     cv-sketchbook-alive as-hairline-tree lr-tattoo-flash lr-sidewalk-chalk-3d wm-sand-art wm-speedpaint gp-phong-canh-tam-giac gp-anh-that-thanh-hinh-phang
     anh-trang-to-mau anh-khac-go-nhat anh-tranh-tet-khac-go anh-khac-go-den-trang anh-khac-dong-sach-co`,
   'chat-lieu': `
@@ -94,8 +100,10 @@ export const CHON_NHOM: Record<NhomNhuCau, string> = {
     lr-clay-tablet lr-bronze-drum lr-liquid-marble lr-kinetic-sand lr-material-switch lr-frost-window lr-denim-patch lr-mooncake-mold lr-paper-doll lr-tarot-cards
     veo-asmr-glass-fruit wm-food-stopmotion`,
   'goc-may': `
+    cp-gan-xa-cung-net
     cv-bee-macro lo-tilt-shift-town ev-quantum-fluid-shader lr-kaleidoscope vt-neon-tunnel veo-fpv-highspeed-flythrough mo-ban-do-do-sau mo-ban-do-be-mat`,
   game: `
+    cp-bang-lat-cham cp-huynh-quang-xe cp-ky-tu-mau cp-nut-noi
     as-open-world-2000 as-life-sim-2004 as-toy-blocks-world as-low-poly-1990s as-voxel-build lo-pixel-diorama lo-hex-island lo-one-bit lo-ascii-crt
     lo-tabletop-app lo-five-second-game lr-nineties-desktop lr-text-message-story lr-frutiger-aero lr-crowd-run lr-pull-pin lr-claw-machine lr-holo-card
     lr-karaoke-vcd ev-saas-spatial-tour ev-spatial-command-k ev-cyberpunk-glitch veo-scifi-hologram-ui
